@@ -1334,3 +1334,50 @@ body.high-contrast-mode .academic-table td {
         max-width: 200px;
     }
 }
+
+
+/* 3-Tier Experience Switcher Styling */
+.exp-tab-btn {
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.exp-tab-btn:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.exp-tab-btn.active {
+    background: var(--christ-gold) !important;
+    color: var(--christ-navy) !important;
+    font-weight: 700;
+}
+
+/* Institutional Hero Banner */
+.institutional-hero {
+    border: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+@media (max-width: 768px) {
+    .institutional-hero > div {
+        grid-template-columns: 1fr !important;
+    }
+    .institutional-hero img {
+        height: 220px !important;
+    }
+    .experience-selector {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 4px;
+    }
+}

@@ -24,16 +24,36 @@ html_code = """<!DOCTYPE html>
 </head>
 <body>
 
-    <!-- 1. Topmost Official University Bar (With Accessibility, Quick Links & Role Switcher) -->
+    <!-- Official Institutional Disclaimer & Prototype Disclosure -->
+    <div class="prototype-banner" style="background:#0F172A; color:#E2E8F0; font-size:11.5px; padding:6px 16px; text-align:center; border-bottom:1px solid rgba(197,160,89,0.3); font-weight:500;">
+        <span style="color:#C5A059; font-weight:700; margin-right:6px;"><i class="fa-solid fa-circle-info"></i> ACADEMIC NOTICE:</span>
+        UniChrist is an independent student-developed academic prototype for Bangalore Yeshwanthpur Campus (BYC). It is not the official university portal. Do not submit sensitive university credentials.
+    </div>
+
+
+    <!-- 1. Top Utility Bar (Clean Institutional Hierarchy) -->
     <div class="university-topbar">
         <div class="topbar-content">
             <div class="accreditation-pill">
                 <span class="naac-badge">NAAC A+ GRADE</span>
-                <span>CHRIST (Deemed to be University) | UGC Recognised | Estd. 1969</span>
+                <span>CHRIST (Deemed to be University) | Bangalore Yeshwanthpur Campus (Estd. 2022)</span>
             </div>
             
-            <!-- Quick Utility Links, Accessibility & Role Switcher -->
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <!-- Quick Institutional Links & Accessibility -->
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <!-- Experience Mode Switcher (Public vs Student vs Admin) -->
+                <div class="experience-selector" style="display:flex; align-items:center; gap:4px; background:rgba(255,255,255,0.08); padding:2px 8px; border-radius:4px;">
+                    <button class="exp-tab-btn active" id="exp-btn-public" onclick="switchExperience('public')" title="Official Public University Portal">
+                        <i class="fa-solid fa-landmark"></i> University Public Site
+                    </button>
+                    <button class="exp-tab-btn" id="exp-btn-student" onclick="switchExperience('student')" title="Knowledge Pro Student Portal">
+                        <i class="fa-solid fa-user-graduate"></i> Student Portal (KP)
+                    </button>
+                    <button class="exp-tab-btn" id="exp-btn-admin" onclick="switchExperience('admin')" title="Administrative & Faculty Console">
+                        <i class="fa-solid fa-user-shield"></i> Faculty / Admin
+                    </button>
+                </div>
+
                 <!-- Accessibility Controls (Font size & Contrast) -->
                 <div class="accessibility-ctrls" style="display:flex; align-items:center; gap:4px; font-size:10px; background:rgba(255,255,255,0.08); padding:2px 6px; border-radius:3px;">
                     <span style="color:#94A3B8; font-weight:600;">Text:</span>
@@ -47,27 +67,6 @@ html_code = """<!DOCTYPE html>
                 <button class="lang-pill" id="lang-toggle-btn" onclick="toggleLanguage()" style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:#CBD5E1; font-size:10.5px; padding:2px 7px; border-radius:3px; cursor:pointer;">
                     <i class="fa-solid fa-language"></i> <span id="lang-label">हिंदी</span>
                 </button>
-
-                <!-- Role Switcher -->
-                <div class="role-switcher-box">
-                    <span style="font-size:10px; color:#CBD5E1; padding-left:4px; font-weight:700;">ROLE:</span>
-                    <button class="role-pill active" id="role-btn-student" onclick="setPortalRole('student')">
-                        <i class="fa-solid fa-user-graduate"></i> Student (Mayank)
-                    </button>
-                    <button class="role-pill" id="role-btn-hod" onclick="setPortalRole('hod')">
-                        <i class="fa-solid fa-user-tie"></i> HOD (Dr. Vinay M)
-                    </button>
-                    <button class="role-pill" id="role-btn-admin" onclick="setPortalRole('admin')">
-                        <i class="fa-solid fa-shield-halved"></i> Admin
-                    </button>
-                </div>
-
-                <div class="campus-switcher">
-                    <span class="campus-item active" onclick="switchCampus('BYC (Yeshwanthpur)')">BYC</span>
-                    <span class="campus-item" onclick="switchCampus('Bangalore Central')">Central</span>
-                    <span class="campus-item" onclick="switchCampus('Kengeri')">Kengeri</span>
-                    <span class="campus-item" onclick="navigateTo('page-login')"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</span>
-                </div>
             </div>
         </div>
     </div>
@@ -180,7 +179,7 @@ html_code = """<!DOCTYPE html>
             <button class="menu-tab" onclick="navigateTo('page-freeroom')"><i class="fa-solid fa-door-open"></i> Free Classrooms</button>
             <button class="menu-tab" onclick="navigateTo('page-ciadeadlines')"><i class="fa-solid fa-clock"></i> CIA Deadlines</button>
             <button class="menu-tab" onclick="navigateTo('page-notespyq')"><i class="fa-solid fa-folder-open"></i> Notes &amp; PYQs</button>
-            <button class="menu-tab" onclick="navigateTo('page-faculty')"><i class="fa-solid fa-location-dot"></i> Faculty Radar</button>
+            <button class="menu-tab" onclick="navigateTo('page-faculty')"><i class="fa-solid fa-location-dot"></i> Faculty Directory</button>
             <button class="menu-tab" onclick="navigateTo('page-library')"><i class="fa-solid fa-book-bookmark"></i> Central OPAC</button>
             <button class="menu-tab" onclick="navigateTo('page-cafeteria')"><i class="fa-solid fa-utensils"></i> Cafeterias &amp; Stalls</button>
             <button class="menu-tab" onclick="navigateTo('page-printqueue')"><i class="fa-solid fa-print"></i> Online Print Queue</button>
@@ -198,7 +197,7 @@ html_code = """<!DOCTYPE html>
             <div class="sidebar-search-box" style="display:flex; gap:6px; align-items:center;">
                 <div style="position:relative; flex:1;">
                     <i class="fa-solid fa-magnifying-glass sidebar-search-icon"></i>
-                    <input type="text" id="dir-filter-input" class="sidebar-search-input" placeholder="Search 38 portals..." onkeyup="filterDirectory()" />
+                    <input type="text" id="dir-filter-input" class="sidebar-search-input" placeholder="Search campus services & directory..." onkeyup="filterDirectory()" />
                 </div>
                 <!-- Global View Mode Switcher Button -->
                 <button id="global-sidebar-toggle" class="sidebar-view-btn" onclick="toggleAllSidebarViews()" title="Toggle Grid / List View for all categories">
@@ -221,7 +220,7 @@ html_code = """<!DOCTYPE html>
                 <li class="dir-item" onclick="navigateTo('page-freeroom')"><i class="fa-solid fa-door-open"></i> Daily Timetable &amp; Free Rooms</li>
                 <li class="dir-item" onclick="navigateTo('page-ciadeadlines')"><i class="fa-solid fa-clock"></i> CIA &amp; Moodle Deadlines</li>
                 <li class="dir-item" onclick="navigateTo('page-notespyq')"><i class="fa-solid fa-folder-open"></i> Notes, Records &amp; PYQs</li>
-                <li class="dir-item" onclick="navigateTo('page-faculty')"><i class="fa-solid fa-location-dot"></i> Live Faculty Radar</li>
+                <li class="dir-item" onclick="navigateTo('page-faculty')"><i class="fa-solid fa-location-dot"></i> Faculty Directory & Office Hours</li>
                 <li class="dir-item" onclick="navigateTo('page-examinations')"><i class="fa-solid fa-clipboard-check"></i> Controller of Exams (COE)</li>
                 <li class="dir-item" onclick="navigateTo('page-academics')"><i class="fa-solid fa-university"></i> Academic Schools</li>
             </ul>
@@ -243,7 +242,7 @@ html_code = """<!DOCTYPE html>
                 <li class="dir-item" onclick="navigateTo('page-hostel')"><i class="fa-solid fa-bed"></i> Hostels &amp; Residences</li>
                 <li class="dir-item" onclick="navigateTo('page-pgfinder')"><i class="fa-solid fa-house-chimney"></i> Off-Campus PG &amp; Flatmates</li>
                 <li class="dir-item" onclick="navigateTo('page-security')"><i class="fa-solid fa-car-side"></i> Security &amp; Parking Slots</li>
-                <li class="dir-item" onclick="navigateTo('page-lostfound')"><i class="fa-solid fa-box-open"></i> Lost &amp; Found Vault</li>
+                <li class="dir-item" onclick="navigateTo('page-lostfound')"><i class="fa-solid fa-box-open"></i> Lost and Found</li>
             </ul>
 
             <!-- Category C: Research, Clubs & Professional -->
@@ -289,225 +288,343 @@ html_code = """<!DOCTYPE html>
         <main class="view-content-area">
 
             <!-- ================= PAGE 1: CAMPUS LIFE HUB ================= -->
+            
+            <!-- ================= PAGE 1: OFFICIAL INSTITUTIONAL HOMEPAGE ================= -->
             <section id="page-home" class="page-view active">
                 
-                <!-- Personalized Student Greeting Banner -->
-                <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:16px 20px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; box-shadow:var(--shadow-sm);">
-                    <div style="display:flex; align-items:center; gap:14px;">
-                        <!-- Inline SVG Student Avatar -->
-                        <svg width="44" height="44" viewBox="0 0 100 100" style="border-radius:50%; background:#F1F5F9; border:2px solid var(--christ-gold);">
-                            <circle cx="50" cy="38" r="22" fill="#002147"/>
-                            <path d="M18 90C18 70 32 58 50 58C68 58 82 70 82 90" fill="#002147"/>
-                        </svg>
-                        <div>
-                            <div style="font-size:16px; font-weight:800; color:var(--text-heading);" id="user-greeting-name">Welcome, Mayank Raj Gupta</div>
-                            <div style="font-size:12px; color:var(--text-muted); font-weight:600;" id="user-greeting-sub">Reg No: <strong>2543115</strong> • 4BCA B • Dept. of Computer Science</div>
+                <!-- 1. Institutional Hero Showcase with Real Campus Photography -->
+                <div class="institutional-hero" style="position:relative; border-radius:var(--radius-lg); overflow:hidden; margin-bottom:28px; background:linear-gradient(135deg, #0B2343 0%, #164B82 100%); color:#FFFFFF; box-shadow:0 12px 32px rgba(11,35,67,0.18);">
+                    <div style="display:grid; grid-template-columns: 1.15fr 0.85fr; min-height:420px; align-items:center;">
+                        <div style="padding:44px 38px; z-index:2;">
+                            <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(197,160,89,0.18); border:1px solid rgba(197,160,89,0.4); padding:4px 14px; border-radius:20px; margin-bottom:18px;">
+                                <span style="color:#F59E0B; font-size:12px;"><i class="fa-solid fa-award"></i></span>
+                                <span style="font-size:11.5px; font-weight:700; letter-spacing:0.8px; color:#FEF3C7; text-transform:uppercase;">NAAC A+ Accredited • NIRF Top Tier</span>
+                            </div>
+                            <h1 style="font-family:'Cinzel', serif; font-size:36px; line-height:1.2; margin-bottom:14px; font-weight:800; color:#FFFFFF;">
+                                BANGALORE YESHWANTHPUR CAMPUS
+                            </h1>
+                            <p style="font-family:'Playfair Display', serif; font-style:italic; font-size:18px; color:#CBD5E1; margin-bottom:18px; line-height:1.4;">
+                                Excellence and Service. An environment for learning, discovery, and holistic formation.
+                            </p>
+                            <p style="font-size:13.5px; color:#94A3B8; max-width:540px; margin-bottom:28px; line-height:1.6;">
+                                Established in 2022, CHRIST (Deemed to be University) Yeshwanthpur Campus spans modern academic blocks, advanced computing laboratories, research spaces, and community dining designed for over 8,000 scholars.
+                            </p>
+                            
+                            <!-- Key Institutional CTAs -->
+                            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                                <button class="btn-gold" onclick="navigateTo('page-admissions')" style="padding:11px 24px; font-size:13px; font-weight:700; border-radius:4px; cursor:pointer;">
+                                    Explore Programmes <i class="fa-solid fa-arrow-right" style="margin-left:6px;"></i>
+                                </button>
+                                <button class="btn-outline-white" onclick="navigateTo('page-map')" style="background:transparent; border:1px solid #CBD5E1; color:#FFFFFF; padding:11px 22px; font-size:13px; font-weight:600; border-radius:4px; cursor:pointer;">
+                                    <i class="fa-solid fa-compass" style="margin-right:6px;"></i> Discover Campus
+                                </button>
+                                <button class="btn-outline-gold" onclick="switchExperience('student')" style="background:rgba(255,255,255,0.08); border:1px solid rgba(197,160,89,0.5); color:#FCD34D; padding:11px 20px; font-size:13px; font-weight:600; border-radius:4px; cursor:pointer;">
+                                    <i class="fa-solid fa-id-card-clip" style="margin-right:6px;"></i> Student Portal (KP)
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:16px;">
-                        <div style="text-align:right;">
-                            <div style="font-size:12px; font-weight:700; color:var(--christ-navy);"><i class="fa-solid fa-cloud-sun" style="color:var(--christ-gold);"></i> 26°C • Nagasandra</div>
-                            <div style="font-size:11px; color:var(--text-muted);">Bengaluru, Karnataka</div>
+
+                        <!-- Real Campus Photography Frame -->
+                        <div style="position:relative; height:100%; min-height:360px; overflow:hidden;">
+                            <img src="/images/campus_hero_byc.jpg" alt="CHRIST University Bangalore Yeshwanthpur Campus" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                            <div style="position:absolute; bottom:12px; right:14px; background:rgba(11,35,67,0.85); backdrop-filter:blur(4px); padding:6px 14px; border-radius:4px; border:1px solid rgba(255,255,255,0.15); font-size:11px; color:#E2E8F0;">
+                                <i class="fa-solid fa-camera" style="color:var(--christ-gold); margin-right:5px;"></i> Bangalore Yeshwanthpur Campus (BYC)
+                            </div>
                         </div>
-                        <span class="status-chip chip-green"><i class="fa-solid fa-wifi"></i> Online</span>
                     </div>
                 </div>
 
-                <!-- 2. Top-of-Dashboard 3-Second Scan (4 High-Contrast KPI Cards) -->
-                <div class="kpi-scan-row">
+                <!-- 2. Verified Institutional Facts Strip (Estd 1969 University, Estd 2022 BYC) -->
+                <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; margin-bottom:28px;">
+                    <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px 14px; text-align:center;">
+                        <div style="font-family:'Cinzel', serif; font-size:22px; font-weight:800; color:var(--christ-navy);">1969</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-top:2px;">University Founded</div>
+                    </div>
+                    <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px 14px; text-align:center;">
+                        <div style="font-family:'Cinzel', serif; font-size:22px; font-weight:800; color:var(--christ-gold-dark);">2022</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-top:2px;">Yeshwanthpur Campus</div>
+                    </div>
+                    <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px 14px; text-align:center;">
+                        <div style="font-family:'Cinzel', serif; font-size:22px; font-weight:800; color:#059669;">NAAC A+</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-top:2px;">National Accreditation</div>
+                    </div>
+                    <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px 14px; text-align:center;">
+                        <div style="font-family:'Cinzel', serif; font-size:22px; font-weight:800; color:var(--christ-navy);">6</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-top:2px;">National Campuses</div>
+                    </div>
+                    <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px 14px; text-align:center;">
+                        <div style="font-family:'Cinzel', serif; font-size:22px; font-weight:800; color:var(--christ-navy);">30,000+</div>
+                        <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-top:2px;">Student Community</div>
+                    </div>
+                </div>
+
+                <!-- 3. Campus Architecture & Facilities Mosaic (User Uploaded Images) -->
+                <div class="uni-card" style="margin-bottom:28px;">
+                    <div class="card-header-bar">
+                        <h3 class="card-main-title"><i class="fa-solid fa-building-columns"></i> Life & Infrastructure at Yeshwanthpur Campus</h3>
+                        <span class="status-chip chip-gold">Campus Showcase</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:14px;">
+                        <div style="position:relative; border-radius:6px; overflow:hidden; height:180px;">
+                            <img src="/images/campus_block_a.jpg" alt="Block A Nexus" style="width:100%; height:100%; object-fit:cover;" />
+                            <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding:12px 10px; color:#FFF; font-size:12px; font-weight:700;">
+                                Block A • Nexus & Central Atrium
+                            </div>
+                        </div>
+                        <div style="position:relative; border-radius:6px; overflow:hidden; height:180px;">
+                            <img src="/images/campus_academic_block.jpg" alt="Academic Block" style="width:100%; height:100%; object-fit:cover;" />
+                            <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding:12px 10px; color:#FFF; font-size:12px; font-weight:700;">
+                                Block B • Tech & Computing Laboratories
+                            </div>
+                        </div>
+                        <div style="position:relative; border-radius:6px; overflow:hidden; height:180px;">
+                            <img src="/images/campus_auditorium.jpg" alt="Auditorium" style="width:100%; height:100%; object-fit:cover;" />
+                            <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding:12px 10px; color:#FFF; font-size:12px; font-weight:700;">
+                                Main Auditorium (900 Seats)
+                            </div>
+                        </div>
+                        <div style="position:relative; border-radius:6px; overflow:hidden; height:180px;">
+                            <img src="/images/campus_library.jpg" alt="Central Library" style="width:100%; height:100%; object-fit:cover;" />
+                            <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding:12px 10px; color:#FFF; font-size:12px; font-weight:700;">
+                                Central Library & Research Commons
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Academic Schools at Bangalore Yeshwanthpur Campus -->
+                <div class="uni-card" style="margin-bottom:28px;">
+                    <div class="card-header-bar">
+                        <div>
+                            <h3 class="card-main-title"><i class="fa-solid fa-graduation-cap"></i> Academic Programmes & Disciplines</h3>
+                            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Programmes offered at Bangalore Yeshwanthpur Campus across Undergraduate and Postgraduate disciplines.</p>
+                        </div>
+                        <button class="btn-christ" onclick="navigateTo('page-academics')" style="padding:6px 14px; font-size:11.5px;">All Academic Schools</button>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:16px;">
+                        <div class="feature-box" onclick="navigateTo('page-academics')">
+                            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                                <div class="icon-circle ic-blue"><i class="fa-solid fa-laptop-code"></i></div>
+                                <div>
+                                    <h4 style="font-size:14px; color:var(--christ-navy); font-weight:800;">Sciences & Computing</h4>
+                                    <span style="font-size:11px; color:var(--text-muted);">BCA, B.Sc Data Science, MCA</span>
+                                </div>
+                            </div>
+                            <p style="font-size:12px; color:var(--text-body); line-height:1.5;">Modern curriculum focusing on Artificial Intelligence, Software Engineering, and Database Architecture.</p>
+                        </div>
+
+                        <div class="feature-box" onclick="navigateTo('page-academics')">
+                            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                                <div class="icon-circle ic-gold"><i class="fa-solid fa-briefcase"></i></div>
+                                <div>
+                                    <h4 style="font-size:14px; color:var(--christ-navy); font-weight:800;">Business & Management</h4>
+                                    <span style="font-size:11px; color:var(--text-muted);">BBA, BBA (FinTech), MBA</span>
+                                </div>
+                            </div>
+                            <p style="font-size:12px; color:var(--text-body); line-height:1.5;">Leadership formation, corporate case studies, entrepreneurship incubator, and industry immersion.</p>
+                        </div>
+
+                        <div class="feature-box" onclick="navigateTo('page-academics')">
+                            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                                <div class="icon-circle ic-purple"><i class="fa-solid fa-coins"></i></div>
+                                <div>
+                                    <h4 style="font-size:14px; color:var(--christ-navy); font-weight:800;">Commerce & Finance</h4>
+                                    <span style="font-size:11px; color:var(--text-muted);">B.Com (Applied Finance), M.Com</span>
+                                </div>
+                            </div>
+                            <p style="font-size:12px; color:var(--text-body); line-height:1.5;">Professional accreditations with ACCA, CMA, and NSE certifications integrated with academic rigor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. University Announcements & Verified News -->
+                <div class="uni-card" style="margin-bottom:28px;">
+                    <div class="card-header-bar">
+                        <h3 class="card-main-title"><i class="fa-solid fa-newspaper"></i> Institutional Notices & Academic Calendar</h3>
+                        <span class="status-chip chip-blue">Office of the Registrar</span>
+                    </div>
+
+                    <div class="table-responsive-container" style="margin-top:12px;">
+                        <table class="academic-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Title & Description</th>
+                                    <th>Issuing Office</th>
+                                    <th>Date</th>
+                                    <th>Official Resource</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="status-chip chip-blue">EXAMINATIONS</span></td>
+                                    <td>End Semester Examinations: Odd Semester 2026-27 Schedules & Hall Tickets</td>
+                                    <td>Controller of Examinations (COE)</td>
+                                    <td>01 Dec 2026</td>
+                                    <td><button class="btn-christ" style="padding:4px 10px; font-size:11px;" onclick="navigateTo('page-examinations')">View Notification</button></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="status-chip chip-green">ADMISSIONS</span></td>
+                                    <td>Admissions Open for Academic Year 2027-28 Across All Schools</td>
+                                    <td>Office of Admissions</td>
+                                    <td>28 Nov 2026</td>
+                                    <td><button class="btn-gold" style="padding:4px 10px; font-size:11px;" onclick="navigateTo('page-admissions')">Admissions Desk</button></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="status-chip chip-amber">LIBRARY</span></td>
+                                    <td>Extended Reading Room Timings During Pre-Examination Period (Until 9:00 PM)</td>
+                                    <td>Knowledge Commons (Central Library)</td>
+                                    <td>25 Nov 2026</td>
+                                    <td><button class="btn-christ" style="padding:4px 10px; font-size:11px;" onclick="navigateTo('page-library')">Library Access</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 6. Student Portal & Services Quick Gateway -->
+                <div style="background:linear-gradient(to right, #F8FAFC, #EFF6FF); border:1px solid #CBD5E1; border-radius:var(--radius-lg); padding:24px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--christ-gold-dark); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Knowledge Pro Student Gateway</div>
+                        <h3 style="font-size:18px; color:var(--christ-navy); font-weight:800; margin-bottom:4px;">Are you an enrolled student or faculty member?</h3>
+                        <p style="font-size:13px; color:var(--text-muted); max-width:600px;">Access your official attendance compliance records, SGPA calculator, examination results, timetable, and campus services.</p>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn-christ" onclick="switchExperience('student')" style="padding:10px 22px; font-size:13px;">
+                            <i class="fa-solid fa-arrow-right-to-bracket" style="margin-right:6px;"></i> Open Student Portal
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= DEDICATED STUDENT PORTAL (KNOWLEDGE PRO) ================= -->
+            <section id="page-student-dashboard" class="page-view">
+                
+                <!-- Personalized Student Greeting Banner -->
+                <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:18px 22px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; align-items:center; gap:14px;">
+                        <div style="width:46px; height:46px; border-radius:50%; background:#0B2343; color:#C5A059; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; border:2px solid var(--christ-gold);">
+                            MR
+                        </div>
+                        <div>
+                            <div style="font-size:16px; font-weight:800; color:var(--text-heading);" id="user-greeting-name">Mayank Raj Gupta</div>
+                            <div style="font-size:12px; color:var(--text-muted); font-weight:600;" id="user-greeting-sub">Student ID: <strong>2543115</strong> • 4BCA B • Dept. of Computer Science</div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:16px;">
+                        <span class="status-chip chip-green"><i class="fa-solid fa-circle-check"></i> Enrolled • Semester 4</span>
+                        <button class="btn-christ" onclick="navigateTo('page-idcard')" style="padding:6px 14px; font-size:11.5px;">
+                            <i class="fa-solid fa-id-card"></i> Digital ID
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Quick Metrics (Attendance, GPA, Timetable, Tasks) -->
+                <div class="kpi-scan-row" style="margin-bottom:20px;">
                     <div class="kpi-card kpi-emerald" onclick="navigateTo('page-attendance')">
                         <div class="kpi-top-row">
                             <span>Attendance Compliance</span>
                             <i class="fa-solid fa-calendar-check" style="color:var(--christ-emerald);"></i>
                         </div>
-                        <div class="kpi-value" style="color:var(--christ-emerald);" id="kpi-att-val">87.5%</div>
-                        <div class="kpi-subtitle">+2.5% Safe Margin (3 Classes)</div>
+                        <div class="kpi-value" style="color:var(--christ-emerald);">87.5%</div>
+                        <div class="kpi-subtitle">Compliant (Above 85% requirement)</div>
                     </div>
 
-                    <div class="kpi-card kpi-blue" onclick="navigateTo('page-freeroom')">
+                    <div class="kpi-card kpi-blue" onclick="navigateTo('page-marks')">
                         <div class="kpi-top-row">
-                            <span>Next Lecture</span>
-                            <i class="fa-solid fa-clock" style="color:var(--christ-blue);"></i>
+                            <span>Cumulative CGPA</span>
+                            <i class="fa-solid fa-calculator" style="color:var(--christ-blue);"></i>
                         </div>
-                        <div class="kpi-value" style="color:var(--christ-blue);">BCA-402</div>
-                        <div class="kpi-subtitle">Room B-304 • In 18 mins</div>
+                        <div class="kpi-value" style="color:var(--christ-blue);">3.82 / 4.0</div>
+                        <div class="kpi-subtitle">First Class with Distinction</div>
                     </div>
 
-                    <div class="kpi-card kpi-amber" onclick="navigateTo('page-ciadeadlines')">
+                    <div class="kpi-card kpi-purple" onclick="navigateTo('page-freeroom')">
                         <div class="kpi-top-row">
-                            <span>Pending Deadlines</span>
-                            <i class="fa-solid fa-triangle-exclamation" style="color:var(--christ-gold-dark);"></i>
+                            <span>Today's Classes</span>
+                            <i class="fa-solid fa-book-open" style="color:var(--christ-purple);"></i>
                         </div>
-                        <div class="kpi-value" style="color:var(--christ-gold-dark);">1 Due</div>
-                        <div class="kpi-subtitle">CS-602 Lab (Tomorrow)</div>
+                        <div class="kpi-value" style="color:var(--christ-purple);">4 Lectures</div>
+                        <div class="kpi-subtitle">Next: Database Systems (11:00 AM)</div>
                     </div>
 
-                    <div class="kpi-card kpi-purple" onclick="navigateTo('page-metrobus')">
+                    <div class="kpi-card kpi-amber" onclick="navigateTo('page-yellowblue')">
                         <div class="kpi-top-row">
-                            <span>Metro Shuttle</span>
-                            <i class="fa-solid fa-train-subway" style="color:var(--christ-purple);"></i>
+                            <span>Pending Requests</span>
+                            <i class="fa-solid fa-file-signature" style="color:var(--christ-gold-dark);"></i>
                         </div>
-                        <div class="kpi-value" style="color:var(--christ-purple);" id="kpi-shuttle-timer">05:42</div>
-                        <div class="kpi-subtitle">Bus #4 (Gate 1 to Nagasandra)</div>
+                        <div class="kpi-value" style="color:var(--christ-gold-dark);">1 Claim</div>
+                        <div class="kpi-subtitle">Blue Form: Hackathon Duty Hours</div>
                     </div>
                 </div>
 
-                <!-- University Hero Billboard -->
-                <div class="university-hero-billboard">
-                    <div class="billboard-tag">Bangalore Yeshwanthpur Campus (BYC) • Academic Life Hub</div>
-                    <h2 class="billboard-title">Integrated Student Life &amp; Location Engine</h2>
-                    <p class="billboard-desc">Unified access across 38 modules: live room occupancy in Block A/B/C, attendance compliance tracking, automated Yellow Form duty workflows, and instant central library renewals.</p>
-                </div>
-
-                <!-- Primary Action Shortcuts -->
-                <div class="cards-grid-4">
-                    <div class="feature-box" onclick="navigateTo('page-attendance')">
-                        <div class="feature-icon-row">
-                            <div class="icon-circle ic-emerald"><i class="fa-solid fa-calendar-check"></i></div>
-                            <span class="status-chip chip-green">85% Mandatory</span>
+                <!-- Daily Schedule & Academic Workspace -->
+                <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:16px; margin-bottom:24px;">
+                    <!-- Today's Timetable -->
+                    <div class="uni-card">
+                        <div class="card-header-bar">
+                            <h3 class="card-main-title"><i class="fa-solid fa-calendar-day"></i> Today's Schedule (Tuesday)</h3>
+                            <span class="status-chip chip-blue">Block B Classrooms</span>
                         </div>
-                        <div class="feature-heading">Attendance Eligibility</div>
-                        <div class="feature-desc">Calculate permissible absence margins and consecutive classes required for 85% eligibility.</div>
-                        <div class="feature-meta"><span>Launch Tracker</span> <i class="fa-solid fa-arrow-right"></i></div>
+                        <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px;">
+                                <div>
+                                    <span style="font-size:11px; font-weight:700; color:#2563EB;">09:00 - 10:00 AM</span>
+                                    <div style="font-weight:700; font-size:13.5px; color:#0F172A;">Operating Systems Architecture</div>
+                                    <div style="font-size:11.5px; color:#64748B;">Room B-302 • Dr. Senthil Kumar</div>
+                                </div>
+                                <span class="status-chip chip-green">Completed</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:6px;">
+                                <div>
+                                    <span style="font-size:11px; font-weight:700; color:#1D4ED8;">11:00 - 12:00 PM</span>
+                                    <div style="font-weight:700; font-size:13.5px; color:#0F172A;">Database Management Systems</div>
+                                    <div style="font-size:11.5px; color:#64748B;">Room B-304 • Dr. Vinay M</div>
+                                </div>
+                                <span class="status-chip chip-blue">Upcoming</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px;">
+                                <div>
+                                    <span style="font-size:11px; font-weight:700; color:#64748B;">01:30 - 03:30 PM</span>
+                                    <div style="font-weight:700; font-size:13.5px; color:#0F172A;">Web Technologies &amp; Cloud Lab</div>
+                                    <div style="font-size:11.5px; color:#64748B;">Lab 402 • Prof. Ananya Roy</div>
+                                </div>
+                                <span class="status-chip chip-amber">Lab Session</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="feature-box" onclick="navigateTo('page-marks')">
-                        <div class="feature-icon-row">
-                            <div class="icon-circle ic-gold"><i class="fa-solid fa-calculator"></i></div>
-                            <span class="status-chip chip-amber">CIA + ESE</span>
+                    <!-- Quick Academic Actions -->
+                    <div class="uni-card">
+                        <div class="card-header-bar">
+                            <h3 class="card-main-title"><i class="fa-solid fa-bolt"></i> Academic Services</h3>
                         </div>
-                        <div class="feature-heading">Marks &amp; SGPA Predictor</div>
-                        <div class="feature-desc">Compute needed ESE marks to achieve targeted SGPA or 9.0+ CGPA.</div>
-                        <div class="feature-meta"><span>Calculate GPA</span> <i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-
-                    <div class="feature-box" onclick="navigateTo('page-yellowblue')">
-                        <div class="feature-icon-row">
-                            <div class="icon-circle ic-blue"><i class="fa-solid fa-file-medical"></i></div>
-                            <span class="status-chip chip-blue">Attendance Claim</span>
-                        </div>
-                        <div class="feature-heading">Yellow &amp; Blue Forms</div>
-                        <div class="feature-desc">Submit event duty claims or medical leave certificates directly to Dr. Vinay M (HOD).</div>
-                        <div class="feature-meta"><span>Track Form Status</span> <i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-
-                    <div class="feature-box" onclick="navigateTo('page-map')">
-                        <div class="feature-icon-row">
-                            <div class="icon-circle ic-purple"><i class="fa-solid fa-map-location-dot"></i></div>
-                            <span class="status-chip chip-purple">Interactive</span>
-                        </div>
-                        <div class="feature-heading">BYC Campus Map</div>
-                        <div class="feature-desc">Interactive 2D map of Block A (Nexus), Block B (Labs), Block C, and T-Point.</div>
-                        <div class="feature-meta"><span>Explore Map</span> <i class="fa-solid fa-arrow-right"></i></div>
-                    </div>
-                </div>
-
-                <!-- Live Campus Notice Board (Desktop Table + Mobile Native Cards for 100% Phone Legibility) -->
-                <div class="uni-card" style="margin-top: 20px;">
-                    <div class="card-header-bar">
-                        <h3 class="card-main-title"><i class="fa-solid fa-bullhorn"></i> Official Campus Notices</h3>
-                        <span class="status-chip chip-green">Central Notice Board</span>
-                    </div>
-
-                    <!-- Desktop View Table -->
-                    <div class="desktop-notices-table table-responsive-container">
-                        <table class="academic-table">
-                            <thead>
-                                <tr>
-                                    <th>Category</th>
-                                    <th>Subject / Title</th>
-                                    <th>Issuing Authority</th>
-                                    <th>Operational Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><span class="status-chip chip-blue">EXAMS</span></td>
-                                    <td>End Semester Examinations: Hall Tickets &amp; Room Allocations Released</td>
-                                    <td>Controller of Examinations</td>
-                                    <td><button class="btn-christ" style="padding:5px 12px; font-size:11px;" onclick="navigateTo('page-examinations')">View COE Desk</button></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="status-chip chip-green">FEST</span></td>
-                                    <td>Daksh National Inter-Collegiate Fest: Stall Bookings Open</td>
-                                    <td>Student Council BYC</td>
-                                    <td><button class="btn-gold" style="padding:5px 12px; font-size:11px;" onclick="navigateTo('page-stallbooking')">Book Stall</button></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="status-chip chip-amber">LIBRARY</span></td>
-                                    <td>Quiet Study Zone reserved for Research Scholars 4 PM - 9 PM</td>
-                                    <td>Block B Knowledge Commons</td>
-                                    <td><button class="btn-christ" style="padding:5px 12px; font-size:11px;" onclick="navigateTo('page-library')">Reserve Seat</button></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="status-chip chip-purple">TRANSIT</span></td>
-                                    <td>Additional 5:15 PM Nagasandra Metro Shuttle deployed</td>
-                                    <td>Campus Transport Desk</td>
-                                    <td><button class="btn-christ" style="padding:5px 12px; font-size:11px;" onclick="navigateTo('page-metrobus')">Check Timings</button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Mobile-Optimized Notice Cards (Guaranteed Clear Display on Phones) -->
-                    <div class="mobile-notices-cards" style="display:none; flex-direction:column; gap:10px;">
-                        <div class="item-tile" style="border-left:4px solid var(--christ-blue); padding:12px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span class="status-chip chip-blue">EXAMS</span>
-                                <span style="font-size:10px; color:var(--text-muted);">Controller of Examinations</span>
-                            </div>
-                            <div class="tile-name" style="margin:6px 0 2px;">End Semester Examinations: Hall Tickets &amp; Room Allocations Released</div>
-                            <div class="tile-footer" style="padding-top:6px; border-top:1px solid var(--border-light); margin-top:6px;">
-                                <span style="font-size:10.5px; color:var(--state-success); font-weight:700;"><i class="fa-solid fa-circle-check"></i> Eligible (87.5%)</span>
-                                <button class="btn-christ" style="padding:5px 12px; font-size:11px;" onclick="navigateTo('page-examinations')">View Hall Ticket</button>
-                            </div>
-                        </div>
-
-                        <div class="item-tile" style="border-left:4px solid var(--christ-gold); padding:12px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span class="status-chip chip-green">FEST</span>
-                                <span style="font-size:10px; color:var(--text-muted);">Student Council BYC</span>
-                            </div>
-                            <div class="tile-name" style="margin:6px 0 2px;">Daksh National Inter-Collegiate Fest: Stall Bookings Open</div>
-                            <div class="tile-footer" style="padding-top:6px; border-top:1px solid var(--border-light); margin-top:6px;">
-                                <span style="font-size:10.5px; color:var(--text-muted);">Main Lawn Canopy</span>
-                                <button class="btn-gold" style="padding:5px 12px; font-size:11px;" onclick="navigateTo('page-stallbooking')">Book Fest Stall</button>
-                            </div>
-                        </div>
-
-                        <div class="item-tile" style="border-left:4px solid var(--state-warning); padding:12px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span class="status-chip chip-amber">LIBRARY</span>
-                                <span style="font-size:10px; color:var(--text-muted);">Knowledge Commons</span>
-                            </div>
-                            <div class="tile-name" style="margin:6px 0 2px;">Quiet Study Zone reserved for Research Scholars 4 PM - 9 PM</div>
-                            <div class="tile-footer" style="padding-top:6px; border-top:1px solid var(--border-light); margin-top:6px;">
-                                <span style="font-size:10.5px; color:var(--text-muted);">Block B 2nd Floor</span>
-                                <button class="btn-christ" style="padding:5px 12px; font-size:11px;" onclick="navigateTo('page-library')">Reserve Seat</button>
-                            </div>
-                        </div>
-
-                        <div class="item-tile" style="border-left:4px solid #7C3AED; padding:12px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span class="status-chip chip-purple">TRANSIT</span>
-                                <span style="font-size:10px; color:var(--text-muted);">Transport Desk</span>
-                            </div>
-                            <div class="tile-name" style="margin:6px 0 2px;">Additional 5:15 PM Nagasandra Metro Shuttle Deployed</div>
-                            <div class="tile-footer" style="padding-top:6px; border-top:1px solid var(--border-light); margin-top:6px;">
-                                <span style="font-size:10.5px; color:var(--state-success); font-weight:700;"><i class="fa-solid fa-bus"></i> Bus #4 At Gate 1</span>
-                                <button class="btn-christ" style="padding:5px 12px; font-size:11px;" onclick="navigateTo('page-metrobus')">Live Shuttle GPS</button>
-                            </div>
+                        <div style="display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px;">
+                            <button class="btn-christ" onclick="navigateTo('page-yellowblue')" style="text-align:left; justify-content:flex-start; padding:10px 14px; font-size:12.5px;">
+                                <i class="fa-solid fa-file-medical" style="margin-right:10px; font-size:15px; color:var(--christ-gold);"></i> Submit Medical / Fest Duty Form
+                            </button>
+                            <button class="btn-christ" onclick="navigateTo('page-marks')" style="text-align:left; justify-content:flex-start; padding:10px 14px; font-size:12.5px;">
+                                <i class="fa-solid fa-calculator" style="margin-right:10px; font-size:15px; color:var(--christ-gold);"></i> Calculate Semester 4 SGPA Target
+                            </button>
+                            <button class="btn-christ" onclick="navigateTo('page-examinations')" style="text-align:left; justify-content:flex-start; padding:10px 14px; font-size:12.5px;">
+                                <i class="fa-solid fa-clipboard-check" style="margin-right:10px; font-size:15px; color:var(--christ-gold);"></i> Download Hall Ticket &amp; COE Results
+                            </button>
+                            <button class="btn-christ" onclick="navigateTo('page-library')" style="text-align:left; justify-content:flex-start; padding:10px 14px; font-size:12.5px;">
+                                <i class="fa-solid fa-book-bookmark" style="margin-right:10px; font-size:15px; color:var(--christ-gold);"></i> Search Central Library Catalogue (OPAC)
+                            </button>
                         </div>
                     </div>
                 </div>
+
             </section>
 
-            <!-- ================= PAGE 2: ATTENDANCE & ELIGIBILITY TRACKER ================= -->
             <section id="page-attendance" class="page-view">
                 <div class="uni-card">
                     <div class="card-header-bar">
                         <h2 class="card-main-title"><i class="fa-solid fa-calendar-check"></i> 85% Mandatory Attendance Compliance Tracker</h2>
-                        <span class="status-chip chip-green">KP Rule Engine</span>
+                        <span class="status-chip chip-green">Academic Regulations & Grading Policy</span>
                     </div>
                     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
                         Christ University strictly enforces an <strong>85% minimum attendance rule</strong> for End Semester Examination eligibility. Use this official compliance tool to compute your margin of excused absence or determine consecutive lectures required.
@@ -714,7 +831,7 @@ html_code = """<!DOCTYPE html>
             <section id="page-freeroom" class="page-view">
                 <div class="uni-card">
                     <div class="card-header-bar">
-                        <h2 class="card-main-title"><i class="fa-solid fa-door-open"></i> Daily Timetable &amp; Free Room Finder (Clock-Driven Sensor)</h2>
+                        <h2 class="card-main-title"><i class="fa-solid fa-door-open"></i> Daily Timetable &amp; Free Room Finder (Room Availability Schedule)</h2>
                         <span class="status-chip chip-green" id="clock-status-badge">Live System Time Sync</span>
                     </div>
                     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
@@ -1028,7 +1145,7 @@ html_code = """<!DOCTYPE html>
                 <div class="uni-card">
                     <div class="card-header-bar">
                         <h2 class="card-main-title"><i class="fa-solid fa-laptop-code"></i> Hackathon, Fest &amp; Research Teammate Matchmaker</h2>
-                        <span class="status-chip chip-purple">Skill-Based Match</span>
+                        <span class="status-chip chip-purple">Project Collaboration</span>
                     </div>
                     <div class="cards-grid-3">
                         <div class="feature-box">
@@ -1168,7 +1285,7 @@ html_code = """<!DOCTYPE html>
             <section id="page-idcard" class="page-view">
                 <div class="uni-card" style="text-align: center;">
                     <div class="card-header-bar">
-                        <h2 class="card-main-title"><i class="fa-solid fa-id-card"></i> Digital Student ID &amp; Real Scannable QR Gate Pass</h2>
+                        <h2 class="card-main-title"><i class="fa-solid fa-id-card"></i> Digital Student ID &amp; Digital Student Identity Card</h2>
                         <span class="status-chip chip-green">Gate 1 / Library Active</span>
                     </div>
 
@@ -1379,7 +1496,7 @@ html_code = """<!DOCTYPE html>
             <section id="page-lostfound" class="page-view">
                 <div class="uni-card">
                     <div class="card-header-bar">
-                        <h2 class="card-main-title"><i class="fa-solid fa-box-open"></i> Campus Lost &amp; Found Vault</h2>
+                        <h2 class="card-main-title"><i class="fa-solid fa-box-open"></i> Campus Lost and Found Desk</h2>
                         <span class="status-chip chip-green">Security Desk Sync</span>
                     </div>
                     <div class="cards-grid-3">
@@ -1435,7 +1552,7 @@ html_code = """<!DOCTYPE html>
             <section id="page-faculty" class="page-view">
                 <div class="uni-card">
                     <div class="card-header-bar">
-                        <h2 class="card-main-title"><i class="fa-solid fa-location-crosshairs"></i> Live Faculty Radar &amp; Cabin Tracker</h2>
+                        <h2 class="card-main-title"><i class="fa-solid fa-location-crosshairs"></i> Faculty Directory & Office Hours &amp; Cabin Tracker</h2>
                         <span class="status-chip chip-green">14 Faculty Members Online</span>
                     </div>
                     <div style="display:flex; gap:12px; margin-bottom: 20px;">
@@ -1717,7 +1834,7 @@ html_code = """<!DOCTYPE html>
                 <div class="uni-card">
                     <div class="card-header-bar">
                         <h2 class="card-main-title"><i class="fa-solid fa-sitemap"></i> All 38 University &amp; BYC Portal Modules</h2>
-                        <span class="status-chip chip-green">38 Fully Interactive Views</span>
+                        <span class="status-chip chip-green">Campus Services & Directory Index</span>
                     </div>
                     <div class="cards-grid-4" id="all-portals-grid"></div>
                 </div>
@@ -2049,12 +2166,12 @@ html_code = """<!DOCTYPE html>
                     </div>
 
                     <div class="item-tile">
-                        <div class="tile-name" style="margin-bottom:8px;">Fast-Track Administrative Actions</div>
+                        <div class="tile-name" style="margin-bottom:8px;">Administrative Services</div>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
                             <button class="btn-christ" onclick="navigateTo('page-yellowblue')"><i class="fa-solid fa-check-double"></i> Review Yellow Forms</button>
                             <button class="btn-christ" onclick="navigateTo('page-freeroom')"><i class="fa-solid fa-door-open"></i> Manage Classrooms</button>
-                            <button class="btn-christ" onclick="navigateTo('page-faculty')"><i class="fa-solid fa-users-gear"></i> Faculty Radar Roster</button>
-                            <button class="btn-gold" onclick="navigateTo('page-examinations')"><i class="fa-solid fa-file-invoice"></i> COE Admittance Engine</button>
+                            <button class="btn-christ" onclick="navigateTo('page-faculty')"><i class="fa-solid fa-users-gear"></i> Faculty Directory Roster</button>
+                            <button class="btn-gold" onclick="navigateTo('page-examinations')"><i class="fa-solid fa-file-invoice"></i> Office of Examinations (COE)</button>
                         </div>
                     </div>
                 </div>
@@ -2222,6 +2339,36 @@ html_code = """<!DOCTYPE html>
             currentLang = currentLang === "en" ? "hi" : "en";
             document.getElementById('lang-label').innerText = currentLang === "en" ? "हिंदी" : "English";
             showToast(currentLang === "en" ? "Switched to English Interface" : "इंटरफ़ेस हिंदी में स्विच किया गया");
+        }
+
+        
+        // 3-Tier Digital Ecosystem Architecture (Public Site vs Student Portal vs Admin)
+        let currentExperience = 'public';
+
+        function switchExperience(exp) {
+            currentExperience = exp;
+            
+            // Sync topbar experience buttons
+            document.querySelectorAll('.exp-tab-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.getElementById(`exp-btn-${exp}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const sidebar = document.querySelector('.sidebar-card');
+            const menubar = document.querySelector('.category-menubar');
+
+            if (exp === 'public') {
+                if (sidebar) sidebar.style.display = 'block';
+                navigateTo('page-home');
+                showToast('Viewing CHRIST University Public Portal');
+            } else if (exp === 'student') {
+                if (sidebar) sidebar.style.display = 'block';
+                navigateTo('page-student-dashboard');
+                showToast('Welcome to Knowledge Pro Student Portal');
+            } else if (exp === 'admin') {
+                if (sidebar) sidebar.style.display = 'block';
+                navigateTo('page-admin');
+                showToast('Viewing Faculty & Departmental Administration');
+            }
         }
 
         function navigateTo(pageId) {
@@ -2758,7 +2905,7 @@ html_code = """<!DOCTYPE html>
             { name: "Fest Stall Booking", page: "page-stallbooking", icon: "fa-store", desc: "Food & commercial canopies" },
             { name: "Stationery & Xerox Shop", page: "page-stationery", icon: "fa-pen-ruler", desc: "Sheets, lab records & bind" },
             { name: "Christ Official Store", page: "page-christstore", icon: "fa-shirt", desc: "Hoodies, polos & flasks" },
-            { name: "Lost & Found Vault", page: "page-lostfound", icon: "fa-box-open", desc: "Claim lost cards & earbuds" },
+            { name: "Lost and Found", page: "page-lostfound", icon: "fa-box-open", desc: "Claim lost cards & earbuds" },
             { name: "Incubation & Startup Hub", page: "page-incubation", icon: "fa-lightbulb", desc: "₹50L seed fund & maker space" },
             { name: "Faculty Location Radar", page: "page-faculty", icon: "fa-location-dot", desc: "Dr. Vinay M & cabins" },
             { name: "Central Library OPAC", page: "page-library", icon: "fa-book-bookmark", desc: "100k+ catalogue & shelves" },
