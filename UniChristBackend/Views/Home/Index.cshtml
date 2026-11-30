@@ -1,211 +1,82 @@
 @{
-    ViewData["Title"] = "UniChrist Autonomous Campus Operating System";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Excellence and Service • Bangalore Yeshwanthpur Campus";
 }
 
-<!-- TAB 1: FACULTY PRESENCE & SCHEDULE ENGINE -->
-<section id="tab-faculty" class="tab-panel active">
-    <div class="editorial-card">
-        <div class="card-title-bar">
-            <h2>Faculty Schedule &amp; Spatial Presence Engine</h2>
-            <span class="meta-code">RULE: TIMETABLE_INDEX_V2 &bull; ZERO_BIOMETRIC_PRIVACY</span>
-        </div>
-        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">
-            Derived algorithmically by evaluating the university institutional timetable against wall-clock time. If active lecture period matches, current classroom is assigned. Otherwise, direct cabin routing is displayed.
-        </p>
-
-        <!-- Time simulation bar -->
-        <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); padding: 14px; margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
-            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">TIME OVERRIDE SIMULATOR:</span>
-                <button class="btn-editorial" onclick="setSimulatedTime('MONDAY', '10:00:00')">Mon 10:00 AM (Lecture)</button>
-                <button class="btn-editorial" onclick="setSimulatedTime('MONDAY', '12:00:00')">Mon 12:00 PM (Lab)</button>
-                <button class="btn-editorial" onclick="setSimulatedTime('MONDAY', '15:30:00')">Mon 03:30 PM (Cabin)</button>
-                <button class="btn-editorial" onclick="setSimulatedTime('', '')">Clock Sync</button>
+<!-- Editorial Campus Hero Section -->
+<section class="editorial-hero" style="background:#0B2343; color:#FFFFFF; padding:64px 0; border-bottom:3px solid var(--christ-gold);">
+    <div style="max-width:1280px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center;">
+        <div>
+            <div style="display:inline-block; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--christ-gold); font-weight:700; margin-bottom:12px;">
+                Estd. 1969 • Deemed to be University
             </div>
-            <button class="btn-editorial btn-gold" onclick="triggerOverride(3, 'IN_MEETING')">Simulate Meeting Override</button>
+            <h1 style="font-family:'Source Serif 4', Georgia, serif; font-size:46px; line-height:1.15; font-weight:700; margin-bottom:18px;">
+                Excellence and Service
+            </h1>
+            <p style="font-size:18px; line-height:1.6; color:#E2E8F0; margin-bottom:28px; max-width:540px;">
+                CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus nurtures holistic education, interdisciplinary scientific research, and academic leadership.
+            </p>
+            <div style="display:flex; gap:16px;">
+                <a href="/admissions" style="background:var(--christ-gold); color:var(--christ-navy); font-weight:600; padding:12px 24px; border-radius:4px; text-decoration:none; font-size:14px;">Explore Programmes</a>
+                <a href="/about" style="border:1px solid rgba(255,255,255,0.4); color:#FFFFFF; font-weight:500; padding:12px 24px; border-radius:4px; text-decoration:none; font-size:14px;">Campus Tour &amp; History</a>
+            </div>
         </div>
-
-        <table class="dense-table">
-            <thead>
-                <tr>
-                    <th>Faculty Name</th>
-                    <th>Department</th>
-                    <th>Designation</th>
-                    <th>Status Vector</th>
-                    <th>Calculated Location</th>
-                    <th>Consultation Window</th>
-                </tr>
-            </thead>
-            <tbody id="facultyTableBody">
-                <!-- Populated via C# .NET API -->
-            </tbody>
-        </table>
+        <div>
+            <img src="~/images/prompt_campus_aerial.jpg" alt="CHRIST Yeshwanthpur Campus" style="width:100%; height:380px; object-fit:cover; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.15);" />
+        </div>
     </div>
 </section>
 
-<!-- TAB 2: CAFETERIA & YOUPI-PG PAYMENTS -->
-<section id="tab-cafeteria" class="tab-panel">
-    <div class="grid-2col">
-        <div class="editorial-card">
-            <div class="card-title-bar">
-                <h2>Campus Kitchen &amp; Inventory Manifest</h2>
-                <span class="meta-code">REDISJSON_STOCK_SYNC</span>
-            </div>
-            <div id="cafeteriaItemsList">
-                <!-- Populated via C# .NET API -->
-            </div>
+<!-- Official Notices & Announcements -->
+<section style="background:#FFFFFF; padding:48px 0; border-bottom:1px solid #E2E8F0;">
+    <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; border-bottom:2px solid var(--christ-navy); padding-bottom:8px;">
+            <h2 style="font-family:'Source Serif 4', serif; font-size:26px; color:var(--christ-navy); margin:0;">
+                Important University Announcements
+            </h2>
+            <a href="/news" style="font-size:13px; color:var(--christ-navy); text-decoration:none; font-weight:600;">View All Notices &rarr;</a>
         </div>
-
-        <div class="editorial-card">
-            <div class="card-title-bar">
-                <h2>YouPI-PG Checkout &amp; Token Generator</h2>
-                <span class="meta-code">HMAC_SHA256_SECURED</span>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:24px;">
+            <div style="border-left:3px solid var(--christ-gold); padding:8px 16px; background:#F8FAFC;">
+                <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Admissions 2026</span>
+                <h3 style="font-size:16px; font-weight:600; color:var(--christ-navy); margin:6px 0 8px;">UG &amp; PG Entrance Applications Open</h3>
+                <p style="font-size:13px; color:#475569; margin:0; line-height:1.5;">Applications for Session 2026 across Sciences, Management, and Humanities are now active.</p>
             </div>
-            <div id="orderTray" style="min-height: 120px; margin-bottom: 20px;">
-                <p style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);">TRAY VACANT. Select item manifest from inventory.</p>
+            <div style="border-left:3px solid var(--christ-navy); padding:8px 16px; background:#F8FAFC;">
+                <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Controller of Exams</span>
+                <h3 style="font-size:16px; font-weight:600; color:var(--christ-navy); margin:6px 0 8px;">Odd Semester Final Examination Schedule</h3>
+                <p style="font-size:13px; color:#475569; margin:0; line-height:1.5;">Timetables for end-semester assessments published on the Student ERP portal.</p>
             </div>
-            <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: baseline;">
-                <span style="font-family: var(--font-mono); font-size: 12px;">GROSS SETTLEMENT:</span>
-                <strong id="trayTotal" style="font-family: var(--font-mono); font-size: 20px; color: var(--accent-gold);">₹0.00</strong>
-            </div>
-            <button class="btn-editorial btn-gold" style="width: 100%; padding: 12px;" onclick="executeYouPiPayment()">
-                Dispatch Order via YouPI-PG Gateway
-            </button>
-
-            <div id="tokenReceipt" style="display: none; margin-top: 24px; padding: 20px; border: 1px solid var(--accent-gold); background: var(--bg-primary); text-align: center;">
-                <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-gold); letter-spacing: 1px;">SETTLED TRANSACTION TOKEN</div>
-                <div id="receiptToken" style="font-family: var(--font-serif); font-size: 44px; color: #FFFFFF; margin: 10px 0;">#---</div>
-                <div id="receiptMeta" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);">VERIFIED</div>
+            <div style="border-left:3px solid var(--christ-gold); padding:8px 16px; background:#F8FAFC;">
+                <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Research &amp; Innovation</span>
+                <h3 style="font-size:16px; font-weight:600; color:var(--christ-navy); margin:6px 0 8px;">Call for Interdisciplinary Research Grants</h3>
+                <p style="font-size:13px; color:#475569; margin:0; line-height:1.5;">Annual research grant proposals invited from faculty and postgraduate scholars.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- TAB 3: SLA GRIEVANCE AUDIT -->
-<section id="tab-grievances" class="tab-panel">
-    <div class="grid-2col">
-        <div class="editorial-card">
-            <div class="card-title-bar">
-                <h2>Cryptographic Grievance Registration</h2>
-                <span class="meta-code">CLAMAV_SANITIZED</span>
+<!-- Quick Academic Access Hub -->
+<section style="background:#F6F5F1; padding:56px 0; border-bottom:1px solid #E2E8F0;">
+    <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:28px; color:var(--christ-navy); margin-bottom:24px; text-align:center;">
+            Academic Schools &amp; Services
+        </h2>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:24px;">
+                <h3 style="font-family:'Source Serif 4', serif; font-size:18px; color:var(--christ-navy); margin-bottom:10px;">School of Sciences</h3>
+                <p style="font-size:13.5px; color:#475569; line-height:1.6; margin-bottom:16px;">Computer Science, Data Science, Statistics, and Mathematics programmes offering industry-aligned curricula.</p>
+                <a href="/academics" style="font-size:13px; font-weight:600; color:var(--christ-navy); text-decoration:none;">View Programmes &rarr;</a>
             </div>
-            <form id="grievanceForm" onsubmit="submitGrievance(event)">
-                <label style="font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); display: block; margin-bottom: 6px;">CATEGORY CLASSIFICATION</label>
-                <select id="gCategory" class="form-input">
-                    <option value="CAMPUS_WIFI">Campus Wi-Fi &amp; Internet Mesh</option>
-                    <option value="CLASSROOM_INFRASTRUCTURE">Lecture Theatre Equipment</option>
-                    <option value="LAB_EQUIPMENT">High-Performance Lab Hardware</option>
-                    <option value="CANTEEN_HYGIENE">Cafeteria Quality Control</option>
-                    <option value="WASHROOM_MAINTENANCE">Facility Sanitation</option>
-                </select>
-
-                <label style="font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); display: block; margin-bottom: 6px;">INCIDENT SUMMARY</label>
-                <input type="text" id="gSubject" class="form-input" placeholder="Concise statement of failure" required>
-
-                <label style="font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); display: block; margin-bottom: 6px;">SPECIFICATION &amp; LOCATION</label>
-                <textarea id="gDesc" class="form-input" rows="3" placeholder="Exact room identifier and workstation number" required></textarea>
-
-                <button type="submit" class="btn-editorial btn-gold" style="width: 100%;">
-                    Sign &amp; File Grievance Ticket
-                </button>
-            </form>
-        </div>
-
-        <div class="editorial-card">
-            <div class="card-title-bar">
-                <h2>Immutable SLA Audit Ledger</h2>
-                <span class="meta-code">STIX_2.1_VERIFIED</span>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:24px;">
+                <h3 style="font-family:'Source Serif 4', serif; font-size:18px; color:var(--christ-navy); margin-bottom:10px;">School of Business</h3>
+                <p style="font-size:13.5px; color:#475569; line-height:1.6; margin-bottom:16px;">AACSB-accredited business curricula, analytics, executive development, and entrepreneurship incubators.</p>
+                <a href="/academics" style="font-size:13px; font-weight:600; color:var(--christ-navy); text-decoration:none;">View Programmes &rarr;</a>
             </div>
-            <table class="dense-table">
-                <thead>
-                    <tr>
-                        <th>Ticket</th>
-                        <th>Category</th>
-                        <th>Incident</th>
-                        <th>SLA State</th>
-                        <th>Logged</th>
-                    </tr>
-                </thead>
-                <tbody id="grievanceTableBody">
-                    <!-- Populated via C# .NET API -->
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-<!-- TAB 4: SMART PARKING TELEMETRY -->
-<section id="tab-parking" class="tab-panel">
-    <div class="editorial-card">
-        <div class="card-title-bar">
-            <h2>Smart Parking &amp; EV Charging Telemetry</h2>
-            <span class="meta-code">REDIS_PUB_SUB_STREAM</span>
-        </div>
-        <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">
-            Click any slot below to simulate automated gate/barrier sensor toggle. State is persisted in MySQL and streamed.
-        </p>
-        <div class="grid-4col" id="parkingGrid">
-            <!-- Populated via C# .NET API -->
-        </div>
-    </div>
-</section>
-
-<!-- TAB 5: LIBRARY OPAC CATALOG -->
-<section id="tab-library" class="tab-panel">
-    <div class="editorial-card">
-        <div class="card-title-bar">
-            <h2>Centralized University Library OPAC</h2>
-            <span class="meta-code">REDISEARCH_INDEXED</span>
-        </div>
-        <div style="display: flex; gap: 12px; margin-bottom: 20px;">
-            <input type="text" id="bookSearchInput" class="form-input" style="margin-bottom: 0;" placeholder="Search by title, author, or ISBN (e.g. Navathe, Silberschatz, Database)..." onkeyup="if(event.key==='Enter') searchLibrary();">
-            <button class="btn-editorial btn-gold" onclick="searchLibrary()">Search Catalog</button>
-        </div>
-        <div id="booksListContainer">
-            <!-- Populated via C# .NET API -->
-        </div>
-    </div>
-</section>
-
-<!-- TAB 6: DEVSECOPS & OMNIROUTE INFERENCE -->
-<section id="tab-infrastructure" class="tab-panel">
-    <div class="editorial-card">
-        <div class="card-title-bar">
-            <h2>DevSecOps Posture &amp; OmniRoute AI Routing</h2>
-            <span class="meta-code">COOLIFY_VERCEL_PIPELINE</span>
-        </div>
-        
-        <div class="grid-2col" style="margin-bottom: 24px;">
-            <div style="background: var(--bg-surface-elevated); padding: 18px; border: 1px solid var(--border-strong);">
-                <h3 style="font-family: var(--font-serif); font-size: 15px; color: var(--accent-gold); margin-bottom: 12px;">Active Security Protocols</h3>
-                <ul style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); list-style: none; line-height: 1.8;">
-                    <li>&bull; <strong style="color: var(--text-primary);">Sherlock AI:</strong> Continuous vulnerability surface inspection (0 CVEs)</li>
-                    <li>&bull; <strong style="color: var(--text-primary);">ClamAV Daemon:</strong> Active upload sanitization hook</li>
-                    <li>&bull; <strong style="color: var(--text-primary);">STIX 2.1:</strong> Standardized Threat Observable serialization</li>
-                    <li>&bull; <strong style="color: var(--text-primary);">Nginx Ingress:</strong> CSP, HSTS, X-Frame-Options DENY, Rate-Limiting</li>
-                    <li>&bull; <strong style="color: var(--text-primary);">Sentry Tracing:</strong> Zero unhandled runtime exceptions</li>
-                </ul>
-            </div>
-
-            <div style="background: var(--bg-surface-elevated); padding: 18px; border: 1px solid var(--border-strong);">
-                <h3 style="font-family: var(--font-serif); font-size: 15px; color: var(--accent-gold); margin-bottom: 12px;">OmniRoute Free Inference Node Mesh</h3>
-                <ul style="font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); list-style: none; line-height: 1.8;">
-                    <li>&bull; <strong style="color: var(--text-primary);">Lightning.ai Studios:</strong> Cloud GPU L4 (Active Primary)</li>
-                    <li>&bull; <strong style="color: var(--text-primary);">Hugging Face Spaces:</strong> T4 Community Endpoint (Standby)</li>
-                    <li>&bull; <strong style="color: var(--text-primary);">Saturn Cloud Community:</strong> Data Plane Cluster</li>
-                    <li>&bull; <strong style="color: var(--text-primary);">Kaggle / Colab Bridge:</strong> Async Fallback Node</li>
-                </ul>
-            </div>
-        </div>
-
-        <div style="background: var(--bg-primary); border: 1px solid var(--border-strong); padding: 18px;">
-            <h3 style="font-family: var(--font-serif); font-size: 15px; margin-bottom: 12px;">Test OmniRoute Model Dispatcher</h3>
-            <div style="display: flex; gap: 12px;">
-                <input type="text" id="omniPrompt" class="form-input" style="margin-bottom: 0;" placeholder="Query schedule engine or campus service via zero-cost LLM route..." value="Where is Dr Hemanth K S right now?">
-                <button class="btn-editorial btn-gold" onclick="queryOmniRoute()">Dispatch Prompt</button>
-            </div>
-            <div id="omniResponse" style="margin-top: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-gold);">
-                Route Ready.
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:24px;">
+                <h3 style="font-family:'Source Serif 4', serif; font-size:18px; color:var(--christ-navy); margin-bottom:10px;">Student Knowledge Pro (ERP)</h3>
+                <p style="font-size:13.5px; color:#475569; line-height:1.6; margin-bottom:16px;">Direct portal access for registered students: attendance compliance, timetable, CIA marks, and exam hall tickets.</p>
+                <a href="/student/dashboard" style="font-size:13px; font-weight:600; color:var(--christ-navy); text-decoration:none;">Access Student ERP &rarr;</a>
             </div>
         </div>
     </div>

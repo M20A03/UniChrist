@@ -1,14 +1,24 @@
 const { chromium } = require('playwright');
 const path = require('path');
+const { createStaticServer } = require('./http_server');
 
 (async () => {
+    const port = 5173;
+    const publicDir = path.resolve(__dirname, '../unichrist-web/public');
+    const server = await createStaticServer(publicDir, port);
+    const baseURL = `http://localhost:${port}`;
+
     const browser = await chromium.launch({ headless: true });
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    const filePath = 'file://' + path.resolve('unichrist-web/public/index.html');
-    console.log('Loading local build:', filePath);
-    await page.goto(filePath, { waitUntil: 'load' });
+    // Listen for failed network requests and console errors
+    page.on('requestfailed', req => {
+        console.warn(`[WARN] Failed request: ${req.url()} (${req.failure()?.errorText})`);
+    });
+    page.on('console', msg => {
+        if (msg.type() === 'error') console.error(`[BROWSER ERROR] ${msg.text()}`);
+    });
 
     const viewports = [
         { width: 1440, height: 900, name: 'desktop-1440' },
@@ -20,20 +30,21 @@ const path = require('path');
 
     for (const vp of viewports) {
         await page.setViewportSize({ width: vp.width, height: vp.height });
-        await page.waitForTimeout(500);
 
-        // Capture Public Homepage
-        await page.goto(filePath + '#page-home', { waitUntil: 'load' });
+        // 1. Capture Public Homepage
+        await page.goto(`${baseURL}/#page-home`, { waitUntil: 'networkidle' });
+        await page.waitForSelector('.main-header', { state: 'visible' });
         await page.screenshot({ path: `tests/screenshots/${vp.name}-public-home.png`, fullPage: false });
-        console.log(`Saved screenshot: tests/screenshots/${vp.name}-public-home.png`);
+        console.log(`[HTTP OK] Captured: tests/screenshots/${vp.name}-public-home.png`);
 
-        // Capture Student ERP Dashboard
-        await page.goto(filePath + '#page-student-dashboard', { waitUntil: 'load' });
-        await page.waitForTimeout(300);
+        // 2. Capture Student ERP Dashboard
+        await page.goto(`${baseURL}/#page-student-dashboard`, { waitUntil: 'networkidle' });
+        await page.waitForSelector('.sidebar-card', { state: 'visible' });
         await page.screenshot({ path: `tests/screenshots/${vp.name}-student-dashboard.png`, fullPage: false });
-        console.log(`Saved screenshot: tests/screenshots/${vp.name}-student-dashboard.png`);
+        console.log(`[HTTP OK] Captured: tests/screenshots/${vp.name}-student-dashboard.png`);
     }
 
     await browser.close();
-    console.log('Finished capturing all multi-resolution screenshots!');
+    server.close();
+    console.log('[COMPLETE] All multi-resolution screenshots verified over HTTP!');
 })();

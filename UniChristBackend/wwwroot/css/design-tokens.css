@@ -1,0 +1,198 @@
+/* ==========================================================================
+   UNICHRIST 2.0 — INSTITUTIONAL DESIGN TOKENS & SYSTEM FOUNDATION
+   Based on Oxford, Stanford & CHRIST University Institutional Standards
+   ========================================================================== */
+
+:root {
+    /* Primary Institutional Color Palette */
+    --christ-navy: #0B2343;          /* Dominant Institutional Blue */
+    --christ-navy-dark: #07172C;     /* Deep Foundation Navy */
+    --christ-navy-light: #16365C;    /* Hover State Navy */
+    
+    --christ-blue: #164B82;          /* Academic Action Blue */
+    --christ-blue-light: #2563EB;    /* Interactive Accent Blue */
+    --christ-blue-subtle: #EFF6FF;   /* Soft Ice Blue Background */
+    
+    --christ-gold: #C5A059;          /* Heritage Metallic Gold */
+    --christ-gold-dark: #9A7B38;     /* Accessible High-Contrast Gold */
+    --christ-gold-light: #DFBF7A;    /* Highlight Gold */
+    --christ-gold-subtle: #FFFBEB;   /* Warm Gold Surface */
+    
+    --christ-ivory: #F6F5F1;         /* Academic Warm Paper Ivory */
+    --christ-white: #FFFFFF;         /* Pure Content Surface */
+    
+    /* Functional Semantic Palette */
+    --color-success: #166534;        /* Verified / Approved Green */
+    --color-success-bg: #F0FDF4;
+    --color-warning: #92400E;        /* Caution / Pending Amber */
+    --color-warning-bg: #FFFBEB;
+    --color-danger: #991B1B;         /* Absence Alert Red */
+    --color-danger-bg: #FEF2F2;
+    --color-info: #1E40AF;
+    --color-info-bg: #EFF6FF;
+
+    /* Typographic Color Hierarchy (WCAG AAA/AA Compliant) */
+    --text-primary: #182230;         /* Primary Heading & Editorial Text (Contrast > 11:1) */
+    --text-secondary: #475569;       /* Section Subheads & Navigation */
+    --text-muted: #64748B;           /* Supporting Labels & Metadata */
+    --text-inverse: #FFFFFF;         /* Inverse White on Navy */
+
+    /* Surface & Border System */
+    --surface-page: #F8FAFC;         /* Page Background */
+    --surface-card: #FFFFFF;         /* Elevated Card Background */
+    --surface-subtle: #F1F5F9;       /* Input & Table Header Background */
+    --border-color: #E2E8F0;         /* Restrained Neutral Border (1px) */
+    --border-subtle: #F1F5F9;
+    --border-focus: #164B82;
+
+    /* Spacing System (8px Baseline) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+
+    /* Typography Scale */
+    --font-serif: 'Source Serif 4', 'Cinzel', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    --text-xs: 0.75rem;    /* 12px */
+    --text-sm: 0.875rem;   /* 14px */
+    --text-base: 1rem;     /* 16px */
+    --text-lg: 1.125rem;   /* 18px */
+    --text-xl: 1.25rem;    /* 20px */
+    --text-2xl: 1.5rem;    /* 24px */
+    --text-3xl: 1.875rem;  /* 30px */
+    --text-4xl: 2.25rem;   /* 36px */
+    --text-5xl: 3rem;      /* 48px */
+    --text-hero: 3.75rem;  /* 60px */
+
+    /* Elevation & Shadows (Subtle, Non-Glassmorphic) */
+    --shadow-none: none;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+    
+    /* Radii */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+
+    /* Container Max Width */
+    --container-max: 1320px;
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+    outline: 2px solid var(--christ-blue-light) !important;
+    outline-offset: 2px !important;
+}
+
+/* Accessibility Skip Link */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 10px;
+    background: var(--christ-navy);
+    color: var(--christ-white);
+    padding: 8px 16px;
+    z-index: 10000;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    transition: top 0.2s ease;
+}
+.skip-link:focus {
+    top: 10px;
+}
+
+/* ==========================================================================
+   WORKSPACE SEPARATION ARCHITECTURE
+   ========================================================================== */
+
+/* Public Workspace Layout: Clean 1-Column Editorial Canvas */
+body[data-workspace="public"] .portal-body {
+    display: block !important;
+    max-width: var(--container-max) !important;
+    margin: 0 auto !important;
+    padding: var(--space-6) var(--space-4) !important;
+}
+
+body[data-workspace="public"] .sidebar-card,
+body[data-workspace="public"] .mobile-dock-nav,
+body[data-workspace="public"] .category-menubar {
+    display: none !important;
+}
+
+body[data-workspace="public"] .view-content-area {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Student & Admin Workspace Layout: Structured App Shell with Sidebar */
+body[data-workspace="student"] .portal-body,
+body[data-workspace="faculty"] .portal-body,
+body[data-workspace="admin"] .portal-body {
+    display: grid !important;
+    grid-template-columns: 290px 1fr !important;
+    gap: var(--space-6) !important;
+    max-width: var(--container-max) !important;
+    margin: 0 auto !important;
+    padding: var(--space-5) var(--space-4) !important;
+}
+
+@media (max-width: 1024px) {
+    body[data-workspace="student"] .portal-body,
+    body[data-workspace="faculty"] .portal-body,
+    body[data-workspace="admin"] .portal-body {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ==========================================================================
+   GLOBAL TYPOGRAPHY ENFORCEMENT: Source Serif 4 & Inter
+   ========================================================================== */
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--text-primary) !important;
+    background-color: var(--surface-page) !important;
+    line-height: 1.6 !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    letter-spacing: -0.015em;
+    font-weight: 700 !important;
+    color: var(--christ-navy) !important;
+}
+
+/* Clear hierarchy for components */
+.card-main-title {
+    font-family: 'Inter', sans-serif !important;
+    font-size: var(--text-base) !important;
+    font-weight: 700 !important;
+    color: var(--christ-navy) !important;
+}
+
+.feature-heading {
+    font-family: 'Inter', sans-serif !important;
+    font-size: var(--text-sm) !important;
+    font-weight: 700 !important;
+    color: var(--christ-navy) !important;
+}
+
+.feature-desc {
+    font-family: 'Inter', sans-serif !important;
+    font-size: var(--text-xs) !important;
+    color: var(--text-muted) !important;
+    line-height: 1.5 !important;
+}
