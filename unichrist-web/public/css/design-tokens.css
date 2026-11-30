@@ -280,3 +280,279 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
     border: 1px solid #CBD5E1 !important;
     flex-shrink: 0 !important;
 }
+
+/* ==========================================================================
+   EDITORIAL PAGE SYSTEM (About, Academics, Admissions, Research, Contact)
+   ========================================================================== */
+.editorial-page-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 36px 24px;
+}
+
+.editorial-page-header {
+    border-bottom: 2px solid var(--christ-navy);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+}
+
+.editorial-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--christ-gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.editorial-title {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-size: 38px !important;
+    line-height: 1.2 !important;
+    color: var(--christ-navy) !important;
+    margin: 0 0 14px 0 !important;
+    font-weight: 700 !important;
+}
+
+.editorial-lead {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #475569;
+    max-width: 820px;
+    margin: 0;
+}
+
+.editorial-split-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+}
+
+.editorial-prose {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #334155;
+}
+
+.editorial-prose p {
+    margin-bottom: 18px;
+}
+
+.editorial-subheading {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-size: 22px !important;
+    color: var(--christ-navy) !important;
+    margin: 24px 0 12px 0 !important;
+    font-weight: 700 !important;
+}
+
+.institutional-quote-card {
+    background: #F8FAFC;
+    border-left: 4px solid var(--christ-gold);
+    padding: 20px 24px;
+    margin: 28px 0;
+    border-radius: 4px;
+}
+
+.institutional-quote-card blockquote {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--christ-navy);
+    margin: 0 0 10px 0;
+}
+
+.institutional-quote-card cite {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    display: block;
+}
+
+.editorial-image-frame {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(11, 35, 67, 0.06);
+}
+
+.editorial-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.editorial-caption {
+    display: block;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #64748B;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+}
+
+.fact-card-box {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.fact-card-title {
+    font-family: 'Source Serif 4', serif !important;
+    font-size: 17px !important;
+    color: var(--christ-navy) !important;
+    margin: 0 0 14px 0 !important;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 8px;
+}
+
+.fact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    line-height: 2;
+    color: #334155;
+}
+
+.fact-list li strong {
+    color: var(--christ-navy);
+}
+
+/* Schools Grid */
+.schools-editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.school-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.school-card:hover {
+    box-shadow: 0 8px 24px rgba(11, 35, 67, 0.08);
+    transform: translateY(-2px);
+}
+
+.school-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.school-code {
+    background: var(--christ-navy);
+    color: var(--christ-gold);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.school-name {
+    font-family: 'Source Serif 4', serif !important;
+    font-size: 18px !important;
+    color: var(--christ-navy) !important;
+    margin: 0 !important;
+    font-weight: 700 !important;
+}
+
+.school-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+.school-programmes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.prog-pill {
+    font-size: 12px;
+    background: #F1F5F9;
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: #334155;
+    border: 1px solid #E2E8F0;
+}
+
+.school-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 14px;
+    font-size: 12px;
+    color: #64748B;
+}
+
+.school-link {
+    color: var(--christ-blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Admissions Steps */
+.admissions-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.adm-step-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 24px;
+}
+
+.adm-step-number {
+    font-family: 'Source Serif 4', serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--christ-gold-dark);
+    margin-bottom: 8px;
+}
+
+.adm-step-title {
+    font-size: 16px;
+    color: var(--christ-navy);
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.adm-step-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .editorial-split-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .editorial-title {
+        font-size: 28px !important;
+    }
+}
