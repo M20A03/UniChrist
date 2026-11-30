@@ -221,21 +221,21 @@ body {
     font-weight: 600;
 }
 
-/* ERP Header Search / Command Palette */
+/* ERP Header Search / Command Palette (Strict 2-line structure) */
 .header-cmd-search {
-    flex: 1;
-    max-width: 380px;
-    margin: 0 16px;
+    flex: 0 1 260px;
+    min-width: 210px;
+    max-width: 290px;
+    margin: 0 12px;
     background: #F8FAFC;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    padding: 7px 12px;
+    padding: 6px 10px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    color: var(--text-muted);
-    font-size: 12px;
+    gap: 9px;
     cursor: pointer;
+    user-select: none;
 }
 
 .header-cmd-search:hover {
@@ -243,13 +243,68 @@ body {
     background: #FFFFFF;
 }
 
+.cmd-search-icon {
+    font-size: 13px;
+    color: #64748B;
+    flex-shrink: 0;
+}
+
+.cmd-search-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    flex: 1;
+    gap: 2px;
+}
+
+.cmd-search-row1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    line-height: 1.2;
+}
+
+.cmd-search-line1 {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--christ-navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cmd-search-row2 {
+    line-height: 1.2;
+}
+
+.cmd-search-line2 {
+    font-size: 10px;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
 .cmd-badge {
     background: #E2E8F0;
-    color: #475569;
-    font-size: 10px;
+    color: #334155;
+    font-size: 9.5px;
     font-weight: 700;
     padding: 1px 5px;
-    border-radius: var(--radius-xs);
+    border-radius: 4px;
+    border: 1px solid #CBD5E1;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.hero-campus-title,
+.institutional-hero h1 {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
 }
 
 .quick-nav-actions {

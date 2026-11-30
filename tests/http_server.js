@@ -18,13 +18,14 @@ const MIME_TYPES = {
 };
 
 function createStaticServer(rootDir, port = 5000) {
+    const resolvedRoot = path.resolve(rootDir);
     const server = http.createServer((req, res) => {
         const parsedUrl = req.url.split('?')[0];
         let relativePath = parsedUrl === '/' ? '/index.html' : parsedUrl;
-        let filePath = path.join(rootDir, relativePath);
+        let filePath = path.resolve(resolvedRoot, '.' + relativePath);
 
         // Security check
-        if (!filePath.startsWith(rootDir)) {
+        if (!filePath.startsWith(resolvedRoot)) {
             res.statusCode = 403;
             return res.end('Access denied');
         }
