@@ -112,3 +112,87 @@
 .skip-link:focus {
     top: 10px;
 }
+
+/* ==========================================================================
+   WORKSPACE SEPARATION ARCHITECTURE
+   ========================================================================== */
+
+/* Public Workspace Layout: Clean 1-Column Editorial Canvas */
+body[data-workspace="public"] .portal-body {
+    display: block !important;
+    max-width: var(--container-max) !important;
+    margin: 0 auto !important;
+    padding: var(--space-6) var(--space-4) !important;
+}
+
+body[data-workspace="public"] .sidebar-card,
+body[data-workspace="public"] .mobile-dock-nav,
+body[data-workspace="public"] .category-menubar {
+    display: none !important;
+}
+
+body[data-workspace="public"] .view-content-area {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Student & Admin Workspace Layout: Structured App Shell with Sidebar */
+body[data-workspace="student"] .portal-body,
+body[data-workspace="faculty"] .portal-body,
+body[data-workspace="admin"] .portal-body {
+    display: grid !important;
+    grid-template-columns: 290px 1fr !important;
+    gap: var(--space-6) !important;
+    max-width: var(--container-max) !important;
+    margin: 0 auto !important;
+    padding: var(--space-5) var(--space-4) !important;
+}
+
+@media (max-width: 1024px) {
+    body[data-workspace="student"] .portal-body,
+    body[data-workspace="faculty"] .portal-body,
+    body[data-workspace="admin"] .portal-body {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ==========================================================================
+   GLOBAL TYPOGRAPHY ENFORCEMENT: Source Serif 4 & Inter
+   ========================================================================== */
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--text-primary) !important;
+    background-color: var(--surface-page) !important;
+    line-height: 1.6 !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    letter-spacing: -0.015em;
+    font-weight: 700 !important;
+    color: var(--christ-navy) !important;
+}
+
+/* Clear hierarchy for components */
+.card-main-title {
+    font-family: 'Inter', sans-serif !important;
+    font-size: var(--text-base) !important;
+    font-weight: 700 !important;
+    color: var(--christ-navy) !important;
+}
+
+.feature-heading {
+    font-family: 'Inter', sans-serif !important;
+    font-size: var(--text-sm) !important;
+    font-weight: 700 !important;
+    color: var(--christ-navy) !important;
+}
+
+.feature-desc {
+    font-family: 'Inter', sans-serif !important;
+    font-size: var(--text-xs) !important;
+    color: var(--text-muted) !important;
+    line-height: 1.5 !important;
+}

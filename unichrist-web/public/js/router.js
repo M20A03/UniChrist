@@ -1,13 +1,75 @@
 /**
- * UniChrist 2.0 — Institutional Client-Side Routing & Session Architecture
- * Manages hash-based deep linking, browser history (back/forward), and workspace states.
+ * UniChrist 2.0 — Institutional Client-Side Routing & Workspace Separation
+ * Completely separates Public University Website, Student ERP (Knowledge Pro),
+ * Faculty Workspace, and Administrative Workspaces.
  */
 
 const UniChristRouter = (function() {
     'use strict';
 
     const defaultPage = 'page-home';
-    let currentExperience = 'public'; // 'public' | 'student' | 'admin'
+    let currentWorkspace = 'public'; // 'public' | 'student' | 'faculty' | 'admin'
+
+    // Explicit Module Membership Matrix
+    const publicPages = [
+        'page-home',
+        'page-about',
+        'page-admissions',
+        'page-academics',
+        'page-campuslife',
+        'page-news',
+        'page-events',
+        'page-placements',
+        'page-research',
+        'page-contact',
+        'page-privacy',
+        'page-login'
+    ];
+
+    const studentPages = [
+        'page-student-dashboard',
+        'page-attendance',
+        'page-marks',
+        'page-yellowblue',
+        'page-freeroom',
+        'page-ciadeadlines',
+        'page-notespyq',
+        'page-examinations',
+        'page-idcard',
+        'page-feedues',
+        'page-profile',
+        'page-notifications',
+        'page-library',
+        'page-map',
+        'page-metrobus',
+        'page-cafeteria',
+        'page-printqueue',
+        'page-stationery',
+        'page-christstore',
+        'page-hostel',
+        'page-pgfinder',
+        'page-security',
+        'page-lostfound',
+        'page-clubs',
+        'page-stallbooking',
+        'page-hallbooking',
+        'page-sportsturf',
+        'page-teammatch',
+        'page-medicalcchs',
+        'page-csancc',
+        'page-marketplace',
+        'page-grievance',
+        'page-incubation',
+        'page-more'
+    ];
+
+    const facultyPages = [
+        'page-faculty'
+    ];
+
+    const adminPages = [
+        'page-admin'
+    ];
 
     function init() {
         window.addEventListener('hashchange', handleRoute);
@@ -20,7 +82,7 @@ const UniChristRouter = (function() {
             handleRoute();
         }
 
-        // Setup accessibility skip-to-content focus handler
+        // Accessibility Skip to content
         const skip = document.querySelector('.skip-link');
         if (skip) {
             skip.addEventListener('click', function(e) {
@@ -60,8 +122,19 @@ const UniChristRouter = (function() {
             history.pushState(null, '', '#' + pageId);
         }
 
-        // Determine & synchronize parent experience (public vs student vs admin)
-        syncExperienceState(pageId);
+        // Determine workspace type
+        let workspace = 'public';
+        if (studentPages.includes(pageId)) {
+            workspace = 'student';
+        } else if (facultyPages.includes(pageId)) {
+            workspace = 'faculty';
+        } else if (adminPages.includes(pageId)) {
+            workspace = 'admin';
+        } else {
+            workspace = 'public';
+        }
+
+        applyWorkspaceLayout(workspace);
 
         // Synchronize Active Classes across Navigation bars
         syncNavElements(pageId);
@@ -70,23 +143,32 @@ const UniChristRouter = (function() {
         updatePageTitle(pageId);
     }
 
-    function syncExperienceState(pageId) {
-        let exp = 'public';
-        if (pageId.startsWith('page-student') || ['page-attendance', 'page-marks', 'page-yellowblue', 'page-freeroom', 'page-ciadeadlines', 'page-notespyq', 'page-idcard', 'page-feedues', 'page-profile'].includes(pageId)) {
-            exp = 'student';
-        } else if (pageId === 'page-admin' || pageId.startsWith('page-admin-')) {
-            exp = 'admin';
-        }
+    function applyWorkspaceLayout(workspace) {
+        currentWorkspace = workspace;
+        document.body.setAttribute('data-workspace', workspace);
 
-        currentExperience = exp;
+        // Sync Experience Switcher Buttons
         document.querySelectorAll('.exp-tab-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.id === `exp-btn-${exp}`);
+            btn.classList.toggle('active', btn.id === `exp-btn-${workspace}`);
         });
 
-        // Display/hide student workspace sidebar when browsing public vs student views
         const sidebar = document.querySelector('.sidebar-card');
-        if (sidebar) {
-            sidebar.style.display = 'block';
+        const mobileDock = document.querySelector('.mobile-dock-nav');
+        const secondaryMenu = document.querySelector('.category-menubar');
+        const headerNavMenus = document.querySelector('.header-nav-menus');
+
+        if (workspace === 'public') {
+            // STRICT REQUIREMENT: Remove student sidebar & mobile dock from public pages!
+            if (sidebar) sidebar.style.display = 'none';
+            if (mobileDock) mobileDock.style.display = 'none';
+            if (secondaryMenu) secondaryMenu.style.display = 'none';
+            if (headerNavMenus) headerNavMenus.style.display = 'flex';
+        } else {
+            // In Student ERP, Faculty, or Admin workspaces:
+            if (sidebar) sidebar.style.display = 'block';
+            if (secondaryMenu) secondaryMenu.style.display = 'flex';
+            if (mobileDock && window.innerWidth <= 768) mobileDock.style.display = 'flex';
+            if (headerNavMenus) headerNavMenus.style.display = 'none';
         }
     }
 
@@ -110,15 +192,28 @@ const UniChristRouter = (function() {
     function updatePageTitle(pageId) {
         const titleMap = {
             'page-home': 'Bangalore Yeshwanthpur Campus | CHRIST (Deemed to be University)',
-            'page-student-dashboard': 'Student Academic Workspace | Knowledge Pro',
-            'page-attendance': 'Attendance Compliance (85% Threshold) | UniChrist',
-            'page-marks': 'CIA & SGPA / CGPA Predictor | UniChrist',
-            'page-yellowblue': 'Medical & Fest Duty Form Workflow | UniChrist',
-            'page-admin': 'Departmental & Faculty Administration | UniChrist',
-            'page-admissions': 'Admissions Desk 2026-27 | CHRIST University',
+            'page-about': 'About Us & Leadership | CHRIST Bangalore Yeshwanthpur',
+            'page-admissions': 'Admissions 2026-27 | CHRIST University',
             'page-academics': 'Academic Schools & Disciplines | CHRIST University',
-            'page-library': 'Knowledge Commons (Central Library OPAC) | CHRIST BYC',
-            'page-examinations': 'Office of Controller of Examinations (COE) | CHRIST BYC'
+            'page-campuslife': 'Campus Life & Facilities | CHRIST BYC',
+            'page-news': 'University Press & Announcements | CHRIST BYC',
+            'page-placements': 'Placements & Career Development | CHRIST University',
+            'page-research': 'Research & Doctoral Studies | CHRIST University',
+            'page-contact': 'Contact & Campus Map | Bangalore Yeshwanthpur Campus',
+            'page-login': 'Knowledge Pro Authentication | CHRIST University',
+            'page-student-dashboard': 'Academic Workspace | Knowledge Pro (KP)',
+            'page-attendance': 'Attendance Compliance (85% Standard) | Knowledge Pro',
+            'page-marks': 'CIA & SGPA / CGPA Predictor | Knowledge Pro',
+            'page-yellowblue': 'Medical & Fest Duty Claim Workflow | Knowledge Pro',
+            'page-freeroom': 'Daily Timetable & Classroom Schedules | Knowledge Pro',
+            'page-ciadeadlines': 'Continuous Assessment Deadlines | Knowledge Pro',
+            'page-notespyq': 'Course Notes & Question Papers | Knowledge Pro',
+            'page-examinations': 'Office of Controller of Examinations (COE)',
+            'page-idcard': 'Digital Student Identity Card | Knowledge Pro',
+            'page-feedues': 'Fee Payment & Receipts | Knowledge Pro',
+            'page-profile': 'Student Academic Profile & Transcripts | Knowledge Pro',
+            'page-faculty': 'Faculty Directory & Office Hours | Academic Administration',
+            'page-admin': 'Departmental Administration & HOD Approvals'
         };
 
         const pageTitle = titleMap[pageId] || 'UniChrist | Bangalore Yeshwanthpur Campus';
@@ -131,14 +226,14 @@ const UniChristRouter = (function() {
         switchExperience: function(exp) {
             if (exp === 'public') navigateTo('page-home');
             else if (exp === 'student') navigateTo('page-student-dashboard');
+            else if (exp === 'faculty') navigateTo('page-faculty');
             else if (exp === 'admin') navigateTo('page-admin');
         }
     };
 })();
 
-// Expose globally for inline onclick backward-compatibility
+// Global exports
 window.navigateTo = UniChristRouter.navigate;
 window.switchExperience = UniChristRouter.switchExperience;
 
-// Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', UniChristRouter.init);

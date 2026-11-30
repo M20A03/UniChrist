@@ -14,7 +14,7 @@ html_code = """<!DOCTYPE html>
     <!-- Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="/css/design-tokens.css" />
     <link rel="stylesheet" href="/css/byc-portal.css" />
@@ -3012,22 +3012,22 @@ html_code = """<!DOCTYPE html>
 
             if (!disp) return;
 
-            disp.innerText = currentAdjustedPercentage + "%";
-            bar.style.width = Math.min(parseFloat(currentAdjustedPercentage), 100) + "%";
-            sub.innerText = `Raw: ${currentRawPercentage}% • Effective: ${currentAdjustedPercentage}% (with Duty Claims)`;
+            if (disp) disp.innerText = currentAdjustedPercentage + "%";
+            if (bar) bar.style.width = Math.min(parseFloat(currentAdjustedPercentage), 100) + "%";
+            if (sub) sub.innerText = `Raw: ${currentRawPercentage}% • Effective: ${currentAdjustedPercentage}% (with Duty Claims)`;
 
             if (parseFloat(currentAdjustedPercentage) >= target) {
-                bar.style.background = "var(--state-success)";
-                disp.style.color = "var(--state-success)";
+                if (bar) bar.style.background = "var(--color-success, #166534)";
+                if (disp) disp.style.color = "var(--color-success, #166534)";
                 // Max absences permitted while staying at or above target
                 const maxCanMiss = Math.max(0, Math.floor((totalEffectiveAttended * 100) / target - conducted));
-                rec.innerHTML = `<span style="color:var(--state-success); font-weight:700;">Compliant!</span> You hold a permissible absence margin of <strong>${maxCanMiss} lecture hours</strong> while remaining at or above ${target}%.`;
+                if (rec) rec.innerHTML = `<span style="color:var(--state-success); font-weight:700;">Compliant!</span> You hold a permissible absence margin of <strong>${maxCanMiss} lecture hours</strong> while remaining at or above ${target}%.`;
             } else {
-                bar.style.background = "var(--state-danger)";
-                disp.style.color = "var(--state-danger)";
+                if (bar) bar.style.background = "var(--color-danger, #991B1B)";
+                if (disp) disp.style.color = "var(--color-danger, #991B1B)";
                 // Consecutive lectures needed without absence
                 const needed = Math.ceil((target * conducted - 100 * totalEffectiveAttended) / (100 - target));
-                rec.innerHTML = `<span style="color:var(--state-danger); font-weight:700;">Shortage Alert!</span> You must attend the next <strong>${needed} consecutive lectures</strong> with zero absences to hit ${target}%.`;
+                if (rec) rec.innerHTML = `<span style="color:var(--state-danger); font-weight:700;">Shortage Alert!</span> You must attend the next <strong>${needed} consecutive lectures</strong> with zero absences to hit ${target}%.`;
             }
         }
 
@@ -3118,12 +3118,13 @@ html_code = """<!DOCTYPE html>
             const divisionBadge = document.getElementById('result-division-badge');
             const breakdown = document.getElementById('gpa-breakdown');
 
-            if (scoreDisp) {
-                scoreDisp.innerText = `${gradePoint.toFixed(2)} / ${activeScaleMode === '4.0' ? '4.0' : '10.0'}`;
-                gradeBadge.innerText = `GRADE: ${grade} (${SAMAGRA_4_SCALE[grade]?.desc || ''})`;
+            if (scoreDisp) scoreDisp.innerText = `${gradePoint.toFixed(2)} / ${activeScaleMode === '4.0' ? '4.0' : '10.0'}`;
+            if (gradeBadge) gradeBadge.innerText = `GRADE: ${grade} (${SAMAGRA_4_SCALE[grade]?.desc || ''})`;
+            if (divisionBadge) {
                 divisionBadge.innerText = resultClass;
                 divisionBadge.className = `status-chip ${resultBadgeClass}`;
-                
+            }
+            if (breakdown) {
                 breakdown.innerHTML = `
                     Total Scaled Course Marks: <strong>${totalCourseMarks.toFixed(1)} / 100</strong><br>
                     CIA Scaled: ${totalCIA.toFixed(1)} / 50 (CIA1: ${cia1Scaled.toFixed(1)}, Mid-Sem: ${midSemScaled.toFixed(1)}, CIA3: ${cia3Scaled.toFixed(1)}, Att: ${attScaled})<br>
@@ -3183,7 +3184,7 @@ html_code = """<!DOCTYPE html>
         });
     </script>
 
-    <script src="/js/router.js"></script>
+    <script src="js/router.js"></script>
 </body>
 </html>
 """
