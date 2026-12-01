@@ -32,14 +32,18 @@ const { createStaticServer } = require('./http_server');
         await page.setViewportSize({ width: vp.width, height: vp.height });
 
         // 1. Capture Public Homepage
-        await page.goto(`${baseURL}/#page-home`, { waitUntil: 'networkidle' });
+        await page.goto(`${baseURL}/#page-home`, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('.main-header', { state: 'visible' });
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(150);
         await page.screenshot({ path: `tests/screenshots/${vp.name}-public-home.png`, fullPage: false });
         console.log(`[HTTP OK] Captured: tests/screenshots/${vp.name}-public-home.png`);
 
         // 2. Capture Student ERP Dashboard
-        await page.goto(`${baseURL}/#page-student-dashboard`, { waitUntil: 'networkidle' });
-        await page.waitForSelector('.sidebar-card', { state: 'visible' });
+        await page.goto(`${baseURL}/#page-student-dashboard`, { waitUntil: 'domcontentloaded' });
+        await page.waitForSelector('#page-student-dashboard.active', { state: 'visible' });
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(150);
         await page.screenshot({ path: `tests/screenshots/${vp.name}-student-dashboard.png`, fullPage: false });
         console.log(`[HTTP OK] Captured: tests/screenshots/${vp.name}-student-dashboard.png`);
     }

@@ -566,3 +566,511 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
         font-size: 28px !important;
     }
 }
+
+/* ==========================================================================
+   INSTITUTIONAL REPAIR: ZERO OVERFLOW, EDITORIAL HERO, COLLAPSIBLE ERP
+   ========================================================================== */
+
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.page-view,
+.page-view.active {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Strictly isolate mobile dock, academic menubar & student sidebar from public pages */
+body[data-workspace="public"] .mobile-dock,
+body[data-workspace="public"] .mobile-dock-nav,
+body[data-workspace="public"] .sidebar-card,
+body[data-workspace="public"] .category-menubar,
+body[data-workspace="public"] .academic-menubar {
+    display: none !important;
+}
+
+body[data-workspace="public"] {
+    padding-bottom: 0 !important;
+}
+
+body[data-workspace="public"] .portal-body {
+    display: block !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body[data-workspace="public"] .view-content-area {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+/* Conventional Institutional Search Input */
+.inst-search-box {
+    display: flex;
+    align-items: center;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 0 10px;
+    height: 36px;
+    width: 220px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.inst-search-box:focus-within {
+    background: #FFFFFF;
+    border-color: var(--christ-blue);
+    outline: 2px solid rgba(22, 75, 130, 0.15);
+}
+
+.inst-search-box input {
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #182230;
+    width: 100%;
+    outline: none;
+    padding-left: 8px;
+}
+
+/* Readable 14px Institutional Navigation */
+.header-nav-menus .nav-link {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #182230 !important;
+    white-space: nowrap !important;
+    padding: 8px 6px !important;
+}
+
+.header-nav-menus .nav-link:hover {
+    color: var(--christ-blue) !important;
+}
+
+/* Mobile Hamburger Button & Drawer */
+.mobile-hamburger-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0B2343;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mobile-nav-drawer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    background: rgba(11, 35, 67, 0.55);
+}
+
+.mobile-nav-drawer.open {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.mobile-nav-drawer-panel {
+    width: min(320px, 88vw);
+    height: 100%;
+    background: #FFFFFF;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-drawer-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #182230;
+    border-bottom: 1px solid #E2E8F0;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Photography-Led Institutional Editorial Hero */
+.editorial-campus-hero {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 40px 0 48px;
+}
+
+.editorial-hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.editorial-hero-kicker {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #9A7B38;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+}
+
+.editorial-hero-heading {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-size: 52px !important;
+    line-height: 1.12 !important;
+    font-weight: 700 !important;
+    color: #0B2343 !important;
+    margin: 0 0 18px 0 !important;
+    letter-spacing: -0.02em !important;
+}
+
+.editorial-hero-lead {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0 0 28px 0;
+    max-width: 520px;
+}
+
+.editorial-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-inst-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 24px;
+    background: #0B2343;
+    color: #FFFFFF !important;
+    border: 1px solid #0B2343;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-inst-primary:hover {
+    background: #164B82;
+    border-color: #164B82;
+}
+
+.btn-inst-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 24px;
+    background: #FFFFFF;
+    color: #0B2343 !important;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-inst-secondary:hover {
+    border-color: #0B2343;
+    background: #F6F5F1;
+}
+
+.editorial-hero-photo figure {
+    margin: 0;
+}
+
+.editorial-hero-photo img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    border: 1px solid #E2E8F0;
+}
+
+.editorial-photo-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: #64748B;
+    margin-top: 8px;
+}
+
+/* Restrained Institutional Facts Strip (No identical dashboard cards) */
+.inst-facts-band {
+    background: #F6F5F1;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 28px 0;
+}
+
+.inst-facts-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.inst-fact-item {
+    border-left: 2px solid #C5A059;
+    padding-left: 16px;
+}
+
+.inst-fact-value {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0B2343;
+    line-height: 1.2;
+}
+
+.inst-fact-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #475569;
+    margin-top: 4px;
+}
+
+/* Open Editorial Sections */
+.editorial-band-white {
+    background: #FFFFFF;
+    padding: 56px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.editorial-band-ivory {
+    background: #F6F5F1;
+    padding: 56px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.editorial-band-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.editorial-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.editorial-section-title {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+    color: #0B2343 !important;
+    margin: 0 0 6px 0 !important;
+}
+
+.editorial-section-sub {
+    font-size: 15px;
+    color: #475569;
+    margin: 0;
+}
+
+.editorial-photo-trio {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.student-dashboard-split {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.editorial-photo-item figure {
+    margin: 0;
+}
+
+.editorial-photo-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #E2E8F0;
+    display: block;
+}
+
+.editorial-photo-item h3 {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-size: 19px !important;
+    margin: 12px 0 6px 0 !important;
+    color: #0B2343 !important;
+}
+
+.editorial-photo-item p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+}
+
+.editorial-schools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.editorial-school-col {
+    border-top: 2px solid #0B2343;
+    padding-top: 16px;
+}
+
+.editorial-school-col h3 {
+    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-size: 20px !important;
+    margin: 0 0 6px 0 !important;
+}
+
+.editorial-school-degrees {
+    font-size: 13px;
+    font-weight: 600;
+    color: #164B82;
+    margin-bottom: 8px;
+}
+
+/* Collapsible Student Sidebar Categories */
+.sidebar-category-title {
+    cursor: pointer;
+    user-select: none;
+}
+
+.directory-list.collapsed {
+    display: none !important;
+}
+
+/* Responsive Breakpoints (1024px, 768px, 390px, 320px) */
+@media (max-width: 1024px) {
+    .header-nav-menus,
+    .inst-search-box,
+    .header-cmd-search,
+    .university-topbar .accessibility-ctrls {
+        display: none !important;
+    }
+
+    .mobile-hamburger-btn {
+        display: inline-flex !important;
+    }
+
+    .editorial-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .editorial-hero-heading {
+        font-size: 36px !important;
+    }
+
+    .editorial-hero-photo img {
+        height: 280px;
+    }
+
+    .inst-facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .editorial-photo-trio,
+    .editorial-schools-grid,
+    .student-dashboard-split {
+        grid-template-columns: 1fr !important;
+        gap: 24px;
+    }
+
+    /* Fix Student ERP sticky header clearance on mobile/tablet */
+    body:not([data-workspace="public"]) .portal-body {
+        padding-top: 16px !important;
+        padding-bottom: 96px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .university-topbar .topbar-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 6px 12px;
+    }
+
+    .header-content {
+        padding: 10px 12px !important;
+        gap: 10px !important;
+    }
+
+    .christ-title {
+        font-size: 18px !important;
+    }
+
+    .portal-subtitle.mobile-only-sub {
+        font-size: 11px !important;
+    }
+
+    .editorial-campus-hero {
+        padding: 24px 0 32px;
+    }
+
+    .editorial-hero-inner,
+    .inst-facts-grid,
+    .editorial-band-inner {
+        padding: 0 16px;
+    }
+
+    .editorial-hero-heading {
+        font-size: 32px !important;
+    }
+
+    .editorial-hero-lead {
+        font-size: 15px;
+    }
+
+    .editorial-hero-photo img {
+        height: 220px;
+    }
+
+    .inst-facts-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .editorial-band-white,
+    .editorial-band-ivory {
+        padding: 36px 0;
+    }
+}
