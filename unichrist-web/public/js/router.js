@@ -14,6 +14,11 @@ const UniChristRouter = (function() {
     const publicPages = [
         'page-home',
         'page-about',
+        'page-history',
+        'page-vision',
+        'page-leadership',
+        'page-accreditation',
+        'page-campustour',
         'page-admissions',
         'page-academics',
         'page-campuslife',
@@ -192,7 +197,12 @@ const UniChristRouter = (function() {
     function updatePageTitle(pageId) {
         const titleMap = {
             'page-home': 'Bangalore Yeshwanthpur Campus | CHRIST (Deemed to be University)',
-            'page-about': 'About Us & Leadership | CHRIST Bangalore Yeshwanthpur',
+            'page-about': 'About Us | CHRIST Bangalore Yeshwanthpur Campus',
+            'page-history': 'History & Milestones (1969–2025) | CHRIST University',
+            'page-vision': 'Vision, Mission & Crest | CHRIST University',
+            'page-leadership': 'University Leadership & Administration | CHRIST University',
+            'page-accreditation': 'Accreditation & NIRF Rankings | CHRIST University',
+            'page-campustour': 'Campus Tour & Visitor Guide | Bangalore Yeshwanthpur Campus',
             'page-admissions': 'Admissions 2026-27 | CHRIST University',
             'page-academics': 'Academic Schools & Disciplines | CHRIST University',
             'page-campuslife': 'Campus Life & Facilities | CHRIST BYC',
