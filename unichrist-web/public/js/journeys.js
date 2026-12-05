@@ -293,18 +293,18 @@
 
         openCafeteriaMenu(hallName) {
             const menus = {
-                'Gourmet Hall': [
+                'Main Food Court': [
                     { id: 'caf-1', name: 'South Indian Masala Dosa & Filter Coffee', price: 75 },
                     { id: 'caf-2', name: 'Paneer Tikka Rice Bowl', price: 120 },
                     { id: 'caf-3', name: 'Fresh Lime Soda', price: 35 }
                 ],
-                'Ivy Hall': [
+                'Campus Café': [
                     { id: 'caf-4', name: 'Veg Club Sandwich & Cold Coffee', price: 110 },
                     { id: 'caf-5', name: 'Pasta Arrabbiata', price: 130 },
                     { id: 'caf-6', name: 'Masala Chai', price: 25 }
                 ]
             };
-            const items = menus[hallName] || menus['Gourmet Hall'];
+            const items = menus[hallName] || menus['Main Food Court'];
             const renderCart = () => {
                 const state = UniChristDemoService.getState();
                 const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
