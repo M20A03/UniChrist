@@ -90,6 +90,53 @@ FROM campus_blocks b
 JOIN parking_slots p ON b.block_id = p.block_id
 GROUP BY b.block_code, b.block_name;
 
+-- View 5: Live Cafeteria Order Queue
+CREATE OR REPLACE VIEW vw_CafeteriaLiveQueue AS
+SELECT
+    o.order_id,
+    o.token_number,
+    u.full_name AS customer_name,
+    u.register_number,
+    v.vendor_name,
+    b.block_code,
+    o.total_amount,
+    o.payment_mode,
+    o.order_status,
+    o.order_timestamp,
+    TIMESTAMPDIFF(MINUTE, o.order_timestamp, NOW()) AS wait_minutes
+FROM cafeteria_orders o
+JOIN users u ON o.user_id = u.user_id
+JOIN cafeteria_vendors v ON o.vendor_id = v.vendor_id
+JOIN campus_blocks b ON v.block_id = b.block_id
+WHERE o.order_status IN ('PLACED', 'PREPARING', 'READY')
+ORDER BY o.order_timestamp ASC;
+
+-- View 6: Active Grievances SLA Tracking
+CREATE OR REPLACE VIEW vw_ActiveGrievancesSLA AS
+SELECT
+    g.ticket_id,
+    g.ticket_subject,
+    g.category,
+    g.priority,
+    g.status,
+    u.full_name AS student_name,
+    u.register_number,
+    COALESCE(r.room_number, 'General Campus') AS location_room,
+    COALESCE(st.full_name, 'Unassigned') AS assigned_staff,
+    g.created_at,
+    TIMESTAMPDIFF(HOUR, g.created_at, NOW()) AS hours_open,
+    CASE
+        WHEN TIMESTAMPDIFF(HOUR, g.created_at, NOW()) > 48 THEN 'SLA_BREACHED'
+        WHEN TIMESTAMPDIFF(HOUR, g.created_at, NOW()) > 24 THEN 'AT_RISK'
+        ELSE 'ON_TRACK'
+    END AS sla_status
+FROM grievances g
+JOIN users u ON g.student_id = u.user_id
+LEFT JOIN campus_rooms r ON g.room_id = r.room_id
+LEFT JOIN users st ON g.assigned_to_staff_id = st.user_id
+WHERE g.status IN ('PENDING', 'ASSIGNED', 'IN_PROGRESS')
+ORDER BY g.created_at ASC;
+
 -- ============================================================================
 -- 2. DATABASE TRIGGERS
 -- ============================================================================
@@ -258,6 +305,194 @@ BEGIN
     END IF;
 
     COMMIT;
+END$$
+
+-- Trigger 3: Auto-mark Cafeteria Item Unavailable When Stock Hits Zero
+DROP TRIGGER IF EXISTS trg_CafeteriaInventory_AfterUpdate$$
+CREATE TRIGGER trg_CafeteriaInventory_AfterUpdate
+BEFORE UPDATE ON cafeteria_items
+FOR EACH ROW
+BEGIN
+    IF NEW.current_stock_qty < 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Cafeteria stock quantity cannot be negative.';
+    END IF;
+    IF NEW.current_stock_qty = 0 THEN
+        SET NEW.is_available = 0;
+    END IF;
+END$$
+
+-- Trigger 4: Library Inventory Integrity Validation
+DROP TRIGGER IF EXISTS trg_LibraryInventory_BeforeUpdate$$
+CREATE TRIGGER trg_LibraryInventory_BeforeUpdate
+BEFORE UPDATE ON library_books
+FOR EACH ROW
+BEGIN
+    IF NEW.available_copies < 0 OR NEW.available_copies > NEW.total_copies THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Invalid library inventory: available_copies must be between 0 and total_copies.';
+    END IF;
+END$$
+
+-- Trigger 5: Grievance Input Integrity Validation
+DROP TRIGGER IF EXISTS trg_GrievanceValidate_BeforeInsert$$
+CREATE TRIGGER trg_GrievanceValidate_BeforeInsert
+BEFORE INSERT ON grievances
+FOR EACH ROW
+BEGIN
+    IF TRIM(NEW.ticket_subject) = '' OR TRIM(NEW.description) = '' THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Grievance subject and description cannot be empty.';
+    END IF;
+END$$
+
+-- Stored Procedure 3: Get Faculty Current Location by Day & Time
+DROP PROCEDURE IF EXISTS sp_GetFacultyCurrentLocation$$
+CREATE PROCEDURE sp_GetFacultyCurrentLocation (
+    IN p_faculty_id INT,
+    IN p_day VARCHAR(15),
+    IN p_time TIME
+)
+BEGIN
+    DECLARE v_day VARCHAR(15);
+    DECLARE v_time TIME;
+
+    SET v_day = COALESCE(NULLIF(UPPER(TRIM(p_day)), ''), UPPER(DAYNAME(CURRENT_DATE)));
+    SET v_time = COALESCE(p_time, CURRENT_TIME);
+
+    SELECT
+        f.faculty_id,
+        u.full_name AS faculty_name,
+        f.designation,
+        d.dept_name AS department_name,
+        COALESCE(ov.status_type,
+            CASE WHEN tt.schedule_id IS NOT NULL THEN 'IN_CLASS' ELSE 'AVAILABLE' END
+        ) AS status_badge,
+        COALESCE(
+            CASE WHEN ov.override_id IS NOT NULL AND ov_room.room_id IS NOT NULL
+                 THEN CONCAT(ov_room.room_number, ' (', ov_blk.block_code, ')')
+                 WHEN ov.override_id IS NOT NULL THEN COALESCE(ov.notes, ov.status_type)
+                 WHEN tt.schedule_id IS NOT NULL
+                 THEN CONCAT(tt_room.room_number, ' (', tt_blk.block_code, ')')
+                 ELSE CONCAT(cr.room_number, ' (', cb.block_code, ')')
+            END,
+            'Staff Room 304 (BLK-A)'
+        ) AS current_location,
+        tt.course_code,
+        tt.course_name,
+        tt.class_section,
+        f.consultation_hours
+    FROM faculties f
+    JOIN users u ON f.faculty_id = u.user_id
+    JOIN departments d ON f.dept_id = d.dept_id
+    LEFT JOIN campus_rooms cr ON f.cabin_room_id = cr.room_id
+    LEFT JOIN campus_blocks cb ON cr.block_id = cb.block_id
+    LEFT JOIN faculty_status_overrides ov ON f.faculty_id = ov.faculty_id
+        AND ov.override_date = CURRENT_DATE
+        AND v_time BETWEEN ov.start_time AND ov.end_time
+    LEFT JOIN campus_rooms ov_room ON ov.assigned_room_id = ov_room.room_id
+    LEFT JOIN campus_blocks ov_blk ON ov_room.block_id = ov_blk.block_id
+    LEFT JOIN faculty_timetables tt ON f.faculty_id = tt.faculty_id
+        AND tt.day_of_week = v_day
+        AND v_time BETWEEN tt.start_time AND tt.end_time
+    LEFT JOIN campus_rooms tt_room ON tt.room_id = tt_room.room_id
+    LEFT JOIN campus_blocks tt_blk ON tt_room.block_id = tt_blk.block_id
+    WHERE (p_faculty_id IS NULL OR p_faculty_id = 0 OR f.faculty_id = p_faculty_id)
+    ORDER BY u.full_name ASC;
+END$$
+
+-- Stored Procedure 4: Lodge Grievance Ticket with Initial Audit Trail (ACID)
+DROP PROCEDURE IF EXISTS sp_LodgeGrievanceTicket$$
+CREATE PROCEDURE sp_LodgeGrievanceTicket (
+    IN p_student_id INT,
+    IN p_category VARCHAR(50),
+    IN p_room_id INT,
+    IN p_subject VARCHAR(180),
+    IN p_description TEXT,
+    IN p_priority VARCHAR(20),
+    OUT p_ticket_id INT
+)
+BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    INSERT INTO grievances (
+        student_id, category, room_id, ticket_subject, description, priority, status, created_at
+    ) VALUES (
+        p_student_id, p_category, p_room_id, p_subject, p_description, COALESCE(NULLIF(p_priority, ''), 'MEDIUM'), 'PENDING', NOW()
+    );
+
+    SET p_ticket_id = LAST_INSERT_ID();
+
+    INSERT INTO grievance_audit_logs (
+        ticket_id, changed_by_user_id, previous_status, new_status, action_timestamp, action_comment
+    ) VALUES (
+        p_ticket_id, p_student_id, NULL, 'PENDING', NOW(), 'Ticket registered via sp_LodgeGrievanceTicket.'
+    );
+
+    COMMIT;
+END$$
+
+-- Stored Procedure 5: Canonical Parking Occupancy Update
+DROP PROCEDURE IF EXISTS sp_UpdateParkingOccupancy$$
+CREATE PROCEDURE sp_UpdateParkingOccupancy (
+    IN p_slot_id INT,
+    IN p_is_occupied BOOLEAN,
+    IN p_vehicle_reg VARCHAR(30),
+    IN p_user_id INT
+)
+BEGIN
+    CALL sp_ToggleParkingSlot(p_slot_id, p_is_occupied, p_vehicle_reg, p_user_id);
+END$$
+
+-- Stored Procedure 6 (CURSOR): Escalate Overdue Grievances (>48h) & Log SLA Audit
+DROP PROCEDURE IF EXISTS sp_EscalateOverdueGrievancesCursor$$
+CREATE PROCEDURE sp_EscalateOverdueGrievancesCursor (
+    OUT p_escalated_count INT
+)
+BEGIN
+    DECLARE v_done INT DEFAULT 0;
+    DECLARE v_ticket_id INT;
+    DECLARE v_student_id INT;
+    DECLARE v_current_status VARCHAR(20);
+
+    DECLARE cur_overdue CURSOR FOR
+        SELECT ticket_id, student_id, status
+        FROM grievances
+        WHERE status IN ('PENDING', 'ASSIGNED')
+          AND priority != 'HIGH'
+          AND TIMESTAMPDIFF(HOUR, created_at, NOW()) >= 48;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+
+    SET p_escalated_count = 0;
+
+    OPEN cur_overdue;
+    read_loop: LOOP
+        FETCH cur_overdue INTO v_ticket_id, v_student_id, v_current_status;
+        IF v_done = 1 THEN
+            LEAVE read_loop;
+        END IF;
+
+        UPDATE grievances
+        SET priority = 'HIGH'
+        WHERE ticket_id = v_ticket_id;
+
+        INSERT INTO grievance_audit_logs (
+            ticket_id, changed_by_user_id, previous_status, new_status, action_timestamp, action_comment
+        ) VALUES (
+            v_ticket_id, v_student_id, v_current_status, v_current_status, NOW(),
+            'Automated 48h SLA Cursor Escalation: Priority raised to HIGH.'
+        );
+
+        SET p_escalated_count = p_escalated_count + 1;
+    END LOOP;
+    CLOSE cur_overdue;
 END$$
 
 DELIMITER ;

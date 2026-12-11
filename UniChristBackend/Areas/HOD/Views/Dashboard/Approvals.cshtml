@@ -1,0 +1,46 @@
+@model List<UniChristBackend.Models.Grievance>
+@{
+    Layout = "_HodLayout";
+    ViewData["Title"] = "HOD Grievance Governance & SLA Cursor";
+}
+@if (TempData["Success"] != null)
+{
+    <div style="background:#DCFCE7; border:1px solid #86EFAC; color:#166534; padding:12px 16px; border-radius:4px; margin-bottom:16px; font-size:13px;">@TempData["Success"]</div>
+}
+<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h1 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin:0;">Departmental Grievances &amp; 48h SLA Escalation</h1>
+        <form method="post" action="/hod/approvals/escalate">
+            @Html.AntiForgeryToken()
+            <button type="submit" style="background:#C5A059; color:#0B2343; border:none; border-radius:4px; padding:8px 14px; font-size:12px; font-weight:700; cursor:pointer;">
+                Run SLA Cursor Escalation
+            </button>
+        </form>
+    </div>
+    <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+        <thead><tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0;"><th style="padding:10px;">ID</th><th style="padding:10px;">Subject</th><th style="padding:10px;">Priority</th><th style="padding:10px;">Status</th><th style="padding:10px;">Action</th></tr></thead>
+        <tbody>
+            @foreach (var g in Model)
+            {
+                <tr style="border-bottom:1px solid #F1F5F9;">
+                    <td style="padding:10px; font-weight:700;">#@g.TicketId</td>
+                    <td style="padding:10px;">@g.TicketSubject</td>
+                    <td style="padding:10px;">@g.Priority</td>
+                    <td style="padding:10px;">@g.Status</td>
+                    <td style="padding:10px;">
+                        <form method="post" action="/hod/approvals/update" style="display:flex; gap:6px;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="ticketId" value="@g.TicketId" />
+                            <select name="newStatus" style="padding:4px 8px; border:1px solid #CBD5E1; border-radius:4px; font-size:12px;">
+                                <option value="IN_PROGRESS">IN_PROGRESS</option>
+                                <option value="RESOLVED">RESOLVED</option>
+                                <option value="CLOSED">CLOSED</option>
+                            </select>
+                            <button type="submit" style="background:#0B2343; color:#FFFFFF; border:none; border-radius:4px; padding:4px 10px; font-size:12px; cursor:pointer;">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

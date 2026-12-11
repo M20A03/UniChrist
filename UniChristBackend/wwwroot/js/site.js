@@ -46,20 +46,9 @@ async function fetchFaculty() {
     } catch (e) {
         tbody.innerHTML = `
             <tr>
-                <td><strong>Dr Hemanth K S</strong></td>
-                <td>Dept. of Computer Science</td>
-                <td>Associate Professor & Guide</td>
-                <td><span class="status-chip available">AVAILABLE</span></td>
-                <td style="font-family: var(--font-mono);">Staff Room 304 (Block A)</td>
-                <td style="font-size: 11px; color: var(--text-secondary);">Mon-Thu 03:00 PM - 04:30 PM</td>
-            </tr>
-            <tr>
-                <td><strong>Dr Deepa B G</strong></td>
-                <td>Dept. of Computer Science</td>
-                <td>Associate Professor</td>
-                <td><span class="status-chip in-class">IN_CLASS</span></td>
-                <td style="font-family: var(--font-mono);">Lab 201 - DBMS Lab (Block B)</td>
-                <td style="font-size: 11px; color: var(--text-secondary);">Wed-Fri 02:00 PM - 03:30 PM</td>
+                <td colspan="6" style="text-align:center; color:#B91C1C; padding:16px;">
+                    Unable to reach Faculty Location API. Please ensure the ASP.NET Core server and MySQL database are running.
+                </td>
             </tr>
         `;
     }
@@ -80,7 +69,7 @@ async function triggerOverride(facultyId, status) {
         });
         fetchFaculty();
     } catch(e) {
-        alert('Meeting override registered in Redis & MySQL state.');
+        alert('Failed to register override: API or database connection unavailable.');
     }
 }
 

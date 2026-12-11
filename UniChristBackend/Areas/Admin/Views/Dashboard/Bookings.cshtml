@@ -1,0 +1,33 @@
+@using UniChristBackend.Models
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Campus Bookings & Operations";
+    var slots = ViewBag.ParkingSlots as List<ParkingSlot> ?? new List<ParkingSlot>();
+    var orders = ViewBag.Orders as List<CafeteriaOrder> ?? new List<CafeteriaOrder>();
+}
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Parking Slot Status (@slots.Count)</h2>
+        <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+            <thead><tr style="background:#F8FAFC;"><th style="padding:8px;">Code</th><th style="padding:8px;">Status</th><th style="padding:8px;">Vehicle</th></tr></thead>
+            <tbody>
+                @foreach (var s in slots)
+                {
+                    <tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:8px;">@s.SlotCode</td><td style="padding:8px;">@(s.IsOccupied ? "OCCUPIED" : "AVAILABLE")</td><td style="padding:8px;">@(s.AssignedVehicleReg ?? "-")</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Recent Cafeteria Orders (@orders.Count)</h2>
+        <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+            <thead><tr style="background:#F8FAFC;"><th style="padding:8px;">Token</th><th style="padding:8px;">Total</th><th style="padding:8px;">Status</th></tr></thead>
+            <tbody>
+                @foreach (var o in orders)
+                {
+                    <tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:8px;">#@o.TokenNumber</td><td style="padding:8px;">INR @o.TotalAmount.ToString("F2")</td><td style="padding:8px;">@o.OrderStatus</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

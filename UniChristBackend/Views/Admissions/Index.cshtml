@@ -1,0 +1,32 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Admissions 2026";
+}
+
+<section style="background:#0B2343; color:#FFFFFF; padding:56px 32px;">
+    <div style="max-width:1200px; margin:0 auto;">
+        <span style="color:#C5A059; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;">Bangalore Yeshwanthpur Campus</span>
+        <h1 style="font-family:'Source Serif 4', serif; font-size:40px; margin:8px 0 12px;">Admissions 2026–2027</h1>
+        <p style="font-size:16px; color:#CBD5E1; max-width:720px; line-height:1.6;">
+            Transparent, merit-based admission into Undergraduate, Postgraduate, and Doctoral programmes across Sciences, Commerce, Business, and Humanities.
+        </p>
+    </div>
+</section>
+
+<section style="max-width:1200px; margin:40px auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px;">
+    <article style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin-top:0;">Undergraduate Programmes</h2>
+        <p style="font-size:14px; color:#475569; line-height:1.6;">BCA, BSc Data Science, BBA, BCom (Honours), BA Psychology &amp; Economics. Eligibility: 10+2 / PUC pass from a recognized board.</p>
+        <a asp-controller="Academics" asp-action="Index" style="color:#164B82; font-size:13px; font-weight:600; text-decoration:none;">Explore Curriculum &rarr;</a>
+    </article>
+    <article style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin-top:0;">Postgraduate Programmes</h2>
+        <p style="font-size:14px; color:#475569; line-height:1.6;">MCA, MSc Computer Science, MBA, MCom. Selection via Entrance Test, Skill Assessment, Micro-Presentation, and Personal Interview.</p>
+        <a asp-controller="Academics" asp-action="Index" style="color:#164B82; font-size:13px; font-weight:600; text-decoration:none;">View Requirements &rarr;</a>
+    </article>
+    <article style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin-top:0;">Campus Visits &amp; Enquiries</h2>
+        <p style="font-size:14px; color:#475569; line-height:1.6;">Schedule a guided visit to our Nagasandra, Tumkur Road campus (500m from Nagasandra Metro Station, Green Line).</p>
+        <a asp-controller="Contact" asp-action="Index" style="color:#164B82; font-size:13px; font-weight:600; text-decoration:none;">Contact Admissions Office &rarr;</a>
+    </article>
+</section>

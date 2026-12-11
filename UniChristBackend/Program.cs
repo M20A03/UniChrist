@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using UniChristBackend.Data;
+using UniChristBackend.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +21,30 @@ builder.Services.AddControllersWithViews()
         options.JsonSerializerOptions.DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull;
     });
 
-// Configure Database Connection (Supports Localhost & Railway MySQL Service)
+// Register Application & DBMS Services
+builder.Services.AddScoped<IPasswordService, PasswordService>();
+builder.Services.AddScoped<IFacultyLocationService, FacultyLocationService>();
+builder.Services.AddScoped<ICafeteriaService, CafeteriaService>();
+builder.Services.AddScoped<IGrievanceService, GrievanceService>();
+builder.Services.AddScoped<IParkingService, ParkingService>();
+
+// Configure Cookie-Based Authentication & Role-Based Authorization
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.LogoutPath = "/Account/Logout";
+        options.AccessDeniedPath = "/Account/AccessDenied";
+        options.Cookie.Name = "UniChrist.Auth";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.SlidingExpiration = true;
+    });
+
+builder.Services.AddAuthorization();
+
+// Configure Database Connection (Supports Railway MySQL Service & appsettings)
 var connectionString = BuildConnectionString(builder.Configuration);
 
 builder.Services.AddDbContext<UniChristDbContext>(options =>
@@ -42,14 +67,18 @@ builder.Services.AddDbContext<UniChristDbContext>(options =>
     }
 });
 
-// Configure CORS
+// Configure Restricted CORS
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? new[] { "https://unichrist.vercel.app" };
+
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
+    options.AddPolicy("UniChristCors", policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyMethod()
-              .AllowAnyHeader();
+              .AllowAnyHeader()
+              .AllowCredentials();
     });
 });
 
@@ -79,17 +108,18 @@ using (var scope = app.Services.CreateScope())
     try
     {
         var context = services.GetRequiredService<UniChristDbContext>();
-        DbInitializer.Initialize(context);
+        var passwordService = services.GetRequiredService<IPasswordService>();
+        DbInitializer.Initialize(context, passwordService);
     }
     catch (Exception ex)
     {
         var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogWarning(ex, "Could not seed MySQL database on startup. Ensure MySQL server is running on localhost:3306.");
+        logger.LogWarning(ex, "Could not seed MySQL database on startup. Verify MySQL server connectivity and ConnectionStrings:DefaultConnection.");
     }
 }
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment() || true)
+if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
     app.UseSwagger();
@@ -99,13 +129,19 @@ if (app.Environment.IsDevelopment() || true)
         c.RoutePrefix = "swagger";
     });
 }
+else
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-app.UseCors("AllowAll");
+app.UseCors("UniChristCors");
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
@@ -120,8 +156,6 @@ app.MapControllers();
 
 Console.WriteLine("=================================================================");
 Console.WriteLine("  UniChrist Campus ERP Backend Server (ASP.NET Core + C# + MySQL)");
-Console.WriteLine("  API Documentation (Swagger UI): http://localhost:5000/swagger");
-Console.WriteLine("  Web Portal Application:         http://localhost:5000");
 Console.WriteLine("=================================================================");
 
 app.Run();
@@ -163,9 +197,10 @@ static string BuildConnectionString(IConfiguration config)
         }
     }
 
-    // 3. Fallback to appsettings.json
-    return config.GetConnectionString("DefaultConnection") 
-        ?? "Server=localhost;Port=3306;Database=unichrist_db;User=root;Password=root;CharSet=utf8mb4;";
+    // 3. Fallback to appsettings.json / User Secrets / UNICHRIST_CONNECTION_STRING
+    return Environment.GetEnvironmentVariable("UNICHRIST_CONNECTION_STRING")
+        ?? config.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException("MySQL connection string is not configured. Set UNICHRIST_CONNECTION_STRING or ConnectionStrings:DefaultConnection.");
 }
 
 

@@ -1,0 +1,14 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "System Notice";
+}
+
+<section style="max-width:640px; margin:64px auto; padding:0 24px; text-align:center;">
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-top:4px solid #C5A059; border-radius:6px; padding:32px;">
+        <h1 style="font-family:'Source Serif 4', serif; font-size:26px; color:#0B2343; margin-top:0;">Request Could Not Be Completed</h1>
+        <p style="font-size:14px; color:#475569; line-height:1.6;">
+            An unexpected error occurred while processing your request. Please try again or return to the institutional homepage.
+        </p>
+        <a asp-controller="Home" asp-action="Index" style="display:inline-block; margin-top:12px; background:#0B2343; color:#FFFFFF; padding:10px 20px; border-radius:4px; text-decoration:none; font-size:13px; font-weight:600;">Return to Home</a>
+    </div>
+</section>

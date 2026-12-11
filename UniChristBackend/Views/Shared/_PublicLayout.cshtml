@@ -13,6 +13,7 @@
     
     <link rel="stylesheet" href="~/css/design-tokens.css" />
     <link rel="stylesheet" href="~/css/byc-portal.css" />
+    <link rel="stylesheet" href="~/css/responsive-portal.css" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body data-workspace="public">
@@ -29,9 +30,10 @@
 
             <div class="utility-right">
                 <a href="/student/dashboard" class="utility-link"><i class="fa-solid fa-user-graduate"></i> Student ERP</a>
-                <a href="/faculty/dashboard" class="utility-link"><i class="fa-solid fa-chalkboard-user"></i> Faculty Portal</a>
+                <a href="/faculty/dashboard" class="utility-link"><i class="fa-solid fa-chalkboard-user"></i> Faculty</a>
+                <a href="/hod/dashboard" class="utility-link"><i class="fa-solid fa-building-columns"></i> HOD</a>
                 <a href="/admin/dashboard" class="utility-link"><i class="fa-solid fa-shield-halved"></i> Admin</a>
-                <a href="/account/login" class="utility-link" style="font-weight:600;"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
+                <a href="/Account/Login" class="utility-link" style="font-weight:600;"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
             </div>
         </div>
     </div>
@@ -70,6 +72,7 @@
                 <li><a href="/admissions" class="pub-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Admissions" ? "active" : "")">Admissions</a></li>
                 <li><a href="/research" class="pub-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Research" ? "active" : "")">Research</a></li>
                 <li><a href="/campus-life" class="pub-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "CampusLife" ? "active" : "")">Campus Life</a></li>
+                <li><a href="/placements" class="pub-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Placements" ? "active" : "")">Placements</a></li>
                 <li><a href="/news" class="pub-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "News" ? "active" : "")">News &amp; Events</a></li>
                 <li><a href="/contact" class="pub-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Contact" ? "active" : "")">Contact</a></li>
             </ul>

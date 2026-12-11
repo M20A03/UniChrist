@@ -12,6 +12,7 @@
     
     <link rel="stylesheet" href="~/css/design-tokens.css" />
     <link rel="stylesheet" href="~/css/byc-portal.css" />
+    <link rel="stylesheet" href="~/css/responsive-portal.css" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body data-workspace="admin">
@@ -47,8 +48,8 @@
                     @ViewData["Title"]
                 </div>
                 <div style="font-size:12px; color:#64748B;">
-                    <span>Logged in as: <strong>Administrator</strong></span>
-                    <a href="/account/logout" style="color:#B91C1C; margin-left:12px; text-decoration:none;">Logout</a>
+                    <span>Logged in as: <strong>@(User.Identity?.Name ?? "Administrator")</strong></span>
+                    <a href="/Account/Logout" style="color:#B91C1C; margin-left:12px; text-decoration:none;">Logout</a>
                 </div>
             </header>
 

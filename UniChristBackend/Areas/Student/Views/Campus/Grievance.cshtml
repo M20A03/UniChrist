@@ -1,0 +1,109 @@
+@model List<UniChristBackend.Models.Grievance>
+@using UniChristBackend.Models
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Student Grievance Redressal";
+    var rooms = ViewBag.Rooms as List<CampusRoom> ?? new List<CampusRoom>();
+}
+
+@if (TempData["Success"] != null)
+{
+    <div style="background:#DCFCE7; border:1px solid #86EFAC; color:#166534; padding:12px 16px; border-radius:4px; margin-bottom:16px; font-size:13px;">
+        <i class="fa-solid fa-circle-check"></i> @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div style="background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:12px 16px; border-radius:4px; margin-bottom:16px; font-size:13px;">
+        <i class="fa-solid fa-circle-exclamation"></i> @TempData["Error"]
+    </div>
+}
+
+<div style="display:grid; grid-template-columns:1fr 1.6fr; gap:20px; align-items:start;">
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:22px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:19px; color:#0B2343; margin-top:0;">Register Campus Grievance</h2>
+        <form method="post" action="/student/grievance">
+            @Html.AntiForgeryToken()
+            <div style="margin-bottom:12px;">
+                <label for="category" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Category</label>
+                <select id="category" name="category" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px;">
+                    <option value="LAB_EQUIPMENT">Lab Equipment / Projector</option>
+                    <option value="CAMPUS_WIFI">Campus Wi-Fi / Network</option>
+                    <option value="FACILITY_MAINTENANCE">Facility Maintenance</option>
+                    <option value="ACADEMIC_SUPPORT">Academic Support</option>
+                    <option value="SECURITY_PARKING">Security &amp; Parking</option>
+                </select>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label for="roomId" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Location / Room (Optional)</label>
+                <select id="roomId" name="roomId" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px;">
+                    <option value="">General Campus</option>
+                    @foreach (var r in rooms)
+                    {
+                        <option value="@r.RoomId">@r.RoomNumber (@(r.Block?.BlockCode ?? "BLK"))</option>
+                    }
+                </select>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label for="priority" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Priority</label>
+                <select id="priority" name="priority" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px;">
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM" selected>Medium</option>
+                    <option value="HIGH">High</option>
+                </select>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label for="ticketSubject" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Subject</label>
+                <input id="ticketSubject" name="ticketSubject" required maxlength="180" placeholder="Brief summary of the issue"
+                       style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px; box-sizing:border-box;" />
+            </div>
+            <div style="margin-bottom:16px;">
+                <label for="description" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Description</label>
+                <textarea id="description" name="description" rows="4" required placeholder="Provide details so campus staff can resolve it quickly"
+                          style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px; box-sizing:border-box;"></textarea>
+            </div>
+            <button type="submit" style="width:100%; background:#0B2343; color:#FFFFFF; border:none; border-radius:4px; padding:10px; font-size:13px; font-weight:600; cursor:pointer;">
+                Submit Grievance Ticket
+            </button>
+        </form>
+    </div>
+
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; overflow-x:auto;">
+        <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0;">
+            <h2 style="font-family:'Source Serif 4', serif; font-size:19px; color:#0B2343; margin:0;">My Submitted Tickets &amp; Audit Trail</h2>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+            <thead>
+                <tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0; color:#475569;">
+                    <th style="padding:10px 14px;">Ticket #</th>
+                    <th style="padding:10px 14px;">Subject &amp; Category</th>
+                    <th style="padding:10px 14px;">Priority</th>
+                    <th style="padding:10px 14px;">Status</th>
+                    <th style="padding:10px 14px;">Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr><td colspan="5" style="padding:20px; text-align:center; color:#64748B;">You have no submitted grievance tickets.</td></tr>
+                }
+                else
+                {
+                    foreach (var g in Model)
+                    {
+                        <tr style="border-bottom:1px solid #F1F5F9;">
+                            <td style="padding:10px 14px; font-weight:700; color:#0B2343;">#@g.TicketId</td>
+                            <td style="padding:10px 14px;">
+                                <strong>@g.TicketSubject</strong><br />
+                                <span style="font-size:11px; color:#64748B;">@g.Category @(g.Room != null ? $"• {g.Room.RoomNumber}" : "")</span>
+                            </td>
+                            <td style="padding:10px 14px;">@g.Priority</td>
+                            <td style="padding:10px 14px;"><span style="background:#FEF3C7; color:#92400E; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600;">@g.Status</span></td>
+                            <td style="padding:10px 14px; color:#64748B;">@g.CreatedAt.ToLocalTime().ToString("dd MMM HH:mm")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

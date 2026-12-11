@@ -1,12 +1,14 @@
 using Microsoft.EntityFrameworkCore;
 using UniChristBackend.Models;
+using UniChristBackend.Services;
 
 namespace UniChristBackend.Data
 {
     public static class DbInitializer
     {
-        public static void Initialize(UniChristDbContext context)
+        public static void Initialize(UniChristDbContext context, IPasswordService? passwordService = null)
         {
+            passwordService ??= new PasswordService();
             // Ensure created or migrated
             try
             {
@@ -27,11 +29,14 @@ namespace UniChristBackend.Data
 
             // 1. Roles
             var roleAdmin = new Role { RoleName = "ADMIN", RoleDescription = "System & Campus Administrator" };
+            var roleHod = new Role { RoleName = "HOD", RoleDescription = "Head of Academic Department" };
             var roleFaculty = new Role { RoleName = "FACULTY", RoleDescription = "Academic Teaching Faculty" };
             var roleStudent = new Role { RoleName = "STUDENT", RoleDescription = "Enrolled Undergraduate / Postgraduate Student" };
-            var roleStaff = new Role { RoleName = "STAFF", RoleDescription = "Cafeteria, Security and Maintenance Staff" };
+            var roleVendor = new Role { RoleName = "VENDOR", RoleDescription = "Campus Cafeteria & Bookstore Vendor" };
+            var roleMedical = new Role { RoleName = "MEDICAL_STAFF", RoleDescription = "Campus Medical Room & Counselling Staff" };
+            var roleSecurity = new Role { RoleName = "SECURITY_STAFF", RoleDescription = "Campus Security & Parking Gate Staff" };
 
-            context.Roles.AddRange(roleAdmin, roleFaculty, roleStudent, roleStaff);
+            context.Roles.AddRange(roleAdmin, roleHod, roleFaculty, roleStudent, roleVendor, roleMedical, roleSecurity);
             context.SaveChanges();
 
             // 2. Schools & Departments
@@ -108,59 +113,78 @@ namespace UniChristBackend.Data
             context.CampusRooms.AddRange(roomStaff304, roomLab201, roomConf102, roomClass405);
             context.SaveChanges();
 
-            // 4. Users (Students, Faculty, Staff)
-            // Team Lead Student: Mayank Raj Gupta
+            // 4. Users (Students, Faculty, HOD, Admin, Campus Staff)
             var userStudent1 = new User
             {
                 RoleId = roleStudent.RoleId,
                 RegisterNumber = "2543115",
                 FullName = "Mayank Raj Gupta",
                 Email = "mayank.raj@christuniversity.in",
-                PasswordHash = "Password@123",
                 PhoneNumber = "+91 9876543210"
             };
-            // Team Member: Sonti Sri Lakshmi Aslesha
+            userStudent1.PasswordHash = passwordService.HashPassword(userStudent1, "Password@123");
+
             var userStudent2 = new User
             {
                 RoleId = roleStudent.RoleId,
                 RegisterNumber = "2543140",
                 FullName = "Sonti Sri Lakshmi Aslesha",
                 Email = "aslesha.sonti@christuniversity.in",
-                PasswordHash = "Password@123",
                 PhoneNumber = "+91 9876543211"
             };
-            // Guide / Faculty: Dr Hemanth K S
+            userStudent2.PasswordHash = passwordService.HashPassword(userStudent2, "Password@123");
+
             var userFaculty1 = new User
             {
                 RoleId = roleFaculty.RoleId,
                 RegisterNumber = "EMP-CS-101",
                 FullName = "Dr Hemanth K S",
                 Email = "hemanth.ks@christuniversity.in",
-                PasswordHash = "Password@123",
                 PhoneNumber = "+91 9123456780"
             };
-            // Faculty: Dr Deepa B G
+            userFaculty1.PasswordHash = passwordService.HashPassword(userFaculty1, "Password@123");
+
             var userFaculty2 = new User
             {
                 RoleId = roleFaculty.RoleId,
                 RegisterNumber = "EMP-CS-102",
                 FullName = "Dr Deepa B G",
                 Email = "deepa.bg@christuniversity.in",
-                PasswordHash = "Password@123",
                 PhoneNumber = "+91 9123456781"
             };
-            // HOD: Dr Vinay M
+            userFaculty2.PasswordHash = passwordService.HashPassword(userFaculty2, "Password@123");
+
             var userFaculty3 = new User
             {
-                RoleId = roleFaculty.RoleId,
+                RoleId = roleHod.RoleId,
                 RegisterNumber = "EMP-CS-100",
                 FullName = "Dr Vinay M",
                 Email = "vinay.m@christuniversity.in",
-                PasswordHash = "Password@123",
                 PhoneNumber = "+91 9123456782"
             };
+            userFaculty3.PasswordHash = passwordService.HashPassword(userFaculty3, "Password@123");
 
-            context.Users.AddRange(userStudent1, userStudent2, userFaculty1, userFaculty2, userFaculty3);
+            var userAdmin = new User
+            {
+                RoleId = roleAdmin.RoleId,
+                RegisterNumber = "ADM-BYC-001",
+                FullName = "BYC System Administrator",
+                Email = "admin.byc@christuniversity.in",
+                PhoneNumber = "+91 80 4012 9100"
+            };
+            userAdmin.PasswordHash = passwordService.HashPassword(userAdmin, "Admin@BYC2026");
+
+            var userSecurity = new User
+            {
+                RoleId = roleSecurity.RoleId,
+                RegisterNumber = "SEC-BYC-01",
+                FullName = "Chief Security Officer (BYC Gate)",
+                Email = "security.byc@christuniversity.in",
+                PhoneNumber = "+91 80 4012 9110"
+            };
+            userSecurity.PasswordHash = passwordService.HashPassword(userSecurity, "Password@123");
+
+            context.Users.AddRange(userStudent1, userStudent2, userFaculty1, userFaculty2, userFaculty3, userAdmin, userSecurity);
             context.SaveChanges();
 
             // 5. Profiles

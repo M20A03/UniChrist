@@ -1,99 +1,100 @@
+@using UniChristBackend.Models
 @{
     Layout = "_StudentLayout";
     ViewData["Title"] = "Student Academic Life & Performance Hub";
+    var liveFaculty = ViewBag.LiveFaculty as List<FacultyLiveLocationDto> ?? new List<FacultyLiveLocationDto>();
+    var recentOrders = ViewBag.RecentOrders as List<CafeteriaOrder> ?? new List<CafeteriaOrder>();
 }
 
-<!-- Key Metric Summary Strip (Restrained, Institutional) -->
-<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:24px;">
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:16px;">
-        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Overall Attendance</span>
-        <div style="font-size:24px; font-weight:700; color:#166534; margin:4px 0;">88.4%</div>
-        <span style="font-size:12px; color:#64748B;">Margin: +3 hours to miss</span>
+<!-- Live Database Metric Summary Strip -->
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:16px; margin-bottom:24px;">
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:16px;">
+        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Department Faculty</span>
+        <div style="font-size:24px; font-weight:700; color:#0B2343; margin:4px 0;">@ViewBag.FacultyCount Active</div>
+        <a href="/student/timetable" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Check Live Location &rarr;</a>
     </div>
 
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:16px;">
-        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Current CGPA</span>
-        <div style="font-size:24px; font-weight:700; color:var(--christ-navy); margin:4px 0;">3.74 / 4.00</div>
-        <span style="font-size:12px; color:#64748B;">Semester 4 • In Good Standing</span>
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:16px;">
+        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Available Parking</span>
+        <div style="font-size:24px; font-weight:700; color:#166534; margin:4px 0;">@ViewBag.AvailableParking / @ViewBag.TotalParking</div>
+        <a href="/student/parking" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Manage Parking Slots &rarr;</a>
     </div>
 
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:16px;">
-        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Yellow/Blue Forms</span>
-        <div style="font-size:24px; font-weight:700; color:#92400E; margin:4px 0;">1 Pending</div>
-        <span style="font-size:12px; color:#64748B;">HOD Approval In-Review</span>
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:16px;">
+        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Open Grievances</span>
+        <div style="font-size:24px; font-weight:700; color:#92400E; margin:4px 0;">@ViewBag.OpenGrievances Ticket(s)</div>
+        <a href="/student/grievance" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Track or Lodge Ticket &rarr;</a>
     </div>
 
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:16px;">
-        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Next Class</span>
-        <div style="font-size:16px; font-weight:700; color:var(--christ-navy); margin:8px 0 4px;">Database Systems</div>
-        <span style="font-size:12px; color:#64748B;">Room 304, Block A • 10:30 AM</span>
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:16px;">
+        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Recent Cafeteria Orders</span>
+        <div style="font-size:24px; font-weight:700; color:#0B2343; margin:4px 0;">@recentOrders.Count Order(s)</div>
+        <a href="/student/cafeteria" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Order &amp; View Tokens &rarr;</a>
     </div>
 </div>
 
-<!-- Main 2-Column Schedule & Academic Tasks Canvas -->
-<div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap:24px;">
-    <!-- Column 1: Today's Class Schedule -->
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:20px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
-            <h3 style="font-size:16px; font-weight:700; color:var(--christ-navy); margin:0;">Today's Academic Timetable</h3>
-            <a href="/student/timetable" style="font-size:12.5px; color:var(--christ-navy); text-decoration:none; font-weight:600;">Full Week &rarr;</a>
+<!-- Main 2-Column Live Faculty & Quick ERP Actions -->
+<div class="two-col-responsive" style="display:grid; grid-template-columns: 1.25fr 0.75fr; gap:24px;">
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px; overflow-x:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
+            <h2 style="font-family:'Source Serif 4', serif; font-size:17px; color:#0B2343; margin:0;">Live Faculty Presence</h2>
+            <a href="/student/timetable" style="font-size:12.5px; color:#164B82; text-decoration:none; font-weight:600;">Full Directory &rarr;</a>
         </div>
         <table style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead>
                 <tr style="border-bottom:1px solid #E2E8F0; text-align:left; color:#64748B;">
-                    <th style="padding:8px 0;">Time</th>
-                    <th>Course</th>
-                    <th>Room</th>
-                    <th>Faculty</th>
-                    <th>Status</th>
+                    <th style="padding:8px 4px;">Faculty</th>
+                    <th style="padding:8px 4px;">Status</th>
+                    <th style="padding:8px 4px;">Location</th>
                 </tr>
             </thead>
             <tbody>
-                <tr style="border-bottom:1px solid #F1F5F9;">
-                    <td style="padding:10px 0; font-weight:600;">09:00 - 10:00</td>
-                    <td>Operating Systems Lab</td>
-                    <td>Lab 4, Block B</td>
-                    <td>Prof. Rajesh K.</td>
-                    <td><span style="color:#166534; font-weight:600;">Attended</span></td>
-                </tr>
-                <tr style="border-bottom:1px solid #F1F5F9;">
-                    <td style="padding:10px 0; font-weight:600;">10:30 - 11:30</td>
-                    <td>Database Management Systems</td>
-                    <td>Room 304, Block A</td>
-                    <td>Dr. Vinay Kumar</td>
-                    <td><span style="color:#2563EB; font-weight:600;">Upcoming</span></td>
-                </tr>
-                <tr style="border-bottom:1px solid #F1F5F9;">
-                    <td style="padding:10px 0; font-weight:600;">11:45 - 12:45</td>
-                    <td>Design &amp; Analysis of Algorithms</td>
-                    <td>Room 202, Block A</td>
-                    <td>Prof. Sneha R.</td>
-                    <td><span style="color:#64748B;">Scheduled</span></td>
-                </tr>
+                @if (!liveFaculty.Any())
+                {
+                    <tr><td colspan="3" style="padding:16px; color:#64748B;">No faculty records loaded.</td></tr>
+                }
+                else
+                {
+                    foreach (var f in liveFaculty)
+                    {
+                        <tr style="border-bottom:1px solid #F1F5F9;">
+                            <td style="padding:10px 4px; font-weight:600; color:#0B2343;">@f.FacultyName</td>
+                            <td style="padding:10px 4px;">@f.StatusBadge</td>
+                            <td style="padding:10px 4px; color:#475569;">@f.CurrentLocationDescription</td>
+                        </tr>
+                    }
+                }
             </tbody>
         </table>
     </div>
 
-    <!-- Column 2: Quick Tools & Action Links -->
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:4px; padding:20px;">
-        <h3 style="font-size:16px; font-weight:700; color:var(--christ-navy); margin:0 0 16px 0; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
-            Quick ERP Actions
-        </h3>
-        <div style="display:flex; flex-direction:column; gap:12px;">
-            <a href="/student/attendance" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:var(--christ-navy); font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-clipboard-check" style="margin-right:8px; color:var(--christ-gold);"></i> Attendance Calculator (85%)</span>
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:17px; color:#0B2343; margin:0 0 14px 0; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
+            Critical Campus Services
+        </h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <a href="/student/timetable" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+                <span><i class="fa-solid fa-chalkboard-user" style="margin-right:8px; color:#C5A059;"></i> Faculty Timetable &amp; Location</span>
                 <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
             </a>
-            <a href="/student/forms" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:var(--christ-navy); font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-file-signature" style="margin-right:8px; color:var(--christ-gold);"></i> Submit Yellow/Blue Form</span>
+            <a href="/student/cafeteria" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+                <span><i class="fa-solid fa-utensils" style="margin-right:8px; color:#C5A059;"></i> Smart Cafeteria &amp; Tokens</span>
                 <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
             </a>
-            <a href="/student/library" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:var(--christ-navy); font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-book" style="margin-right:8px; color:var(--christ-gold);"></i> Central Library Search</span>
+            <a href="/student/grievance" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+                <span><i class="fa-solid fa-comments" style="margin-right:8px; color:#C5A059;"></i> Grievance Redressal</span>
                 <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
             </a>
-            <a href="/student/idcard" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:var(--christ-navy); font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-id-card" style="margin-right:8px; color:var(--christ-gold);"></i> Digital Student Pass (Sample)</span>
+            <a href="/student/parking" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+                <span><i class="fa-solid fa-square-parking" style="margin-right:8px; color:#C5A059;"></i> Smart Parking Slots</span>
+                <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
+            </a>
+            <a href="/student/attendance" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+                <span><i class="fa-solid fa-clipboard-check" style="margin-right:8px; color:#C5A059;"></i> Attendance Calculator (85%)</span>
+                <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
+            </a>
+            <a href="/student/idcard" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
+                <span><i class="fa-solid fa-id-card" style="margin-right:8px; color:#C5A059;"></i> Digital Student ID (Sample)</span>
                 <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
             </a>
         </div>

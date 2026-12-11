@@ -1,0 +1,42 @@
+/* UniChrist 2.0 Responsive & Institutional Layout Helpers (360px - 1440px) */
+@media (max-width: 960px) {
+    .editorial-hero-grid {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+    }
+    .header-actions {
+        display: none !important;
+    }
+    .institutional-nav-bar .header-content {
+        height: auto !important;
+        padding: 10px 16px !important;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .nav-links-list {
+        flex-wrap: wrap !important;
+        gap: 12px 16px !important;
+    }
+    .app-shell-container {
+        flex-direction: column !important;
+    }
+    .sidebar-card {
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: 1px solid #E2E8F0;
+    }
+    .two-col-responsive {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .utility-content {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start !important;
+    }
+    .editorial-hero h1 {
+        font-size: 32px !important;
+    }
+}

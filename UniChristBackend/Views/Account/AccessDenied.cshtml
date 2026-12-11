@@ -1,0 +1,18 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Access Denied";
+}
+
+<section style="max-width:600px; margin:72px auto; padding:0 20px; text-align:center;">
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-top:4px solid #B91C1C; border-radius:6px; padding:36px;">
+        <i class="fa-solid fa-shield-halved" style="font-size:36px; color:#B91C1C; margin-bottom:14px;"></i>
+        <h1 style="font-family:'Source Serif 4', serif; font-size:26px; color:#0B2343; margin:0 0 10px;">Access Restricted</h1>
+        <p style="font-size:14px; color:#475569; line-height:1.6; margin-bottom:24px;">
+            Your current account role does not have permission to access this institutional workspace. Please sign in with an authorized account or return to the public portal.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px;">
+            <a asp-controller="Home" asp-action="Index" style="background:#0B2343; color:#FFFFFF; padding:10px 20px; border-radius:4px; text-decoration:none; font-size:13px; font-weight:600;">Return Home</a>
+            <a asp-controller="Account" asp-action="Login" style="border:1px solid #CBD5E1; color:#182230; padding:10px 20px; border-radius:4px; text-decoration:none; font-size:13px; font-weight:600;">Switch Account</a>
+        </div>
+    </div>
+</section>

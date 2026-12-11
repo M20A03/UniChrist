@@ -1,0 +1,72 @@
+@model List<UniChristBackend.Models.FacultyLiveLocationDto>
+@using UniChristBackend.Models
+@{
+    Layout = "_FacultyLayout";
+    ViewData["Title"] = "Availability & Location Overrides";
+    var rooms = ViewBag.Rooms as List<CampusRoom> ?? new List<CampusRoom>();
+}
+
+@if (TempData["Success"] != null)
+{
+    <div style="background:#DCFCE7; border:1px solid #86EFAC; color:#166534; padding:12px 16px; border-radius:4px; margin-bottom:16px; font-size:13px;">@TempData["Success"]</div>
+}
+
+<div style="display:grid; grid-template-columns:1fr 1.5fr; gap:20px; align-items:start;">
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:22px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Set Availability Override</h2>
+        <form method="post" action="/faculty/location/override">
+            @Html.AntiForgeryToken()
+            <div style="margin-bottom:12px;">
+                <label for="statusType" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Status</label>
+                <select id="statusType" name="statusType" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px;">
+                    <option value="IN_MEETING">In Meeting</option>
+                    <option value="EXAM_DUTY">Examination Duty</option>
+                    <option value="ON_LEAVE">On Leave</option>
+                    <option value="AVAILABLE">Available in Cabin</option>
+                </select>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label for="assignedRoomId" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Room (Optional)</label>
+                <select id="assignedRoomId" name="assignedRoomId" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px;">
+                    <option value="">Default Cabin</option>
+                    @foreach (var r in rooms)
+                    {
+                        <option value="@r.RoomId">@r.RoomNumber</option>
+                    }
+                </select>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label for="durationMinutes" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Duration (Minutes)</label>
+                <input id="durationMinutes" name="durationMinutes" type="number" value="60" min="15" max="480" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px; box-sizing:border-box;" />
+            </div>
+            <div style="margin-bottom:14px;">
+                <label for="notes" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Notes</label>
+                <input id="notes" name="notes" placeholder="e.g. Department Board Meeting" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px; box-sizing:border-box;" />
+            </div>
+            <button type="submit" style="width:100%; background:#0B2343; color:#FFFFFF; border:none; border-radius:4px; padding:10px; font-size:13px; font-weight:600; cursor:pointer;">Update My Status</button>
+        </form>
+    </div>
+
+    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Live Department Presence</h2>
+        <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+            <thead>
+                <tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0; color:#475569;">
+                    <th style="padding:10px;">Faculty</th>
+                    <th style="padding:10px;">Status</th>
+                    <th style="padding:10px;">Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr style="border-bottom:1px solid #F1F5F9;">
+                        <td style="padding:10px; font-weight:600;">@f.FacultyName</td>
+                        <td style="padding:10px;">@f.StatusBadge</td>
+                        <td style="padding:10px;">@f.CurrentLocationDescription</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
