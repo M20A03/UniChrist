@@ -23,3 +23,7 @@
 ## Flagship critic — 13 December 2026
 - Batches 04/05 added explicit demo news/event disclosures, verified About/BYC experiences and programme source guidance; exported programme notices synchronized. 13 JS logic checks passed with controlled mock DOM. See docs/frontend/CHATGPT_FLAGSHIP_CRITIC_2026-12-13.md.
 - Phase 1 remains open. Full content verification, dedicated page/feature review and live build/browser visual verification are still pending. Do not certify or merge; no Phase 2.
+
+
+## Student preview delivery
+- 22 dedicated static student pages added for Vercel, separate from authenticated MVC. Legacy hash compatibility added; login preview replaced with credential-free entry. Phase 1 open; runtime visual QA pending. See docs/frontend/CHATGPT_STUDENT_PREVIEW.md.

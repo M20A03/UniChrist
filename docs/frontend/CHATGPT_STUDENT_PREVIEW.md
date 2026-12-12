@@ -1,0 +1,5 @@
+# Student experience — static Vercel preview
+
+22 independent HTML destinations under /preview/student, with a categorized searchable sidebar, responsive shell, current-page indicators, bespoke content and interactive demo flows. No login, real credentials, server requests, actual submissions or private records. State is local and transient except optional reduced-motion preference (session storage). Canonical ASP.NET role-based routes preserved. Legacy hash links are redirected to relevant maintained destinations; unsupported optional features consolidated into directory/public pages rather than simulated as live services. All 12 SRS service concepts remain represented.
+
+Static checks: 608 internal page links matched export files, duplicate IDs and active navigation checked, 47 legacy destinations resolved, JavaScript syntax parsed. Actual browser/visual QA pending. Preview data is deliberately synthetic; no official price, timetable, room plan or availability claim. Main delivery authorized by user; phase 2 remains on hold. Not a certification of all MVC workflows.
