@@ -6,97 +6,144 @@
     var recentOrders = ViewBag.RecentOrders as List<CafeteriaOrder> ?? new List<CafeteriaOrder>();
 }
 
-<!-- Live Database Metric Summary Strip -->
-<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:16px; margin-bottom:24px;">
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:16px;">
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-card" style="margin-bottom:20px; border-left:4px solid #C5A059; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+    <div>
+        <span class="uc-status uc-status-info">Semester IV &bull; 4BCA-B</span>
+        <h1 style="font-size:24px; margin:8px 0 4px;">Welcome, @(User.Identity?.Name ?? "Demo Scholar")</h1>
+        <p style="font-size:13.5px; color:#475569; margin:0;">Daily academic schedule, attendance compliance, active campus requests, and live service shortcuts.</p>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/student/forms" class="uc-btn uc-btn-primary uc-btn-sm">Submit Leave Form</a>
+        <a href="/student/grievance" class="uc-btn uc-btn-outline uc-btn-sm">Lodge Grievance</a>
+    </div>
+</div>
+
+<!-- Metric Summary Strip -->
+<div class="uc-grid-4" style="margin-bottom:24px;">
+    <div class="uc-card">
+        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Aggregate Attendance</span>
+        <div class="uc-kpi-value" id="stuAttPct" style="font-size:24px; font-weight:700; color:#166534; margin:4px 0;">88.4%</div>
+        <div class="uc-progress-track" style="margin-bottom:8px;"><div id="stuAttBar" class="uc-progress-fill" style="width:88.4%; background:#166534;"></div></div>
+        <a href="/student/attendance" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Subject Breakdown &rarr;</a>
+    </div>
+
+    <div class="uc-card">
         <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Department Faculty</span>
-        <div style="font-size:24px; font-weight:700; color:#0B2343; margin:4px 0;">@ViewBag.FacultyCount Active</div>
+        <div class="uc-kpi-value" style="font-size:24px; font-weight:700; color:#0B2343; margin:4px 0;">@ViewBag.FacultyCount Active</div>
+        <p style="font-size:12px; color:#64748B; margin:0 0 6px;">Schedule-based presence</p>
         <a href="/student/timetable" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Check Live Location &rarr;</a>
     </div>
 
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:16px;">
+    <div class="uc-card">
         <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Available Parking</span>
-        <div style="font-size:24px; font-weight:700; color:#166534; margin:4px 0;">@ViewBag.AvailableParking / @ViewBag.TotalParking</div>
+        <div class="uc-kpi-value" style="font-size:24px; font-weight:700; color:#164B82; margin:4px 0;">@ViewBag.AvailableParking / @ViewBag.TotalParking</div>
+        <p style="font-size:12px; color:#64748B; margin:0 0 6px;">Blocks A &amp; B zones</p>
         <a href="/student/parking" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Manage Parking Slots &rarr;</a>
     </div>
 
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:16px;">
-        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Open Grievances</span>
-        <div style="font-size:24px; font-weight:700; color:#92400E; margin:4px 0;">@ViewBag.OpenGrievances Ticket(s)</div>
-        <a href="/student/grievance" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Track or Lodge Ticket &rarr;</a>
-    </div>
-
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:16px;">
-        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Recent Cafeteria Orders</span>
-        <div style="font-size:24px; font-weight:700; color:#0B2343; margin:4px 0;">@recentOrders.Count Order(s)</div>
-        <a href="/student/cafeteria" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Order &amp; View Tokens &rarr;</a>
+    <div class="uc-card">
+        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Open Requests &amp; Orders</span>
+        <div class="uc-kpi-value" id="stuReqCount" style="font-size:24px; font-weight:700; color:#92400E; margin:4px 0;">@ViewBag.OpenGrievances Ticket(s)</div>
+        <p style="font-size:12px; color:#64748B; margin:0 0 6px;">@recentOrders.Count DB order(s)</p>
+        <a href="/student/cafeteria" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Cafeteria &amp; Tokens &rarr;</a>
     </div>
 </div>
 
-<!-- Main 2-Column Live Faculty & Quick ERP Actions -->
-<div class="two-col-responsive" style="display:grid; grid-template-columns: 1.25fr 0.75fr; gap:24px;">
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px; overflow-x:auto;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
-            <h2 style="font-family:'Source Serif 4', serif; font-size:17px; color:#0B2343; margin:0;">Live Faculty Presence</h2>
-            <a href="/student/timetable" style="font-size:12.5px; color:#164B82; text-decoration:none; font-weight:600;">Full Directory &rarr;</a>
+<!-- Main 2-Column Hub -->
+<div class="uc-grid-asymmetric" style="gap:24px; margin-bottom:24px;">
+    <div style="display:grid; gap:20px;">
+        <div class="uc-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
+                <h2 style="font-size:18px; margin:0;">Today's Academic Schedule (Sample)</h2>
+                <a href="/student/examinations" style="font-size:12.5px; color:#164B82; font-weight:600; text-decoration:none;">Exam Schedule &rarr;</a>
+            </div>
+            <div id="stuTodayClasses" class="uc-ruled-list"></div>
         </div>
-        <table style="width:100%; border-collapse:collapse; font-size:13px;">
-            <thead>
-                <tr style="border-bottom:1px solid #E2E8F0; text-align:left; color:#64748B;">
-                    <th style="padding:8px 4px;">Faculty</th>
-                    <th style="padding:8px 4px;">Status</th>
-                    <th style="padding:8px 4px;">Location</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (!liveFaculty.Any())
-                {
-                    <tr><td colspan="3" style="padding:16px; color:#64748B;">No faculty records loaded.</td></tr>
-                }
-                else
-                {
-                    foreach (var f in liveFaculty)
-                    {
-                        <tr style="border-bottom:1px solid #F1F5F9;">
-                            <td style="padding:10px 4px; font-weight:600; color:#0B2343;">@f.FacultyName</td>
-                            <td style="padding:10px 4px;">@f.StatusBadge</td>
-                            <td style="padding:10px 4px; color:#475569;">@f.CurrentLocationDescription</td>
-                        </tr>
-                    }
-                }
-            </tbody>
-        </table>
+
+        <div class="uc-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
+                <h2 style="font-size:18px; margin:0;">Live Faculty Presence</h2>
+                <a href="/student/timetable" style="font-size:12.5px; color:#164B82; text-decoration:none; font-weight:600;">Full Directory &rarr;</a>
+            </div>
+            <div class="uc-table-wrap">
+                <table class="uc-table">
+                    <thead><tr><th>Faculty</th><th>Status</th><th>Location</th></tr></thead>
+                    <tbody>
+                        @if (!liveFaculty.Any())
+                        {
+                            <tr><td colspan="3" style="color:#64748B; text-align:center;">No MySQL faculty rows loaded in offline preview. Open Faculty Timetable for sample schedules.</td></tr>
+                        }
+                        else
+                        {
+                            foreach (var f in liveFaculty)
+                            {
+                                <tr>
+                                    <td><strong>@f.FacultyName</strong></td>
+                                    <td><span class="uc-status uc-status-info">@f.StatusBadge</span></td>
+                                    <td>@f.CurrentLocationDescription</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
-        <h2 style="font-family:'Source Serif 4', serif; font-size:17px; color:#0B2343; margin:0 0 14px 0; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
-            Critical Campus Services
-        </h2>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-            <a href="/student/timetable" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-chalkboard-user" style="margin-right:8px; color:#C5A059;"></i> Faculty Timetable &amp; Location</span>
-                <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
-            </a>
-            <a href="/student/cafeteria" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-utensils" style="margin-right:8px; color:#C5A059;"></i> Smart Cafeteria &amp; Tokens</span>
-                <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
-            </a>
-            <a href="/student/grievance" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-comments" style="margin-right:8px; color:#C5A059;"></i> Grievance Redressal</span>
-                <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
-            </a>
-            <a href="/student/parking" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-square-parking" style="margin-right:8px; color:#C5A059;"></i> Smart Parking Slots</span>
-                <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
-            </a>
-            <a href="/student/attendance" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-clipboard-check" style="margin-right:8px; color:#C5A059;"></i> Attendance Calculator (85%)</span>
-                <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
-            </a>
-            <a href="/student/idcard" style="padding:10px 14px; border:1px solid #E2E8F0; border-radius:4px; text-decoration:none; color:#0B2343; font-size:13px; display:flex; justify-content:space-between; align-items:center;">
-                <span><i class="fa-solid fa-id-card" style="margin-right:8px; color:#C5A059;"></i> Digital Student ID (Sample)</span>
-                <i class="fa-solid fa-chevron-right" style="font-size:11px; color:#94A3B8;"></i>
-            </a>
+    <div style="display:grid; gap:20px; align-content:start;">
+        <div class="uc-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h2 style="font-size:18px; margin:0;">Recent Notifications</h2>
+                <a href="/student/profile" style="font-size:12px; color:#164B82; font-weight:600; text-decoration:none;">All &rarr;</a>
+            </div>
+            <div id="stuNotifs" class="uc-ruled-list"></div>
+        </div>
+
+        <div class="uc-card">
+            <h2 style="font-size:18px; margin:0 0 12px;">Campus Service Shortcuts</h2>
+            <div style="display:grid; gap:8px;">
+                <a href="/student/map" class="uc-btn uc-btn-outline uc-btn-sm" style="justify-content:space-between;">Interactive Campus Map <span>&rarr;</span></a>
+                <a href="/student/library" class="uc-btn uc-btn-outline uc-btn-sm" style="justify-content:space-between;">Library OPAC &amp; Renewals <span>&rarr;</span></a>
+                <a href="/student/clubs" class="uc-btn uc-btn-outline uc-btn-sm" style="justify-content:space-between;">Clubs &amp; Associations <span>&rarr;</span></a>
+                <a href="/student/idcard" class="uc-btn uc-btn-outline uc-btn-sm" style="justify-content:space-between;">Digital Student ID (Sample) <span>&rarr;</span></a>
+            </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    if (!window.UniChristDemoStore) return;
+    var s = UniChristDemoStore.load();
+    var esc = UniChristDemoStore.escapeHtml;
+
+    if (s.subjects && s.subjects.length) {
+        var totC = s.subjects.reduce(function (a, b) { return a + b.conducted; }, 0);
+        var totA = s.subjects.reduce(function (a, b) { return a + b.attended; }, 0);
+        var pct = totC > 0 ? ((totA / totC) * 100) : 0;
+        document.getElementById('stuAttPct').textContent = pct.toFixed(1) + '%';
+        document.getElementById('stuAttBar').style.width = Math.min(100, pct).toFixed(1) + '%';
+    }
+
+    var classesEl = document.getElementById('stuTodayClasses');
+    classesEl.innerHTML = (s.subjects || []).slice(0, 3).map(function (sub, idx) {
+        var times = ['08:50 – 09:50 AM', '09:50 – 10:50 AM', '11:00 – 12:00 PM'];
+        var rooms = ['Block B • Room 204', 'Block B • Lab 201', 'Block A • Room 405'];
+        return '<div class="uc-ruled-row">' +
+            '<div><strong>' + esc(sub.code) + ' — ' + esc(sub.name) + '</strong><br/><span style="font-size:12px; color:#64748B;">' + esc(sub.faculty) + ' &bull; ' + rooms[idx % 3] + '</span></div>' +
+            '<span class="uc-status uc-status-neutral">' + times[idx % 3] + '</span>' +
+            '</div>';
+    }).join('');
+
+    var notifsEl = document.getElementById('stuNotifs');
+    notifsEl.innerHTML = (s.demoNotifications || []).map(function (n) {
+        return '<div class="uc-ruled-row" style="padding:10px 0;">' +
+            '<div><strong style="font-size:13px;">' + esc(n.title) + '</strong><br/><span style="font-size:11.5px; color:#64748B;">' + esc(n.category) + ' &bull; ' + esc(n.time) + '</span></div>' +
+            '</div>';
+    }).join('');
+})();
+</script>
+}

@@ -48,6 +48,7 @@
 @section Scripts {
 <script>
 (function () {
+    var esc = UniChristDemoStore.escapeHtml;
     function render() {
         var s = UniChristDemoStore.load();
         var q = document.getElementById('lfSearch').value.trim().toLowerCase();
@@ -55,21 +56,26 @@
         var list = document.getElementById('lfList');
         list.innerHTML = '';
 
-        s.lostFoundItems.filter(function (i) {
+        var matches = s.lostFoundItems.filter(function (i) {
             return (!q || i.title.toLowerCase().includes(q) || i.location.toLowerCase().includes(q)) && (!kind || i.kind === kind);
-        }).forEach(function (item) {
+        });
+        if (!matches.length) {
+            list.innerHTML = '<div class="uc-card" style="text-align:center; color:#64748B;">No lost or found items match your filter.</div>';
+            return;
+        }
+        matches.forEach(function (item) {
             var card = document.createElement('div');
             card.className = 'uc-card';
             card.innerHTML =
                 '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
-                '<span class="uc-status ' + (item.kind === 'FOUND' ? 'uc-status-success' : 'uc-status-warning') + '">' + item.kind + ' &bull; ' + item.id + '</span>' +
-                '<span class="uc-status uc-status-neutral">' + item.status + '</span>' +
+                '<span class="uc-status ' + (item.kind === 'FOUND' ? 'uc-status-success' : 'uc-status-warning') + '">' + esc(item.kind) + ' &bull; ' + esc(item.id) + '</span>' +
+                '<span class="uc-status uc-status-neutral">' + esc(item.status) + '</span>' +
                 '</div>' +
-                '<h3 style="font-size:16px; margin:4px 0;">' + item.title + '</h3>' +
-                '<p style="font-size:13px; color:#475569; margin:0 0 10px;">' + item.location + ' &bull; ' + item.date + '<br/>' + item.description + '</p>' +
+                '<h3 style="font-size:16px; margin:4px 0;">' + esc(item.title) + '</h3>' +
+                '<p style="font-size:13px; color:#475569; margin:0 0 10px;">' + esc(item.location) + ' &bull; ' + esc(item.date) + '<br/>' + esc(item.description) + '</p>' +
                 (item.status === 'CLAIM_SUBMITTED'
                     ? '<span style="font-size:12px; color:#1E40AF; font-weight:600;">Ownership claim submitted for Security review.</span>'
-                    : '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-claim="' + item.id + '">Submit Ownership Claim</button>');
+                    : '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-claim="' + esc(item.id) + '">Submit Ownership Claim</button>');
             list.appendChild(card);
         });
 

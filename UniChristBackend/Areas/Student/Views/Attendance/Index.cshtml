@@ -2,41 +2,75 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "Attendance Compliance (85% Rule)";
 }
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Attendance Compliance & Margin Calculator", "Subject-wise attendance tracking against the mandatory 85% CHRIST University eligibility threshold.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
 
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px; max-width:840px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin:0 0 8px;">Attendance Compliance &amp; Margin Calculator</h1>
-    <p style="font-size:13px; color:#475569; margin-bottom:20px;">CHRIST University mandates a minimum <strong>85%</strong> aggregate attendance for End-Semester Examination eligibility.</p>
+<div class="uc-card" style="margin-bottom:24px;">
+    <h2 style="font-size:19px; margin:0 0 14px;">Subject-Wise Attendance Records (Sample)</h2>
+    <div class="uc-table-wrap">
+        <table class="uc-table">
+            <thead><tr><th>Course</th><th>Faculty</th><th>Conducted / Attended</th><th>Percentage</th><th>Eligibility</th></tr></thead>
+            <tbody id="attSubjectsBody"></tbody>
+        </table>
+    </div>
+</div>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; margin-bottom:20px;">
+<div class="uc-card" style="max-width:840px;">
+    <h2 style="font-size:19px; margin:0 0 6px;">85% Margin &amp; Recovery Calculator</h2>
+    <p style="font-size:13px; color:#475569; margin-bottom:16px;">Simulate how upcoming attended or missed lectures impact your 85% examination eligibility.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; margin-bottom:16px;">
         <div>
             <label for="attConducted" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Classes Conducted</label>
-            <input id="attConducted" type="number" value="60" min="1" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px; box-sizing:border-box;" />
+            <input id="attConducted" type="number" value="60" min="1" class="uc-input" />
         </div>
         <div>
             <label for="attAttended" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Classes Attended</label>
-            <input id="attAttended" type="number" value="53" min="0" style="width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px; box-sizing:border-box;" />
+            <input id="attAttended" type="number" value="53" min="0" class="uc-input" />
         </div>
-        <button type="button" onclick="calcAttendance()" style="background:#0B2343; color:#FFFFFF; border:none; border-radius:4px; padding:9px 18px; font-size:13px; font-weight:600; cursor:pointer;">Calculate</button>
+        <button type="button" id="attCalcBtn" class="uc-btn uc-btn-primary">Calculate</button>
     </div>
-    <div id="attOutput" style="padding:14px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:4px; font-size:13px; color:#182230;"></div>
+    <div id="attOutput" role="status" style="padding:14px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:4px; font-size:13.5px; color:#182230;"></div>
 </div>
 
 @section Scripts {
 <script>
-function calcAttendance() {
-    const c = parseInt(document.getElementById('attConducted').value, 10) || 0;
-    const a = parseInt(document.getElementById('attAttended').value, 10) || 0;
-    const out = document.getElementById('attOutput');
-    if (c <= 0 || a > c) { out.textContent = 'Please enter valid conducted and attended class counts.'; return; }
-    const pct = (a / c) * 100;
-    if (pct >= 85) {
-        const margin = Math.floor((a - 0.85 * c) / 0.85);
-        out.innerHTML = `Current Attendance: <strong>${pct.toFixed(2)}%</strong> (Eligible). Safe absence margin: <strong>${margin}</strong> class(es).`;
-    } else {
-        const needed = Math.ceil((0.85 * c - a) / 0.15);
-        out.innerHTML = `Current Attendance: <strong>${pct.toFixed(2)}%</strong> (Below 85%). Attend <strong>${needed}</strong> consecutive class(es) to reach 85%.`;
+(function () {
+    var esc = UniChristDemoStore.escapeHtml;
+    var s = UniChristDemoStore.load();
+    var body = document.getElementById('attSubjectsBody');
+    body.innerHTML = (s.subjects || []).map(function (sub) {
+        var pct = sub.conducted > 0 ? (sub.attended / sub.conducted) * 100 : 0;
+        var ok = pct >= 85;
+        return '<tr>' +
+            '<td><strong>' + esc(sub.code) + '</strong> &mdash; ' + esc(sub.name) + '</td>' +
+            '<td>' + esc(sub.faculty) + '</td>' +
+            '<td>' + sub.attended + ' / ' + sub.conducted + '</td>' +
+            '<td style="min-width:140px;"><strong>' + pct.toFixed(1) + '%</strong><div class="uc-progress-track" style="margin-top:4px;"><div class="uc-progress-fill" style="width:' + Math.min(100, pct).toFixed(1) + '%; background:' + (ok ? '#166534' : '#B45309') + ';"></div></div></td>' +
+            '<td><span class="uc-status ' + (ok ? 'uc-status-success' : 'uc-status-warning') + '">' + (ok ? 'ELIGIBLE' : 'AT RISK') + '</span></td>' +
+            '</tr>';
+    }).join('');
+
+    function calcAttendance() {
+        var c = parseInt(document.getElementById('attConducted').value, 10) || 0;
+        var a = parseInt(document.getElementById('attAttended').value, 10) || 0;
+        var out = document.getElementById('attOutput');
+        if (c <= 0 || a < 0 || a > c) {
+            out.textContent = 'Please enter valid conducted and attended class counts (attended <= conducted).';
+            return;
+        }
+        var pct = (a / c) * 100;
+        if (pct >= 85) {
+            var margin = Math.floor((a - 0.85 * c) / 0.85);
+            out.textContent = 'Current Attendance: ' + pct.toFixed(2) + '% (Eligible). Safe absence margin: ' + margin + ' class(es).';
+        } else {
+            var needed = Math.ceil((0.85 * c - a) / 0.15);
+            out.textContent = 'Current Attendance: ' + pct.toFixed(2) + '% (Below 85%). Attend ' + needed + ' consecutive class(es) to reach 85%.';
+        }
     }
-}
-calcAttendance();
+
+    document.getElementById('attCalcBtn').addEventListener('click', calcAttendance);
+    calcAttendance();
+})();
 </script>
 }

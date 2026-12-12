@@ -1,9 +1,10 @@
 # Project Progress Tracker
 
 - **Current Development Phase**: **Phase 1 — Flagship Page-by-Page Reengineering Complete (Awaiting User Visual Acceptance; Phase 2 Not Started)**.
-- **Latest Verified Commit**: `635adeb` (local Batches A–J reengineering ready for review/commit).
+- **Latest Verified Commit**: `c413fca` (local Phase 1 dedicated-page reengineering & Visual QA catalogue ready for user review/commit).
 - **Build Status**: **PASSED** (`dotnet build UniChristBackend/UniChristBackend.csproj` — `0` errors).
 - **Test Status**:
   - Static Preview Export (`scripts/export_static_preview.py`): **PASSED** (**93** canonical MVC public pages + `wwwroot/{css,js,images}`, `0` `href="#"`, `0` `__RequestVerificationToken`).
-  - Playwright E2E (`BASE_URL=http://127.0.0.1:5000 npm test`): **PASSED** (**47** public routes, **2** invalid-slug `404`s, Mega Menu + `Escape`, Search `?q=BCA`, **4** RBAC redirects, cross-role isolation, **4** role workspaces, **19** student routes, Interactive SVG Campus Map + Clubs Profile Modal + Admin Ticket Review + Bookstore + Cafeteria, **8** viewports `320px–1920px` + mobile drawer, `0` console errors, **9** screenshots captured and visually inspected).
+  - Playwright E2E (`BASE_URL=http://127.0.0.1:5000 npm test`): **PASSED** (`62 public routes, 2 404s, 6 Mega Menus + Escape, Programme Finder, Search ?q=BCA, 4 RBAC redirects, cross-role isolation, Student/Faculty/HOD/Admin E2E workflows, 8 viewports, 0 console errors, 20 full-page catalogue screenshots saved.`).
+  - Independent Critic (`ef80ec79`): **PASS WITH NOTED LIMITATIONS** (offline EF Core KPIs show `0` on Faculty/HOD/Admin dashboards without seeded MySQL; live Vercel updates after user-approved push).
 - **Next Phase**: Await user visual inspection and explicit Phase 1 approval before starting **Phase 2 (MySQL Database & Full Backend Persistence)**.

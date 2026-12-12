@@ -38,12 +38,13 @@
 @section Scripts {
 <script>
 (function () {
+    var esc = UniChristDemoStore.escapeHtml;
     function render() {
         var s = UniChristDemoStore.load();
         var el = document.getElementById('medHistory');
         el.innerHTML = '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>ID</th><th>Date &amp; Slot</th><th>Reason</th><th>Status</th></tr></thead><tbody>' +
             s.medicalAppointments.map(function (m) {
-                return '<tr><td><strong>' + m.id + '</strong></td><td>' + m.date + ' ' + m.slot + '</td><td>' + m.reason + '</td><td><span class="uc-status uc-status-info">' + m.status + '</span></td></tr>';
+                return '<tr><td><strong>' + esc(m.id) + '</strong></td><td>' + esc(m.date) + ' ' + esc(m.slot) + '</td><td>' + esc(m.reason) + '</td><td><span class="uc-status uc-status-info">' + esc(m.status) + '</span></td></tr>';
             }).join('') + '</tbody></table></div>';
     }
     document.getElementById('medForm').addEventListener('submit', function (e) {

@@ -1,0 +1,85 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Research Publications & Repositories";
+}
+<section class="uc-editorial-band">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a> <span aria-hidden="true">/</span>
+            <a href="/research">Research</a> <span aria-hidden="true">/</span>
+            <span>Publications</span>
+        </nav>
+        <h1 style="font-size:clamp(30px, 4vw, 44px); margin:10px 0 10px;">Research Publications &amp; Institutional Repository</h1>
+        <p style="font-size:16px; color:#475569; max-width:740px; margin:0;">Searchable index of sample scholarly tracks and verified links to CHRIST (Deemed to be University) official research repositories.</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px 64px;">
+    <div role="note" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; padding:10px 14px; border-radius:4px; font-size:12.5px; margin-bottom:20px;">
+        <strong>PROTOTYPE ARCHIVE NOTICE:</strong> Sample entries below illustrate repository categorization only. Official peer-reviewed publications are hosted on <a href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer" style="color:#0B2343; font-weight:600;">christuniversity.in/research &nearr;</a>.
+    </div>
+
+    <div class="uc-card" style="margin-bottom:20px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <label for="pubFilterQ" class="skip-link">Search publication topics</label>
+        <input id="pubFilterQ" type="search" class="uc-input" placeholder="Search by domain, school, or repository..." style="max-width:320px;" />
+        <label for="pubSchool" class="skip-link">Filter by school</label>
+        <select id="pubSchool" class="uc-select" style="max-width:220px;">
+            <option value="">All Schools</option>
+            <option value="Sciences">School of Sciences</option>
+            <option value="Business">School of Business &amp; Management</option>
+            <option value="Social">Social &amp; Psychological Sciences</option>
+        </select>
+        <span id="pubCount" role="status" style="font-size:13px; color:#475569; margin-left:auto;"></span>
+    </div>
+
+    <div class="uc-ruled-list" id="pubList">
+        <article class="uc-ruled-row pub-row" data-school="Sciences">
+            <div style="max-width:760px;">
+                <span class="uc-status uc-status-info">School of Sciences &bull; Sample Track</span>
+                <h2 style="font-size:19px; margin:8px 0 4px;">BCNF Relational Schema &amp; Stored-Procedure Concurrency Patterns</h2>
+                <p style="font-size:13.5px; color:#475569; margin:0;">Department of Computer Science &bull; Computing &amp; Data Systems Laboratory (Block B Lab 201)</p>
+            </div>
+            <a href="/research/centres/computing-data-systems" class="uc-btn uc-btn-outline uc-btn-sm">Lab Profile &rarr;</a>
+        </article>
+        <article class="uc-ruled-row pub-row" data-school="Business">
+            <div style="max-width:760px;">
+                <span class="uc-status uc-status-gold">School of Business &amp; Management &bull; Sample Track</span>
+                <h2 style="font-size:19px; margin:8px 0 4px;">Empirical Corporate Governance &amp; Sustainable Finance Disclosures</h2>
+                <p style="font-size:13.5px; color:#475569; margin:0;">Quantitative Finance &amp; Business Analytics Cell (Block A)</p>
+            </div>
+            <a href="/research/centres/quantitative-finance-analytics" class="uc-btn uc-btn-outline uc-btn-sm">Cell Profile &rarr;</a>
+        </article>
+        <article class="uc-ruled-row pub-row" data-school="Social">
+            <div style="max-width:760px;">
+                <span class="uc-status uc-status-neutral">Social &amp; Psychological Sciences &bull; Sample Track</span>
+                <h2 style="font-size:19px; margin:8px 0 4px;">Community Well-Being &amp; Urban Transit Accessibility Studies</h2>
+                <p style="font-size:13.5px; color:#475569; margin:0;">Centre for Behavioural &amp; Social Inquiry (Block C)</p>
+            </div>
+            <a href="/research/centres/behavioural-social-inquiry" class="uc-btn uc-btn-outline uc-btn-sm">Centre Profile &rarr;</a>
+        </article>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    var qEl = document.getElementById('pubFilterQ');
+    var sEl = document.getElementById('pubSchool');
+    var cEl = document.getElementById('pubCount');
+    function run() {
+        var q = qEl.value.trim().toLowerCase();
+        var s = sEl.value;
+        var n = 0;
+        document.querySelectorAll('.pub-row').forEach(function (r) {
+            var ok = (!q || r.textContent.toLowerCase().includes(q)) && (!s || r.getAttribute('data-school') === s);
+            r.style.display = ok ? '' : 'none';
+            if (ok) n++;
+        });
+        cEl.textContent = n + ' repository track(s) shown';
+    }
+    qEl.addEventListener('input', run);
+    sEl.addEventListener('change', run);
+    run();
+})();
+</script>
+}

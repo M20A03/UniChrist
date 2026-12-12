@@ -34,6 +34,7 @@
 
     <div class="uc-card">
         <h2 style="font-size:18px; margin-bottom:12px;">My Leave Requests &amp; Status Timeline</h2>
+        <div id="leaveStatusMsg" role="status" style="display:none; margin-bottom:12px; padding:10px 12px; background:#F0FDF4; border:1px solid #BBF7D0; color:#166534; border-radius:4px; font-size:13px;"></div>
         <div id="leaveTable"></div>
     </div>
 </div>
@@ -41,20 +42,22 @@
 @section Scripts {
 <script>
 (function () {
+    var esc = UniChristDemoStore.escapeHtml;
     function render() {
         var s = UniChristDemoStore.load();
         var el = document.getElementById('leaveTable');
         el.innerHTML = '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>ID</th><th>Type</th><th>Date</th><th>Reason</th><th>Status</th></tr></thead><tbody>' +
             s.leaveForms.map(function (f) {
                 var cls = f.status === 'APPROVED' ? 'uc-status-success' : f.status === 'REJECTED' ? 'uc-status-danger' : 'uc-status-warning';
-                return '<tr><td><strong>' + f.id + '</strong></td><td>' + f.type + '</td><td>' + f.date + '</td><td>' + f.reason + '<br/><span style="font-size:11px; color:#64748B;">' + f.updatedBy + '</span></td><td><span class="uc-status ' + cls + '">' + f.status + '</span></td></tr>';
+                return '<tr><td><strong>' + esc(f.id) + '</strong></td><td>' + esc(f.type) + '</td><td>' + esc(f.date) + '</td><td>' + esc(f.reason) + '<br/><span style="font-size:11px; color:#64748B;">' + esc(f.updatedBy) + '</span></td><td><span class="uc-status ' + cls + '">' + esc(f.status) + '</span></td></tr>';
             }).join('') + '</tbody></table></div>';
     }
     document.getElementById('leaveForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var s = UniChristDemoStore.load();
+        var newId = 'FRM-2026-' + (105 + s.leaveForms.length);
         s.leaveForms.unshift({
-            id: 'FRM-2026-' + (105 + s.leaveForms.length),
+            id: newId,
             type: document.getElementById('lfType').value,
             studentName: s.student.name,
             regNo: s.student.regNo,
@@ -67,6 +70,9 @@
         });
         UniChristDemoStore.save(s);
         e.target.reset();
+        var msg = document.getElementById('leaveStatusMsg');
+        msg.style.display = 'block';
+        msg.textContent = 'Leave form ' + newId + ' submitted to Faculty/HOD review preview.';
         render();
     });
     render();

@@ -18,16 +18,23 @@ namespace UniChristBackend.Controllers
         [HttpGet("/Home/Placements")]
         public IActionResult Placements() => View();
 
-        [HttpGet("/placements/{slug}")]
-        public IActionResult PlacementsSection(string slug)
-        {
-            if (!PublicCatalogData.PlacementTopics.TryGetValue(slug, out var topic))
-            {
-                Response.StatusCode = 404;
-                return View("~/Views/Home/NotFoundPage.cshtml");
-            }
-            return View("TopicDetail", topic);
-        }
+        [HttpGet("/placements/career-services")]
+        public IActionResult PlacementsCareerServices() => View();
+
+        [HttpGet("/placements/recruitment")]
+        public IActionResult PlacementsRecruitment() => View();
+
+        [HttpGet("/placements/internships")]
+        public IActionResult PlacementsInternships() => View();
+
+        [HttpGet("/placements/training")]
+        public IActionResult PlacementsTraining() => View();
+
+        [HttpGet("/placements/reports")]
+        public IActionResult PlacementsReports() => View();
+
+        [HttpGet("/placements/student-opportunities")]
+        public IActionResult PlacementsOpportunities() => View();
 
         [HttpGet("/search")]
         [HttpGet("/Home/Search")]
@@ -167,6 +174,21 @@ namespace UniChristBackend.Controllers
     {
         public IActionResult Index() => View();
 
+        [HttpGet("/research/areas")]
+        public IActionResult Areas() => View();
+
+        [HttpGet("/research/publications")]
+        public IActionResult Publications() => View();
+
+        [HttpGet("/research/innovation")]
+        public IActionResult Innovation() => View();
+
+        [HttpGet("/research/student-opportunities")]
+        public IActionResult StudentOpportunities() => View();
+
+        [HttpGet("/research/doctoral")]
+        public IActionResult Doctoral() => View();
+
         [HttpGet("/research/centres")]
         public IActionResult Centres() => View(PublicCatalogData.ResearchCentres);
 
@@ -181,17 +203,6 @@ namespace UniChristBackend.Controllers
             }
             return View(centre);
         }
-
-        [HttpGet("/research/{slug}")]
-        public IActionResult Topic(string slug)
-        {
-            if (!PublicCatalogData.ResearchTopics.TryGetValue(slug, out var topic))
-            {
-                Response.StatusCode = 404;
-                return View("~/Views/Home/NotFoundPage.cshtml");
-            }
-            return View("~/Views/Home/TopicDetail.cshtml", topic);
-        }
     }
 
     public class CampusLifeController : Controller
@@ -200,19 +211,32 @@ namespace UniChristBackend.Controllers
         [HttpGet("/CampusLife")]
         public IActionResult Index() => View();
 
+        [HttpGet("/campus-life/infrastructure")]
+        public IActionResult Infrastructure() => View();
+
+        [HttpGet("/campus-life/library")]
+        public IActionResult Library() => View();
+
+        [HttpGet("/campus-life/sports")]
+        public IActionResult Sports() => View();
+
+        [HttpGet("/campus-life/clubs")]
+        public IActionResult Clubs() => View();
+
+        [HttpGet("/campus-life/cultural-activities")]
+        public IActionResult CulturalActivities() => View();
+
+        [HttpGet("/campus-life/student-support")]
+        public IActionResult StudentSupport() => View();
+
+        [HttpGet("/campus-life/wellness")]
+        public IActionResult Wellness() => View();
+
+        [HttpGet("/campus-life/dining")]
+        public IActionResult Dining() => View();
+
         [HttpGet("/campus-life/gallery")]
         public IActionResult Gallery() => View();
-
-        [HttpGet("/campus-life/{slug}")]
-        public IActionResult Topic(string slug)
-        {
-            if (!PublicCatalogData.CampusLifeTopics.TryGetValue(slug, out var topic))
-            {
-                Response.StatusCode = 404;
-                return View("~/Views/Home/NotFoundPage.cshtml");
-            }
-            return View("~/Views/Home/TopicDetail.cshtml", topic);
-        }
     }
 
     public class NewsController : Controller

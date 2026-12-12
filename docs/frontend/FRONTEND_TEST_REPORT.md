@@ -1,17 +1,36 @@
-# UniChrist 2.0 — Phase 1 Frontend Test Report
+# UniChrist — Frontend Test & Verification Report (Phase 1)
 
-> [!IMPORTANT]
-> **Runtime Disclosure**: On the current CachyOS Linux host, `dotnet`, `node`, and `mysql` are not installed. Static verification ran via Python 3.14.10; `dotnet build` and Playwright browser execution (`tests/verify_unichrist_e2e.js`) are marked **PENDING_EXECUTION** until run on a host with `.NET 8 SDK` and `Node.js + Playwright`.
+**Verification Target:** Canonical ASP.NET Core 8.0 MVC Application (`UniChristBackend`) + Exported Static Preview (`unichrist-web/public`)  
+**Latest Verified Build & E2E Run:** 2026-12-12 (against `http://127.0.0.1:5000`)
 
-## 1. Static Checks Executed
-- **Razor View Count**: 58 `.cshtml` files verified in `UniChristBackend/`.
-- **Dead Link Audit (`href="#"`)**: **0** occurrences across all Razor `.cshtml` files.
-- **Hardcoded `localhost` in C#**: **0** occurrences across all `.cs` files.
-- **Responsive CSS Coverage**: Breakpoints configured for `<= 960px` and `<= 640px` in `unichrist-ui.css` and `responsive-portal.css` covering `320px`, `360px`, `390px`, `768px`, `1024px`, `1280px`, `1440px`, `1920px`.
+---
 
-## 2. Browser E2E Verification Script (`tests/verify_unichrist_e2e.js`)
-Updated to verify:
-- All public routes (`/`, `/about`, `/academics`, `/academics/programme/BCA`, `/admissions`, `/research`, `/campus-life`, `/placements`, `/news`, `/news/details/1`, `/contact`, `/search?q=BCA`, `/Home/Privacy`, `/Account/Login`).
-- Unauthenticated RBAC redirects on `/student/dashboard`, `/faculty/dashboard`, `/hod/dashboard`, `/admin/dashboard`.
-- Zero `href="#"` links and zero horizontal overflow across `320px`, `360px`, `390px`, `768px`, `1024px`, `1280px`, `1440px`, `1920px`.
-- **Execution Status**: `PENDING_EXECUTION` (requires `dotnet run --project UniChristBackend` + `node tests/verify_unichrist_e2e.js`).
+## 1. Build & Static Export Verification
+
+| Check | Command | Observed Result |
+| :--- | :--- | :--- |
+| .NET 8 Build | `dotnet build UniChristBackend/UniChristBackend.csproj` | **PASSED** (`0` Error(s)) |
+| Static Preview Export | `python3 scripts/export_static_preview.py --base-url http://127.0.0.1:5000` | **PASSED** (`93` canonical MVC pages exported, `0` `href="#"`, `0` `__RequestVerificationToken`) |
+
+---
+
+## 2. Playwright E2E Suite Results
+
+**Command:** `BASE_URL=http://127.0.0.1:5000 npm test` (`tests/verify_unichrist_e2e.js`)  
+**Exact Output:**
+> `PASS: 62 public routes, 2 404s, 6 Mega Menus + Escape, Programme Finder, Search ?q=BCA, 4 RBAC redirects, cross-role isolation, Student/Faculty/HOD/Admin E2E workflows, 8 viewports, 0 console errors, 20 full-page catalogue screenshots saved.`
+
+### Coverage Summary
+- **Public Routes:** 62 routes verified returning HTTP 200 with expected content; 2 invalid slugs verified returning HTTP 404.
+- **Navigation & Accessibility:** All 6 Mega Menus (`About`, `Academics`, `Admissions`, `Research`, `Campus Life`, `Placements`) + `Escape` key dismissal verified.
+- **Public Interactions:** Programme Finder filtering and Site Search (`?q=BCA`) verified.
+- **Security & RBAC:** 4 unauthenticated portal redirects and cross-role isolation verified.
+- **Workspace Workflows:** Student, Faculty, HOD, and Admin E2E workflows executed with `0` console errors.
+- **Responsive Viewports:** Tested across 8 viewports (`320px`, `360px`, `390px`, `768px`, `1024px`, `1280px`, `1440px`, `1920px`).
+- **Visual QA Catalogue:** 20 full-page screenshots saved in `tests/screenshots/catalogue/` and catalogued in [VISUAL_QA_CATALOGUE.md](file:///home/mayankr/Documents/Course%20Projects/UniChrist/docs/frontend/VISUAL_QA_CATALOGUE.md).
+
+---
+
+## 3. Observed Limitations (Honest Scope)
+- **Server-Rendered Dashboard KPIs in Offline Preview:** In `faculty-dashboard-desktop.png`, `hod-dashboard-desktop.png`, and `admin-dashboard-desktop.png`, server-side EF Core KPI counters display `0` when running without a live seeded MySQL 8.0 database (Phase 2 scope).
+- **Live Vercel Deployment:** Localhost MVC + static export (`93` pages) were verified locally; live Vercel (`https://unichrist.vercel.app/`) will reflect these changes only after user-approved `git push`.

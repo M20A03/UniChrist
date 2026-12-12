@@ -3,15 +3,16 @@
 **Allowed States**: `Not Started` | `Design Implemented` | `Interaction Implemented` | `Browser Tested` | `Visual QA Passed` | `Backend Integration Pending` | `Fully Integrated`
 
 > [!NOTE]
-> Verified on `.NET 8.0.428` SDK + Playwright Chromium (`1255`) at `http://127.0.0.1:5000` (`31` public routes, `2` invalid-slug `404`s, `4` RBAC redirects, cross-role isolation, `4` role workspaces, `19` student routes, `8` viewports `320px–1920px`, `0` console errors) and visually inspected across `5` desktop/mobile screenshots (`Independent Critic: PASS`). `mysql` server persistence remains `Backend Integration Pending` until Phase 2.
+> Verified on `.NET 8.0.428` SDK + Playwright Chromium at `http://127.0.0.1:5000`: `62 public routes, 2 404s, 6 Mega Menus + Escape, Programme Finder, Search ?q=BCA, 4 RBAC redirects, cross-role isolation, Student/Faculty/HOD/Admin E2E workflows, 8 viewports, 0 console errors, 20 full-page catalogue screenshots saved.` Static export (`scripts/export_static_preview.py`) generated `93` canonical pages with `0` `href="#"` and `0` `__RequestVerificationToken`. `mysql` server persistence remains `Backend Integration Pending` until Phase 2.
 
 | Feature / Module | Workspace | Current Status | Notes |
 |---|---|---|---|
-| Flagship Public Homepage (Hero, Finder, 6 Schools, News/Events) | Public | `Visual QA Passed` | Programme Finder, 6 BYC Schools, News/Events links, 1-row mobile header |
-| Accessible Mega Menu (`About` & `Academics`) + Mobile Drawer | Public | `Visual QA Passed` | ARIA, hover intent, arrow keys, `Escape`, 44px mobile targets |
-| Dedicated About Subpages (`History`, `VisionMission`, `Leadership`) | Public | `Browser Tested` | Breadcrumbs + cross-links; Leadership marked Demo Directory |
-| 6 Academic Schools, 6 Departments & 11 Unique Programme Pages + 404 | Public | `Visual QA Passed` | Dedicated `DepartmentDetails.cshtml`; unknown slugs return HTTP `404` |
-| Admissions Journey (5 Distinct Views + `/admissions/apply`) | Public | `Browser Tested` | Distinct `Process`, `Eligibility`, `Fees`, `SelectionProcess`, `Faq` views |
+| Flagship Public Homepage (Hero, Finder, 6 Schools, News/Events) | Public | `Visual QA Passed` | Alternating editorial bands, Programme Finder, 6 BYC Schools, News/Events links |
+| Accessible 6-Panel Mega Menu + Mobile Drawer | Public | `Visual QA Passed` | All 6 categories (`About`, `Academics`, `Admissions`, `Research`, `Campus Life`, `Placements`) + `Escape` |
+| Dedicated About Subpages (`History`, `VisionMission`, `Leadership`, `Governance`, `Accreditation`, `YeshwanthpurCampus`) | Public | `Visual QA Passed` | Dedicated Razor views + breadcrumbs; Leadership marked Demo Directory |
+| 6 Academic Schools, 6 Departments & 11 Unique Programme Pages + 404 | Public | `Visual QA Passed` | Dedicated `DepartmentDetails.cshtml`, UG/PG/Doctoral/Finder/Calendar; unknown slugs return `404` |
+| Dedicated Research, Placements, Campus Life & Contact Subpages | Public | `Visual QA Passed` | Deleted generic `TopicDetail.cshtml`; 19 dedicated Razor views + searchable Contact directory |
+| Admissions Journey (Distinct Views + `/admissions/apply` + `/admissions/enquiry`) | Public | `Visual QA Passed` | Distinct `Process`, `Eligibility`, `Fees`, `SelectionProcess`, `Faq`, `Enquiry` views |
 | Unique News Articles, Events & Announcements | Public | `Browser Tested` | Individual `/news/details/{slug}` & `/events/details/{slug}` |
 | Global Public Search (`/search`) | Public | `Browser Tested` | Supports `?q=`/`?cat=` URL params on both MVC and static Vercel preview |
 | Student Dashboard, Attendance, SGPA, Yellow/Blue Forms | Student | `Visual QA Passed` | Connected to `UniChristDemoStore`; `Backend Integration Pending` |
