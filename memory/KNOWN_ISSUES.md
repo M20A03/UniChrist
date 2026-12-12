@@ -17,3 +17,8 @@
 ## ChatGPT flagship branch — batches 02/03
 - Phase 1 remains open; homepage and six distinct Contact views implemented with verified official source references, source-linked media and four-part loop rule. See docs/frontend/CHATGPT_FLAGSHIP_BATCH_02.md and CHATGPT_FLAGSHIP_BATCH_03.md.
 - Static source checks passed; actual build/browser/screenshot verification and full remaining-page, feature and content audit pending. Existing prototype records must not be represented as official. No Phase 2; no merge.
+
+
+## Flagship critic — 13 December 2026
+- Batches 04/05 added explicit demo news/event disclosures, verified About/BYC experiences and programme source guidance; exported programme notices synchronized. 13 JS logic checks passed with controlled mock DOM. See docs/frontend/CHATGPT_FLAGSHIP_CRITIC_2026-12-13.md.
+- Phase 1 remains open. Full content verification, dedicated page/feature review and live build/browser visual verification are still pending. Do not certify or merge; no Phase 2.
