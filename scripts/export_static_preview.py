@@ -27,6 +27,12 @@ ROUTES = [
     ("/academics/schools/humanities-performing-arts", "academics/schools/humanities-performing-arts.html"),
     ("/academics/schools/psychological-sciences-education", "academics/schools/psychological-sciences-education.html"),
     ("/academics/departments", "academics/departments.html"),
+    ("/academics/departments/computer-science", "academics/departments/computer-science.html"),
+    ("/academics/departments/data-science", "academics/departments/data-science.html"),
+    ("/academics/departments/management-studies", "academics/departments/management-studies.html"),
+    ("/academics/departments/commerce-finance", "academics/departments/commerce-finance.html"),
+    ("/academics/departments/economics-humanities", "academics/departments/economics-humanities.html"),
+    ("/academics/departments/psychology-education", "academics/departments/psychology-education.html"),
     ("/academics/programme/BCA", "academics/programme/BCA.html"),
     ("/academics/programme/BSCDS", "academics/programme/BSCDS.html"),
     ("/academics/programme/BBA", "academics/programme/BBA.html"),
@@ -101,17 +107,23 @@ def main() -> None:
             shutil.copytree(src, PUBLIC_OUT / folder, dirs_exist_ok=True)
 
     dead_links = []
+    token_leaks = []
     for route, rel_out in ROUTES:
         html = fetch_html(args.base_url, route)
-        html = re.sub(r"(<body[^>]*>)", r"\1\n" + PREVIEW_BANNER, html, count=1, flags=re.IGNORECASE)
+        html = re.sub(r'<input[^>]*name="__RequestVerificationToken"[^>]*>', '', html, flags=re.IGNORECASE)
+        html = re.sub(r"<body([^>]*)>", r'<body\1 data-static-preview="true">\n' + PREVIEW_BANNER, html, count=1, flags=re.IGNORECASE)
         out_path = PUBLIC_OUT / rel_out
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(html, encoding="utf-8")
         if 'href="#"' in html:
             dead_links.append(rel_out)
+        if '__RequestVerificationToken' in html:
+            token_leaks.append(rel_out)
 
     if dead_links:
         raise SystemExit(f"Found href='#' dead links in exported static preview: {dead_links}")
+    if token_leaks:
+        raise SystemExit(f"Found __RequestVerificationToken in exported static preview: {token_leaks}")
 
     print(f"Exported {len(ROUTES)} canonical MVC pages + static assets to {PUBLIC_OUT} (0 dead href='#' links).")
 

@@ -101,9 +101,10 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
-// Seed Database automatically on startup
-using (var scope = app.Services.CreateScope())
+// Seed Database automatically on startup (Development only)
+if (app.Environment.IsDevelopment())
 {
+    using var scope = app.Services.CreateScope();
     var services = scope.ServiceProvider;
     try
     {

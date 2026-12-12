@@ -51,7 +51,7 @@
                     <span style="font-size:15px; font-weight:600; color:#0B2343; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">@ViewData["Title"]</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:16px; font-size:12px; color:#475569;">
-                    <span><strong>@(User.Identity?.Name ?? "Dr Vinay M")</strong> (@(User.FindFirst("RegisterNumber")?.Value ?? "EMP-CS-100"))</span>
+                    <span><strong>@(User.Identity?.Name ?? "Demo Department Head")</strong> (@(User.FindFirst("RegisterNumber")?.Value ?? "DEMO-HOD-001"))</span>
                     <a href="/Account/Logout" style="color:#991B1B; text-decoration:none; font-weight:600;">Sign Out</a>
                 </div>
             </header>

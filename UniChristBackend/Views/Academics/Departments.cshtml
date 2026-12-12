@@ -1,3 +1,4 @@
+@model List<UniChristBackend.Models.DepartmentInfo>
 @{
     Layout = "_PublicLayout";
     ViewData["Title"] = "Academic Departments";
@@ -10,7 +11,7 @@
             <span>Departments</span>
         </nav>
         <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">Academic Departments Directory</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Departmental offices, campus block locations, and offered degree programmes at BYC.</p>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Explore departmental offices, laboratories, campus block locations, and offered degree programmes at Bangalore Yeshwanthpur Campus.</p>
     </div>
 </section>
 
@@ -25,34 +26,21 @@
                 <tr><th>Department</th><th>Parent School</th><th>Block &amp; Floor</th><th>Programmes</th><th>Contact</th></tr>
             </thead>
             <tbody>
-                <tr>
-                    <td><strong>Department of Computer Science</strong></td>
-                    <td>School of Sciences</td>
-                    <td>Block B, Floors 2–3</td>
-                    <td><a href="/academics/programme/BCA">BCA</a>, <a href="/academics/programme/MCA">MCA</a></td>
-                    <td><a href="mailto:cs.byc@christuniversity.in">cs.byc@christuniversity.in</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Department of Management Studies</strong></td>
-                    <td>School of Business &amp; Management</td>
-                    <td>Block A, Floors 3–4</td>
-                    <td><a href="/academics/programme/BBA">BBA</a></td>
-                    <td><a href="mailto:sbm.byc@christuniversity.in">sbm.byc@christuniversity.in</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Department of Commerce &amp; Finance</strong></td>
-                    <td>School of Commerce, Finance &amp; Accountancy</td>
-                    <td>Block A, Floor 2</td>
-                    <td><a href="/admissions">BCom (Honours)</a></td>
-                    <td><a href="mailto:commerce.byc@christuniversity.in">commerce.byc@christuniversity.in</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Department of Psychology &amp; Economics</strong></td>
-                    <td>School of Arts &amp; Humanities</td>
-                    <td>Block C, Floor 1</td>
-                    <td><a href="/admissions">BA Honours</a></td>
-                    <td><a href="mailto:humanities.byc@christuniversity.in">humanities.byc@christuniversity.in</a></td>
-                </tr>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td><strong><a href="/academics/departments/@d.Slug" style="color:#0B2343; text-decoration:none;">@d.Name &rarr;</a></strong></td>
+                        <td><a href="/academics/schools/@d.SchoolSlug" style="color:#164B82;">@d.SchoolName</a></td>
+                        <td>@d.BlockAndFloor</td>
+                        <td>
+                            @foreach (var p in d.ProgrammeCodes)
+                            {
+                                <a href="/academics/programme/@p" style="margin-right:8px;">@p</a>
+                            }
+                        </td>
+                        <td><a href="mailto:@d.ContactEmail">@d.ContactEmail</a></td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>

@@ -3,7 +3,7 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "Digital Student ID Card";
     var fullName = User.Identity?.Name ?? "Student Scholar";
-    var regNo = User.FindFirst("RegisterNumber")?.Value ?? "2543115";
+    var regNo = User.FindFirst("RegisterNumber")?.Value ?? "DEMO-STU-001";
     var dept = User.FindFirst("Department")?.Value ?? "Department of Computer Science";
 }
 

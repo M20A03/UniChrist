@@ -83,11 +83,11 @@
                     </button>
                     <span style="font-size:14px; font-weight:600; color:#0B2343; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">@ViewData["Title"]</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:14px; font-size:12px; color:#475569;">
-                    <a href="/student/profile" style="color:#0B2343; text-decoration:none; font-weight:600;">
-                        @(User.Identity?.Name ?? "Mayank Raj Gupta") (@(User.FindFirst("RegisterNumber")?.Value ?? "2543115"))
+                <div style="display:flex; align-items:center; gap:12px; font-size:12px; color:#475569; flex-shrink:0;">
+                    <a href="/student/profile" style="color:#0B2343; text-decoration:none; font-weight:600; max-width:190px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        @(User.Identity?.Name ?? "Demo Scholar") <span class="desktop-only-sub">(@(User.FindFirst("RegisterNumber")?.Value ?? "DEMO-STU-001"))</span>
                     </a>
-                    <a href="/Account/Logout" style="color:#991B1B; text-decoration:none; font-weight:600;">Sign Out</a>
+                    <a href="/Account/Logout" style="color:#991B1B; text-decoration:none; font-weight:600; white-space:nowrap;">Sign Out</a>
                 </div>
             </header>
 

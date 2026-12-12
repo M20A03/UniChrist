@@ -2,6 +2,17 @@ namespace UniChristBackend.Models
 {
     public record SchoolInfo(string Slug, string Code, string Name, string Block, string Summary, string[] Programmes);
 
+    public record DepartmentInfo(
+        string Slug,
+        string Name,
+        string SchoolSlug,
+        string SchoolName,
+        string BlockAndFloor,
+        string ContactEmail,
+        string Overview,
+        string[] Facilities,
+        string[] ProgrammeCodes);
+
     public record ProgrammeInfo(
         string Code,
         string Name,
@@ -153,17 +164,45 @@ namespace UniChristBackend.Models
                 "BCA381-4 DBMS Project Architecture & Demonstration Schedule",
                 "Department of Computer Science publishes evaluation guidelines for Semester IV relational database and ASP.NET Core MVC projects.",
                 "The Department of Computer Science at Bangalore Yeshwanthpur Campus has issued the Semester IV evaluation schedule for BCA381-4. Teams must demonstrate normalized BCNF schemas, stored procedures, triggers, views, and end-to-end MVC integration in Block B Lab 201.",
-                "/images/campus_academic_block.jpg"),
+                "/images/prompt_academic_excellence.jpg"),
             new("smart-campus-services-launch", "Campus Services", "December 2026",
                 "Unified Smart Cafeteria Token Queue & Block A/B Parking Directory",
                 "Enrolled students and faculty can pre-order cafeteria meals and view Block A/B parking availability via UniChrist ERP.",
                 "To reduce morning and lunch break queues, the UniChrist Smart Cafeteria module generates digital pickup tokens while decrementing kitchen inventory atomically. Smart Parking tracks two-wheeler, four-wheeler, and EV charging slots across Blocks A and B.",
-                "/images/campus_central_lawn.jpg"),
+                "/images/prompt_life_at_christ.jpg"),
             new("admissions-2026-cycle", "Admissions", "November 2026",
                 "Admissions Cycle 2026–2027 Guidelines Published for BYC Programmes",
                 "Prospective applicants can review UG and PG eligibility criteria, selection rounds, and official application pathways.",
                 "CHRIST (Deemed to be University) invites applications for Undergraduate and Postgraduate programmes across all six schools at the Bangalore Yeshwanthpur Campus. Selection includes Entrance Assessment, Skill Assessment, Micro-Presentation, and Personal Interview.",
                 "/images/prompt_campus_aerial.jpg")
+        };
+
+        public static readonly List<DepartmentInfo> Departments = new()
+        {
+            new("computer-science", "Department of Computer Science", "sciences", "School of Sciences", "Block B, Floors 2–3", "cs.byc@christuniversity.in",
+                "Delivers undergraduate and postgraduate computing education in algorithms, relational database engineering, cloud systems, and full-stack software architecture.",
+                new[] { "DBMS & Software Engineering Lab (Lab 201)", "Cloud & Systems Studio", "Student Project & Research Commons" },
+                new[] { "BCA", "MCA" }),
+            new("data-science", "Department of Data Science & Statistics", "sciences", "School of Sciences", "Block B, Floor 4", "datascience.byc@christuniversity.in",
+                "Combines statistical inference, machine learning, and scalable data engineering for empirical research and industry analytics.",
+                new[] { "Statistical Computing Lab", "Applied AI & Analytics Lab" },
+                new[] { "BSCDS", "MSC-DS" }),
+            new("management-studies", "Department of Management Studies", "business-management", "School of Business and Management", "Block A, Floors 3–4", "sbm.byc@christuniversity.in",
+                "Develops ethical business leadership through case-based pedagogy, corporate strategy, marketing analytics, and finance.",
+                new[] { "Case Study Seminar Theatre", "Business Analytics Simulation Lab" },
+                new[] { "BBA", "MBA" }),
+            new("commerce-finance", "Department of Commerce & Finance", "commerce-finance", "School of Commerce, Finance and Accountancy", "Block A, Floor 2", "commerce.byc@christuniversity.in",
+                "Focuses on corporate accounting, financial markets, taxation, and international auditing standards.",
+                new[] { "Financial Markets & Accounting Lab", "Commerce Seminar Hall" },
+                new[] { "BCOM", "MCOM" }),
+            new("economics-humanities", "Department of Economics & Humanities", "social-sciences", "School of Social Sciences", "Block C, Floors 1–2", "humanities.byc@christuniversity.in",
+                "Integrates quantitative econometrics, public policy analysis, English literature, and media communication.",
+                new[] { "Econometrics & Policy Studio", "Media & Communication Workshop" },
+                new[] { "BA-ECON", "BA-ENG" }),
+            new("psychology-education", "Department of Psychological Sciences", "psychological-sciences-education", "School of Psychological Sciences, Education and Social Work", "Block C, Floor 3", "psychology.byc@christuniversity.in",
+                "Advances behavioural science, psychometric assessment, and community counselling through supervised laboratory practice.",
+                new[] { "Experimental Psychology Lab", "Counselling & Observation Suite" },
+                new[] { "BSC-PSY" })
         };
 
         public static readonly List<CampusEventInfo> Events = new()

@@ -72,7 +72,7 @@
                 var target = st.leaveForms.find(function (x) { return x.id === btn.getAttribute('data-id'); });
                 if (target) {
                     target.status = btn.getAttribute('data-hod-act');
-                    target.updatedBy = 'Approved/Reviewed by HOD (Dr Vinay M)';
+                    target.updatedBy = 'Approved/Reviewed by HOD (Demo)';
                     UniChristDemoStore.save(st);
                     render();
                 }

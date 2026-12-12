@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/css/responsive-portal.css" />
     
 </head>
-<body data-workspace="public">
+<body data-workspace="public" data-static-preview="true">
 <div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -24,15 +24,19 @@
     <div class="top-utility-strip">
         <div class="utility-content">
             <div class="utility-left">
-                <span class="utility-meta-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bangalore Yeshwanthpur Campus (BYC)</span>
-                <span class="utility-sep" aria-hidden="true">|</span>
-                <a href="/admissions" class="utility-link">Admissions 2026</a>
-                <span class="utility-sep" aria-hidden="true">|</span>
-                <a href="/about" class="utility-link">NAAC A+ Accredited</a>
+                <span class="utility-meta-item">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span class="desktop-only-sub">Bangalore Yeshwanthpur Campus (BYC)</span>
+                    <span class="mobile-only-sub">BYC &bull; Bengaluru</span>
+                </span>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
+                <a href="/admissions" class="utility-link utility-hide-mobile">Admissions 2026</a>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
+                <a href="/about" class="utility-link utility-hide-mobile">NAAC A+ Accredited</a>
             </div>
             <div class="utility-right">
-                <a href="/contact" class="utility-link">Campus Directory</a>
-                <span class="utility-sep" aria-hidden="true">|</span>
+                <a href="/contact" class="utility-link utility-hide-mobile">Campus Directory</a>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
                 <a href="/Account/Login" class="utility-link" style="font-weight:600; color:#DFBF7A;">
                     <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Portal Sign In
                 </a>
@@ -169,7 +173,7 @@
             <span>Departments</span>
         </nav>
         <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">Academic Departments Directory</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Departmental offices, campus block locations, and offered degree programmes at BYC.</p>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Explore departmental offices, laboratories, campus block locations, and offered degree programmes at Bangalore Yeshwanthpur Campus.</p>
     </div>
 </section>
 
@@ -184,34 +188,65 @@
                 <tr><th>Department</th><th>Parent School</th><th>Block &amp; Floor</th><th>Programmes</th><th>Contact</th></tr>
             </thead>
             <tbody>
-                <tr>
-                    <td><strong>Department of Computer Science</strong></td>
-                    <td>School of Sciences</td>
-                    <td>Block B, Floors 2–3</td>
-                    <td><a href="/academics/programme/BCA">BCA</a>, <a href="/academics/programme/MCA">MCA</a></td>
-                    <td><a href="mailto:cs.byc@christuniversity.in">cs.byc@christuniversity.in</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Department of Management Studies</strong></td>
-                    <td>School of Business &amp; Management</td>
-                    <td>Block A, Floors 3–4</td>
-                    <td><a href="/academics/programme/BBA">BBA</a></td>
-                    <td><a href="mailto:sbm.byc@christuniversity.in">sbm.byc@christuniversity.in</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Department of Commerce &amp; Finance</strong></td>
-                    <td>School of Commerce, Finance &amp; Accountancy</td>
-                    <td>Block A, Floor 2</td>
-                    <td><a href="/admissions">BCom (Honours)</a></td>
-                    <td><a href="mailto:commerce.byc@christuniversity.in">commerce.byc@christuniversity.in</a></td>
-                </tr>
-                <tr>
-                    <td><strong>Department of Psychology &amp; Economics</strong></td>
-                    <td>School of Arts &amp; Humanities</td>
-                    <td>Block C, Floor 1</td>
-                    <td><a href="/admissions">BA Honours</a></td>
-                    <td><a href="mailto:humanities.byc@christuniversity.in">humanities.byc@christuniversity.in</a></td>
-                </tr>
+                    <tr>
+                        <td><strong><a href="/academics/departments/computer-science" style="color:#0B2343; text-decoration:none;">Department of Computer Science &rarr;</a></strong></td>
+                        <td><a href="/academics/schools/sciences" style="color:#164B82;">School of Sciences</a></td>
+                        <td>Block B, Floors 2&#x2013;3</td>
+                        <td>
+                                <a href="/academics/programme/BCA" style="margin-right:8px;">BCA</a>
+                                <a href="/academics/programme/MCA" style="margin-right:8px;">MCA</a>
+                        </td>
+                        <td><a href="mailto:cs.byc@christuniversity.in">cs.byc@christuniversity.in</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong><a href="/academics/departments/data-science" style="color:#0B2343; text-decoration:none;">Department of Data Science &amp; Statistics &rarr;</a></strong></td>
+                        <td><a href="/academics/schools/sciences" style="color:#164B82;">School of Sciences</a></td>
+                        <td>Block B, Floor 4</td>
+                        <td>
+                                <a href="/academics/programme/BSCDS" style="margin-right:8px;">BSCDS</a>
+                                <a href="/academics/programme/MSC-DS" style="margin-right:8px;">MSC-DS</a>
+                        </td>
+                        <td><a href="mailto:datascience.byc@christuniversity.in">datascience.byc@christuniversity.in</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong><a href="/academics/departments/management-studies" style="color:#0B2343; text-decoration:none;">Department of Management Studies &rarr;</a></strong></td>
+                        <td><a href="/academics/schools/business-management" style="color:#164B82;">School of Business and Management</a></td>
+                        <td>Block A, Floors 3&#x2013;4</td>
+                        <td>
+                                <a href="/academics/programme/BBA" style="margin-right:8px;">BBA</a>
+                                <a href="/academics/programme/MBA" style="margin-right:8px;">MBA</a>
+                        </td>
+                        <td><a href="mailto:sbm.byc@christuniversity.in">sbm.byc@christuniversity.in</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong><a href="/academics/departments/commerce-finance" style="color:#0B2343; text-decoration:none;">Department of Commerce &amp; Finance &rarr;</a></strong></td>
+                        <td><a href="/academics/schools/commerce-finance" style="color:#164B82;">School of Commerce, Finance and Accountancy</a></td>
+                        <td>Block A, Floor 2</td>
+                        <td>
+                                <a href="/academics/programme/BCOM" style="margin-right:8px;">BCOM</a>
+                                <a href="/academics/programme/MCOM" style="margin-right:8px;">MCOM</a>
+                        </td>
+                        <td><a href="mailto:commerce.byc@christuniversity.in">commerce.byc@christuniversity.in</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong><a href="/academics/departments/economics-humanities" style="color:#0B2343; text-decoration:none;">Department of Economics &amp; Humanities &rarr;</a></strong></td>
+                        <td><a href="/academics/schools/social-sciences" style="color:#164B82;">School of Social Sciences</a></td>
+                        <td>Block C, Floors 1&#x2013;2</td>
+                        <td>
+                                <a href="/academics/programme/BA-ECON" style="margin-right:8px;">BA-ECON</a>
+                                <a href="/academics/programme/BA-ENG" style="margin-right:8px;">BA-ENG</a>
+                        </td>
+                        <td><a href="mailto:humanities.byc@christuniversity.in">humanities.byc@christuniversity.in</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong><a href="/academics/departments/psychology-education" style="color:#0B2343; text-decoration:none;">Department of Psychological Sciences &rarr;</a></strong></td>
+                        <td><a href="/academics/schools/psychological-sciences-education" style="color:#164B82;">School of Psychological Sciences, Education and Social Work</a></td>
+                        <td>Block C, Floor 3</td>
+                        <td>
+                                <a href="/academics/programme/BSC-PSY" style="margin-right:8px;">BSC-PSY</a>
+                        </td>
+                        <td><a href="mailto:psychology.byc@christuniversity.in">psychology.byc@christuniversity.in</a></td>
+                    </tr>
             </tbody>
         </table>
     </div>

@@ -29,10 +29,17 @@
 
 @media (max-width: 600px) {
     .utility-content {
-        flex-direction: column;
-        gap: 6px;
-        align-items: flex-start !important;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        padding: 0 16px;
+        gap: 8px;
     }
+    .utility-hide-mobile { display: none !important; }
+    .utility-left, .utility-right { flex-wrap: nowrap; white-space: nowrap; }
+    .main-header { padding: 10px 0; }
+    .christ-title { font-size: 20px; }
     .editorial-hero h1 {
         font-size: 32px !important;
     }

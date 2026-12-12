@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/css/responsive-portal.css" />
     
 </head>
-<body data-workspace="public">
+<body data-workspace="public" data-static-preview="true">
 <div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -24,15 +24,19 @@
     <div class="top-utility-strip">
         <div class="utility-content">
             <div class="utility-left">
-                <span class="utility-meta-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bangalore Yeshwanthpur Campus (BYC)</span>
-                <span class="utility-sep" aria-hidden="true">|</span>
-                <a href="/admissions" class="utility-link">Admissions 2026</a>
-                <span class="utility-sep" aria-hidden="true">|</span>
-                <a href="/about" class="utility-link">NAAC A+ Accredited</a>
+                <span class="utility-meta-item">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span class="desktop-only-sub">Bangalore Yeshwanthpur Campus (BYC)</span>
+                    <span class="mobile-only-sub">BYC &bull; Bengaluru</span>
+                </span>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
+                <a href="/admissions" class="utility-link utility-hide-mobile">Admissions 2026</a>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
+                <a href="/about" class="utility-link utility-hide-mobile">NAAC A+ Accredited</a>
             </div>
             <div class="utility-right">
-                <a href="/contact" class="utility-link">Campus Directory</a>
-                <span class="utility-sep" aria-hidden="true">|</span>
+                <a href="/contact" class="utility-link utility-hide-mobile">Campus Directory</a>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
                 <a href="/Account/Login" class="utility-link" style="font-weight:600; color:#DFBF7A;">
                     <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Portal Sign In
                 </a>
@@ -163,8 +167,8 @@
         
 
 <!-- 1. Cinematic Institutional Hero -->
-<section style="background:#0B2343; color:#FFFFFF; padding:72px 0; border-bottom:3px solid #C5A059;">
-    <div class="uc-container uc-grid-asymmetric" style="align-items:center; gap:48px;">
+<section class="uc-section" style="background:#0B2343; color:#FFFFFF; border-bottom:3px solid #C5A059;">
+    <div class="uc-container uc-hero-grid">
         <div>
             <div style="font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:#DFBF7A; font-weight:700; margin-bottom:14px;">
                 CHRIST (Deemed to be University) &bull; Bangalore Yeshwanthpur Campus
@@ -181,7 +185,7 @@
             </div>
         </div>
         <div>
-            <img src="/images/prompt_campus_aerial.jpg" alt="CHRIST University Bangalore Yeshwanthpur Campus" width="640" height="420" style="width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,0.18); box-shadow:0 16px 36px rgba(0,0,0,0.35);" />
+            <img src="/images/prompt_campus_aerial.jpg" alt="CHRIST University Bangalore Yeshwanthpur Campus" width="640" height="420" fetchpriority="high" decoding="async" style="width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,0.18); box-shadow:0 16px 36px rgba(0,0,0,0.35);" />
         </div>
     </div>
 </section>
@@ -421,22 +425,22 @@
                 <h2 style="font-size:24px; margin:0;">Upcoming Events</h2>
                 <a href="/events" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">All Events &rarr;</a>
             </div>
-            <div style="display:grid; gap:14px;">
-                    <article class="uc-card">
+            <div class="uc-event-list">
+                    <article class="uc-event-row">
                         <span class="uc-status uc-status-info">December 18, 2026</span>
-                        <h3 style="font-size:16px; margin:8px 0 4px;">CHRIST BYC Tech Symposium 2026</h3>
+                        <h3 style="font-size:16.5px; margin:8px 0 4px;">CHRIST BYC Tech Symposium 2026</h3>
                         <p style="font-size:12.5px; color:#475569; margin-bottom:8px;">Main Auditorium, Block A &bull; 09:30 AM &#x2013; 04:30 PM</p>
                         <a href="/events/details/byc-tech-symposium-2026" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Event Details &rarr;</a>
                     </article>
-                    <article class="uc-card">
+                    <article class="uc-event-row">
                         <span class="uc-status uc-status-info">December 22, 2026</span>
-                        <h3 style="font-size:16px; margin:8px 0 4px;">Inter-Departmental Coding &amp; DBMS Challenge</h3>
+                        <h3 style="font-size:16.5px; margin:8px 0 4px;">Inter-Departmental Coding &amp; DBMS Challenge</h3>
                         <p style="font-size:12.5px; color:#475569; margin-bottom:8px;">Lab 201, Block B &bull; 10:00 AM &#x2013; 05:00 PM</p>
                         <a href="/events/details/dbms-hackathon-2026" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Event Details &rarr;</a>
                     </article>
-                    <article class="uc-card">
+                    <article class="uc-event-row">
                         <span class="uc-status uc-status-info">January 9, 2027</span>
-                        <h3 style="font-size:16px; margin:8px 0 4px;">Annual Cultural Evening &#x2014; Darpan</h3>
+                        <h3 style="font-size:16.5px; margin:8px 0 4px;">Annual Cultural Evening &#x2014; Darpan</h3>
                         <p style="font-size:12.5px; color:#475569; margin-bottom:8px;">Central Lawn, BYC &bull; 04:00 PM &#x2013; 07:30 PM</p>
                         <a href="/events/details/darpan-cultural-evening" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Event Details &rarr;</a>
                     </article>

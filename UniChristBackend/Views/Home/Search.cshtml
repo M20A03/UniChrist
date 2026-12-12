@@ -86,6 +86,14 @@
         emptyEl.style.display = shown === 0 ? 'block' : 'none';
     }
 
+    var params = new URLSearchParams(window.location.search);
+    if (params.has('q') && !box.value) {
+        box.value = params.get('q') || '';
+    }
+    if (params.has('cat') && !cat.value) {
+        cat.value = params.get('cat') || '';
+    }
+
     box.addEventListener('input', filter);
     cat.addEventListener('change', filter);
     filter();

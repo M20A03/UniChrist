@@ -76,8 +76,17 @@ namespace UniChristBackend.Controllers
         [HttpGet("/academics/departments/{slug}")]
         public IActionResult Departments(string? slug = null)
         {
-            ViewBag.DepartmentSlug = slug;
-            return View(PublicCatalogData.Schools);
+            if (!string.IsNullOrWhiteSpace(slug))
+            {
+                var dept = PublicCatalogData.Departments.FirstOrDefault(d => d.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase));
+                if (dept == null)
+                {
+                    Response.StatusCode = 404;
+                    return View("~/Views/Home/NotFoundPage.cshtml");
+                }
+                return View("DepartmentDetails", dept);
+            }
+            return View(PublicCatalogData.Departments);
         }
 
         [HttpGet("/academics/programme")]
@@ -98,11 +107,19 @@ namespace UniChristBackend.Controllers
         public IActionResult Index() => View();
 
         [HttpGet("/admissions/process")]
+        public IActionResult Process() => View();
+
         [HttpGet("/admissions/eligibility")]
+        public IActionResult Eligibility() => View();
+
         [HttpGet("/admissions/fees")]
+        public IActionResult Fees() => View();
+
         [HttpGet("/admissions/selection-process")]
+        public IActionResult SelectionProcess() => View();
+
         [HttpGet("/admissions/faq")]
-        public IActionResult IndexSection() => View("Index");
+        public IActionResult Faq() => View();
 
         [HttpGet("/admissions/apply")]
         public IActionResult Apply() => View();
@@ -169,12 +186,14 @@ namespace UniChristBackend.Controllers
         private readonly UniChristDbContext _context;
         private readonly IPasswordService _passwordService;
         private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _config;
 
-        public AccountController(UniChristDbContext context, IPasswordService passwordService, IWebHostEnvironment env)
+        public AccountController(UniChristDbContext context, IPasswordService passwordService, IWebHostEnvironment env, IConfiguration config)
         {
             _context = context;
             _passwordService = passwordService;
             _env = env;
+            _config = config;
         }
 
         [HttpGet]
@@ -204,6 +223,7 @@ namespace UniChristBackend.Controllers
             }
 
             User? user = null;
+            bool dbUnavailable = false;
             string roleName = "STUDENT";
             string department = "CHRIST (Deemed to be University) BYC";
             string fullName = string.Empty;
@@ -225,6 +245,7 @@ namespace UniChristBackend.Controllers
             }
             catch (Exception) when (_env.IsDevelopment())
             {
+                dbUnavailable = true;
                 user = null;
             }
 
@@ -239,7 +260,7 @@ namespace UniChristBackend.Controllers
                     ?? user.FacultyProfile?.Department?.DeptName
                     ?? department;
             }
-            else if (_env.IsDevelopment() && TryMatchDevelopmentFixture(regNo, password, out var devUser))
+            else if (_env.IsDevelopment() && dbUnavailable && TryMatchDevelopmentFixture(regNo, password, out var devUser))
             {
                 userId = devUser.UserId;
                 fullName = devUser.FullName;
@@ -306,22 +327,23 @@ namespace UniChristBackend.Controllers
             return View();
         }
 
-        private static bool TryMatchDevelopmentFixture(string idOrEmail, string password, out (int UserId, string RegisterNumber, string FullName, string Email, string Role, string Department) match)
+        private bool TryMatchDevelopmentFixture(string idOrEmail, string password, out (int UserId, string RegisterNumber, string FullName, string Email, string Role, string Department) match)
         {
+            var devSecret = _config["DemoAuth:Password"] ?? Environment.GetEnvironmentVariable("UNICHRIST_DEMO_PASS") ?? "DemoOnly@2026!";
             var fixtures = new[]
             {
-                (1, "2543115", "Mayank Raj Gupta", "mayank.raj@christuniversity.in", "STUDENT", "Department of Computer Science", "Password@123"),
-                (2, "EMP-CS-101", "Dr Hemanth K S", "hemanth.ks@christuniversity.in", "FACULTY", "Department of Computer Science", "Password@123"),
-                (3, "EMP-CS-100", "Dr Vinay M", "vinay.m@christuniversity.in", "HOD", "Department of Computer Science", "Password@123"),
-                (4, "ADM-BYC-001", "BYC System Administrator", "admin.byc@christuniversity.in", "ADMIN", "CHRIST (Deemed to be University) BYC", "Admin@BYC2026")
+                (1, "DEMO-STU-001", "Demo Scholar (BYC)", "demo.student@unichrist.example", "STUDENT", "Department of Computer Science"),
+                (2, "DEMO-FAC-001", "Demo Faculty (BYC)", "demo.faculty@unichrist.example", "FACULTY", "Department of Computer Science"),
+                (3, "DEMO-HOD-001", "Demo Department Head (BYC)", "demo.hod@unichrist.example", "HOD", "Department of Computer Science"),
+                (4, "DEMO-ADM-001", "Demo System Administrator", "demo.admin@unichrist.example", "ADMIN", "CHRIST (Deemed to be University) BYC")
             };
 
             foreach (var f in fixtures)
             {
                 if ((idOrEmail.Equals(f.Item2, StringComparison.OrdinalIgnoreCase) || idOrEmail.Equals(f.Item4, StringComparison.OrdinalIgnoreCase))
-                    && password == f.Item7)
+                    && password == devSecret)
                 {
-                    match = (f.Item1, f.Item2, f.Item3, f.Item4, f.Item5, f.Item6);
+                    match = f;
                     return true;
                 }
             }

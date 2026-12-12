@@ -2,6 +2,9 @@
   "tasks": [
     { "taskId": "TASK-101", "contextId": "CTX-PHASE1", "sender": "master-orchestrator", "recipient": "uiux-director", "objective": "Audit Public Website & design Mega Menu + dedicated About/History/Vision/Leadership/Schools/Departments pages", "requirements": ["REQ-002", "REQ-004"], "status": "COMPLETED" },
     { "taskId": "TASK-102", "contextId": "CTX-PHASE1", "sender": "master-orchestrator", "recipient": "interaction-engineer", "objective": "Audit all 65+ Razor views for dead buttons, missing routes, form validation, and cross-workspace workflow links", "requirements": ["REQ-007", "REQ-012"], "status": "COMPLETED" },
-    { "taskId": "TASK-103", "contextId": "CTX-PHASE1", "sender": "master-orchestrator", "recipient": "independent-critic", "objective": "Review specialist audits and flagship Public Website upgrades against Quality Gates 1-10", "requirements": ["REQ-001", "REQ-013"], "status": "COMPLETED_WITH_FIXES" }
+    { "taskId": "TASK-103", "contextId": "CTX-PHASE1", "sender": "master-orchestrator", "recipient": "independent-critic", "objective": "Review specialist audits and flagship Public Website upgrades against Quality Gates 1-10", "requirements": ["REQ-001", "REQ-013"], "status": "COMPLETED" },
+    { "taskId": "TASK-201", "contextId": "CTX-PHASE1-AUDIT", "sender": "master-orchestrator", "recipient": "security-engineer", "objective": "Audit dev auth isolation, synthetic fixtures, and static HTML antiforgery tokens", "requirements": ["REQ-019"], "status": "COMPLETED" },
+    { "taskId": "TASK-202", "contextId": "CTX-PHASE1-AUDIT", "sender": "master-orchestrator", "recipient": "uiux-director", "objective": "Refine mobile utility header height, hero composition, and editorial card hierarchy", "requirements": ["REQ-002", "REQ-013"], "status": "COMPLETED" },
+    { "taskId": "TASK-203", "contextId": "CTX-PHASE1-AUDIT", "sender": "master-orchestrator", "recipient": "independent-critic", "objective": "Final Phase 1 Independent Acceptance Audit of static preview, dedicated pages, security isolation, and Playwright E2E", "requirements": ["REQ-001", "REQ-004", "REQ-020"], "status": "COMPLETED" }
   ]
 }
