@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using UniChristBackend.Data;
+using UniChristBackend.Models;
 using UniChristBackend.Services;
 
 namespace UniChristBackend.Areas.Admin.Controllers
@@ -14,67 +15,116 @@ namespace UniChristBackend.Areas.Admin.Controllers
         private readonly IGrievanceService _grievanceService;
         private readonly IParkingService _parkingService;
         private readonly ICafeteriaService _cafeteriaService;
+        private readonly IWebHostEnvironment _env;
 
         public DashboardController(
             UniChristDbContext context,
             IGrievanceService grievanceService,
             IParkingService parkingService,
-            ICafeteriaService cafeteriaService)
+            ICafeteriaService cafeteriaService,
+            IWebHostEnvironment env)
         {
             _context = context;
             _grievanceService = grievanceService;
             _parkingService = parkingService;
             _cafeteriaService = cafeteriaService;
+            _env = env;
         }
 
         [HttpGet("/admin/dashboard")]
-        [HttpGet("/Admin/Dashboard")]
         public async Task<IActionResult> Index()
         {
-            ViewBag.TotalUsers = await _context.Users.CountAsync();
-            ViewBag.TotalStudents = await _context.Students.CountAsync();
-            ViewBag.TotalFaculty = await _context.Faculties.CountAsync();
-            ViewBag.TotalGrievances = await _context.Grievances.CountAsync();
-            ViewBag.TotalOrders = await _context.CafeteriaOrders.CountAsync();
-            ViewBag.ParkingOccupied = await _context.ParkingSlots.CountAsync(p => p.IsOccupied);
-            ViewBag.ParkingTotal = await _context.ParkingSlots.CountAsync();
+            try
+            {
+                ViewBag.TotalUsers = await _context.Users.CountAsync();
+                ViewBag.TotalStudents = await _context.Students.CountAsync();
+                ViewBag.TotalFaculty = await _context.Faculties.CountAsync();
+                ViewBag.TotalGrievances = await _context.Grievances.CountAsync();
+                ViewBag.TotalOrders = await _context.CafeteriaOrders.CountAsync();
+                ViewBag.ParkingOccupied = await _context.ParkingSlots.CountAsync(p => p.IsOccupied);
+                ViewBag.ParkingTotal = await _context.ParkingSlots.CountAsync();
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.TotalUsers = 0;
+                ViewBag.TotalStudents = 0;
+                ViewBag.TotalFaculty = 0;
+                ViewBag.TotalGrievances = 0;
+                ViewBag.TotalOrders = 0;
+                ViewBag.ParkingOccupied = 0;
+                ViewBag.ParkingTotal = 0;
+            }
             return View();
         }
 
         [HttpGet("/admin/users")]
         public async Task<IActionResult> Users()
         {
-            var users = await _context.Users
-                .Include(u => u.Role)
-                .OrderBy(u => u.UserId)
-                .ToListAsync();
-            return View(users);
+            try
+            {
+                var users = await _context.Users
+                    .Include(u => u.Role)
+                    .OrderBy(u => u.UserId)
+                    .ToListAsync();
+                return View(users);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<User>());
+            }
         }
 
         [HttpGet("/admin/approvals")]
         public async Task<IActionResult> Approvals()
         {
-            var grievances = await _grievanceService.GetGrievancesAsync();
-            return View(grievances);
+            try
+            {
+                var grievances = await _grievanceService.GetGrievancesAsync();
+                return View(grievances);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<Grievance>());
+            }
         }
 
         [HttpGet("/admin/bookings")]
         public async Task<IActionResult> Bookings()
         {
-            ViewBag.ParkingSlots = await _parkingService.GetSlotsAsync();
-            ViewBag.Orders = await _cafeteriaService.GetAllActiveOrdersAsync();
+            try
+            {
+                ViewBag.ParkingSlots = await _parkingService.GetSlotsAsync();
+                ViewBag.Orders = await _cafeteriaService.GetAllActiveOrdersAsync();
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.ParkingSlots = new List<ParkingSlot>();
+                ViewBag.Orders = new List<CafeteriaOrder>();
+            }
             return View();
         }
 
         [HttpGet("/admin/logs")]
         public async Task<IActionResult> Logs()
         {
-            var logs = await _context.GrievanceAuditLogs
-                .Include(l => l.ChangedByUser)
-                .OrderByDescending(l => l.ActionTimestamp)
-                .Take(50)
-                .ToListAsync();
-            return View(logs);
+            try
+            {
+                var logs = await _context.GrievanceAuditLogs
+                    .Include(l => l.ChangedByUser)
+                    .OrderByDescending(l => l.ActionTimestamp)
+                    .Take(50)
+                    .ToListAsync();
+                return View(logs);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<GrievanceAuditLog>());
+            }
         }
     }
 }

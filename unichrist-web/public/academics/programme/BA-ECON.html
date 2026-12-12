@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BA Economics (Honours) - CHRIST (Deemed to be University) | Bangalore Yeshwanthpur</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="/css/design-tokens.css" />
+    <link rel="stylesheet" href="/css/byc-portal.css" />
+    <link rel="stylesheet" href="/css/unichrist-ui.css" />
+    <link rel="stylesheet" href="/css/responsive-portal.css" />
+    
+</head>
+<body data-workspace="public">
+<div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- 1. Top Institutional Utility Strip (No public role switchers) -->
+    <div class="top-utility-strip">
+        <div class="utility-content">
+            <div class="utility-left">
+                <span class="utility-meta-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Bangalore Yeshwanthpur Campus (BYC)</span>
+                <span class="utility-sep" aria-hidden="true">|</span>
+                <a href="/admissions" class="utility-link">Admissions 2026</a>
+                <span class="utility-sep" aria-hidden="true">|</span>
+                <a href="/about" class="utility-link">NAAC A+ Accredited</a>
+            </div>
+            <div class="utility-right">
+                <a href="/contact" class="utility-link">Campus Directory</a>
+                <span class="utility-sep" aria-hidden="true">|</span>
+                <a href="/Account/Login" class="utility-link" style="font-weight:600; color:#DFBF7A;">
+                    <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Portal Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Main Institutional Brand Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <a href="/" class="brand-seal-lockup" style="text-decoration:none;">
+                <img src="/images/christ_official_emblem.png" alt="CHRIST (Deemed to be University)" width="56" height="56" class="official-christ-crest-img" />
+                <div class="university-names">
+                    <span class="motto-banner">Excellence and Service &bull; Estd. 1969</span>
+                    <span class="christ-title">CHRIST</span>
+                    <span class="portal-subtitle desktop-only-sub">(Deemed to be University) &bull; Bangalore Yeshwanthpur Campus</span>
+                    <span class="portal-subtitle mobile-only-sub">Bangalore Yeshwanthpur Campus</span>
+                </div>
+            </a>
+
+            <div class="header-actions" style="display:flex; align-items:center; gap:12px;">
+                <form action="/search" method="get" role="search" style="position:relative;">
+                    <label for="pubSearchInput" class="skip-link">Search programmes, notices, or campus</label>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#64748B;"></i>
+                    <input id="pubSearchInput" name="q" type="search" placeholder="Search programmes, campus..."
+                           style="padding:8px 12px 8px 34px; border-radius:4px; border:1px solid #CBD5E1; font-size:13px; width:240px;" />
+                </form>
+                <a href="/admissions/apply" class="uc-btn uc-btn-gold uc-btn-sm">Apply Online</a>
+            </div>
+
+            <button type="button" id="pubNavToggle" class="uc-mobile-toggle" aria-expanded="false" aria-controls="pubNavBar">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+            </button>
+        </div>
+    </header>
+
+    <!-- 3. Primary Institutional Navigation Bar with Accessible Mega Menu -->
+    <nav id="pubNavBar" class="institutional-nav-bar" aria-label="Primary Navigation" style="background:var(--christ-navy); border-top:1px solid rgba(255,255,255,0.1); border-bottom:2px solid var(--christ-gold);">
+        <div class="header-content" style="display:flex; align-items:center; justify-content:space-between; min-height:48px;">
+            <ul class="nav-links-list" style="display:flex; list-style:none; margin:0; padding:0; gap:20px;">
+                <li><a href="/" class="pub-nav-item ">Home</a></li>
+
+                <li class="pub-nav-item-wrap" data-mega-item>
+                    <button type="button" class="pub-nav-trigger " aria-expanded="false" aria-controls="mega-about">
+                        About <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i>
+                    </button>
+                    <div id="mega-about" class="mega-menu-panel" role="region" aria-label="About submenu" hidden>
+                        <div class="uc-container mega-menu-grid">
+                            <div>
+                                <div class="mega-col-title">Institution</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/about">University Overview</a></li>
+                                    <li><a href="/about/history">History &amp; Heritage (Estd. 1969)</a></li>
+                                    <li><a href="/about/vision-mission">Vision, Mission &amp; Core Values</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="mega-col-title">Governance</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/about/leadership">University Leadership</a></li>
+                                    <li><a href="/contact">Campus Directory &amp; Transit</a></li>
+                                    <li><a href="/Home/Privacy">Academic Prototype Disclosure</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-feature-box">
+                                <strong style="color:#0B2343; display:block; margin-bottom:4px;">Bangalore Yeshwanthpur Campus (BYC)</strong>
+                                <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">Established 2022 along the Nagasandra–Tumkur Road corridor with specialized Sciences, Business, and Commerce blocks.</p>
+                                <a href="/campus-life" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Explore Campus Life &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="pub-nav-item-wrap" data-mega-item>
+                    <button type="button" class="pub-nav-trigger active" aria-expanded="false" aria-controls="mega-academics">
+                        Academics <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i>
+                    </button>
+                    <div id="mega-academics" class="mega-menu-panel" role="region" aria-label="Academics submenu" hidden>
+                        <div class="uc-container mega-menu-grid">
+                            <div>
+                                <div class="mega-col-title">6 Academic Schools (BYC)</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/academics/schools/sciences">School of Sciences</a></li>
+                                    <li><a href="/academics/schools/business-management">School of Business &amp; Management</a></li>
+                                    <li><a href="/academics/schools/commerce-finance">School of Commerce, Finance &amp; Accountancy</a></li>
+                                    <li><a href="/academics/schools/social-sciences">School of Social Sciences</a></li>
+                                    <li><a href="/academics/schools/humanities-performing-arts">School of Humanities &amp; Performing Arts</a></li>
+                                    <li><a href="/academics/schools/psychological-sciences-education">School of Psychological Sciences &amp; Education</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="mega-col-title">Directory &amp; Programmes</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/academics">Academic Overview</a></li>
+                                    <li><a href="/academics/schools">All 6 Schools</a></li>
+                                    <li><a href="/academics/departments">Academic Departments</a></li>
+                                    <li><a href="/academics/programme/BCA">BCA (Honours)</a></li>
+                                    <li><a href="/academics/programme/BBA">BBA (Honours)</a></li>
+                                    <li><a href="/academics/programme/MCA">MCA (Postgraduate)</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-feature-box">
+                                <strong style="color:#0B2343; display:block; margin-bottom:4px;">Admissions &amp; Research</strong>
+                                <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">Explore eligibility criteria, selection rounds, and official application pathways.</p>
+                                <a href="/admissions/apply" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Start Admissions Journey &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li><a href="/admissions" class="pub-nav-item ">Admissions</a></li>
+                <li><a href="/research" class="pub-nav-item ">Research</a></li>
+                <li><a href="/campus-life" class="pub-nav-item ">Campus Life</a></li>
+                <li><a href="/placements" class="pub-nav-item ">Placements</a></li>
+                <li><a href="/news" class="pub-nav-item ">News</a></li>
+                <li><a href="/events" class="pub-nav-item ">Events</a></li>
+                <li><a href="/contact" class="pub-nav-item ">Contact</a></li>
+            </ul>
+            <div class="portal-quick-link">
+                <a href="/Account/Login" style="color:#F6F5F1; font-size:13px; text-decoration:none; display:flex; align-items:center; gap:6px; font-weight:500;">
+                    <i class="fa-solid fa-graduation-cap" style="color:var(--christ-gold);" aria-hidden="true"></i> University ERP
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="public-editorial-main">
+        
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span aria-hidden="true">/</span>
+            <a href="/academics/schools/social-sciences" style="color:#DFBF7A;">School of Social Sciences</a> <span aria-hidden="true">/</span>
+            <span>BA-ECON</span>
+        </nav>
+        <span class="uc-status uc-status-warning" style="margin-top:8px;">UG &bull; 3 / 4 Years (Honours)</span>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 42px); margin:10px 0 8px;">BA Economics (Honours)</h1>
+        <p style="color:#CBD5E1; max-width:740px; margin:0;">Department of Economics &bull; School of Social Sciences (BYC)</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:44px 24px;">
+    <div class="uc-grid-asymmetric" style="gap:28px;">
+        <div style="display:grid; gap:20px;">
+            <article class="uc-card">
+                <h2 style="font-size:22px; margin-bottom:10px;">Programme Overview</h2>
+                <p style="font-size:14.5px; color:#475569; line-height:1.75; margin:0;">Combines macroeconomic theory, econometrics, and public policy analysis for economic research and consulting careers.</p>
+            </article>
+            <article class="uc-card">
+                <h2 style="font-size:22px; margin-bottom:10px;">Eligibility Criteria</h2>
+                <p style="font-size:14.5px; color:#475569; line-height:1.7; margin:0;">Pass in 10&#x2B;2 / PUC from a recognized board; Mathematics recommended.</p>
+            </article>
+            <article class="uc-card">
+                <h2 style="font-size:22px; margin-bottom:12px;">Curriculum Structure</h2>
+                <ul style="padding-left:20px; margin:0; font-size:14px; color:#182230; line-height:1.8;">
+                        <li>Sem 1&#x2013;2: Microeconomics, Macroeconomics, Mathematical Economics</li>
+                        <li>Sem 3&#x2013;4: Econometrics, Public Finance, Development Economics</li>
+                        <li>Sem 5&#x2013;6: International Trade, Policy Evaluation Dissertation</li>
+                </ul>
+            </article>
+            <article class="uc-card">
+                <h2 style="font-size:22px; margin-bottom:12px;">Learning Outcomes &amp; Career Pathways</h2>
+                <ul style="padding-left:20px; margin:0 0 12px; font-size:14px; color:#475569; line-height:1.7;">
+                        <li>Apply econometric models to empirical policy and market datasets.</li>
+                        <li>Evaluate fiscal and monetary policy impacts.</li>
+                </ul>
+                <p style="font-size:13.5px; color:#0B2343; margin:0;"><strong>Career Roles:</strong> Economic Analyst &#x2022; Policy Researcher &#x2022; Financial Consultant</p>
+            </article>
+        </div>
+
+        <aside style="display:grid; gap:16px;">
+            <div class="uc-card uc-card-accent-gold">
+                <h3 style="font-size:18px; margin-bottom:8px;">Admissions &amp; Fees</h3>
+                <p style="font-size:13px; color:#475569; margin-bottom:12px;">Refer to official christuniversity.in fee schedule for 2026&#x2013;27</p>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <a href="/admissions/apply" class="uc-btn uc-btn-primary">Apply / Admissions Pathway</a>
+                    <a href="/admissions" class="uc-btn uc-btn-outline">Selection Process</a>
+                    <a href="/academics/schools/social-sciences" class="uc-btn uc-btn-outline">Back to School of Social Sciences</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer class="institutional-footer" style="background:#07172C; color:#CBD5E1; padding:48px 0 24px; border-top:3px solid var(--christ-gold);">
+        <div class="uc-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:32px;">
+            <div>
+                <h2 style="font-family:'Source Serif 4', serif; color:#FFFFFF; margin-bottom:14px; font-size:16px;">CHRIST (Deemed to be University)</h2>
+                <p style="font-size:13px; line-height:1.6; color:#CBD5E1;">Bangalore Yeshwanthpur Campus<br />Nagasandra, Tumkur Road<br />Bengaluru, Karnataka 560073</p>
+                <p style="font-size:12px; color:#CBD5E1; margin-top:12px;">Estd. 1969 &bull; Excellence and Service</p>
+            </div>
+            <div>
+                <h2 style="font-family:'Source Serif 4', serif; color:#FFFFFF; margin-bottom:14px; font-size:16px;">Academics &amp; Admissions</h2>
+                <ul style="list-style:none; padding:0; margin:0; font-size:13px; line-height:2;">
+                    <li><a href="/academics/schools" style="color:#CBD5E1; text-decoration:none;">Schools of Study</a></li>
+                    <li><a href="/academics/departments" style="color:#CBD5E1; text-decoration:none;">Academic Departments</a></li>
+                    <li><a href="/admissions" style="color:#CBD5E1; text-decoration:none;">Admissions Process &amp; Eligibility</a></li>
+                    <li><a href="/placements" style="color:#CBD5E1; text-decoration:none;">Placements &amp; Career Guidance</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 style="font-family:'Source Serif 4', serif; color:#FFFFFF; margin-bottom:14px; font-size:16px;">Campus &amp; Portals</h2>
+                <ul style="list-style:none; padding:0; margin:0; font-size:13px; line-height:2;">
+                    <li><a href="/about/history" style="color:#CBD5E1; text-decoration:none;">History &amp; Heritage</a></li>
+                    <li><a href="/about/leadership" style="color:#CBD5E1; text-decoration:none;">University Leadership</a></li>
+                    <li><a href="/Account/Login" style="color:#CBD5E1; text-decoration:none;">University ERP Sign In</a></li>
+                    <li><a href="/Home/Privacy" style="color:#CBD5E1; text-decoration:none;">Privacy &amp; Prototype Disclosure</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 style="font-family:'Source Serif 4', serif; color:#FFFFFF; margin-bottom:14px; font-size:16px;">Academic Prototype Disclosure</h2>
+                <p style="font-size:12px; line-height:1.55; color:#CBD5E1;">
+                    UniChrist is an academic software engineering and DBMS project (BCA381-4) for Bangalore Yeshwanthpur Campus. Official university inquiries should be directed to the University Registrar.
+                </p>
+            </div>
+        </div>
+        <div class="uc-container" style="margin-top:28px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.12); font-size:12px; color:#CBD5E1; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span>&copy; 2026 UniChrist Academic Prototype &bull; CHRIST (Deemed to be University) BYC</span>
+            <a href="/Home/Privacy" style="color:#94A3B8; text-decoration:none;">Privacy &amp; Terms</a>
+        </div>
+    </footer>
+
+    <script src="/js/unichrist-store.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('pubNavToggle');
+            var nav = document.getElementById('pubNavBar');
+            if (btn && nav) {
+                btn.addEventListener('click', function () {
+                    var open = nav.classList.toggle('is-open');
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+            }
+
+            var items = document.querySelectorAll('[data-mega-item]');
+            var topControls = Array.from(document.querySelectorAll('#pubNavBar .nav-links-list > li > a, #pubNavBar .nav-links-list > li > button'));
+            var openTimer = null;
+            var closeTimer = null;
+
+            function closeAll(returnFocusTo) {
+                items.forEach(function (item) {
+                    var trigger = item.querySelector('.pub-nav-trigger');
+                    var panel = item.querySelector('.mega-menu-panel');
+                    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+                    if (panel) panel.hidden = true;
+                });
+                if (returnFocusTo) returnFocusTo.focus();
+            }
+
+            items.forEach(function (item) {
+                var trigger = item.querySelector('.pub-nav-trigger');
+                var panel = item.querySelector('.mega-menu-panel');
+                if (!trigger || !panel) return;
+
+                trigger.addEventListener('click', function () {
+                    var wasOpen = !panel.hidden;
+                    closeAll();
+                    if (!wasOpen) {
+                        panel.hidden = false;
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+
+                trigger.addEventListener('keydown', function (e) {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        closeAll();
+                        panel.hidden = false;
+                        trigger.setAttribute('aria-expanded', 'true');
+                        var firstLink = panel.querySelector('a');
+                        if (firstLink) firstLink.focus();
+                    } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                        var idx = topControls.indexOf(trigger);
+                        if (idx !== -1) {
+                            e.preventDefault();
+                            var next = e.key === 'ArrowRight'
+                                ? topControls[(idx + 1) % topControls.length]
+                                : topControls[(idx - 1 + topControls.length) % topControls.length];
+                            closeAll();
+                            next.focus();
+                        }
+                    }
+                });
+
+                panel.addEventListener('keydown', function (e) {
+                    var links = Array.from(panel.querySelectorAll('a'));
+                    var idx = links.indexOf(document.activeElement);
+                    if (e.key === 'ArrowDown' && links.length) {
+                        e.preventDefault();
+                        links[(idx + 1) % links.length].focus();
+                    } else if (e.key === 'ArrowUp' && links.length) {
+                        e.preventDefault();
+                        links[(idx - 1 + links.length) % links.length].focus();
+                    }
+                });
+
+                item.addEventListener('mouseenter', function () {
+                    if (window.innerWidth <= 960) return;
+                    clearTimeout(closeTimer);
+                    openTimer = setTimeout(function () {
+                        closeAll();
+                        panel.hidden = false;
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }, 120);
+                });
+
+                item.addEventListener('mouseleave', function () {
+                    if (window.innerWidth <= 960) return;
+                    clearTimeout(openTimer);
+                    closeTimer = setTimeout(function () { closeAll(); }, 180);
+                });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('#pubNavBar')) closeAll();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    var openTrigger = document.querySelector('.pub-nav-trigger[aria-expanded="true"]');
+                    if (openTrigger) {
+                        closeAll(openTrigger);
+                    } else if (nav && nav.classList.contains('is-open') && btn) {
+                        nav.classList.remove('is-open');
+                        btn.setAttribute('aria-expanded', 'false');
+                        btn.focus();
+                    }
+                }
+            });
+        })();
+    </script>
+    
+</body>
+</html>

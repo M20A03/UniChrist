@@ -123,15 +123,21 @@
     });
     document.getElementById('demoCheckoutBtn').addEventListener('click', function () {
         var s = UniChristDemoStore.load();
-        if (!s.cafeteriaCart.length) return;
+        var msg = document.getElementById('demoCheckoutMsg');
+        if (!s.cafeteriaCart.length) {
+            msg.style.display = 'block';
+            msg.style.color = '#991B1B';
+            msg.textContent = 'Your demo cart is empty. Add an item before checking out.';
+            return;
+        }
         var sum = s.cafeteriaCart.reduce(function (acc, c) { return acc + c.price * c.qty; }, 0);
         var tok = 110 + s.cafeteriaOrders.length;
         s.cafeteriaOrders.unshift({ orderId: 'ORD-' + (402 + s.cafeteriaOrders.length), token: tok, vendor: 'Campus Cafeteria', items: s.cafeteriaCart.map(function (c) { return c.name + ' x ' + c.qty; }), total: sum, status: 'PLACED_DEMO', time: 'Just now' });
         s.cafeteriaCart = [];
         UniChristDemoStore.save(s);
         renderCart();
-        var msg = document.getElementById('demoCheckoutMsg');
         msg.style.display = 'block';
+        msg.style.color = '#166534';
         msg.textContent = 'Checkout Preview Complete — Token #' + tok + ' | Total INR ' + sum.toFixed(2);
     });
     renderCart();

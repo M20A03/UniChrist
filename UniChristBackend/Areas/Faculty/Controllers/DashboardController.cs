@@ -15,42 +15,71 @@ namespace UniChristBackend.Areas.Faculty.Controllers
         private readonly UniChristDbContext _context;
         private readonly IFacultyLocationService _facultyService;
         private readonly IGrievanceService _grievanceService;
+        private readonly IWebHostEnvironment _env;
 
         public DashboardController(
             UniChristDbContext context,
             IFacultyLocationService facultyService,
-            IGrievanceService grievanceService)
+            IGrievanceService grievanceService,
+            IWebHostEnvironment env)
         {
             _context = context;
             _facultyService = facultyService;
             _grievanceService = grievanceService;
+            _env = env;
         }
 
         private int CurrentUserId => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
 
         [HttpGet("/faculty/dashboard")]
-        [HttpGet("/Faculty/Dashboard")]
         public async Task<IActionResult> Index()
         {
-            ViewBag.Timetable = await _facultyService.GetFacultyTimetableAsync(CurrentUserId);
-            ViewBag.LiveLocations = await _facultyService.GetLiveFacultyLocationsAsync();
-            ViewBag.OpenGrievances = await _grievanceService.GetGrievancesAsync(status: "IN_PROGRESS");
+            try
+            {
+                ViewBag.Timetable = await _facultyService.GetFacultyTimetableAsync(CurrentUserId);
+                ViewBag.LiveLocations = await _facultyService.GetLiveFacultyLocationsAsync();
+                ViewBag.OpenGrievances = await _grievanceService.GetGrievancesAsync(status: "IN_PROGRESS");
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.Timetable = new List<FacultyTimetable>();
+                ViewBag.LiveLocations = new List<FacultyLiveLocationDto>();
+                ViewBag.OpenGrievances = new List<Grievance>();
+            }
             return View();
         }
 
         [HttpGet("/faculty/timetable")]
         public async Task<IActionResult> Timetable()
         {
-            var tt = await _facultyService.GetFacultyTimetableAsync(CurrentUserId);
-            return View(tt);
+            try
+            {
+                var tt = await _facultyService.GetFacultyTimetableAsync(CurrentUserId);
+                return View(tt);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<FacultyTimetable>());
+            }
         }
 
         [HttpGet("/faculty/location")]
         public async Task<IActionResult> Location()
         {
-            ViewBag.Rooms = await _context.CampusRooms.Include(r => r.Block).OrderBy(r => r.RoomNumber).ToListAsync();
-            var live = await _facultyService.GetLiveFacultyLocationsAsync();
-            return View(live);
+            try
+            {
+                ViewBag.Rooms = await _context.CampusRooms.Include(r => r.Block).OrderBy(r => r.RoomNumber).ToListAsync();
+                var live = await _facultyService.GetLiveFacultyLocationsAsync();
+                return View(live);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.Rooms = new List<CampusRoom>();
+                return View(new List<FacultyLiveLocationDto>());
+            }
         }
 
         [HttpPost("/faculty/location/override")]
@@ -82,8 +111,16 @@ namespace UniChristBackend.Areas.Faculty.Controllers
         [HttpGet("/faculty/grievances")]
         public async Task<IActionResult> Grievances()
         {
-            var list = await _grievanceService.GetGrievancesAsync();
-            return View(list);
+            try
+            {
+                var list = await _grievanceService.GetGrievancesAsync();
+                return View(list);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<Grievance>());
+            }
         }
 
         [HttpPost("/faculty/grievances/update")]

@@ -97,9 +97,9 @@
 
 /* Accessibility Skip Link */
 .skip-link {
-    position: absolute;
-    top: -40px;
-    left: 10px;
+    position: fixed;
+    top: -120px;
+    left: 12px;
     background: var(--christ-navy);
     color: var(--christ-white);
     padding: 8px 16px;
@@ -111,6 +111,18 @@
 }
 .skip-link:focus {
     top: 10px;
+}
+
+label.skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* ==========================================================================
@@ -171,8 +183,8 @@ body {
 h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
     font-family: 'Source Serif 4', Georgia, serif !important;
     letter-spacing: -0.015em;
-    font-weight: 700 !important;
-    color: var(--christ-navy) !important;
+    font-weight: 700;
+    color: var(--christ-navy);
 }
 
 /* Clear hierarchy for components */
@@ -564,49 +576,5 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
     }
     .editorial-title {
         font-size: 28px !important;
-    }
-}
-
-/* Strictly isolate mobile dock: Only show in student, faculty, admin workspaces on mobile */
-body[data-workspace="public"] .mobile-dock,
-body[data-workspace="public"] .mobile-dock-nav,
-body[data-workspace="public"] .sidebar-card,
-body[data-workspace="public"] .category-menubar {
-    display: none !important;
-}
-
-body[data-workspace="public"] {
-    padding-bottom: 0 !important;
-}
-
-/* Ensure mobile header search does not get squished or clipped */
-@media (max-width: 768px) {
-    .header-cmd-search {
-        display: none !important;
-    }
-    
-    .institutional-hero {
-        border-radius: 4px !important;
-        margin-bottom: 16px !important;
-    }
-
-    .institutional-hero > div {
-        grid-template-columns: 1fr !important;
-        min-height: auto !important;
-    }
-
-    .institutional-hero > div > div:first-child {
-        padding: 24px 18px !important;
-    }
-
-    .institutional-hero .hero-campus-title {
-        font-size: 26px !important;
-        line-height: 1.25 !important;
-        margin-bottom: 10px !important;
-    }
-
-    .institutional-hero p {
-        font-size: 14px !important;
-        line-height: 1.5 !important;
     }
 }

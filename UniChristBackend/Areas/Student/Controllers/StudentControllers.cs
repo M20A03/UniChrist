@@ -14,29 +14,43 @@ namespace UniChristBackend.Areas.Student.Controllers
     {
         private readonly UniChristDbContext _context;
         private readonly IFacultyLocationService _facultyService;
+        private readonly IWebHostEnvironment _env;
 
-        public DashboardController(UniChristDbContext context, IFacultyLocationService facultyService)
+        public DashboardController(UniChristDbContext context, IFacultyLocationService facultyService, IWebHostEnvironment env)
         {
             _context = context;
             _facultyService = facultyService;
+            _env = env;
         }
 
         [HttpGet("/student/dashboard")]
-        [HttpGet("/Student/Dashboard")]
         public async Task<IActionResult> Index()
         {
             var userId = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
-            ViewBag.FacultyCount = await _context.Faculties.CountAsync();
-            ViewBag.AvailableParking = await _context.ParkingSlots.CountAsync(s => !s.IsOccupied);
-            ViewBag.TotalParking = await _context.ParkingSlots.CountAsync();
-            ViewBag.OpenGrievances = await _context.Grievances.CountAsync(g => g.StudentId == userId && g.Status != "RESOLVED" && g.Status != "CLOSED");
-            ViewBag.RecentOrders = await _context.CafeteriaOrders
-                .Include(o => o.Vendor)
-                .Where(o => o.UserId == userId)
-                .OrderByDescending(o => o.OrderTimestamp)
-                .Take(3)
-                .ToListAsync();
-            ViewBag.LiveFaculty = await _facultyService.GetLiveFacultyLocationsAsync();
+            try
+            {
+                ViewBag.FacultyCount = await _context.Faculties.CountAsync();
+                ViewBag.AvailableParking = await _context.ParkingSlots.CountAsync(s => !s.IsOccupied);
+                ViewBag.TotalParking = await _context.ParkingSlots.CountAsync();
+                ViewBag.OpenGrievances = await _context.Grievances.CountAsync(g => g.StudentId == userId && g.Status != "RESOLVED" && g.Status != "CLOSED");
+                ViewBag.RecentOrders = await _context.CafeteriaOrders
+                    .Include(o => o.Vendor)
+                    .Where(o => o.UserId == userId)
+                    .OrderByDescending(o => o.OrderTimestamp)
+                    .Take(3)
+                    .ToListAsync();
+                ViewBag.LiveFaculty = await _facultyService.GetLiveFacultyLocationsAsync();
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.FacultyCount = 0;
+                ViewBag.AvailableParking = 0;
+                ViewBag.TotalParking = 0;
+                ViewBag.OpenGrievances = 0;
+                ViewBag.RecentOrders = new List<CafeteriaOrder>();
+                ViewBag.LiveFaculty = new List<FacultyLiveLocationDto>();
+            }
             return View();
         }
     }
@@ -46,7 +60,6 @@ namespace UniChristBackend.Areas.Student.Controllers
     public class AttendanceController : Controller
     {
         [HttpGet("/student/attendance")]
-        [HttpGet("/Student/Attendance")]
         public IActionResult Index() => View();
     }
 
@@ -55,7 +68,6 @@ namespace UniChristBackend.Areas.Student.Controllers
     public class FormsController : Controller
     {
         [HttpGet("/student/forms")]
-        [HttpGet("/Student/Forms")]
         public IActionResult Index() => View();
     }
 
@@ -68,19 +80,22 @@ namespace UniChristBackend.Areas.Student.Controllers
         private readonly ICafeteriaService _cafeteriaService;
         private readonly IGrievanceService _grievanceService;
         private readonly IParkingService _parkingService;
+        private readonly IWebHostEnvironment _env;
 
         public CampusController(
             UniChristDbContext context,
             IFacultyLocationService facultyService,
             ICafeteriaService cafeteriaService,
             IGrievanceService grievanceService,
-            IParkingService parkingService)
+            IParkingService parkingService,
+            IWebHostEnvironment env)
         {
             _context = context;
             _facultyService = facultyService;
             _cafeteriaService = cafeteriaService;
             _grievanceService = grievanceService;
             _parkingService = parkingService;
+            _env = env;
         }
 
         private int CurrentUserId => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 1;
@@ -90,7 +105,16 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/Student/Campus/Timetable")]
         public async Task<IActionResult> Timetable(string? day = null, string? time = null, string? search = null)
         {
-            var facultyLocations = await _facultyService.GetLiveFacultyLocationsAsync(day, time, search);
+            List<FacultyLiveLocationDto> facultyLocations;
+            try
+            {
+                facultyLocations = await _facultyService.GetLiveFacultyLocationsAsync(day, time, search);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                facultyLocations = new List<FacultyLiveLocationDto>();
+            }
             ViewBag.Day = day ?? DateTime.Now.DayOfWeek.ToString().ToUpperInvariant();
             ViewBag.Time = time ?? DateTime.Now.ToString("HH:mm");
             ViewBag.Search = search;
@@ -101,8 +125,17 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/Student/Campus/Cafeteria")]
         public async Task<IActionResult> Cafeteria()
         {
-            ViewBag.Vendors = await _cafeteriaService.GetMenuAsync();
-            ViewBag.MyOrders = await _cafeteriaService.GetUserOrdersAsync(CurrentUserId);
+            try
+            {
+                ViewBag.Vendors = await _cafeteriaService.GetMenuAsync();
+                ViewBag.MyOrders = await _cafeteriaService.GetUserOrdersAsync(CurrentUserId);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.Vendors = new List<CafeteriaVendor>();
+                ViewBag.MyOrders = new List<CafeteriaOrder>();
+            }
             return View();
         }
 
@@ -134,9 +167,18 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/Student/Campus/Grievance")]
         public async Task<IActionResult> Grievance()
         {
-            ViewBag.Rooms = await _context.CampusRooms.Include(r => r.Block).OrderBy(r => r.RoomNumber).ToListAsync();
-            var tickets = await _grievanceService.GetGrievancesAsync(studentId: CurrentUserId);
-            return View(tickets);
+            try
+            {
+                ViewBag.Rooms = await _context.CampusRooms.Include(r => r.Block).OrderBy(r => r.RoomNumber).ToListAsync();
+                var tickets = await _grievanceService.GetGrievancesAsync(studentId: CurrentUserId);
+                return View(tickets);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.Rooms = new List<CampusRoom>();
+                return View(new List<Grievance>());
+            }
         }
 
         [HttpPost("/student/grievance")]
@@ -161,9 +203,18 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/Student/Campus/Parking")]
         public async Task<IActionResult> Parking()
         {
-            var slots = await _parkingService.GetSlotsAsync();
-            ViewBag.Logs = await _parkingService.GetRecentLogsAsync(15);
-            return View(slots);
+            try
+            {
+                var slots = await _parkingService.GetSlotsAsync();
+                ViewBag.Logs = await _parkingService.GetRecentLogsAsync(15);
+                return View(slots);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.Logs = new List<ParkingLog>();
+                return View(new List<ParkingSlot>());
+            }
         }
 
         [HttpPost("/student/parking/toggle")]
@@ -186,21 +237,37 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/Student/Campus/Library")]
         public async Task<IActionResult> Library(string? query = null)
         {
-            var booksQuery = _context.LibraryBooks.Include(b => b.Category).AsQueryable();
-            if (!string.IsNullOrWhiteSpace(query))
-            {
-                booksQuery = booksQuery.Where(b => b.Title.Contains(query) || b.Author.Contains(query) || b.Isbn.Contains(query));
-            }
             ViewBag.Query = query;
-            return View(await booksQuery.OrderBy(b => b.Title).ToListAsync());
+            try
+            {
+                var booksQuery = _context.LibraryBooks.Include(b => b.Category).AsQueryable();
+                if (!string.IsNullOrWhiteSpace(query))
+                {
+                    booksQuery = booksQuery.Where(b => b.Title.Contains(query) || b.Author.Contains(query) || b.Isbn.Contains(query));
+                }
+                return View(await booksQuery.OrderBy(b => b.Title).ToListAsync());
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<LibraryBook>());
+            }
         }
 
         [HttpGet("/student/map")]
         [HttpGet("/Student/Campus/Map")]
         public async Task<IActionResult> Map()
         {
-            var blocks = await _context.CampusBlocks.Include(b => b.Rooms).ToListAsync();
-            return View(blocks);
+            try
+            {
+                var blocks = await _context.CampusBlocks.Include(b => b.Rooms).ToListAsync();
+                return View(blocks);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<CampusBlock>());
+            }
         }
 
         [HttpGet("/student/marks")]

@@ -128,6 +128,10 @@ namespace UniChristBackend.Controllers
         public IActionResult Details(string slug)
         {
             var article = PublicCatalogData.NewsArticles.FirstOrDefault(a => a.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase));
+            if (article == null && int.TryParse(slug, out var idx) && idx >= 1 && idx <= PublicCatalogData.NewsArticles.Count)
+            {
+                article = PublicCatalogData.NewsArticles[idx - 1];
+            }
             if (article == null)
             {
                 Response.StatusCode = 404;
@@ -164,11 +168,13 @@ namespace UniChristBackend.Controllers
     {
         private readonly UniChristDbContext _context;
         private readonly IPasswordService _passwordService;
+        private readonly IWebHostEnvironment _env;
 
-        public AccountController(UniChristDbContext context, IPasswordService passwordService)
+        public AccountController(UniChristDbContext context, IPasswordService passwordService, IWebHostEnvironment env)
         {
             _context = context;
             _passwordService = passwordService;
+            _env = env;
         }
 
         [HttpGet]
@@ -197,34 +203,64 @@ namespace UniChristBackend.Controllers
                 return View();
             }
 
-            var user = await _context.Users
-                .Include(u => u.Role)
-                .Include(u => u.StudentProfile)
-                    .ThenInclude(s => s!.Department)
-                .Include(u => u.FacultyProfile)
-                    .ThenInclude(f => f!.Department)
-                .FirstOrDefaultAsync(u =>
-                    (u.RegisterNumber == registerNumberOrEmail.Trim() || u.Email == registerNumberOrEmail.Trim())
-                    && u.IsActive);
+            User? user = null;
+            string roleName = "STUDENT";
+            string department = "CHRIST (Deemed to be University) BYC";
+            string fullName = string.Empty;
+            string email = string.Empty;
+            string regNo = registerNumberOrEmail.Trim();
+            int userId = 0;
 
-            if (user == null || !_passwordService.VerifyPassword(user, password))
+            try
+            {
+                user = await _context.Users
+                    .Include(u => u.Role)
+                    .Include(u => u.StudentProfile)
+                        .ThenInclude(s => s!.Department)
+                    .Include(u => u.FacultyProfile)
+                        .ThenInclude(f => f!.Department)
+                    .FirstOrDefaultAsync(u =>
+                        (u.RegisterNumber == regNo || u.Email == regNo)
+                        && u.IsActive);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                user = null;
+            }
+
+            if (user != null && _passwordService.VerifyPassword(user, password))
+            {
+                userId = user.UserId;
+                fullName = user.FullName;
+                email = user.Email;
+                regNo = user.RegisterNumber;
+                roleName = (user.Role?.RoleName ?? "STUDENT").ToUpperInvariant();
+                department = user.StudentProfile?.Department?.DeptName
+                    ?? user.FacultyProfile?.Department?.DeptName
+                    ?? department;
+            }
+            else if (_env.IsDevelopment() && TryMatchDevelopmentFixture(regNo, password, out var devUser))
+            {
+                userId = devUser.UserId;
+                fullName = devUser.FullName;
+                email = devUser.Email;
+                regNo = devUser.RegisterNumber;
+                roleName = devUser.Role;
+                department = devUser.Department;
+            }
+            else
             {
                 ViewBag.Error = "Invalid credentials or inactive account. Please verify your University ID and password.";
                 return View();
             }
 
-            var roleName = (user.Role?.RoleName ?? "STUDENT").ToUpperInvariant();
-            var department = user.StudentProfile?.Department?.DeptName
-                ?? user.FacultyProfile?.Department?.DeptName
-                ?? "CHRIST (Deemed to be University) BYC";
-
             var claims = new List<Claim>
             {
-                new(ClaimTypes.NameIdentifier, user.UserId.ToString()),
-                new(ClaimTypes.Name, user.FullName),
-                new(ClaimTypes.Email, user.Email),
+                new(ClaimTypes.NameIdentifier, userId.ToString()),
+                new(ClaimTypes.Name, fullName),
+                new(ClaimTypes.Email, email),
                 new(ClaimTypes.Role, roleName),
-                new("RegisterNumber", user.RegisterNumber),
+                new("RegisterNumber", regNo),
                 new("Department", department)
             };
 
@@ -268,6 +304,30 @@ namespace UniChristBackend.Controllers
         public IActionResult AccessDenied()
         {
             return View();
+        }
+
+        private static bool TryMatchDevelopmentFixture(string idOrEmail, string password, out (int UserId, string RegisterNumber, string FullName, string Email, string Role, string Department) match)
+        {
+            var fixtures = new[]
+            {
+                (1, "2543115", "Mayank Raj Gupta", "mayank.raj@christuniversity.in", "STUDENT", "Department of Computer Science", "Password@123"),
+                (2, "EMP-CS-101", "Dr Hemanth K S", "hemanth.ks@christuniversity.in", "FACULTY", "Department of Computer Science", "Password@123"),
+                (3, "EMP-CS-100", "Dr Vinay M", "vinay.m@christuniversity.in", "HOD", "Department of Computer Science", "Password@123"),
+                (4, "ADM-BYC-001", "BYC System Administrator", "admin.byc@christuniversity.in", "ADMIN", "CHRIST (Deemed to be University) BYC", "Admin@BYC2026")
+            };
+
+            foreach (var f in fixtures)
+            {
+                if ((idOrEmail.Equals(f.Item2, StringComparison.OrdinalIgnoreCase) || idOrEmail.Equals(f.Item4, StringComparison.OrdinalIgnoreCase))
+                    && password == f.Item7)
+                {
+                    match = (f.Item1, f.Item2, f.Item3, f.Item4, f.Item5, f.Item6);
+                    return true;
+                }
+            }
+
+            match = default;
+            return false;
         }
 
         private IActionResult RedirectByRole(string role) => role.ToUpperInvariant() switch

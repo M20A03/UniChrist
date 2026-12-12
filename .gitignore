@@ -7,3 +7,9 @@ audio/foley/*.wav
 release_apk/
 output_apk/
 *.apk
+
+# .NET build artifacts
+bin/
+obj/
+UniChristBackend/bin/
+UniChristBackend/obj/

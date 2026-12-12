@@ -83,12 +83,19 @@
     }
 
     document.querySelectorAll('.lib-reserve-btn').forEach(function (btn) {
+        var isbnInit = btn.getAttribute('data-isbn');
+        if (UniChristDemoStore.load().libraryReservations.some(function (r) { return r.isbn === isbnInit; })) {
+            btn.disabled = true;
+            btn.textContent = 'Reserved (Demo)';
+        }
         btn.addEventListener('click', function () {
             var s = UniChristDemoStore.load();
             var isbn = btn.getAttribute('data-isbn');
             if (!s.libraryReservations.some(function (r) { return r.isbn === isbn; })) {
                 s.libraryReservations.unshift({ isbn: isbn, title: btn.getAttribute('data-title'), status: 'RESERVED_DEMO' });
                 UniChristDemoStore.save(s);
+                btn.disabled = true;
+                btn.textContent = 'Reserved (Demo)';
                 renderPanel();
             }
         });

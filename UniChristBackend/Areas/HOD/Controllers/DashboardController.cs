@@ -15,47 +15,76 @@ namespace UniChristBackend.Areas.HOD.Controllers
         private readonly UniChristDbContext _context;
         private readonly IFacultyLocationService _facultyService;
         private readonly IGrievanceService _grievanceService;
+        private readonly IWebHostEnvironment _env;
 
         public DashboardController(
             UniChristDbContext context,
             IFacultyLocationService facultyService,
-            IGrievanceService grievanceService)
+            IGrievanceService grievanceService,
+            IWebHostEnvironment env)
         {
             _context = context;
             _facultyService = facultyService;
             _grievanceService = grievanceService;
+            _env = env;
         }
 
         private int CurrentUserId => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
 
         [HttpGet("/hod/dashboard")]
-        [HttpGet("/HOD/Dashboard")]
         public async Task<IActionResult> Index()
         {
-            ViewBag.FacultyCount = await _context.Faculties.CountAsync();
-            ViewBag.StudentCount = await _context.Students.CountAsync();
-            ViewBag.PendingGrievances = await _context.Grievances.CountAsync(g => g.Status == "PENDING" || g.Status == "IN_PROGRESS");
-            ViewBag.LiveFaculty = await _facultyService.GetLiveFacultyLocationsAsync();
+            try
+            {
+                ViewBag.FacultyCount = await _context.Faculties.CountAsync();
+                ViewBag.StudentCount = await _context.Students.CountAsync();
+                ViewBag.PendingGrievances = await _context.Grievances.CountAsync(g => g.Status == "PENDING" || g.Status == "IN_PROGRESS");
+                ViewBag.LiveFaculty = await _facultyService.GetLiveFacultyLocationsAsync();
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                ViewBag.FacultyCount = 0;
+                ViewBag.StudentCount = 0;
+                ViewBag.PendingGrievances = 0;
+                ViewBag.LiveFaculty = new List<FacultyLiveLocationDto>();
+            }
             return View();
         }
 
         [HttpGet("/hod/faculty")]
         public async Task<IActionResult> Faculty()
         {
-            var faculties = await _context.Faculties
-                .Include(f => f.User)
-                .Include(f => f.Department)
-                .Include(f => f.CabinRoom).ThenInclude(r => r!.Block)
-                .Include(f => f.Timetables)
-                .ToListAsync();
-            return View(faculties);
+            try
+            {
+                var faculties = await _context.Faculties
+                    .Include(f => f.User)
+                    .Include(f => f.Department)
+                    .Include(f => f.CabinRoom).ThenInclude(r => r!.Block)
+                    .Include(f => f.Timetables)
+                    .ToListAsync();
+                return View(faculties);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<UniChristBackend.Models.Faculty>());
+            }
         }
 
         [HttpGet("/hod/approvals")]
         public async Task<IActionResult> Approvals()
         {
-            var grievances = await _grievanceService.GetGrievancesAsync();
-            return View(grievances);
+            try
+            {
+                var grievances = await _grievanceService.GetGrievancesAsync();
+                return View(grievances);
+            }
+            catch (Exception) when (_env.IsDevelopment())
+            {
+                ViewBag.DbOfflinePreview = true;
+                return View(new List<Grievance>());
+            }
         }
 
         [HttpPost("/hod/approvals/escalate")]
