@@ -1,26 +1,23 @@
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "System Administration Dashboard";
+    var demo = (User.FindFirst("RegisterNumber")?.Value ?? "").StartsWith("DEMO-", StringComparison.Ordinal);
 }
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px;">
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:18px;">
-        <span style="font-size:12px; color:#64748B;">Registered Users</span>
-        <div style="font-size:28px; font-weight:700; color:#0B2343;">@ViewBag.TotalUsers</div>
-    </div>
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:18px;">
-        <span style="font-size:12px; color:#64748B;">Students / Faculty</span>
-        <div style="font-size:28px; font-weight:700; color:#164B82;">@ViewBag.TotalStudents / @ViewBag.TotalFaculty</div>
-    </div>
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:18px;">
-        <span style="font-size:12px; color:#64748B;">Cafeteria Orders</span>
-        <div style="font-size:28px; font-weight:700; color:#0B2343;">@ViewBag.TotalOrders</div>
-    </div>
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:18px;">
-        <span style="font-size:12px; color:#64748B;">Parking Occupancy</span>
-        <div style="font-size:28px; font-weight:700; color:#92400E;">@ViewBag.ParkingOccupied / @ViewBag.ParkingTotal</div>
-    </div>
-</div>
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
-    <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Administrative Modules</h2>
-    <p style="font-size:13px; color:#475569; margin:0;">Use the left navigation to inspect user accounts, grievance approvals, cafeteria/parking allocations, and audit logs.</p>
-</div>
+<div class="fg-overview">
+<section class="fg-welcome"><div><span class="fg-eyebrow">Administration • Campus operations</span><h1>Campus operations centre</h1><p>Manage access, review campus service activity and oversee grievances and audit records.</p></div><div><a class="uc-btn uc-btn-gold" href="/admin/approvals">Review grievance queue &rarr;</a></div></section>
+@if (demo) { <div class="fg-preview" role="note">Demonstration account. Server counts reflect current database responses, not fabricated operational totals. Demo workflows are labelled on their respective pages.</div> }
+<section class="fg-metrics" aria-label="System overview">
+<a class="fg-metric" href="/admin/users"><span class="fg-metric-top">Registered users<span class="fg-metric-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span></span><strong>@ViewBag.TotalUsers</strong><small>Manage user accounts &rarr;</small></a>
+<a class="fg-metric" href="/admin/users"><span class="fg-metric-top">Students / Faculty<span class="fg-metric-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span></span><strong>@ViewBag.TotalStudents / @ViewBag.TotalFaculty</strong><small>Inspect role distribution &rarr;</small></a>
+<a class="fg-metric" href="/admin/bookings"><span class="fg-metric-top">Cafeteria orders<span class="fg-metric-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span></span><strong>@ViewBag.TotalOrders</strong><small>Review campus services &rarr;</small></a>
+<a class="fg-metric" href="/admin/bookings"><span class="fg-metric-top">Parking occupancy<span class="fg-metric-icon"><i class="fa-solid fa-square-parking" aria-hidden="true"></i></span></span><strong>@ViewBag.ParkingOccupied / @ViewBag.ParkingTotal</strong><small>Inspect parking records &rarr;</small></a>
+</section>
+<div class="fg-work-grid">
+<section class="fg-panel"><h2>Campus operations</h2><p>Open the relevant management console to inspect records and take appropriate actions.</p><div class="fg-action-list"><a class="fg-action" href="/admin/users"><span class="fg-metric-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><span><strong>User and role management</strong><small>Search accounts and review access assignments</small></span><span aria-hidden="true">&rarr;</span></a>
+<a class="fg-action" href="/admin/approvals"><span class="fg-metric-icon"><i class="fa-solid fa-life-ring" aria-hidden="true"></i></span><span><strong>Grievance administration</strong><small>Review tickets, priorities and resolution status</small></span><span aria-hidden="true">&rarr;</span></a>
+<a class="fg-action" href="/admin/bookings"><span class="fg-metric-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span><strong>Bookings and campus services</strong><small>Review cafeteria orders and parking allocations</small></span><span aria-hidden="true">&rarr;</span></a>
+<a class="fg-action" href="/admin/logs"><span class="fg-metric-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span><span><strong>Audit and security logs</strong><small>Inspect recorded system events</small></span><span aria-hidden="true">&rarr;</span></a></div></section>
+<section class="fg-panel"><h2>Operational review</h2><p>Review system records without fabricated activity or health indicators.</p><div class="fg-action-list"><a class="fg-action" href="/admin/logs"><span class="fg-metric-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span><span><strong>Check access records</strong><small>Review the audit trail</small></span><span aria-hidden="true">&rarr;</span></a>
+<a class="fg-action" href="/admin/bookings"><span class="fg-metric-icon"><i class="fa-solid fa-square-parking" aria-hidden="true"></i></span><span><strong>Inspect service availability</strong><small>Check parking and order records</small></span><span aria-hidden="true">&rarr;</span></a>
+<a class="fg-action" href="/admin/approvals"><span class="fg-metric-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span><span><strong>Review open issues</strong><small>Inspect the grievance queue</small></span><span aria-hidden="true">&rarr;</span></a></div></section>
+</div></div>

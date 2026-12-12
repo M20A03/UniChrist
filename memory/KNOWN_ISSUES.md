@@ -7,3 +7,8 @@
 | ISS-003 | Partial Backend Wiring | 8 of 12 SRS modules use `UniChristDemoStore` (`localStorage`) in Phase 1; server-rendered EF Core KPIs on Faculty/HOD/Admin dashboards show `0` in offline preview without a seeded MySQL 8.0 database (Phase 2 scope). | Medium | Expected (Phase 1 Scope) |
 | ISS-004 | Visual QA | Captured 20 full-page desktop & mobile (`390px`) screenshots in `tests/screenshots/catalogue/` (`VISUAL_QA_CATALOGUE.md`), inspected key captures, and received Independent Critic `PASS WITH NOTED LIMITATIONS`. | Medium | **Resolved** |
 | ISS-005 | Schema Count Conflict | `Assessment-1_Synopsis_SRS_UniChrist.pdf` lists 18 core tables; `DBMS_CIA1_DatabaseDesign_Team12_UniChrist.pdf` lists 34 tables; `UniChristDbContext` currently has 20 `DbSet`s. Needs reconciliation in Phase 2. | Low | Documented |
+
+
+## ChatGPT flagship branch — batch 01
+- Phase 1 remains open; Phase 2 on hold. Shared ERP shell, Faculty/HOD/Admin dashboards, internship and dining pages implemented on separate branch. See docs/frontend/CHATGPT_FLAGSHIP_BATCH_01.md.
+- Runtime verification, remaining page-specific redesigns, and user visual approval pending. Earlier PASS reports apply to base only.

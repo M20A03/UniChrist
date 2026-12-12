@@ -3,39 +3,28 @@
     Layout = "_HodLayout";
     ViewData["Title"] = "HOD Department Dashboard";
     var live = ViewBag.LiveFaculty as List<FacultyLiveLocationDto> ?? new List<FacultyLiveLocationDto>();
+    var demo = (User.FindFirst("RegisterNumber")?.Value ?? "").StartsWith("DEMO-", StringComparison.Ordinal);
 }
-<div class="uc-grid-3" style="margin-bottom:24px;">
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:18px;">
-        <span style="font-size:12px; color:#64748B;">Department Faculty</span>
-        <div style="font-size:28px; font-weight:700; color:#0B2343;">@ViewBag.FacultyCount</div>
-    </div>
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:18px;">
-        <span style="font-size:12px; color:#64748B;">Enrolled Students</span>
-        <div style="font-size:28px; font-weight:700; color:#164B82;">@ViewBag.StudentCount</div>
-    </div>
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:18px;">
-        <span style="font-size:12px; color:#64748B;">Pending Grievances</span>
-        <div style="font-size:28px; font-weight:700; color:#92400E;">@ViewBag.PendingGrievances</div>
-    </div>
-</div>
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
-    <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Live Departmental Faculty Status</h2>
-    <div class="uc-table-wrap">
-    <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
-        <thead><tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0;"><th style="padding:10px;">Faculty</th><th style="padding:10px;">Status</th><th style="padding:10px;">Location</th></tr></thead>
-        <tbody>
-            @if (!live.Any())
-            {
-                <tr><td colspan="3" style="padding:16px; text-align:center; color:#64748B;">No live faculty schedule entries available in offline preview.</td></tr>
-            }
-            else
-            {
-                foreach (var f in live)
-                {
-                    <tr style="border-bottom:1px solid #F1F5F9;"><td style="padding:10px; font-weight:600;">@f.FacultyName</td><td style="padding:10px;">@f.StatusBadge</td><td style="padding:10px;">@f.CurrentLocationDescription</td></tr>
-                }
-            }
-        </tbody>
-    </table>
-    </div>
-</div>
+<div class="fg-overview">
+<section class="fg-welcome"><div><span class="fg-eyebrow">Department leadership • Academic operations</span><h1>Department overview</h1><p>Coordinate faculty workloads, review approvals and monitor departmental academic performance.</p></div><div><a class="uc-btn uc-btn-gold" href="/hod/analytics">View academic reports &rarr;</a></div></section>
+@if (demo) { <div class="fg-preview" role="note">Demonstration account. Sample staff workload is illustrative; counters remain connected to existing server data.</div> }
+<section class="fg-metrics" aria-label="Department overview">
+<a class="fg-metric" href="/hod/faculty"><span class="fg-metric-top">Department faculty<span class="fg-metric-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span></span><strong>@ViewBag.FacultyCount</strong><small>Explore faculty roster &rarr;</small></a>
+<a class="fg-metric" href="/hod/analytics"><span class="fg-metric-top">Enrolled students<span class="fg-metric-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span></span><strong>@ViewBag.StudentCount</strong><small>View academic reports &rarr;</small></a>
+<a class="fg-metric" href="/hod/approvals"><span class="fg-metric-top">Pending grievances<span class="fg-metric-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span></span><strong>@ViewBag.PendingGrievances</strong><small>Review approvals &rarr;</small></a>
+</section>
+<div class="fg-work-grid">
+<section class="fg-panel"><h2>Department faculty availability</h2><p>Schedule-based location, not physical tracking</p>
+@if (live.Any()) {
+<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Faculty</th><th>Status</th><th>Location</th></tr></thead><tbody>
+@foreach(var f in live) { <tr><td><strong>@f.FacultyName</strong></td><td>@f.StatusBadge</td><td>@f.CurrentLocationDescription</td></tr> }
+</tbody></table></div>
+} else if (demo) {
+<span class="uc-status uc-status-info">Sample faculty workload</span>
+<ul class="fg-schedule"><li><time>14 hrs/wk</time><div><strong>Demo Faculty A</strong><small>Assistant Professor · Block B</small></div></li><li><time>12 hrs/wk</time><div><strong>Demo Faculty B</strong><small>Associate Professor · Block B</small></div></li><li><time>16 hrs/wk</time><div><strong>Demo Faculty C</strong><small>Assistant Professor · Block A</small></div></li></ul>
+} else { <div class="fg-empty">No faculty schedule records were returned.</div> }
+<a class="uc-btn uc-btn-outline uc-btn-sm" href="/hod/faculty">Inspect faculty workload &rarr;</a></section>
+<section class="fg-panel"><h2>Department priorities</h2><p>Review existing departmental workflows.</p><div class="fg-action-list"><a class="fg-action" href="/hod/faculty"><span class="fg-metric-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span><span><strong>Faculty & workload</strong><small>Inspect allocations and cabin information</small></span><span aria-hidden="true">&rarr;</span></a>
+<a class="fg-action" href="/hod/approvals"><span class="fg-metric-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span><span><strong>Approvals & grievances</strong><small>Open the departmental review queue</small></span><span aria-hidden="true">&rarr;</span></a>
+<a class="fg-action" href="/hod/analytics"><span class="fg-metric-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span><span><strong>Attendance & CIA reports</strong><small>Analyze academic records</small></span><span aria-hidden="true">&rarr;</span></a></div></section>
+</div></div>

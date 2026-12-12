@@ -8,3 +8,8 @@
   - Playwright E2E (`BASE_URL=http://127.0.0.1:5000 npm test`): **PASSED** (`62 public routes, 2 404s, 6 Mega Menus + Escape, Programme Finder, Search ?q=BCA, 4 RBAC redirects, cross-role isolation, Student/Faculty/HOD/Admin E2E workflows, 8 viewports, 0 console errors, 20 full-page catalogue screenshots saved.`).
   - Independent Critic (`ef80ec79`): **PASS WITH NOTED LIMITATIONS** (offline EF Core KPIs show `0` on Faculty/HOD/Admin dashboards without seeded MySQL; live Vercel updates after user-approved push).
 - **Next Phase**: Await user visual inspection and explicit Phase 1 approval before starting **Phase 2 (MySQL Database & Full Backend Persistence)**.
+
+
+## ChatGPT flagship branch — batch 01
+- Phase 1 remains open; Phase 2 on hold. Shared ERP shell, Faculty/HOD/Admin dashboards, internship and dining pages implemented on separate branch. See docs/frontend/CHATGPT_FLAGSHIP_BATCH_01.md.
+- Runtime verification, remaining page-specific redesigns, and user visual approval pending. Earlier PASS reports apply to base only.
