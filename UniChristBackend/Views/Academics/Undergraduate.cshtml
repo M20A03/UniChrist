@@ -1,0 +1,29 @@
+@model List<UniChristBackend.Models.ProgrammeInfo>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Undergraduate Programmes";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span aria-hidden="true">/</span>
+            <span>Undergraduate</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">Undergraduate Programmes (Honours)</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Three- and four-year honours degree pathways across Computing, Data Science, Business, Commerce, Economics, English, and Psychology at BYC.</p>
+    </div>
+</section>
+
+<section class="uc-container uc-grid-3" style="padding:48px 24px; gap:20px;">
+    @foreach (var p in Model)
+    {
+        <article class="uc-card uc-card-flex">
+            <span class="uc-status uc-status-info">@p.Code &bull; @p.Duration</span>
+            <h2 style="font-size:19px; margin:10px 0 6px;">@p.Name</h2>
+            <p style="font-size:13px; color:#64748B; margin:0 0 8px;">@p.SchoolName</p>
+            <p style="font-size:13.5px; color:#475569; line-height:1.6; margin-bottom:14px;">@p.Overview</p>
+            <a href="/academics/programme/@p.Code" class="uc-btn uc-btn-primary uc-btn-sm">Curriculum &amp; Eligibility &rarr;</a>
+        </article>
+    }
+</section>

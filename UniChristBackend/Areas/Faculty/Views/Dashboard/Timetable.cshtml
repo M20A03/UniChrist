@@ -3,31 +3,63 @@
     Layout = "_FacultyLayout";
     ViewData["Title"] = "Faculty Timetable";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin-top:0;">My Assigned Timetable</h1>
-    <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
-        <thead>
-            <tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0; color:#475569;">
-                <th style="padding:10px 14px;">Day</th>
-                <th style="padding:10px 14px;">Period</th>
-                <th style="padding:10px 14px;">Time Window</th>
-                <th style="padding:10px 14px;">Course</th>
-                <th style="padding:10px 14px;">Class</th>
-                <th style="padding:10px 14px;">Room</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var t in Model)
-            {
-                <tr style="border-bottom:1px solid #F1F5F9;">
-                    <td style="padding:10px 14px; font-weight:600;">@t.DayOfWeek</td>
-                    <td style="padding:10px 14px;">P@t.PeriodNumber</td>
-                    <td style="padding:10px 14px;">@t.StartTime.ToString(@"hh\:mm") – @t.EndTime.ToString(@"hh\:mm")</td>
-                    <td style="padding:10px 14px;">@t.CourseCode — @t.CourseName</td>
-                    <td style="padding:10px 14px;">@t.ClassSection</td>
-                    <td style="padding:10px 14px;">@(t.Room?.RoomNumber ?? "TBA")</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("My Assigned Teaching Timetable", "Filter lecture slots by day of week and verify classroom allocations.", "Faculty Portal", "/faculty/dashboard"))
+
+<div class="uc-card" style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <label for="ftDayFilter" class="skip-link">Filter by day of week</label>
+        <select id="ftDayFilter" class="uc-select" style="max-width:180px;">
+            <option value="">All Days</option>
+            <option value="MONDAY">Monday</option>
+            <option value="TUESDAY">Tuesday</option>
+            <option value="WEDNESDAY">Wednesday</option>
+            <option value="THURSDAY">Thursday</option>
+            <option value="FRIDAY">Friday</option>
+            <option value="SATURDAY">Saturday</option>
+        </select>
+    </div>
+    <a href="/faculty/location" class="uc-btn uc-btn-primary uc-btn-sm">Update Availability Override &rarr;</a>
 </div>
+
+<div class="uc-card">
+    <div class="uc-table-wrap">
+        <table class="uc-table" id="ftTable">
+            <thead>
+                <tr><th>Day</th><th>Period</th><th>Time Window</th><th>Course</th><th>Class</th><th>Room</th></tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var t in Model)
+                    {
+                        <tr class="ft-row" data-day="@t.DayOfWeek.ToUpperInvariant()">
+                            <td><strong>@t.DayOfWeek</strong></td>
+                            <td>P@t.PeriodNumber</td>
+                            <td>@t.StartTime.ToString(@"hh\:mm") – @t.EndTime.ToString(@"hh\:mm")</td>
+                            <td>@t.CourseCode — @t.CourseName</td>
+                            <td>@t.ClassSection</td>
+                            <td>@(t.Room?.RoomNumber ?? "TBA")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr class="ft-row" data-day="MONDAY"><td><strong>MONDAY</strong></td><td>P2</td><td>09:50 – 10:50</td><td>BCA302 — Relational DBMS</td><td>4BCA-B</td><td>Block B • Lab 201</td></tr>
+                    <tr class="ft-row" data-day="WEDNESDAY"><td><strong>WEDNESDAY</strong></td><td>P3</td><td>11:00 – 12:00</td><td>BCA381 — DBMS Project Lab</td><td>4BCA-B</td><td>Block B • Lab 201</td></tr>
+                    <tr class="ft-row" data-day="FRIDAY"><td><strong>FRIDAY</strong></td><td>P1</td><td>08:50 – 09:50</td><td>BCA302 — Relational DBMS</td><td>4BCA-A</td><td>Block A • 405</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('ftDayFilter').addEventListener('change', function (e) {
+    var d = e.target.value;
+    document.querySelectorAll('.ft-row').forEach(function (tr) {
+        tr.style.display = (!d || tr.getAttribute('data-day') === d) ? '' : 'none';
+    });
+});
+</script>
+}

@@ -1,29 +1,160 @@
 @model List<UniChristBackend.Models.CampusBlock>
 @{
     Layout = "_StudentLayout";
-    ViewData["Title"] = "BYC Campus Map & Blocks";
+    ViewData["Title"] = "BYC Interactive Campus Map";
 }
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Interactive Campus Map & Room Directory", "Explore Bangalore Yeshwanthpur Campus blocks, floors, labs, and accessible facilities.", "Student ERP", "/student/dashboard"))
 
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px; margin-bottom:20px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin:0 0 6px;">Bangalore Yeshwanthpur Campus (BYC) Directory</h1>
-    <p style="font-size:13px; color:#475569; margin:0;">Campus blocks, GPS coordinates, and room allocations loaded from <code>campus_blocks</code> and <code>campus_rooms</code>.</p>
+<div role="note" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; padding:10px 14px; border-radius:4px; font-size:12.5px; margin-bottom:16px;">
+    <strong>SCHEMATIC DEMONSTRATION MAP:</strong> Block positions and room capacities are an illustrative campus schematic for navigation practice—not architectural blueprints.
 </div>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:20px;">
-    @foreach (var block in Model)
-    {
-        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-top:3px solid #0B2343; border-radius:6px; padding:20px;">
-            <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin:0 0 4px;">@block.BlockName</h2>
-            <p style="font-size:12px; color:#64748B; margin:0 0 14px;">Code: @block.BlockCode &bull; @block.TotalFloors Floors &bull; GPS: @block.Latitude, @block.Longitude</p>
-            <ul style="list-style:none; padding:0; margin:0; font-size:13px;">
-                @foreach (var room in block.Rooms)
-                {
-                    <li style="padding:8px 0; border-bottom:1px solid #F1F5F9; display:flex; justify-content:space-between;">
-                        <span><strong>@room.RoomNumber</strong> (Floor @room.FloorNumber)</span>
-                        <span style="color:#475569; font-size:12px;">@room.RoomType &bull; Cap @room.SeatingCapacity</span>
-                    </li>
-                }
-            </ul>
+<div class="uc-grid-asymmetric" style="gap:24px; margin-bottom:24px;">
+    <div class="uc-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h2 style="font-size:18px; margin:0;">Campus Schematic (Blocks A, B &amp; C)</h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="uc-btn uc-btn-primary uc-btn-sm map-blk-btn" data-blk="ALL">All Blocks</button>
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm map-blk-btn" data-blk="BLK-A">Block A</button>
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm map-blk-btn" data-blk="BLK-B">Block B</button>
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm map-blk-btn" data-blk="BLK-C">Block C</button>
+            </div>
         </div>
-    }
+        <svg viewBox="0 0 640 320" role="img" aria-label="Interactive schematic map of CHRIST Yeshwanthpur Campus" style="width:100%; height:auto; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px;">
+            <rect x="20" y="250" width="600" height="44" rx="4" fill="#E2E8F0" />
+            <text x="320" y="277" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">Tumkur Road / Nagasandra Metro Feeder Gate (500m)</text>
+            <g class="map-svg-blk" data-blk="BLK-A" style="cursor:pointer;" tabindex="0" role="button" aria-label="Select Block A">
+                <rect x="40" y="40" width="165" height="160" rx="6" fill="#0B2343" />
+                <text x="122" y="105" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">BLOCK A</text>
+                <text x="122" y="128" text-anchor="middle" font-size="11" fill="#DFBF7A">Admin, Auditorium, SBM</text>
+                <text x="122" y="148" text-anchor="middle" font-size="11" fill="#CBD5E1">Medical Room &amp; Conf 102</text>
+            </g>
+            <g class="map-svg-blk" data-blk="BLK-B" style="cursor:pointer;" tabindex="0" role="button" aria-label="Select Block B">
+                <rect x="235" y="40" width="170" height="160" rx="6" fill="#164B82" />
+                <text x="320" y="105" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">BLOCK B</text>
+                <text x="320" y="128" text-anchor="middle" font-size="11" fill="#DFBF7A">School of Sciences</text>
+                <text x="320" y="148" text-anchor="middle" font-size="11" fill="#CBD5E1">Lab 201 &amp; Staff Room 304</text>
+            </g>
+            <g class="map-svg-blk" data-blk="BLK-C" style="cursor:pointer;" tabindex="0" role="button" aria-label="Select Block C">
+                <rect x="435" y="40" width="165" height="160" rx="6" fill="#1E3A5F" />
+                <text x="517" y="105" text-anchor="middle" font-size="16" fill="#FFFFFF" font-weight="700">BLOCK C</text>
+                <text x="517" y="128" text-anchor="middle" font-size="11" fill="#DFBF7A">Knowledge Commons</text>
+                <text x="517" y="148" text-anchor="middle" font-size="11" fill="#CBD5E1">Library &amp; Humanities</text>
+            </g>
+            <rect x="235" y="210" width="170" height="30" rx="4" fill="#DCFCE7" stroke="#86EFAC" />
+            <text x="320" y="229" text-anchor="middle" font-size="11" fill="#166534" font-weight="600">Central Lawn &amp; Cafeteria</text>
+        </svg>
+    </div>
+
+    <div class="uc-card">
+        <h2 style="font-size:18px; margin-bottom:12px;">Search Rooms &amp; Facilities</h2>
+        <div style="display:grid; gap:10px; margin-bottom:14px;">
+            <div>
+                <label for="mapSearch" class="skip-link">Search room number, lab, or facility</label>
+                <input id="mapSearch" type="search" class="uc-input" placeholder="Search room, lab, auditorium..." />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div>
+                    <label for="mapFloor" class="skip-link">Filter by floor</label>
+                    <select id="mapFloor" class="uc-select">
+                        <option value="">All Floors</option>
+                        <option value="0">Ground Floor</option>
+                        <option value="1">Floor 1</option>
+                        <option value="2">Floor 2</option>
+                        <option value="3">Floor 3</option>
+                        <option value="4">Floor 4</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="mapType" class="skip-link">Filter by facility type</label>
+                    <select id="mapType" class="uc-select">
+                        <option value="">All Types</option>
+                        <option value="LAB">Laboratory</option>
+                        <option value="CLASSROOM">Classroom</option>
+                        <option value="AUDITORIUM">Auditorium / Hall</option>
+                        <option value="LIBRARY">Library</option>
+                        <option value="MEDICAL">Medical / Admin</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <p id="mapCount" role="status" style="font-size:12.5px; color:#475569; margin-bottom:10px;"></p>
+        <div id="mapRoomList" style="max-height:260px; overflow-y:auto; display:grid; gap:8px;"></div>
+    </div>
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    var dbRooms = [
+        @if (Model != null && Model.Any())
+        {
+            foreach (var b in Model)
+            {
+                foreach (var r in b.Rooms)
+                {
+                    @:{ block: '@b.BlockCode', blockName: '@b.BlockName', room: '@r.RoomNumber', floor: '@r.FloorNumber', type: '@r.RoomType', cap: @r.SeatingCapacity, access: 'Elevator & Ramp Accessible' },
+                }
+            }
+        }
+    ];
+
+    var fallbackRooms = [
+        { block: 'BLK-A', blockName: 'Block A (Admin & SBM)', room: 'Main Auditorium (A-001)', floor: '0', type: 'AUDITORIUM', cap: 600, access: 'Step-free Ground Access' },
+        { block: 'BLK-A', blockName: 'Block A (Admin & SBM)', room: 'Medical Room & CCHS (A-004)', floor: '0', type: 'MEDICAL', cap: 8, access: 'Step-free Ground Access' },
+        { block: 'BLK-A', blockName: 'Block A (Admin & SBM)', room: 'Conference Hall 102', floor: '1', type: 'AUDITORIUM', cap: 80, access: 'Elevator Access' },
+        { block: 'BLK-A', blockName: 'Block A (Admin & SBM)', room: 'Classroom A-405', floor: '4', type: 'CLASSROOM', cap: 75, access: 'Elevator Access' },
+        { block: 'BLK-B', blockName: 'Block B (Sciences & Computing)', room: 'DBMS & Systems Lab 201', floor: '2', type: 'LAB', cap: 60, access: 'Elevator Access' },
+        { block: 'BLK-B', blockName: 'Block B (Sciences & Computing)', room: 'CS Faculty Staff Room 304', floor: '3', type: 'MEDICAL', cap: 24, access: 'Elevator Access' },
+        { block: 'BLK-C', blockName: 'Block C (Knowledge Commons)', room: 'Knowledge Commons Central Library', floor: '1', type: 'LIBRARY', cap: 220, access: 'Elevator & Accessible Restroom' },
+        { block: 'BLK-C', blockName: 'Block C (Knowledge Commons)', room: 'Experimental Psychology Lab C-302', floor: '3', type: 'LAB', cap: 40, access: 'Elevator Access' }
+    ];
+
+    var rooms = dbRooms.length ? dbRooms : fallbackRooms;
+    var activeBlock = 'ALL';
+
+    function render() {
+        var q = document.getElementById('mapSearch').value.trim().toLowerCase();
+        var fl = document.getElementById('mapFloor').value;
+        var tp = document.getElementById('mapType').value;
+        var list = document.getElementById('mapRoomList');
+        var matches = rooms.filter(function (r) {
+            return (activeBlock === 'ALL' || r.block === activeBlock) &&
+                   (!fl || String(r.floor) === fl) &&
+                   (!tp || r.type.toUpperCase().includes(tp)) &&
+                   (!q || (r.room + ' ' + r.blockName + ' ' + r.type).toLowerCase().includes(q));
+        });
+        document.getElementById('mapCount').textContent = 'Showing ' + matches.length + ' location(s)' + (activeBlock !== 'ALL' ? ' in ' + activeBlock : '') + '.';
+        list.innerHTML = '';
+        if (!matches.length) {
+            list.innerHTML = '<div style="padding:16px; text-align:center; color:#64748B; font-size:13px;">No matching rooms found for your filter.</div>';
+            return;
+        }
+        matches.forEach(function (r) {
+            var item = document.createElement('div');
+            item.style.cssText = 'padding:10px 12px; border:1px solid #E2E8F0; border-radius:4px; background:#F8FAFC;';
+            item.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#0B2343; font-size:13.5px;">' + r.room + '</strong><span class="uc-status uc-status-info">' + r.block + ' • Fl ' + r.floor + '</span></div>' +
+                             '<div style="font-size:12px; color:#475569; margin-top:4px;">' + r.type + ' &bull; Capacity: ' + r.cap + ' &bull; ' + r.access + '</div>';
+            list.appendChild(item);
+        });
+    }
+
+    function setBlock(blk) {
+        activeBlock = blk;
+        document.querySelectorAll('.map-blk-btn').forEach(function (b) {
+            var on = b.getAttribute('data-blk') === blk;
+            b.className = 'uc-btn uc-btn-sm map-blk-btn ' + (on ? 'uc-btn-primary' : 'uc-btn-outline');
+        });
+        render();
+    }
+
+    document.querySelectorAll('.map-blk-btn, .map-svg-blk').forEach(function (el) {
+        el.addEventListener('click', function () { setBlock(el.getAttribute('data-blk')); });
+    });
+    document.getElementById('mapSearch').addEventListener('input', render);
+    document.getElementById('mapFloor').addEventListener('change', render);
+    document.getElementById('mapType').addEventListener('change', render);
+    render();
+})();
+</script>
+}

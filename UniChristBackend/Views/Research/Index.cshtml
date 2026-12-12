@@ -3,27 +3,55 @@
     ViewData["Title"] = "Research & Innovation";
 }
 
-<section style="background:#0B2343; color:#FFFFFF; padding:56px 32px;">
-    <div style="max-width:1200px; margin:0 auto;">
-        <span style="color:#C5A059; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;">Centre for Research &amp; Innovation</span>
-        <h1 style="font-family:'Source Serif 4', serif; font-size:40px; margin:8px 0 12px;">Research &amp; Doctoral Studies</h1>
-        <p style="font-size:16px; color:#CBD5E1; max-width:720px; line-height:1.6;">
-            Advancing interdisciplinary scholarship in Artificial Intelligence, Sustainable Computing, Quantitative Finance, and Social Sciences.
+<section style="background:#0B2343; color:#FFFFFF; padding:56px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <span>Research</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:clamp(30px, 4vw, 44px); margin:10px 0 12px;">Research, Innovation &amp; Doctoral Inquiry</h1>
+        <p style="font-size:16px; color:#E2E8F0; max-width:740px; line-height:1.7;">
+            Advancing interdisciplinary scholarship across Computing Systems, Quantitative Finance, Data Science, and Behavioural Inquiry at Bangalore Yeshwanthpur Campus.
         </p>
+        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="/research/centres" class="uc-btn uc-btn-gold uc-btn-sm">Research Centres (3)</a>
+            <a href="/research/areas" class="uc-btn uc-btn-outline-light uc-btn-sm">Research Areas</a>
+            <a href="/research/doctoral" class="uc-btn uc-btn-outline-light uc-btn-sm">Doctoral (PhD)</a>
+        </div>
     </div>
 </section>
 
-<section style="max-width:1200px; margin:40px auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px;">
-    <article style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-        <h2 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin-top:0;">Computing &amp; Data Systems Lab</h2>
-        <p style="font-size:14px; color:#475569; line-height:1.6;">Focused on relational database engineering, distributed systems, and applied machine learning projects by faculty and BCA/MCA scholars.</p>
-    </article>
-    <article style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-        <h2 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin-top:0;">Doctoral (PhD) Cell</h2>
-        <p style="font-size:14px; color:#475569; line-height:1.6;">Full-time and part-time doctoral fellowships with dedicated faculty mentorship and access to Knowledge Commons digital journals.</p>
-    </article>
-    <article style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-        <h2 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin-top:0;">Student Innovation &amp; Incubation</h2>
-        <p style="font-size:14px; color:#475569; line-height:1.6;">Seed mentoring, prototype validation, and industry-academia collaboration for student-led software and social enterprises.</p>
-    </article>
+<section class="uc-container uc-section">
+    <h2 style="font-size:clamp(24px, 3vw, 32px); margin-bottom:16px;">BYC Research Centres &amp; Laboratories</h2>
+    <div class="uc-grid-3" style="gap:20px; margin-bottom:48px;">
+        @foreach (var c in UniChristBackend.Models.PublicCatalogData.ResearchCentres)
+        {
+            <article class="uc-card uc-card-flex" style="border-top:3px solid #164B82;">
+                <span class="uc-status uc-status-info">@c.Block</span>
+                <h3 style="font-size:19px; margin:10px 0 6px;">@c.Name</h3>
+                <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">@c.Summary</p>
+                <a href="/research/centres/@c.Slug" style="color:#164B82; font-weight:600; font-size:13px; text-decoration:none;">Centre Profile &amp; Labs &rarr;</a>
+            </article>
+        }
+    </div>
+
+    <h2 style="font-size:24px; margin-bottom:14px;">Explore Research Ecosystem</h2>
+    <div class="uc-event-list">
+        <div class="uc-event-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div><strong>Research Areas</strong> &mdash; Interdisciplinary priority domains across six schools</div>
+            <a href="/research/areas" class="uc-btn uc-btn-outline uc-btn-sm">View Areas &rarr;</a>
+        </div>
+        <div class="uc-event-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div><strong>Publications &amp; Digital Repositories</strong> &mdash; Knowledge Commons &amp; official CHRIST research archive</div>
+            <a href="/research/publications" class="uc-btn uc-btn-outline uc-btn-sm">View Publications &rarr;</a>
+        </div>
+        <div class="uc-event-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div><strong>Innovation &amp; Incubation</strong> &mdash; Student prototype mentoring and technical architecture reviews</div>
+            <a href="/research/innovation" class="uc-btn uc-btn-outline uc-btn-sm">View Innovation &rarr;</a>
+        </div>
+        <div class="uc-event-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div><strong>Student Research Opportunities</strong> &mdash; Honours dissertations and summer research fellowships</div>
+            <a href="/research/student-opportunities" class="uc-btn uc-btn-outline uc-btn-sm">View Opportunities &rarr;</a>
+        </div>
+    </div>
 </section>

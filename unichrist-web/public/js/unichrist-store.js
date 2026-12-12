@@ -9,24 +9,24 @@
 
     const DEFAULT_STATE = {
         student: {
-            regNo: '2543115',
-            name: 'Mayank Raj Gupta',
+            regNo: 'DEMO-STU-001',
+            name: 'Demo Scholar A',
             programme: 'BCA (Honours) - Semester IV',
             section: '4BCA-B',
-            mentor: 'Dr Hemanth K S',
+            mentor: 'Demo Faculty Mentor',
             attendanceOverall: 88.4,
             cgpa: 3.74
         },
         subjects: [
-            { code: 'BCA302', name: 'Relational Database Management Systems', faculty: 'Dr Hemanth K S', conducted: 42, attended: 39, cia1: 18, cia2: 44, cia3: 19, credits: 4 },
-            { code: 'BCA381', name: 'DBMS Project Lab', faculty: 'Dr Hemanth K S', conducted: 28, attended: 26, cia1: 19, cia2: 46, cia3: 18, credits: 2 },
-            { code: 'BCA382', name: 'Advanced Data Structures', faculty: 'Dr Deepa B G', conducted: 40, attended: 34, cia1: 16, cia2: 41, cia3: 17, credits: 4 },
-            { code: 'BCA304', name: 'Operating Systems & Architecture', faculty: 'Prof. Rajesh K', conducted: 38, attended: 33, cia1: 17, cia2: 40, cia3: 18, credits: 4 },
-            { code: 'BCA306', name: 'Software Engineering Principles', faculty: 'Dr Vinay M', conducted: 36, attended: 31, cia1: 18, cia2: 43, cia3: 19, credits: 3 }
+            { code: 'BCA302', name: 'Relational Database Management Systems', faculty: 'Demo Faculty A', conducted: 42, attended: 39, cia1: 18, cia2: 44, cia3: 19, credits: 4 },
+            { code: 'BCA381', name: 'DBMS Project Lab', faculty: 'Demo Faculty A', conducted: 28, attended: 26, cia1: 19, cia2: 46, cia3: 18, credits: 2 },
+            { code: 'BCA382', name: 'Advanced Data Structures', faculty: 'Demo Faculty B', conducted: 40, attended: 34, cia1: 16, cia2: 41, cia3: 17, credits: 4 },
+            { code: 'BCA304', name: 'Operating Systems & Architecture', faculty: 'Demo Faculty C', conducted: 38, attended: 33, cia1: 17, cia2: 40, cia3: 18, credits: 4 },
+            { code: 'BCA306', name: 'Software Engineering Principles', faculty: 'Demo Faculty D', conducted: 36, attended: 31, cia1: 18, cia2: 43, cia3: 19, credits: 3 }
         ],
         leaveForms: [
-            { id: 'FRM-2026-104', type: 'BLUE', studentName: 'Mayank Raj Gupta', regNo: '2543115', date: '2026-12-08', reason: 'Inter-University Hackathon Participation (Block B Auditorium)', attachment: 'hackathon_invite_sample.pdf', status: 'PENDING_HOD', updatedBy: 'Awaiting HOD Review', timeline: ['Submitted by Student (2026-12-08)', 'Verified by Class Mentor'] },
-            { id: 'FRM-2026-098', type: 'YELLOW', studentName: 'Sonti Sri Lakshmi Aslesha', regNo: '2543140', date: '2026-11-29', reason: 'Medical consultation (Outpatient slip verified)', attachment: 'medical_note_demo.pdf', status: 'APPROVED', updatedBy: 'Dr Vinay M (HOD)', timeline: ['Submitted by Student', 'Approved by HOD'] }
+            { id: 'FRM-2026-104', type: 'BLUE', studentName: 'Demo Scholar A', regNo: 'DEMO-STU-001', date: '2026-12-08', reason: 'Inter-University Hackathon Participation (Block B Auditorium)', attachment: 'hackathon_invite_sample.pdf', status: 'PENDING_HOD', updatedBy: 'Awaiting HOD Review', timeline: ['Submitted by Student (2026-12-08)', 'Verified by Class Mentor'] },
+            { id: 'FRM-2026-098', type: 'YELLOW', studentName: 'Demo Scholar B', regNo: 'DEMO-STU-002', date: '2026-11-29', reason: 'Medical consultation (Outpatient slip verified)', attachment: 'medical_note_demo.pdf', status: 'APPROVED', updatedBy: 'Demo Department Head (HOD)', timeline: ['Submitted by Student', 'Approved by HOD'] }
         ],
         cafeteriaCart: [],
         cafeteriaOrders: [
@@ -40,7 +40,7 @@
         ],
         bookstoreReservations: [],
         medicalAppointments: [
-            { id: 'MED-201', student: 'Mayank Raj Gupta', date: '2026-12-12', slot: '11:30 AM', reason: 'Routine fever & vitals check', status: 'SCHEDULED', nurseNotes: 'Block A Ground Floor Medical Room' }
+            { id: 'MED-201', student: 'Demo Scholar A', date: '2026-12-12', slot: '11:30 AM', reason: 'Routine fever & vitals check (Sample)', status: 'SCHEDULED', nurseNotes: 'Block A Ground Floor Medical Room' }
         ],
         lostFoundItems: [
             { id: 'LF-301', kind: 'FOUND', title: 'Blue Steel Water Bottle', location: 'Block B Lab 201', date: '2026-12-10', description: 'Left near Row 3 workstation.', status: 'UNCLAIMED', claimer: null },
@@ -56,18 +56,18 @@
             { id: 'EVT-03', title: 'Annual Cultural Evening — Darpan', date: '2027-01-09', venue: 'Central Lawn', category: 'Cultural', seatsLeft: 150, registered: false }
         ],
         clubs: [
-            { id: 'CLB-01', name: 'ACM Student Chapter (BYC)', category: 'Technology', coordinator: 'Dr Hemanth K S', nextMeet: 'Fridays 04:00 PM • Lab 201', status: 'MEMBER' },
-            { id: 'CLB-02', name: 'Natya — Theatre & Performing Arts', category: 'Cultural', coordinator: 'Prof. Ananya R', nextMeet: 'Wednesdays 04:15 PM • Auditorium', status: 'NOT_JOINED' },
-            { id: 'CLB-03', name: 'Centre for Social Action (CSA)', category: 'Social Service', coordinator: 'Dr Deepa B G', nextMeet: 'Saturdays 09:30 AM • Central Lawn', status: 'NOT_JOINED' }
+            { id: 'CLB-01', name: 'ACM Student Chapter (BYC)', category: 'Technology', coordinator: 'Demo Faculty A', nextMeet: 'Fridays 04:00 PM • Lab 201', status: 'MEMBER', summary: 'Algorithmic problem solving, systems engineering talks, and annual coding challenges.', requirements: 'Open to UG/PG computing students with interest in software & DBMS engineering.' },
+            { id: 'CLB-02', name: 'Natya — Theatre & Performing Arts', category: 'Cultural', coordinator: 'Demo Faculty C', nextMeet: 'Wednesdays 04:15 PM • Auditorium', status: 'NOT_JOINED', summary: 'Stagecraft, classical/contemporary theatre, and inter-collegiate cultural productions.', requirements: 'Audition or backstage production orientation at the start of semester.' },
+            { id: 'CLB-03', name: 'Centre for Social Action (CSA)', category: 'Social Service', coordinator: 'Demo Faculty B', nextMeet: 'Saturdays 09:30 AM • Central Lawn', status: 'NOT_JOINED', summary: 'Community literacy drives, environmental sustainability, and civic outreach around Nagasandra.', requirements: 'Commitment of 2 hours on alternate Saturdays.' }
         ],
         grievances: [
-            { id: 'TKT-101', subject: 'System #24 projector HDMI flickering in DBMS Lab', category: 'LAB_EQUIPMENT', room: 'Lab 201 (Block B)', priority: 'MEDIUM', status: 'IN_PROGRESS', assignedTo: 'Dr Hemanth K S', createdAt: '2026-12-11', timeline: ['Submitted by 2543115', 'Assigned to Lab Coordinator'] }
+            { id: 'TKT-101', subject: 'System #24 projector HDMI flickering in DBMS Lab', category: 'LAB_EQUIPMENT', room: 'Lab 201 (Block B)', priority: 'MEDIUM', status: 'IN_PROGRESS', assignedTo: 'Demo Lab Coordinator', createdAt: '2026-12-11', timeline: ['Submitted by DEMO-STU-001', 'Assigned to Lab Coordinator'] }
         ],
         adminUsers: [
-            { id: 1, regNo: '2543115', name: 'Mayank Raj Gupta', email: 'mayank.raj@christuniversity.in', role: 'STUDENT', active: true },
-            { id: 2, regNo: 'EMP-CS-101', name: 'Dr Hemanth K S', email: 'hemanth.ks@christuniversity.in', role: 'FACULTY', active: true },
-            { id: 3, regNo: 'EMP-CS-100', name: 'Dr Vinay M', email: 'vinay.m@christuniversity.in', role: 'HOD', active: true },
-            { id: 4, regNo: 'ADM-BYC-001', name: 'BYC System Administrator', email: 'admin.byc@christuniversity.in', role: 'ADMIN', active: true }
+            { id: 1, regNo: 'DEMO-STU-001', name: 'Demo Scholar A', email: 'demo.student@unichrist.example', role: 'STUDENT', active: true },
+            { id: 2, regNo: 'DEMO-FAC-001', name: 'Demo Faculty A', email: 'demo.faculty@unichrist.example', role: 'FACULTY', active: true },
+            { id: 3, regNo: 'DEMO-HOD-001', name: 'Demo Department Head', email: 'demo.hod@unichrist.example', role: 'HOD', active: true },
+            { id: 4, regNo: 'DEMO-ADM-001', name: 'Demo System Administrator', email: 'demo.admin@unichrist.example', role: 'ADMIN', active: true }
         ],
         demoNotifications: [
             { id: 1, title: 'BCA381-4 DBMS Project Evaluation Notice', time: '2 hours ago', category: 'Academic', read: false },
@@ -78,11 +78,11 @@
             { id: 'PRT-501', docName: 'BCA381_DBMS_Record_Unit1_4.pdf', pages: 32, copies: 1, mode: 'B&W Double-Sided', binding: 'Spiral', cost: 47, token: 'P-14', status: 'READY_FOR_PICKUP' }
         ],
         academicResources: [
-            { id: 'RES-01', code: 'BCA302', title: 'Normalization & BCNF Worked Examples', type: 'Notes', semester: '4', faculty: 'Dr Hemanth K S', updated: '2026-12-02' },
-            { id: 'RES-02', code: 'BCA302', title: 'End-Semester Question Paper (Nov 2025)', type: 'PYQ', semester: '4', faculty: 'COE Archive', updated: '2026-11-18' },
-            { id: 'RES-03', code: 'BCA382', title: 'Graph Algorithms & Shortest Paths Lab Manual', type: 'Syllabus', semester: '4', faculty: 'Dr Deepa B G', updated: '2026-12-05' },
-            { id: 'RES-04', code: 'BCA304', title: 'CPU Scheduling & Deadlock Prevention Notes', type: 'Notes', semester: '4', faculty: 'Prof. Rajesh K', updated: '2026-11-29' },
-            { id: 'RES-05', code: 'BCA201', title: 'Object-Oriented Programming in C++ PYQ (2025)', type: 'PYQ', semester: '2', faculty: 'COE Archive', updated: '2026-10-12' }
+            { id: 'RES-01', code: 'BCA302', title: 'Normalization & BCNF Worked Examples', type: 'Notes', semester: '4', faculty: 'Demo Faculty A', updated: '2026-12-02' },
+            { id: 'RES-02', code: 'BCA302', title: 'End-Semester Question Paper (Sample Archive)', type: 'PYQ', semester: '4', faculty: 'COE Sample Archive', updated: '2026-11-18' },
+            { id: 'RES-03', code: 'BCA382', title: 'Graph Algorithms & Shortest Paths Lab Manual', type: 'Syllabus', semester: '4', faculty: 'Demo Faculty B', updated: '2026-12-05' },
+            { id: 'RES-04', code: 'BCA304', title: 'CPU Scheduling & Deadlock Prevention Notes', type: 'Notes', semester: '4', faculty: 'Demo Faculty C', updated: '2026-11-29' },
+            { id: 'RES-05', code: 'BCA201', title: 'Object-Oriented Programming in C++ PYQ (Sample)', type: 'PYQ', semester: '2', faculty: 'COE Sample Archive', updated: '2026-10-12' }
         ],
         examSchedules: [
             { code: 'BCA302', title: 'Relational Database Management Systems', date: '2026-12-21', session: '09:30 AM – 12:30 PM', hall: 'Block A Room 405', seat: 'BYC-405-18' },

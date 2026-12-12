@@ -32,6 +32,10 @@ namespace UniChristBackend.Models
 
     public record CampusEventInfo(string Slug, string Category, string Date, string Time, string Venue, string Organizer, string Title, string Description);
 
+    public record ResearchCentreInfo(string Slug, string Name, string Block, string Focus, string Summary, string[] Facilities, string[] StudentTracks);
+
+    public record TopicPageInfo(string Slug, string Category, string Title, string Subtitle, string Summary, string[] Highlights, string PrimaryLinkText, string PrimaryLinkUrl);
+
     public static class PublicCatalogData
     {
         public static readonly List<SchoolInfo> Schools = new()
@@ -219,6 +223,110 @@ namespace UniChristBackend.Models
                 "Central Lawn, BYC", "Student Welfare & Cultural Council",
                 "Annual Cultural Evening — Darpan",
                 "Performing arts, music, and theatre showcase by BYC student clubs and associations.")
+        };
+
+        public static readonly List<ResearchCentreInfo> ResearchCentres = new()
+        {
+            new("computing-data-systems", "Computing & Data Systems Laboratory", "Block B, Floor 2 (Lab 201)", "Relational Databases, Distributed Systems & Applied ML",
+                "Supports faculty-guided undergraduate and postgraduate research in BCNF relational architectures, query optimization, and applied machine learning.",
+                new[] { "48-seat Dual-Boot Systems & DBMS Lab", "Local Testbed Servers for ASP.NET Core & MySQL", "Student Capstone Presentation Corner" },
+                new[] { "BCA381-4 DBMS Engineering Projects", "MCA & MSc Data Science Thesis Mentorship" }),
+            new("quantitative-finance-analytics", "Quantitative Finance & Business Analytics Cell", "Block A, Floor 3", "Financial Modelling, Econometrics & Market Microstructure",
+                "Provides empirical datasets, spreadsheet modelling workshops, and interdisciplinary faculty supervision across Commerce, Management, and Economics.",
+                new[] { "Financial Analytics Workstation Suite", "Case-Method Seminar Theatre" },
+                new[] { "BBA / BCom Honours Research Dissertations", "MBA Analytics Capstone" }),
+            new("behavioural-social-inquiry", "Centre for Behavioural & Social Inquiry", "Block C, Floor 3", "Psychometrics, Policy Evaluation & Community Outreach",
+                "Conducts supervised psychometric practicums, qualitative field studies, and community-engaged research in partnership with CSA.",
+                new[] { "Experimental Psychology Observation Suite", "Community Fieldwork Coordination Desk" },
+                new[] { "BSc Psychology Honours Lab Practicums", "BA Economics Policy Briefs" })
+        };
+
+        public static readonly Dictionary<string, TopicPageInfo> ResearchTopics = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["areas"] = new("areas", "Research", "Interdisciplinary Research Areas", "Priority domains across BYC's six academic schools.",
+                "Faculty and scholars collaborate across computing systems, statistical modelling, sustainable business, and human behaviour.",
+                new[] { "Relational & Distributed Data Engineering", "Applied Artificial Intelligence & Statistical Inference", "Corporate Governance, Fintech & Sustainable Markets", "Community Psychology, Education & Public Policy" },
+                "Explore Research Centres", "/research/centres"),
+            ["publications"] = new("publications", "Research", "Research Publications & Repositories", "Indexed institutional scholarship and student project archives.",
+                "CHRIST scholars publish in peer-reviewed journals and present at national and international symposia. Official repository records are maintained on the university research portal.",
+                new[] { "Searchable Knowledge Commons Digital Journal Access", "Annual Student Research Symposium Proceedings", "Open-Access Institutional Repository (christuniversity.in)" },
+                "Official Research Portal", "https://christuniversity.in/research"),
+            ["innovation"] = new("innovation", "Research", "Innovation & Startup Incubation", "From classroom prototype to validated campus and civic solutions.",
+                "The BYC Innovation & Incubation cell mentors student teams building software systems, social enterprises, and analytical tools.",
+                new[] { "Prototype Mentorship & Technical Architecture Reviews", "Inter-School Ideathons & DBMS Hackathons", "Industry Mentor Office Hours" },
+                "Student Research Opportunities", "/research/student-opportunities"),
+            ["student-opportunities"] = new("student-opportunities", "Research", "Student Research Opportunities", "Undergraduate research assistantships, capstone tracks, and funded fellowships.",
+                "UG and PG students can join faculty-led reading groups, present at the BYC Tech Symposium, and complete Honours dissertations in Semester VII–VIII.",
+                new[] { "Honours Research Track (4th Year)", "Faculty-Mentored Summer Research Internships", "Conference Travel & Publication Support Policy" },
+                "View Doctoral Pathways", "/research/doctoral"),
+            ["doctoral"] = new("doctoral", "Research", "Doctoral (PhD) Research Programme", "Structured doctoral training under UGC norms.",
+                "Full-time and part-time PhD scholars complete mandatory coursework in research methodology before advancing to Doctoral Committee reviews.",
+                new[] { "Research Methodology & Ethics Coursework", "Access to Knowledge Commons Databases", "Regular Progress Seminars & Viva Voce" },
+                "Academic Doctoral Page", "/academics/doctoral")
+        };
+
+        public static readonly Dictionary<string, TopicPageInfo> PlacementTopics = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["career-services"] = new("career-services", "Placements", "Career Services & Guidance", "Personalized career counselling, resume clinics, and higher-studies advising.",
+                "The Centre for Placement & Career Guidance supports students from Semester III onward with career mapping across industry roles, civil services, and postgraduate fellowships.",
+                new[] { "1-on-1 Resume & Portfolio Reviews", "Higher Education & International Admissions Advising", "Alumni Mentorship Roundtables" },
+                "Explore Training Programmes", "/placements/training"),
+            ["recruitment"] = new("recruitment", "Placements", "Campus Recruitment Process", "Transparent, structured hiring drives coordinated with visiting organizations.",
+                "Organizations conduct pre-placement talks, aptitude assessments, technical rounds, and HR interviews on campus or in hybrid mode.",
+                new[] { "Student Registration via Placement Cell", "Pre-Placement Talks & Role Briefings", "Structured Assessment & Interview Scheduling" },
+                "Internship Pathways", "/placements/internships"),
+            ["internships"] = new("internships", "Placements", "Summer & Final-Semester Internships", "Credit-bearing industry and research internships across UG and PG degrees.",
+                "Mandatory and optional internships connect classroom theory in software engineering, finance, analytics, and psychology with real organizational workflows.",
+                new[] { "6–8 Week Summer Internships (UG)", "Semester-Long Industry Capstone (MCA / MBA)", "Faculty Mentor & Industry Supervisor Evaluation" },
+                "Student Opportunities", "/placements/student-opportunities"),
+            ["training"] = new("training", "Placements", "Aptitude & Technical Readiness Training", "Curated workshops integrated into the academic calendar.",
+                "Training modules cover quantitative aptitude, verbal reasoning, data structures, SQL/DBMS design, case interviews, and professional communication.",
+                new[] { "Quantitative & Logical Reasoning Labs", "Mock Technical & HR Interview Panels", "Group Discussion & Micro-Presentation Clinics" },
+                "View Placement Reports", "/placements/reports"),
+            ["reports"] = new("reports", "Placements", "Placement Reports & Disclosures", "Verified annual institutional disclosures.",
+                "To avoid fabricating unverified statistics or salary figures in this academic prototype, official placement reports and NIRF graduation outcomes are linked directly to CHRIST University's published disclosures.",
+                new[] { "Official NIRF & Institutional Placement Disclosures", "School-wise Career Progression Summaries", "Higher Studies & Entrepreneurship Outcomes" },
+                "Official CHRIST Placement Cell", "https://christuniversity.in/placement"),
+            ["student-opportunities"] = new("student-opportunities", "Placements", "Student Career & Leadership Opportunities", "Campus ambassador roles, hackathons, and skill certifications.",
+                "Students build verified portfolios through ACM Student Chapter events, case competitions, and interdisciplinary project showcases.",
+                new[] { "BYC Annual Tech & Management Symposia", "Departmental Coding & Analytics Challenges", "Peer Mentorship & Placement Volunteer Corps" },
+                "Back to Placements Overview", "/placements")
+        };
+
+        public static readonly Dictionary<string, TopicPageInfo> CampusLifeTopics = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["infrastructure"] = new("infrastructure", "Campus Life", "Campus Infrastructure & Academic Spaces", "Purpose-built academic blocks designed for collaborative learning.",
+                "Blocks A, B, and C house smart classrooms, computing laboratories, seminar theatres, accessible elevators, and landscaped courtyards.",
+                new[] { "Block A: Administration, Auditorium & Management", "Block B: Computing Labs (Lab 201) & Sciences", "Block C: Humanities, Psychology & Knowledge Commons" },
+                "View Campus Gallery", "/campus-life/gallery"),
+            ["library"] = new("library", "Campus Life", "Knowledge Commons Library", "Quiet study zones, print collections, and digital journal access.",
+                "The BYC Knowledge Commons provides individual reading carrels, collaborative group tables, and OPAC catalog search.",
+                new[] { "OPAC Catalogue Search & Borrowing Services", "IEEE, ACM, JSTOR & ProQuest Digital Access", "Extended Reading Hours During Examinations" },
+                "Student Library OPAC (Login)", "/Account/Login"),
+            ["sports"] = new("sports", "Campus Life", "Sports & Physical Recreation", "Outdoor courts, indoor games, and inter-collegiate athletics.",
+                "BYC encourages balanced student wellness through basketball, volleyball, badminton, table tennis, and annual sports meets.",
+                new[] { "Outdoor Multi-Sport Courts", "Indoor Recreation & Fitness Facilities", "Inter-Campus Tournaments & Coaching" },
+                "Explore Student Wellness", "/campus-life/wellness"),
+            ["clubs"] = new("clubs", "Campus Life", "Student Clubs & Associations", "Technical chapters, cultural wings, and social outreach.",
+                "Over a dozen student-led clubs nurture leadership, stagecraft, debate, computing, and community service.",
+                new[] { "ACM Student Chapter (BYC)", "Natya — Theatre & Performing Arts", "Centre for Social Action (CSA) & Eco Club" },
+                "Apply in Student Portal", "/Account/Login"),
+            ["cultural-activities"] = new("cultural-activities", "Campus Life", "Cultural Activities & Campus Festivals", "Celebrating diversity, arts, and student expression.",
+                "Signature campus events including Bhasha Utsav, Darpan, and ethnic/literary fests bring all six schools together.",
+                new[] { "Bhasha Utsav Cultural Showcase", "Darpan Annual Cultural Evening", "Literary, Music & Fine Arts Competitions" },
+                "Upcoming Campus Events", "/events"),
+            ["student-support"] = new("student-support", "Campus Life", "Student Support & Mentoring", "Academic mentoring, grievance redressal, and peer support.",
+                "Every student is paired with a faculty mentor and has access to structured grievance redressal and disability support.",
+                new[] { "Faculty Mentor-Mentee Programme", "Transparent Grievance Redressal Portal", "Scholarships & Fee Assistance Desk" },
+                "Contact Student Support", "/contact"),
+            ["wellness"] = new("wellness", "Campus Life", "Medical Room & Counselling (CCHS)", "On-campus healthcare and confidential student counselling.",
+                "Block A houses the campus Medical Room with trained nursing staff alongside the Centre for Counselling and Health Services (CCHS).",
+                new[] { "First-Aid & Outpatient Consultation (Block A)", "Confidential CCHS Psychological Counselling", "Emergency Ambulance Tie-Up on Tumkur Road" },
+                "Campus Dining & Transit", "/campus-life/dining"),
+            ["dining"] = new("dining", "Campus Life", "Campus Dining & Smart Cafeteria", "Hygienic multi-cuisine food courts with digital token ordering.",
+                "Multiple campus kiosks serve South/North Indian meals, fresh beverages, and bakery items with UniChrist token pre-ordering.",
+                new[] { "Christ Central Cafeteria & Express Kiosks", "Digital Token Queue System (Smart Cafeteria)", "Nagasandra Metro Feeder Shuttle Access" },
+                "View Smart Cafeteria Demo", "/Account/Login")
         };
     }
 }

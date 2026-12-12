@@ -152,6 +152,17 @@ h1, h2, h3, .uc-serif {
 }
 
 /* Data Tables */
+.uc-btn-outline-light {
+    background: transparent !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+.uc-btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #DFBF7A !important;
+}
+
 .uc-kpi-value {
     font-variant-numeric: tabular-nums;
 }
@@ -378,6 +389,17 @@ h1, h2, h3, .uc-serif {
     color: #FFFFFF;
     font-weight: 600;
     border-left: 3px solid #C5A059;
+}
+
+.uc-btn-outline-light {
+    background: transparent !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+.uc-btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #DFBF7A !important;
 }
 
 .uc-kpi-value {

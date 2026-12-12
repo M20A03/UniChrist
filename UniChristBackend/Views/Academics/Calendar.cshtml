@@ -1,0 +1,31 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Academic Calendar";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span aria-hidden="true">/</span>
+            <span>Academic Calendar</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">Academic Calendar (Sample Cycle)</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Illustrative semester milestones, CIA assessment windows, and end-semester examination schedules.</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+    <div class="uc-table-wrap">
+        <table class="uc-table">
+            <thead><tr><th>Month / Date</th><th>Academic Milestone</th><th>Scope</th></tr></thead>
+            <tbody>
+                <tr><td><strong>July</strong></td><td>Odd Semester Inauguration &amp; Orientation</td><td>All UG &amp; PG Programmes</td></tr>
+                <tr><td><strong>August</strong></td><td>CIA-1 Continuous Internal Assessment</td><td>All Schools</td></tr>
+                <tr><td><strong>September</strong></td><td>CIA-2 Mid-Semester Examination</td><td>Controller of Examinations</td></tr>
+                <tr><td><strong>November</strong></td><td>CIA-3 &amp; End-Semester Practical / Viva Examinations</td><td>All Departments</td></tr>
+                <tr><td><strong>December</strong></td><td>Even Semester Commencement (Sample Cycle)</td><td>All UG &amp; PG Programmes</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>

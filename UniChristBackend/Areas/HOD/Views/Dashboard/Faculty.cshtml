@@ -3,20 +3,64 @@
     Layout = "_HodLayout";
     ViewData["Title"] = "Department Faculty & Workload";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin-top:0;">Department Faculty Roster &amp; Weekly Workload</h1>
-    <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
-        <thead><tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0;"><th style="padding:10px;">Name</th><th style="padding:10px;">Designation</th><th style="padding:10px;">Cabin</th><th style="padding:10px;">Assigned Lectures</th></tr></thead>
-        <tbody>
-            @foreach (var f in Model)
-            {
-                <tr style="border-bottom:1px solid #F1F5F9;">
-                    <td style="padding:10px; font-weight:600;">@(f.User?.FullName ?? "Faculty")</td>
-                    <td style="padding:10px;">@f.Designation</td>
-                    <td style="padding:10px;">@(f.CabinRoom?.RoomNumber ?? "Staff Room")</td>
-                    <td style="padding:10px;">@f.Timetables.Count slot(s)/week</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Department Faculty Roster & Workload", "Inspect teaching assignments, cabin locations, and weekly lecture allocations.", "HOD Portal", "/hod/dashboard"))
+
+<div class="uc-card" style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1;">
+        <label for="hodFacSearch" class="skip-link">Search faculty</label>
+        <input id="hodFacSearch" type="search" class="uc-input" placeholder="Search faculty by name, designation, or cabin..." style="max-width:300px;" />
+    </div>
+    <span id="hodFacCount" role="status" style="font-size:12.5px; color:#475569;"></span>
 </div>
+
+<div class="uc-card">
+    <div class="uc-table-wrap">
+        <table class="uc-table" id="hodFacTable">
+            <thead>
+                <tr><th>Faculty</th><th>Designation</th><th>Cabin</th><th>Weekly Workload</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var f in Model)
+                    {
+                        <tr class="hod-fac-row">
+                            <td><strong>@(f.User?.FullName ?? "Faculty")</strong></td>
+                            <td>@f.Designation</td>
+                            <td>@(f.CabinRoom?.RoomNumber ?? "Staff Room")</td>
+                            <td>@f.Timetables.Count slot(s)/week</td>
+                            <td><span class="uc-status uc-status-success">Active</span></td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr class="hod-fac-row"><td><strong>Demo Faculty A</strong></td><td>Assistant Professor</td><td>Block B • 304</td><td>14 hrs/week</td><td><span class="uc-status uc-status-info">Sample Preview</span></td></tr>
+                    <tr class="hod-fac-row"><td><strong>Demo Faculty B</strong></td><td>Associate Professor</td><td>Block B • 306</td><td>12 hrs/week</td><td><span class="uc-status uc-status-info">Sample Preview</span></td></tr>
+                    <tr class="hod-fac-row"><td><strong>Demo Faculty C</strong></td><td>Assistant Professor</td><td>Block A • 208</td><td>16 hrs/week</td><td><span class="uc-status uc-status-info">Sample Preview</span></td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    var inp = document.getElementById('hodFacSearch');
+    var cnt = document.getElementById('hodFacCount');
+    function filter() {
+        var q = inp.value.trim().toLowerCase();
+        var shown = 0;
+        document.querySelectorAll('.hod-fac-row').forEach(function (tr) {
+            var ok = !q || tr.textContent.toLowerCase().includes(q);
+            tr.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+        });
+        cnt.textContent = 'Showing ' + shown + ' faculty member(s)';
+    }
+    inp.addEventListener('input', filter);
+    filter();
+})();
+</script>
+}

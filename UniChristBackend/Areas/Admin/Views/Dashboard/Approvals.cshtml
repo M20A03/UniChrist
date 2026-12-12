@@ -3,21 +3,151 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Grievance Administration";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px; overflow-x:auto;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin-top:0;">All Campus Grievance Tickets</h1>
-    <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
-        <thead><tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0;"><th style="padding:10px;">Ticket</th><th style="padding:10px;">Student</th><th style="padding:10px;">Subject</th><th style="padding:10px;">Priority</th><th style="padding:10px;">Status</th></tr></thead>
-        <tbody>
-            @foreach (var g in Model)
-            {
-                <tr style="border-bottom:1px solid #F1F5F9;">
-                    <td style="padding:10px; font-weight:700;">#@g.TicketId</td>
-                    <td style="padding:10px;">@(g.Student?.FullName ?? $"User #{g.StudentId}")</td>
-                    <td style="padding:10px;">@g.TicketSubject</td>
-                    <td style="padding:10px;">@g.Priority</td>
-                    <td style="padding:10px;">@g.Status</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Grievance Administration & SLA Queue", "Search, filter, inspect ticket timelines, assign staff, and record resolution actions.", "Admin Portal", "/admin/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-card" style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1;">
+        <label for="admGrvSearch" class="skip-link">Search tickets</label>
+        <input id="admGrvSearch" type="search" class="uc-input" placeholder="Search ticket ID, subject, or room..." style="max-width:280px;" />
+        <label for="admGrvStatus" class="skip-link">Filter by status</label>
+        <select id="admGrvStatus" class="uc-select" style="max-width:170px;">
+            <option value="">All Statuses</option>
+            <option value="PENDING">PENDING</option>
+            <option value="IN_PROGRESS">IN_PROGRESS</option>
+            <option value="RESOLVED">RESOLVED</option>
+        </select>
+    </div>
+    <span id="admGrvCount" role="status" style="font-size:12.5px; color:#475569;"></span>
 </div>
+
+<div class="uc-card">
+    <div class="uc-table-wrap">
+        <table class="uc-table" id="admGrvTable">
+            <thead>
+                <tr><th>Ticket</th><th>Subject &amp; Category</th><th>Priority</th><th>Status</th><th>Assigned To</th><th>Action</th></tr>
+            </thead>
+            <tbody id="admGrvBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<div id="admTicketModal" class="uc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="atTitle">
+    <div class="uc-modal">
+        <h2 id="atTitle" style="font-size:20px; margin:0 0 6px;">Ticket Review &amp; Assignment</h2>
+        <p id="atMeta" style="font-size:12.5px; color:#64748B; margin:0 0 12px;"></p>
+        <div id="atTimeline" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:4px; padding:10px 12px; font-size:12.5px; color:#334155; margin-bottom:14px;"></div>
+        <form id="atForm" style="display:grid; gap:12px;">
+            <input type="hidden" id="atId" />
+            <div>
+                <label for="atAssignee" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Assign Staff / Coordinator</label>
+                <input id="atAssignee" type="text" class="uc-input" required />
+            </div>
+            <div>
+                <label for="atStatus" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Update Status</label>
+                <select id="atStatus" class="uc-select">
+                    <option value="PENDING">PENDING</option>
+                    <option value="IN_PROGRESS">IN_PROGRESS</option>
+                    <option value="RESOLVED">RESOLVED</option>
+                </select>
+            </div>
+            <div>
+                <label for="atNotes" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Resolution / Audit Note</label>
+                <textarea id="atNotes" class="uc-textarea" rows="2" required placeholder="Document administrative action taken..."></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm" onclick="UniChristDemoStore.closeModal('admTicketModal')">Cancel</button>
+                <button type="submit" class="uc-btn uc-btn-primary uc-btn-sm">Save Update (Demo)</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    var dbTickets = [
+        @if (Model != null && Model.Any())
+        {
+            foreach (var g in Model)
+            {
+                @:{ id: 'TKT-@g.TicketId', subject: '@g.TicketSubject.Replace("'", "\\'")', category: '@g.Category', room: '@(g.Room?.RoomNumber ?? "Campus")', priority: '@g.Priority', status: '@g.Status', assignedTo: 'Campus Admin Queue', timeline: ['Logged in MySQL'] },
+            }
+        }
+    ];
+
+    function getTickets() {
+        return dbTickets.length ? dbTickets : UniChristDemoStore.load().grievances;
+    }
+
+    function render() {
+        var q = document.getElementById('admGrvSearch').value.trim().toLowerCase();
+        var st = document.getElementById('admGrvStatus').value;
+        var rows = getTickets().filter(function (t) {
+            return (!q || (t.id + ' ' + t.subject + ' ' + t.room + ' ' + t.category).toLowerCase().includes(q)) &&
+                   (!st || t.status === st);
+        });
+        document.getElementById('admGrvCount').textContent = 'Showing ' + rows.length + ' ticket(s)';
+        var body = document.getElementById('admGrvBody');
+        body.innerHTML = '';
+        if (!rows.length) {
+            body.innerHTML = '<tr><td colspan="6" style="padding:20px; text-align:center; color:#64748B;">No grievance tickets match the active filter.</td></tr>';
+            return;
+        }
+        rows.forEach(function (t) {
+            var tr = document.createElement('tr');
+            var badge = t.status === 'RESOLVED' ? 'uc-status-success' : (t.status === 'IN_PROGRESS' ? 'uc-status-warning' : 'uc-status-info');
+            tr.innerHTML =
+                '<td style="font-weight:700;">' + t.id + '</td>' +
+                '<td><strong>' + t.subject + '</strong><br/><span style="font-size:12px; color:#64748B;">' + t.category + ' &bull; ' + t.room + '</span></td>' +
+                '<td>' + t.priority + '</td>' +
+                '<td><span class="uc-status ' + badge + '">' + t.status + '</span></td>' +
+                '<td>' + (t.assignedTo || 'Unassigned') + '</td>' +
+                '<td><button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-review="' + t.id + '">Review Ticket</button></td>';
+            body.appendChild(tr);
+        });
+        body.querySelectorAll('[data-review]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var t = getTickets().find(function (x) { return x.id === btn.getAttribute('data-review'); });
+                if (!t) return;
+                document.getElementById('atId').value = t.id;
+                document.getElementById('atTitle').textContent = t.id + ' — ' + t.subject;
+                document.getElementById('atMeta').textContent = t.category + ' • ' + t.room + ' • Priority: ' + t.priority;
+                document.getElementById('atAssignee').value = t.assignedTo || 'Campus Operations';
+                document.getElementById('atStatus').value = t.status;
+                document.getElementById('atTimeline').innerHTML = '<strong>Audit Trail:</strong> ' + (t.timeline || []).join(' &rarr; ');
+                UniChristDemoStore.openModal('admTicketModal');
+            });
+        });
+    }
+
+    document.getElementById('atForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = document.getElementById('atId').value;
+        var assignee = document.getElementById('atAssignee').value.trim();
+        var status = document.getElementById('atStatus').value;
+        var note = document.getElementById('atNotes').value.trim();
+        var list = getTickets();
+        var target = list.find(function (x) { return x.id === id; });
+        if (target) {
+            target.assignedTo = assignee;
+            target.status = status;
+            target.timeline = target.timeline || [];
+            target.timeline.push(status + ' (' + assignee + '): ' + note);
+            if (!dbTickets.length) {
+                var s = UniChristDemoStore.load();
+                s.grievances = list;
+                UniChristDemoStore.save(s);
+            }
+        }
+        UniChristDemoStore.closeModal('admTicketModal');
+        this.reset();
+        render();
+    });
+
+    document.getElementById('admGrvSearch').addEventListener('input', render);
+    document.getElementById('admGrvStatus').addEventListener('change', render);
+    render();
+})();
+</script>
+}

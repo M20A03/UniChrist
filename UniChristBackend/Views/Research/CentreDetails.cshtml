@@ -1,0 +1,46 @@
+@model UniChristBackend.Models.ResearchCentreInfo
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = Model.Name;
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/research" style="color:#DFBF7A;">Research</a> <span aria-hidden="true">/</span>
+            <a href="/research/centres" style="color:#DFBF7A;">Centres</a> <span aria-hidden="true">/</span>
+            <span>@Model.Name</span>
+        </nav>
+        <span class="uc-status uc-status-gold" style="margin-top:8px;">@Model.Block</span>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:10px 0 8px;">@Model.Name</h1>
+        <p style="color:#CBD5E1; margin:0; font-size:15px;">Focus: @Model.Focus</p>
+    </div>
+</section>
+
+<section class="uc-container uc-grid-asymmetric" style="padding:48px 24px; gap:32px;">
+    <div style="display:grid; gap:24px;">
+        <article class="uc-card">
+            <h2 style="font-size:21px; margin-bottom:10px;">Mandate &amp; Overview</h2>
+            <p style="color:#475569; font-size:14.5px; line-height:1.75; margin:0;">@Model.Summary</p>
+        </article>
+        <article class="uc-card">
+            <h2 style="font-size:21px; margin-bottom:12px;">Infrastructure &amp; Facilities</h2>
+            <ul style="margin:0; padding-left:20px; color:#475569; line-height:1.85;">
+                @foreach (var f in Model.Facilities)
+                {
+                    <li>@f</li>
+                }
+            </ul>
+        </article>
+    </div>
+    <aside class="uc-card" style="height:fit-content; border-top:3px solid #C5A059;">
+        <h2 style="font-size:19px; margin-bottom:10px;">Student Research Tracks</h2>
+        <ul style="margin:0 0 16px; padding-left:18px; color:#475569; font-size:13.5px; line-height:1.7;">
+            @foreach (var t in Model.StudentTracks)
+            {
+                <li>@t</li>
+            }
+        </ul>
+        <a href="/research/centres" class="uc-btn uc-btn-outline uc-btn-sm" style="width:100%;">All Research Centres</a>
+    </aside>
+</section>

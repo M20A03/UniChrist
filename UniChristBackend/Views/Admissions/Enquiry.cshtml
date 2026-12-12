@@ -1,0 +1,63 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Admissions Enquiry (Preview)";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/admissions" style="color:#DFBF7A;">Admissions</a> <span aria-hidden="true">/</span>
+            <span>Enquiry</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">Admissions Enquiry (Demonstration)</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Preview enquiry interface. For official admissions support, contact the CHRIST Office of Admissions.</p>
+    </div>
+</section>
+
+<section class="uc-container uc-grid-asymmetric" style="padding:48px 24px; gap:32px;">
+    <div class="uc-card">
+        <div role="note" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; padding:12px 14px; border-radius:4px; font-size:13px; margin-bottom:18px;">
+            <strong>Prototype Notice:</strong> This form demonstrates client-side validation only and does <strong>not</strong> transmit data to CHRIST University.
+        </div>
+        <form id="admEnquiryForm" style="display:grid; gap:14px;">
+            <div>
+                <label for="enqName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Applicant Name</label>
+                <input id="enqName" type="text" class="uc-input" required placeholder="e.g., Prospective Scholar" />
+            </div>
+            <div>
+                <label for="enqProg" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Programme of Interest</label>
+                <select id="enqProg" class="uc-select" required>
+                    <option value="">Select programme...</option>
+                    @foreach (var p in UniChristBackend.Models.PublicCatalogData.Programmes.Values)
+                    {
+                        <option value="@p.Code">@p.Code — @p.Name</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label for="enqQuestion" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Enquiry Details</label>
+                <textarea id="enqQuestion" class="uc-textarea" rows="3" required placeholder="Ask about eligibility, campus visit, or selection rounds..."></textarea>
+            </div>
+            <button type="submit" class="uc-btn uc-btn-primary">Preview Enquiry Submission</button>
+        </form>
+        <div id="enqResult" role="status" style="display:none; margin-top:14px; padding:12px 14px; background:#F0FDF4; border:1px solid #BBF7D0; color:#166534; border-radius:4px; font-size:13px;"></div>
+    </div>
+    <aside class="uc-card" style="height:fit-content;">
+        <h2 style="font-size:19px; margin-bottom:10px;">Official Admissions Desk</h2>
+        <p style="font-size:13.5px; color:#475569; line-height:1.7;">Bangalore Yeshwanthpur Campus<br />Nagasandra, Tumkur Road, Bengaluru 560073</p>
+        <a href="https://christuniversity.in/admissions" target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-gold uc-btn-sm" style="width:100%;">Official Admissions Portal &nearr;</a>
+    </aside>
+</section>
+
+@section Scripts {
+<script>
+document.getElementById('admEnquiryForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('enqName').value.trim();
+    var prog = document.getElementById('enqProg').value;
+    var res = document.getElementById('enqResult');
+    res.style.display = 'block';
+    res.textContent = 'Preview Validated for ' + name + ' (' + prog + '). No personal data was transmitted; use christuniversity.in for official enquiries.';
+});
+</script>
+}

@@ -18,6 +18,17 @@ namespace UniChristBackend.Controllers
         [HttpGet("/Home/Placements")]
         public IActionResult Placements() => View();
 
+        [HttpGet("/placements/{slug}")]
+        public IActionResult PlacementsSection(string slug)
+        {
+            if (!PublicCatalogData.PlacementTopics.TryGetValue(slug, out var topic))
+            {
+                Response.StatusCode = 404;
+                return View("~/Views/Home/NotFoundPage.cshtml");
+            }
+            return View("TopicDetail", topic);
+        }
+
         [HttpGet("/search")]
         [HttpGet("/Home/Search")]
         public IActionResult Search(string? q = null)
@@ -49,6 +60,15 @@ namespace UniChristBackend.Controllers
 
         [HttpGet("/about/leadership")]
         public IActionResult Leadership() => View();
+
+        [HttpGet("/about/governance")]
+        public IActionResult Governance() => View();
+
+        [HttpGet("/about/accreditation")]
+        public IActionResult Accreditation() => View();
+
+        [HttpGet("/about/yeshwanthpur-campus")]
+        public IActionResult YeshwanthpurCampus() => View();
     }
 
     public class AcademicsController : Controller
@@ -100,6 +120,21 @@ namespace UniChristBackend.Controllers
             }
             return View(prog);
         }
+
+        [HttpGet("/academics/undergraduate")]
+        public IActionResult Undergraduate() => View(PublicCatalogData.Programmes.Values.Where(p => p.Level == "UG").ToList());
+
+        [HttpGet("/academics/postgraduate")]
+        public IActionResult Postgraduate() => View(PublicCatalogData.Programmes.Values.Where(p => p.Level == "PG").ToList());
+
+        [HttpGet("/academics/doctoral")]
+        public IActionResult Doctoral() => View();
+
+        [HttpGet("/academics/programme-finder")]
+        public IActionResult ProgrammeFinder() => View(PublicCatalogData.Programmes.Values.ToList());
+
+        [HttpGet("/academics/calendar")]
+        public IActionResult Calendar() => View();
     }
 
     public class AdmissionsController : Controller
@@ -121,6 +156,9 @@ namespace UniChristBackend.Controllers
         [HttpGet("/admissions/faq")]
         public IActionResult Faq() => View();
 
+        [HttpGet("/admissions/enquiry")]
+        public IActionResult Enquiry() => View();
+
         [HttpGet("/admissions/apply")]
         public IActionResult Apply() => View();
     }
@@ -128,6 +166,32 @@ namespace UniChristBackend.Controllers
     public class ResearchController : Controller
     {
         public IActionResult Index() => View();
+
+        [HttpGet("/research/centres")]
+        public IActionResult Centres() => View(PublicCatalogData.ResearchCentres);
+
+        [HttpGet("/research/centres/{slug}")]
+        public IActionResult CentreDetails(string slug)
+        {
+            var centre = PublicCatalogData.ResearchCentres.FirstOrDefault(c => c.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase));
+            if (centre == null)
+            {
+                Response.StatusCode = 404;
+                return View("~/Views/Home/NotFoundPage.cshtml");
+            }
+            return View(centre);
+        }
+
+        [HttpGet("/research/{slug}")]
+        public IActionResult Topic(string slug)
+        {
+            if (!PublicCatalogData.ResearchTopics.TryGetValue(slug, out var topic))
+            {
+                Response.StatusCode = 404;
+                return View("~/Views/Home/NotFoundPage.cshtml");
+            }
+            return View("~/Views/Home/TopicDetail.cshtml", topic);
+        }
     }
 
     public class CampusLifeController : Controller
@@ -135,6 +199,20 @@ namespace UniChristBackend.Controllers
         [HttpGet("/campus-life")]
         [HttpGet("/CampusLife")]
         public IActionResult Index() => View();
+
+        [HttpGet("/campus-life/gallery")]
+        public IActionResult Gallery() => View();
+
+        [HttpGet("/campus-life/{slug}")]
+        public IActionResult Topic(string slug)
+        {
+            if (!PublicCatalogData.CampusLifeTopics.TryGetValue(slug, out var topic))
+            {
+                Response.StatusCode = 404;
+                return View("~/Views/Home/NotFoundPage.cshtml");
+            }
+            return View("~/Views/Home/TopicDetail.cshtml", topic);
+        }
     }
 
     public class NewsController : Controller
@@ -179,6 +257,13 @@ namespace UniChristBackend.Controllers
     public class ContactController : Controller
     {
         public IActionResult Index() => View();
+
+        [HttpGet("/contact/directory")]
+        [HttpGet("/contact/departments")]
+        [HttpGet("/contact/directions")]
+        [HttpGet("/contact/visit-campus")]
+        [HttpGet("/contact/enquiry")]
+        public IActionResult SubPage() => View("Index");
     }
 
     public class AccountController : Controller

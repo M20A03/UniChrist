@@ -1,0 +1,105 @@
+@model List<UniChristBackend.Models.ProgrammeInfo>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Programme Finder";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span aria-hidden="true">/</span>
+            <span>Programme Finder</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">Interactive Programme Finder</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Filter BYC programmes by keyword, degree level, academic school, and department.</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    <div class="uc-card" style="margin-bottom:20px;">
+        <div class="uc-grid-4" style="gap:12px; align-items:end;">
+            <div>
+                <label for="pfQuery" style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Keyword</label>
+                <input id="pfQuery" type="search" class="uc-input" placeholder="e.g., BCA, Finance, Psychology..." />
+            </div>
+            <div>
+                <label for="pfLevel" style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Degree Level</label>
+                <select id="pfLevel" class="uc-select">
+                    <option value="">All Levels</option>
+                    <option value="UG">Undergraduate (UG)</option>
+                    <option value="PG">Postgraduate (PG)</option>
+                </select>
+            </div>
+            <div>
+                <label for="pfSchool" style="display:block; font-size:12px; font-weight:600; margin-bottom:4px;">Academic School</label>
+                <select id="pfSchool" class="uc-select">
+                    <option value="">All Six Schools</option>
+                    @foreach (var s in UniChristBackend.Models.PublicCatalogData.Schools)
+                    {
+                        <option value="@s.Slug">@s.Name</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <button type="button" id="pfReset" class="uc-btn uc-btn-outline" style="width:100%;">Clear Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <p id="pfCount" role="status" style="font-size:13px; color:#475569; margin-bottom:16px;"></p>
+
+    <div id="pfGrid" class="uc-grid-3" style="gap:20px;">
+        @foreach (var p in Model)
+        {
+            <article class="uc-card uc-card-flex pf-item" data-level="@p.Level" data-school="@p.SchoolSlug">
+                <span class="uc-status uc-status-info">@p.Level &bull; @p.Code</span>
+                <h2 style="font-size:18.5px; margin:10px 0 6px;">@p.Name</h2>
+                <p style="font-size:12.5px; color:#64748B; margin:0 0 8px;">@p.SchoolName &bull; @p.Department</p>
+                <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">@p.Overview</p>
+                <a href="/academics/programme/@p.Code" class="uc-btn uc-btn-primary uc-btn-sm">View Programme &rarr;</a>
+            </article>
+        }
+    </div>
+
+    <div id="pfEmpty" class="uc-card" style="display:none; text-align:center; padding:36px;">
+        <h2 style="font-size:20px; margin-bottom:8px;">No Programmes Match Your Filters</h2>
+        <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">Reset filters to view all 11 programmes offered at Bangalore Yeshwanthpur Campus.</p>
+        <button type="button" id="pfEmptyReset" class="uc-btn uc-btn-primary uc-btn-sm">Show All Programmes</button>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    var qEl = document.getElementById('pfQuery');
+    var lEl = document.getElementById('pfLevel');
+    var sEl = document.getElementById('pfSchool');
+    var cEl = document.getElementById('pfCount');
+    var eEl = document.getElementById('pfEmpty');
+
+    function apply() {
+        var q = qEl.value.trim().toLowerCase();
+        var lvl = lEl.value;
+        var sch = sEl.value;
+        var count = 0;
+        document.querySelectorAll('.pf-item').forEach(function (card) {
+            var ok = (!q || card.textContent.toLowerCase().includes(q)) &&
+                     (!lvl || card.getAttribute('data-level') === lvl) &&
+                     (!sch || card.getAttribute('data-school') === sch);
+            card.style.display = ok ? '' : 'none';
+            if (ok) count++;
+        });
+        cEl.textContent = 'Showing ' + count + ' of ' + document.querySelectorAll('.pf-item').length + ' programmes.';
+        eEl.style.display = count === 0 ? 'block' : 'none';
+    }
+
+    function resetAll() { qEl.value = ''; lEl.value = ''; sEl.value = ''; apply(); }
+    qEl.addEventListener('input', apply);
+    lEl.addEventListener('change', apply);
+    sEl.addEventListener('change', apply);
+    document.getElementById('pfReset').addEventListener('click', resetAll);
+    document.getElementById('pfEmptyReset').addEventListener('click', resetAll);
+    apply();
+})();
+</script>
+}

@@ -2,40 +2,146 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "College Clubs & Associations";
 }
-@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Student Clubs & Associations", "Technical chapters, performing arts, and social service wings.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Student Clubs & Associations", "Browse club profiles, eligibility requirements, schedules, and submit membership applications.", "Student ERP", "/student/dashboard"))
 @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
 
-<div id="clubsGrid" class="uc-grid-3"></div>
+<div class="uc-card" style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1;">
+        <label for="clubSearch" class="skip-link">Search clubs</label>
+        <input id="clubSearch" type="search" class="uc-input" placeholder="Search clubs by name or category..." style="max-width:280px;" />
+        <label for="clubCat" class="skip-link">Filter by club category</label>
+        <select id="clubCat" class="uc-select" style="max-width:180px;">
+            <option value="">All Categories</option>
+            <option value="Technology">Technology</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Social Service">Social Service</option>
+        </select>
+    </div>
+    <span id="clubSummary" style="font-size:12.5px; color:#475569;"></span>
+</div>
+
+<div id="clubsGrid" class="uc-grid-3" style="gap:20px;"></div>
+
+<!-- Club Profile Modal -->
+<div id="clubProfileModal" class="uc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+    <div class="uc-modal">
+        <span id="cpCat" class="uc-status uc-status-info">Category</span>
+        <h2 id="cpTitle" style="font-size:21px; margin:8px 0 6px;">Club Name</h2>
+        <p id="cpMeta" style="font-size:12.5px; color:#64748B; margin:0 0 12px;"></p>
+        <p id="cpSummary" style="font-size:14px; color:#182230; line-height:1.6; margin-bottom:10px;"></p>
+        <p style="font-size:13px; color:#475569; margin-bottom:16px;"><strong>Membership Requirements:</strong> <span id="cpReq"></span></p>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="uc-btn uc-btn-outline uc-btn-sm" onclick="UniChristDemoStore.closeModal('clubProfileModal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Club Application Modal -->
+<div id="clubApplyModal" class="uc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="caTitle">
+    <div class="uc-modal">
+        <h2 id="caTitle" style="font-size:20px; margin:0 0 6px;">Apply for Club Membership (Preview)</h2>
+        <p id="caClubName" style="font-size:13px; color:#164B82; font-weight:600; margin:0 0 14px;"></p>
+        <form id="clubApplyForm" style="display:grid; gap:12px;">
+            <input type="hidden" id="caClubId" />
+            <div>
+                <label for="caInterest" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Statement of Interest</label>
+                <textarea id="caInterest" class="uc-textarea" rows="3" required placeholder="Briefly share why you want to join and how you plan to contribute..."></textarea>
+            </div>
+            <div>
+                <label for="caRole" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Preferred Wing / Role</label>
+                <select id="caRole" class="uc-select">
+                    <option value="General Member">General Member</option>
+                    <option value="Event Coordinator">Event Coordinator</option>
+                    <option value="Technical / Media Volunteer">Technical / Media Volunteer</option>
+                </select>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm" onclick="UniChristDemoStore.closeModal('clubApplyModal')">Cancel</button>
+                <button type="submit" class="uc-btn uc-btn-primary uc-btn-sm">Submit Application (Demo)</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 @section Scripts {
 <script>
 (function () {
     function render() {
         var s = UniChristDemoStore.load();
+        var q = document.getElementById('clubSearch').value.trim().toLowerCase();
+        var cat = document.getElementById('clubCat').value;
         var grid = document.getElementById('clubsGrid');
+        var list = s.clubs.filter(function (c) {
+            return (!q || (c.name + ' ' + c.category + ' ' + (c.summary || '')).toLowerCase().includes(q)) &&
+                   (!cat || c.category === cat);
+        });
+        var joinedCount = s.clubs.filter(function (c) { return c.status === 'MEMBER' || c.status === 'APPLIED'; }).length;
+        document.getElementById('clubSummary').textContent = 'Active / Applied: ' + joinedCount + ' of ' + s.clubs.length + ' clubs';
         grid.innerHTML = '';
-        s.clubs.forEach(function (c) {
-            var card = document.createElement('div');
-            card.className = 'uc-card';
+        if (!list.length) {
+            grid.innerHTML = '<div class="uc-card" style="grid-column:1/-1; text-align:center; padding:28px; color:#64748B;">No clubs match your filter.</div>';
+            return;
+        }
+        list.forEach(function (c) {
+            var card = document.createElement('article');
+            card.className = 'uc-card uc-card-flex';
+            var actionHtml = c.status === 'MEMBER'
+                ? '<span class="uc-status uc-status-success">ACTIVE MEMBER</span>'
+                : c.status === 'APPLIED'
+                    ? '<span class="uc-status uc-status-warning">APPLICATION SUBMITTED</span>'
+                    : '<button type="button" class="uc-btn uc-btn-primary uc-btn-sm" data-apply="' + c.id + '">Apply to Join</button>';
             card.innerHTML =
                 '<span class="uc-status uc-status-neutral">' + c.category + '</span>' +
-                '<h3 style="font-size:17px; margin:8px 0 6px;">' + c.name + '</h3>' +
-                '<p style="font-size:13px; color:#475569; margin:0 0 12px;">Coordinator: ' + c.coordinator + '<br/>' + c.nextMeet + '</p>' +
-                (c.status === 'MEMBER'
-                    ? '<span class="uc-status uc-status-success">ACTIVE MEMBER</span>'
-                    : c.status === 'APPLIED'
-                        ? '<span class="uc-status uc-status-warning">APPLICATION SUBMITTED</span>'
-                        : '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-join="' + c.id + '">Apply to Join</button>');
+                '<h3 style="font-size:17.5px; margin:8px 0 6px;">' + c.name + '</h3>' +
+                '<p style="font-size:13px; color:#475569; margin:0 0 10px;">' + (c.summary || '') + '</p>' +
+                '<p style="font-size:12px; color:#64748B; margin:0 0 14px;">Coordinator: ' + c.coordinator + '<br/>' + c.nextMeet + '</p>' +
+                '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">' +
+                '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-profile="' + c.id + '">Club Profile</button>' +
+                actionHtml +
+                '</div>';
             grid.appendChild(card);
         });
-        grid.querySelectorAll('[data-join]').forEach(function (btn) {
+
+        grid.querySelectorAll('[data-profile]').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                var s2 = UniChristDemoStore.load();
-                var target = s2.clubs.find(function (x) { return x.id === btn.getAttribute('data-join'); });
-                if (target) { target.status = 'APPLIED'; UniChristDemoStore.save(s2); render(); }
+                var c = UniChristDemoStore.load().clubs.find(function (x) { return x.id === btn.getAttribute('data-profile'); });
+                if (!c) return;
+                document.getElementById('cpCat').textContent = c.category;
+                document.getElementById('cpTitle').textContent = c.name;
+                document.getElementById('cpMeta').textContent = 'Coordinator: ' + c.coordinator + ' • ' + c.nextMeet;
+                document.getElementById('cpSummary').textContent = c.summary || '';
+                document.getElementById('cpReq').textContent = c.requirements || 'Open to all enrolled BYC scholars.';
+                UniChristDemoStore.openModal('clubProfileModal');
+            });
+        });
+
+        grid.querySelectorAll('[data-apply]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var c = UniChristDemoStore.load().clubs.find(function (x) { return x.id === btn.getAttribute('data-apply'); });
+                if (!c) return;
+                document.getElementById('caClubId').value = c.id;
+                document.getElementById('caClubName').textContent = c.name + ' (' + c.category + ')';
+                UniChristDemoStore.openModal('clubApplyModal');
             });
         });
     }
+
+    document.getElementById('clubApplyForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = document.getElementById('caClubId').value;
+        var s = UniChristDemoStore.load();
+        var target = s.clubs.find(function (x) { return x.id === id; });
+        if (target) {
+            target.status = 'APPLIED';
+            UniChristDemoStore.save(s);
+        }
+        UniChristDemoStore.closeModal('clubApplyModal');
+        this.reset();
+        render();
+    });
+
+    document.getElementById('clubSearch').addEventListener('input', render);
+    document.getElementById('clubCat').addEventListener('change', render);
     render();
 })();
 </script>

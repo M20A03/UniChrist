@@ -1,0 +1,29 @@
+@model List<UniChristBackend.Models.ResearchCentreInfo>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Research Centres";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/research" style="color:#DFBF7A;">Research</a> <span aria-hidden="true">/</span>
+            <span>Research Centres</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">BYC Research Centres</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Specialized laboratories and interdisciplinary cells supporting faculty and student scholarship.</p>
+    </div>
+</section>
+
+<section class="uc-container uc-grid-3" style="padding:48px 24px; gap:20px;">
+    @foreach (var c in Model)
+    {
+        <article class="uc-card uc-card-flex">
+            <span class="uc-status uc-status-info">@c.Block</span>
+            <h2 style="font-size:20px; margin:10px 0 6px;">@c.Name</h2>
+            <p style="font-size:13px; color:#64748B; margin:0 0 8px;">@c.Focus</p>
+            <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">@c.Summary</p>
+            <a href="/research/centres/@c.Slug" class="uc-btn uc-btn-primary uc-btn-sm">View Centre Details &rarr;</a>
+        </article>
+    }
+</section>

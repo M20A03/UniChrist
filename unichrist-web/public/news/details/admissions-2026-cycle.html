@@ -165,25 +165,52 @@
 
     <main id="main-content" class="public-editorial-main">
         
-<section class="uc-container" style="padding:48px 24px; max-width:860px;">
-    <nav class="uc-breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a> <span aria-hidden="true">/</span>
-        <a href="/news">News</a> <span aria-hidden="true">/</span>
-        <span>Admissions</span>
-    </nav>
-    <article class="uc-card uc-card-accent-navy" style="padding:0; overflow:hidden;">
-        <img src="/images/prompt_campus_aerial.jpg" alt="Admissions Cycle 2026&#x2013;2027 Guidelines Published for BYC Programmes" width="860" height="360" style="width:100%; height:280px; object-fit:cover;" />
-        <div style="padding:28px;">
-            <span class="uc-status uc-status-info">Admissions &bull; November 2026</span>
-            <h1 style="font-size:30px; margin:12px 0;">Admissions Cycle 2026&#x2013;2027 Guidelines Published for BYC Programmes</h1>
-            <p style="font-size:15px; color:#182230; line-height:1.8; margin-bottom:24px;">CHRIST (Deemed to be University) invites applications for Undergraduate and Postgraduate programmes across all six schools at the Bangalore Yeshwanthpur Campus. Selection includes Entrance Assessment, Skill Assessment, Micro-Presentation, and Personal Interview.</p>
-            <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                <a href="/news" class="uc-btn uc-btn-outline">Return to News</a>
-                <a href="/events" class="uc-btn uc-btn-primary">Upcoming Events</a>
-            </div>
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/news" style="color:#DFBF7A;">News</a> <span aria-hidden="true">/</span>
+            <span>Admissions</span>
+        </nav>
+        <span class="uc-status uc-status-gold" style="margin-top:8px;">Admissions &bull; November 2026</span>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:10px 0 8px; max-width:900px;">Admissions Cycle 2026&#x2013;2027 Guidelines Published for BYC Programmes</h1>
+        <p style="color:#CBD5E1; max-width:760px; margin:0; font-size:15.5px;">Prospective applicants can review UG and PG eligibility criteria, selection rounds, and official application pathways.</p>
+    </div>
+</section>
+
+<section class="uc-container uc-grid-asymmetric" style="padding:48px 24px; gap:36px;">
+    <article class="uc-card" style="padding:28px;">
+        <img src="/images/prompt_campus_aerial.jpg" alt="Admissions Cycle 2026&#x2013;2027 Guidelines Published for BYC Programmes" style="width:100%; max-height:360px; object-fit:cover; border-radius:4px; margin-bottom:20px;" />
+        <p style="font-size:15.5px; color:#182230; line-height:1.85; margin-bottom:16px;">CHRIST (Deemed to be University) invites applications for Undergraduate and Postgraduate programmes across all six schools at the Bangalore Yeshwanthpur Campus. Selection includes Entrance Assessment, Skill Assessment, Micro-Presentation, and Personal Interview.</p>
+        <p style="font-size:14.5px; color:#475569; line-height:1.8; margin-bottom:24px;">
+            Students and faculty at Bangalore Yeshwanthpur Campus can review related circulars, academic calendars, and campus service updates via the UniChrist portal or the official university website.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:16px; border-top:1px solid #E2E8F0;">
+            <a href="/news" class="uc-btn uc-btn-outline uc-btn-sm">&larr; Back to Newsroom</a>
+            <button type="button" id="copyArticleLink" class="uc-btn uc-btn-primary uc-btn-sm">Copy Article Link</button>
+            <span id="copyConfirm" role="status" style="font-size:12.5px; color:#166534; align-self:center;"></span>
         </div>
     </article>
+
+    <aside>
+        <div class="uc-card" style="border-top:3px solid #C5A059;">
+            <h2 style="font-size:19px; margin-bottom:14px;">Related News &amp; Notices</h2>
+            <div class="uc-event-list">
+                    <div class="uc-event-row">
+                        <span class="uc-status uc-status-neutral">December 2026</span>
+                        <h3 style="font-size:15.5px; margin:8px 0 4px;">BCA381-4 DBMS Project Architecture &amp; Demonstration Schedule</h3>
+                        <a href="/news/details/dbms-bca381-evaluation" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Read Article &rarr;</a>
+                    </div>
+                    <div class="uc-event-row">
+                        <span class="uc-status uc-status-neutral">December 2026</span>
+                        <h3 style="font-size:15.5px; margin:8px 0 4px;">Unified Smart Cafeteria Token Queue &amp; Block A/B Parking Directory</h3>
+                        <a href="/news/details/smart-campus-services-launch" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Read Article &rarr;</a>
+                    </div>
+            </div>
+        </div>
+    </aside>
 </section>
+
 
     </main>
 
@@ -336,5 +363,18 @@
         })();
     </script>
     
+<script>
+document.getElementById('copyArticleLink').addEventListener('click', function () {
+    var el = document.getElementById('copyConfirm');
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).then(function () {
+            el.textContent = 'Link copied.';
+        });
+    } else {
+        el.textContent = window.location.href;
+    }
+});
+</script>
+
 </body>
 </html>

@@ -1,0 +1,83 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Campus Gallery";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/campus-life" style="color:#DFBF7A;">Campus Life</a> <span aria-hidden="true">/</span>
+            <span>Gallery</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">Bangalore Yeshwanthpur Campus Gallery</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Authorized campus photographs showcasing BYC academic architecture, Knowledge Commons, and student life.</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;" role="group" aria-label="Filter gallery by category">
+        <button type="button" class="uc-btn uc-btn-primary uc-btn-sm gal-filter" data-cat="all">All</button>
+        <button type="button" class="uc-btn uc-btn-outline uc-btn-sm gal-filter" data-cat="campus">Campus Architecture</button>
+        <button type="button" class="uc-btn uc-btn-outline uc-btn-sm gal-filter" data-cat="academics">Knowledge Commons</button>
+        <button type="button" class="uc-btn uc-btn-outline uc-btn-sm gal-filter" data-cat="culture">Cultural Life</button>
+    </div>
+
+    <div class="uc-grid-3" style="gap:20px;">
+        <article class="uc-card gal-item" data-cat="campus" style="padding:0; overflow:hidden;">
+            <img src="~/images/prompt_campus_aerial.jpg" alt="CHRIST University Yeshwanthpur Campus Facade" style="width:100%; height:220px; object-fit:cover;" />
+            <div style="padding:16px;">
+                <h2 style="font-size:17px; margin:0 0 4px;">BYC Main Academic Facade</h2>
+                <p style="font-size:13px; color:#475569; margin:0 0 10px;">Nagasandra–Tumkur Road campus entrance and landscaped lawn.</p>
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm gal-open" data-src="/images/prompt_campus_aerial.jpg" data-caption="BYC Main Academic Facade — Nagasandra, Bengaluru">Inspect Full View</button>
+            </div>
+        </article>
+        <article class="uc-card gal-item" data-cat="academics" style="padding:0; overflow:hidden;">
+            <img src="~/images/prompt_academic_excellence.jpg" alt="Knowledge Commons Reading Hall" style="width:100%; height:220px; object-fit:cover;" />
+            <div style="padding:16px;">
+                <h2 style="font-size:17px; margin:0 0 4px;">Knowledge Commons Library</h2>
+                <p style="font-size:13px; color:#475569; margin:0 0 10px;">Two-level reading gallery and collaborative study seating.</p>
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm gal-open" data-src="/images/prompt_academic_excellence.jpg" data-caption="Knowledge Commons Library — Quiet Reading & Study Gallery">Inspect Full View</button>
+            </div>
+        </article>
+        <article class="uc-card gal-item" data-cat="culture" style="padding:0; overflow:hidden;">
+            <img src="~/images/prompt_life_at_christ.jpg" alt="Bhasha Utsav Student Cultural Performance" style="width:100%; height:220px; object-fit:cover;" />
+            <div style="padding:16px;">
+                <h2 style="font-size:17px; margin:0 0 4px;">Bhasha Utsav Cultural Showcase</h2>
+                <p style="font-size:13px; color:#475569; margin:0 0 10px;">Annual performing arts and cultural diversity festival.</p>
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm gal-open" data-src="/images/prompt_life_at_christ.jpg" data-caption="Bhasha Utsav Cultural Showcase — Student Performing Arts">Inspect Full View</button>
+            </div>
+        </article>
+    </div>
+</section>
+
+<div id="galLightbox" class="uc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="galCaption">
+    <div class="uc-modal" style="max-width:760px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 id="galCaption" style="font-size:18px; margin:0;">Campus Photograph</h2>
+            <button type="button" class="uc-btn uc-btn-outline uc-btn-sm" onclick="UniChristDemoStore.closeModal('galLightbox')">Close</button>
+        </div>
+        <img id="galFullImg" src="/images/prompt_campus_aerial.jpg" alt="Enlarged campus photograph" style="width:100%; max-height:65vh; object-fit:contain; border-radius:4px;" />
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    document.querySelectorAll('.gal-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var cat = btn.getAttribute('data-cat');
+            document.querySelectorAll('.gal-item').forEach(function (el) {
+                el.style.display = (cat === 'all' || el.getAttribute('data-cat') === cat) ? '' : 'none';
+            });
+        });
+    });
+    document.querySelectorAll('.gal-open').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('galFullImg').src = btn.getAttribute('data-src');
+            document.getElementById('galCaption').textContent = btn.getAttribute('data-caption');
+            UniChristDemoStore.openModal('galLightbox');
+        });
+    });
+})();
+</script>
+}

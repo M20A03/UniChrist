@@ -26,11 +26,19 @@ const PUBLIC_ROUTES = [
   ['/about/history', 'History'],
   ['/about/vision-mission', 'Vision'],
   ['/about/leadership', 'Leadership'],
+  ['/about/governance', 'Institutional Governance'],
+  ['/about/accreditation', 'Accreditation'],
+  ['/about/yeshwanthpur-campus', 'Yeshwanthpur Campus'],
   ['/academics', 'Academics'],
   ['/academics/schools', 'Schools'],
   ['/academics/schools/sciences', 'School of Sciences'],
   ['/academics/departments', 'Academic Departments'],
   ['/academics/departments/computer-science', 'Department of Computer Science'],
+  ['/academics/undergraduate', 'Undergraduate Programmes'],
+  ['/academics/postgraduate', 'Postgraduate Programmes'],
+  ['/academics/doctoral', 'Doctoral Studies'],
+  ['/academics/programme-finder', 'Interactive Programme Finder'],
+  ['/academics/calendar', 'Academic Calendar'],
   ['/academics/programme/BCA', 'Bachelor of Computer Applications'],
   ['/academics/programme/MBA', 'MBA'],
   ['/admissions', 'Admissions'],
@@ -39,10 +47,18 @@ const PUBLIC_ROUTES = [
   ['/admissions/fees', 'Fee Information'],
   ['/admissions/selection-process', 'Holistic Selection Process'],
   ['/admissions/faq', 'Admissions Frequently Asked Questions'],
+  ['/admissions/enquiry', 'Admissions Enquiry'],
   ['/admissions/apply', 'Admissions'],
   ['/research', 'Research'],
+  ['/research/centres', 'BYC Research Centres'],
+  ['/research/centres/computing-data-systems', 'Computing & Data Systems Laboratory'],
+  ['/research/areas', 'Interdisciplinary Research Areas'],
   ['/campus-life', 'Campus Life'],
+  ['/campus-life/gallery', 'Campus Gallery'],
+  ['/campus-life/library', 'Knowledge Commons Library'],
   ['/placements', 'Placements'],
+  ['/placements/recruitment', 'Campus Recruitment Process'],
+  ['/placements/reports', 'Placement Reports'],
   ['/news', 'News'],
   ['/news/details/dbms-bca381-evaluation', 'BCA381-4'],
   ['/events', 'Events'],
@@ -129,6 +145,10 @@ function assert(cond, msg, state) {
 
   await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
   await page.screenshot({ path: path.join(SHOT_DIR, 'public-home-desktop.png') });
+  await page.goto(`${BASE_URL}/placements`, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: path.join(SHOT_DIR, 'placements-desktop.png') });
+  await page.goto(`${BASE_URL}/research`, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: path.join(SHOT_DIR, 'research-desktop.png') });
   await page.goto(`${BASE_URL}/academics/programme/BCA`, { waitUntil: 'networkidle' });
   await page.screenshot({ path: path.join(SHOT_DIR, 'public-programme-desktop.png') });
 
@@ -166,6 +186,28 @@ function assert(cond, msg, state) {
     assert(msg && msg.includes('empty'), 'Empty cafeteria checkout did not show validation message', state);
   }
 
+  // Interactive Campus Map SVG + Filter check
+  await page.goto(`${BASE_URL}/student/map`, { waitUntil: 'networkidle' });
+  const blkB = await page.$('.map-blk-btn[data-blk="BLK-B"]');
+  assert(blkB !== null, 'Campus Map Block B button missing', state);
+  if (blkB) {
+    await blkB.click();
+    const mapTxt = await page.textContent('#mapRoomList');
+    assert(mapTxt && mapTxt.includes('Lab 201'), 'Campus Map Block B filter did not show Lab 201', state);
+  }
+  await page.screenshot({ path: path.join(SHOT_DIR, 'campus-map-desktop.png') });
+
+  // Student Clubs Profile + Application Modal check
+  await page.goto(`${BASE_URL}/student/clubs`, { waitUntil: 'networkidle' });
+  const profBtn = await page.$('[data-profile]');
+  assert(profBtn !== null, 'Clubs [data-profile] button missing', state);
+  if (profBtn) {
+    await profBtn.click();
+    const cpTitle = await page.textContent('#cpTitle');
+    assert(cpTitle && cpTitle.length > 0, 'Club Profile modal did not populate #cpTitle', state);
+    await page.keyboard.press('Escape');
+  }
+
   const studentRoutes = [
     '/student/attendance', '/student/marks', '/student/forms', '/student/timetable',
     '/student/library', '/student/parking', '/student/medical', '/student/lostfound',
@@ -192,6 +234,12 @@ function assert(cond, msg, state) {
     for (const r of routes) {
       const res = await page.goto(`${BASE_URL}${r}`, { waitUntil: 'networkidle' });
       assert(res && res.status() < 400, `Role ${id} route ${r} returned ${res ? res.status() : 'null'}`, state);
+    }
+    if (id === 'DEMO-ADM-001') {
+      await page.goto(`${BASE_URL}/admin/approvals`, { waitUntil: 'networkidle' });
+      const revBtn = await page.$('[data-review]');
+      assert(revBtn !== null, 'Admin Approvals [data-review] button missing', state);
+      await page.screenshot({ path: path.join(SHOT_DIR, 'admin-approvals-desktop.png') });
     }
     await page.goto(`${BASE_URL}/Account/Logout`, { waitUntil: 'networkidle' });
   }
