@@ -1,43 +1,64 @@
+@model UniChristBackend.Models.ProgrammeInfo
 @{
     Layout = "_PublicLayout";
-    var code = (string?)ViewBag.ProgrammeCode ?? "BCA";
-    ViewData["Title"] = $"{code} Programme Details";
+    ViewData["Title"] = Model.Name;
 }
 <section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
     <div class="uc-container">
         <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span>/</span>
-            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span>/</span>
-            <span>@code</span>
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span aria-hidden="true">/</span>
+            <a href="/academics/schools/@Model.SchoolSlug" style="color:#DFBF7A;">@Model.SchoolName</a> <span aria-hidden="true">/</span>
+            <span>@Model.Code</span>
         </nav>
-        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0 8px;">
-            @(code == "MCA" ? "Master of Computer Applications (MCA)" : code == "BBA" ? "Bachelor of Business Administration (BBA)" : "Bachelor of Computer Applications (BCA Honours)")
-        </h1>
-        <p style="color:#CBD5E1; max-width:700px; margin:0;">
-            Offered at CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus. Outcome-based curriculum integrating core theory, laboratory practicums, and industry projects.
-        </p>
+        <span class="uc-status uc-status-warning" style="margin-top:8px;">@Model.Level &bull; @Model.Duration</span>
+        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 42px); margin:10px 0 8px;">@Model.Name</h1>
+        <p style="color:#CBD5E1; max-width:740px; margin:0;">@Model.Department &bull; @Model.SchoolName (BYC)</p>
     </div>
 </section>
 
-<section class="uc-container" style="padding:40px 24px;">
-    <div class="uc-grid-asymmetric">
-        <div class="uc-card">
-            <h2 style="font-size:22px; margin-bottom:12px;">Programme Structure &amp; Highlights</h2>
-            <ul style="font-size:14px; color:#475569; line-height:1.8; padding-left:20px;">
-                <li>Core Tracks: Relational Database Management Systems, Data Structures, Operating Systems, Full-Stack Engineering.</li>
-                <li>Assessment Pattern: Continuous Internal Assessment (CIA 1, 2, 3 — 50%) and End-Semester Examination (50%).</li>
-                <li>Attendance Requirement: Minimum 85% aggregate attendance per semester.</li>
-            </ul>
+<section class="uc-container" style="padding:44px 24px;">
+    <div class="uc-grid-asymmetric" style="gap:28px;">
+        <div style="display:grid; gap:20px;">
+            <article class="uc-card">
+                <h2 style="font-size:22px; margin-bottom:10px;">Programme Overview</h2>
+                <p style="font-size:14.5px; color:#475569; line-height:1.75; margin:0;">@Model.Overview</p>
+            </article>
+            <article class="uc-card">
+                <h2 style="font-size:22px; margin-bottom:10px;">Eligibility Criteria</h2>
+                <p style="font-size:14.5px; color:#475569; line-height:1.7; margin:0;">@Model.Eligibility</p>
+            </article>
+            <article class="uc-card">
+                <h2 style="font-size:22px; margin-bottom:12px;">Curriculum Structure</h2>
+                <ul style="padding-left:20px; margin:0; font-size:14px; color:#182230; line-height:1.8;">
+                    @foreach (var c in Model.Curriculum)
+                    {
+                        <li>@c</li>
+                    }
+                </ul>
+            </article>
+            <article class="uc-card">
+                <h2 style="font-size:22px; margin-bottom:12px;">Learning Outcomes &amp; Career Pathways</h2>
+                <ul style="padding-left:20px; margin:0 0 12px; font-size:14px; color:#475569; line-height:1.7;">
+                    @foreach (var o in Model.Outcomes)
+                    {
+                        <li>@o</li>
+                    }
+                </ul>
+                <p style="font-size:13.5px; color:#0B2343; margin:0;"><strong>Career Roles:</strong> @string.Join(" • ", Model.Careers)</p>
+            </article>
         </div>
-        <div class="uc-card uc-card-accent-gold">
-            <h3 style="font-size:18px; margin-bottom:10px;">Admissions Pathway</h3>
-            <p style="font-size:13.5px; color:#475569; margin-bottom:16px;">
-                Review eligibility criteria, entrance assessment dates, and fee information before starting your application.
-            </p>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-                <a href="/admissions" class="uc-btn uc-btn-primary">Proceed to Admissions Desk</a>
-                <a href="/academics" class="uc-btn uc-btn-outline">All Programmes</a>
+
+        <aside style="display:grid; gap:16px;">
+            <div class="uc-card uc-card-accent-gold">
+                <h3 style="font-size:18px; margin-bottom:8px;">Admissions &amp; Fees</h3>
+                <p style="font-size:13px; color:#475569; margin-bottom:12px;">@Model.IndicativeFee</p>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <a href="/admissions/apply" class="uc-btn uc-btn-primary">Apply / Admissions Pathway</a>
+                    <a href="/admissions" class="uc-btn uc-btn-outline">Selection Process</a>
+                    <a href="/academics/schools/@Model.SchoolSlug" class="uc-btn uc-btn-outline">Back to @Model.SchoolName</a>
+                </div>
             </div>
-        </div>
+        </aside>
     </div>
 </section>

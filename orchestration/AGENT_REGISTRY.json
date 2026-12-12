@@ -1,0 +1,22 @@
+{
+  "protocolMode": "A2A-inspired local orchestration via Antigravity native subagents (define_subagent / invoke_subagent)",
+  "officialProtocolCompliantNetworkService": false,
+  "phase": "PHASE_1_FRONTEND_ONLY",
+  "agents": [
+    { "id": "master-orchestrator", "name": "Master Orchestrator", "mode": "active", "definition": ".agents/agents/master-orchestrator.md", "skillCategories": ["Context_Documentation", "Architecture_Backend"] },
+    { "id": "context-engineer", "name": "Context & Memory Engineer", "mode": "active", "definition": ".agents/agents/context-engineer.md", "skillCategories": ["Context_Documentation"] },
+    { "id": "university-researcher", "name": "University Research Specialist", "mode": "active", "definition": ".agents/agents/university-researcher.md", "skillCategories": ["Context_Documentation"] },
+    { "id": "solution-architect", "name": "Principal Solution Architect", "mode": "active", "definition": ".agents/agents/solution-architect.md", "skillCategories": ["Architecture_Backend"] },
+    { "id": "uiux-director", "name": "Premium UI/UX Design Director", "mode": "active", "definition": ".agents/agents/uiux-director.md", "skillCategories": ["Frontend_UI_UX"] },
+    { "id": "frontend-engineer", "name": "Senior Frontend Engineer", "mode": "active", "definition": ".agents/agents/frontend-engineer.md", "skillCategories": ["Frontend_UI_UX"] },
+    { "id": "interaction-engineer", "name": "Interaction & Functionality Engineer", "mode": "active", "definition": ".agents/agents/interaction-engineer.md", "skillCategories": ["Frontend_UI_UX", "Testing_QA"] },
+    { "id": "backend-engineer", "name": "Backend Engineer", "mode": "review-only", "definition": ".agents/agents/backend-engineer.md", "skillCategories": ["Architecture_Backend"] },
+    { "id": "database-architect", "name": "Database Architect", "mode": "review-only", "definition": ".agents/agents/database-architect.md", "skillCategories": ["Database_DBMS"] },
+    { "id": "security-engineer", "name": "Security & Privacy Engineer", "mode": "active", "definition": ".agents/agents/security-engineer.md", "skillCategories": ["Security_Privacy"] },
+    { "id": "qa-engineer", "name": "Automated QA Engineer", "mode": "active", "definition": ".agents/agents/qa-engineer.md", "skillCategories": ["Testing_QA"] },
+    { "id": "visual-qa-engineer", "name": "Visual Quality Engineer", "mode": "active", "definition": ".agents/agents/visual-qa-engineer.md", "skillCategories": ["Testing_QA", "Frontend_UI_UX"] },
+    { "id": "academic-compliance", "name": "Academic Compliance Engineer", "mode": "active", "definition": ".agents/agents/academic-compliance.md", "skillCategories": ["Context_Documentation"] },
+    { "id": "documentation-engineer", "name": "Documentation Engineer", "mode": "active", "definition": ".agents/agents/documentation-engineer.md", "skillCategories": ["Context_Documentation"] },
+    { "id": "independent-critic", "name": "Independent Critic", "mode": "active", "definition": ".agents/agents/independent-critic.md", "skillCategories": ["Testing_QA", "Security_Privacy"] }
+  ]
+}

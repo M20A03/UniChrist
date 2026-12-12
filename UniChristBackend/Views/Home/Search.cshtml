@@ -1,47 +1,94 @@
+@using UniChristBackend.Models
 @{
     Layout = "_PublicLayout";
-    ViewData["Title"] = "Search Results";
+    ViewData["Title"] = "University Search";
     var q = (string?)ViewBag.Query ?? "";
+    var items = new List<(string Category, string Title, string Summary, string Url)>();
+    foreach (var p in PublicCatalogData.Programmes.Values)
+    {
+        items.Add(("Programme", $"{p.Code} — {p.Name}", $"{p.SchoolName} • {p.Department} • {p.Duration}", $"/academics/programme/{p.Code}"));
+    }
+    foreach (var s in PublicCatalogData.Schools)
+    {
+        items.Add(("School", s.Name, $"{s.Code} • {s.Block} • {s.Summary}", $"/academics/schools/{s.Slug}"));
+    }
+    foreach (var n in PublicCatalogData.NewsArticles)
+    {
+        items.Add(("News", n.Title, $"{n.Date} • {n.Excerpt}", $"/news/details/{n.Slug}"));
+    }
+    foreach (var ev in PublicCatalogData.Events)
+    {
+        items.Add(("Event", ev.Title, $"{ev.Date} • {ev.Venue}", $"/events/details/{ev.Slug}"));
+    }
+    items.Add(("Admissions", "Admissions Process, Eligibility & Fees", "UG & PG selection process, eligibility, and application pathway", "/admissions"));
+    items.Add(("Admissions", "Apply Online — Admissions Pathway", "Official CHRIST University admissions link & non-official preview", "/admissions/apply"));
+    items.Add(("Research", "Centre for Research & Doctoral Studies", "Computing & Data Systems Lab, PhD Cell, Incubation", "/research"));
+    items.Add(("Campus Life", "Bangalore Yeshwanthpur Campus Facilities", "Knowledge Commons Library, Auditorium, Central Lawn, Clubs", "/campus-life"));
+    items.Add(("Placements", "Placements & Career Guidance", "Recruitment drives, internships, and industry relations", "/placements"));
+    items.Add(("Contact", "BYC Campus Directory & Directions", "Nagasandra, Tumkur Road, Bengaluru 560073", "/contact"));
 }
+
 <section class="uc-container" style="padding:48px 24px;">
-    <h1 style="font-size:30px; margin-bottom:8px;">University Search</h1>
-    <form action="/search" method="get" style="display:flex; gap:10px; max-width:560px; margin-bottom:28px;">
-        <input name="q" value="@q" type="search" class="uc-input" placeholder="Search programmes, admissions, research, campus..." />
+    <h1 style="font-size:32px; margin-bottom:12px;">University Search</h1>
+    <form action="/search" method="get" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+        <label for="globalSearchBox" class="skip-link">Search public university content</label>
+        <input id="globalSearchBox" name="q" value="@q" type="search" class="uc-input" style="max-width:420px;" placeholder="Search programmes, schools, news, events..." />
+        <select id="searchCatFilter" class="uc-select" style="max-width:180px;" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Programme">Programmes</option>
+            <option value="School">Schools</option>
+            <option value="News">News</option>
+            <option value="Event">Events</option>
+            <option value="Admissions">Admissions</option>
+        </select>
         <button type="submit" class="uc-btn uc-btn-primary">Search</button>
+        <a href="/search" class="uc-btn uc-btn-outline">Clear</a>
     </form>
 
+    <p id="searchCount" style="font-size:13px; color:#475569; margin-bottom:16px;"></p>
+
     <div id="searchResultsContainer" class="uc-grid-2">
-        <a href="/academics/programme/BCA" class="uc-card" style="text-decoration:none; color:inherit;">
-            <span class="uc-status uc-status-info">Academic Programme</span>
-            <h2 style="font-size:18px; margin:8px 0 4px;">Bachelor of Computer Applications (BCA Honours)</h2>
-            <p style="font-size:13px; color:#475569; margin:0;">School of Sciences &bull; 4-Year Undergraduate Programme at BYC.</p>
-        </a>
-        <a href="/admissions" class="uc-card" style="text-decoration:none; color:inherit;">
-            <span class="uc-status uc-status-warning">Admissions 2026</span>
-            <h2 style="font-size:18px; margin:8px 0 4px;">Admissions Process, Eligibility &amp; Fee Information</h2>
-            <p style="font-size:13px; color:#475569; margin:0;">Step-by-step selection process, entrance assessment, and campus visit details.</p>
-        </a>
-        <a href="/research" class="uc-card" style="text-decoration:none; color:inherit;">
-            <span class="uc-status uc-status-neutral">Research</span>
-            <h2 style="font-size:18px; margin:8px 0 4px;">Centre for Research &amp; Doctoral Studies</h2>
-            <p style="font-size:13px; color:#475569; margin:0;">Computing &amp; Data Systems Lab, PhD Cell, and Incubation Hub.</p>
-        </a>
-        <a href="/campus-life" class="uc-card" style="text-decoration:none; color:inherit;">
-            <span class="uc-status uc-status-success">Campus Life</span>
-            <h2 style="font-size:18px; margin:8px 0 4px;">Bangalore Yeshwanthpur Campus Facilities</h2>
-            <p style="font-size:13px; color:#475569; margin:0;">Knowledge Commons Library, Auditorium, Central Lawn, and Student Clubs.</p>
-        </a>
+        @foreach (var item in items)
+        {
+            <a href="@item.Url" class="uc-card sr-card" data-cat="@item.Category" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">@item.Category</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">@item.Title</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">@item.Summary</p>
+            </a>
+        }
+    </div>
+
+    <div id="searchEmptyState" class="uc-card" style="display:none; text-align:center; padding:36px;">
+        <h2 style="font-size:20px; margin-bottom:8px;">No Matching Public Records Found</h2>
+        <p style="font-size:13.5px; color:#475569; margin-bottom:16px;">Try searching for <strong>BCA</strong>, <strong>BBA</strong>, <strong>Sciences</strong>, <strong>Admissions</strong>, or <strong>Symposium</strong>.</p>
+        <a href="/search" class="uc-btn uc-btn-outline uc-btn-sm">Reset Search</a>
     </div>
 </section>
 
 @section Scripts {
 <script>
-    (function () {
-        var q = "@(q.Replace("\"", "\\\""))".trim().toLowerCase();
-        if (!q) return;
-        document.querySelectorAll('#searchResultsContainer a').forEach(function (card) {
-            card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+(function () {
+    var box = document.getElementById('globalSearchBox');
+    var cat = document.getElementById('searchCatFilter');
+    var countEl = document.getElementById('searchCount');
+    var emptyEl = document.getElementById('searchEmptyState');
+
+    function filter() {
+        var q = box.value.trim().toLowerCase();
+        var c = cat.value;
+        var shown = 0;
+        document.querySelectorAll('.sr-card').forEach(function (card) {
+            var ok = (!q || card.textContent.toLowerCase().includes(q)) && (!c || card.getAttribute('data-cat') === c);
+            card.style.display = ok ? '' : 'none';
+            if (ok) shown++;
         });
-    })();
+        countEl.textContent = 'Showing ' + shown + ' public result(s)' + (q ? ' for "' + box.value.trim() + '"' : '') + '.';
+        emptyEl.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    box.addEventListener('input', filter);
+    cat.addEventListener('change', filter);
+    filter();
+})();
 </script>
 }

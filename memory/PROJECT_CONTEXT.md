@@ -1,0 +1,17 @@
+# Project Context — UniChrist 2.0
+
+- **Project Objective**: Transform UniChrist into a complete, institutional-grade university website and campus ERP for CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus (BYC), satisfying both real-world usability and the `BCA381-4` DBMS Project evaluation pattern.
+- **Target Users**: Prospective Students & Visitors (Public), Enrolled Scholars (Student), Teaching Faculty (Faculty), Department Heads (HOD), System & Campus Administrators (Admin), plus specialized staff roles (`VENDOR`, `MEDICAL_STAFF`, `SECURITY_STAFF`).
+- **Technology Stack**:
+  - **Frontend**: ASP.NET Core 8.0 MVC Razor Views (`.cshtml`), HTML5, CSS3 (`design-tokens.css`, `byc-portal.css`, `unichrist-ui.css`, `responsive-portal.css`), Vanilla JS (`unichrist-store.js`, `site.js`).
+  - **Backend**: C# (.NET 8.0), ASP.NET Core MVC & Web API, EF Core 8 (`Pomelo.EntityFrameworkCore.MySql`), `MySqlConnector`, Cookie Authentication (`CookieAuthenticationDefaults`), PBKDF2 (`PasswordHasher<User>`).
+  - **Database**: MySQL 8.0+ (`unichrist_db`) with Stored Procedures, Triggers, Views, and Cursor (`sp_EscalateOverdueGrievancesCursor`).
+- **Repository Structure**:
+  - `UniChristBackend/` — Canonical ASP.NET Core MVC + API + MySQL Scripts.
+  - `UniChristBackend.Tests/` — xUnit test project (30 test cases).
+  - `unichrist-web/public/` — Legacy static HTML deployed to Vercel (`https://unichrist.vercel.app/`).
+  - `tests/` — Playwright E2E responsive & RBAC verification (`verify_unichrist_e2e.js`).
+  - `docs/` — Architecture, frontend (`docs/frontend/`), assessment (`docs/assessment/`), requirements (`docs/requirements/`), and archived legacy directives (`docs/legacy_directives/`).
+  - `memory/` — Permanent AI context engine.
+- **12 Core SRS Modules**: Smart Cafeteria, Bookstore, Medical Room, Lost & Found, Library OPAC, Smart Parking, Campus Events, College Clubs, Faculty Timetable & Location, Grievance Management, Academic Resources, Campus Map.
+- **Deployment Architecture**: Vercel (`vercel.json`) currently serves the static snapshot; Railway (`railway.toml`, `Dockerfile`) targets the canonical ASP.NET Core + MySQL application.

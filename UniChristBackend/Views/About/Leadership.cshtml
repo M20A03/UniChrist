@@ -1,0 +1,31 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "University Leadership & Governance";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/about" style="color:#DFBF7A;">About</a> <span aria-hidden="true">/</span>
+            <span>Leadership</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">University &amp; Campus Leadership</h1>
+        <p style="color:#CBD5E1; max-width:700px; margin:0;">Academic governance and departmental leadership structure at Bangalore Yeshwanthpur Campus.</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+    <div class="uc-grid-2" style="margin-bottom:24px;">
+        <div class="uc-card uc-card-accent-navy">
+            <span class="uc-status uc-status-info">Academic Leadership</span>
+            <h2 style="font-size:20px; margin:8px 0 4px;">School of Sciences — Deanery</h2>
+            <p style="font-size:13.5px; color:#475569; margin:0;">Dr George Thomas &bull; Block A Dean's Office &bull; <a href="/academics/schools" style="color:#164B82; font-weight:600;">View Schools &rarr;</a></p>
+        </div>
+        <div class="uc-card uc-card-accent-gold">
+            <span class="uc-status uc-status-warning">Departmental Governance</span>
+            <h2 style="font-size:20px; margin:8px 0 4px;">Department of Computer Science — HOD</h2>
+            <p style="font-size:13.5px; color:#475569; margin:0;">Dr Vinay M &bull; Block A Conference Room 102 &bull; <a href="/academics/departments" style="color:#164B82; font-weight:600;">View Departments &rarr;</a></p>
+        </div>
+    </div>
+</section>

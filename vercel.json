@@ -5,8 +5,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/index.html"
+      "destination": "/unichrist-web/public/index.html"
     }
   ]
 }
-

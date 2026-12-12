@@ -1,0 +1,70 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Apply Online & Admissions Pathway";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/admissions" style="color:#DFBF7A;">Admissions</a> <span aria-hidden="true">/</span>
+            <span>Apply Online</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">Admissions Application Pathway</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Step-by-step admissions journey for CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus.</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+    <div class="uc-grid-asymmetric" style="gap:28px;">
+        <div class="uc-card uc-card-accent-navy">
+            <h2 style="font-size:20px; margin-bottom:12px;">Non-Official Application Preview (Demo)</h2>
+            <p style="font-size:13px; color:#475569; margin-bottom:16px;">Do not enter real sensitive documents or credentials here. Use the official portal link on the right for genuine university applications.</p>
+            <form id="demoApplyForm">
+                <div class="uc-field">
+                    <label class="uc-label" for="appProg">Target Programme</label>
+                    <select id="appProg" class="uc-select">
+                        <option value="BCA">BCA (Honours) — School of Sciences</option>
+                        <option value="BBA">BBA (Honours) — School of Business &amp; Management</option>
+                        <option value="BCOM">BCom — School of Commerce, Finance &amp; Accountancy</option>
+                        <option value="MCA">MCA — School of Sciences</option>
+                    </select>
+                </div>
+                <div class="uc-field">
+                    <label class="uc-label" for="appName">Applicant Name (Sample)</label>
+                    <input id="appName" class="uc-input" required placeholder="e.g., Arjun Sharma (Demo)" />
+                </div>
+                <div class="uc-field">
+                    <label class="uc-label" for="appBoard">10+2 / Qualifying Stream</label>
+                    <input id="appBoard" class="uc-input" required placeholder="e.g., CBSE Science / Commerce" />
+                </div>
+                <button type="submit" class="uc-btn uc-btn-primary">Generate Non-Official Preview Summary</button>
+            </form>
+            <div id="demoApplyOut" class="uc-alert uc-alert-info" style="display:none; margin-top:14px;" role="status"></div>
+        </div>
+
+        <aside class="uc-card uc-card-accent-gold">
+            <h2 style="font-size:18px; margin-bottom:10px;">Official University Application</h2>
+            <p style="font-size:13.5px; color:#475569; line-height:1.65; margin-bottom:16px;">
+                Genuine admissions applications, fee payments, and entrance admit cards are processed exclusively on the official CHRIST (Deemed to be University) admissions portal.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="https://christuniversity.in/apply-online" target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-gold">Open Official christuniversity.in Portal &nearr;</a>
+                <a href="/admissions" class="uc-btn uc-btn-outline">Review Eligibility &amp; Process</a>
+                <a href="/academics/schools" class="uc-btn uc-btn-outline">Explore 6 Academic Schools</a>
+            </div>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+document.getElementById('demoApplyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var out = document.getElementById('demoApplyOut');
+    out.style.display = 'block';
+    out.textContent = 'NON-OFFICIAL PREVIEW ONLY: Prepared eligibility summary for ' +
+        document.getElementById('appName').value.trim() + ' (' + document.getElementById('appProg').value + '). No official university application was submitted.';
+});
+</script>
+}

@@ -1,0 +1,22 @@
+@model UniChristBackend.Models.CampusEventInfo
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = Model.Title;
+}
+<section class="uc-container" style="padding:48px 24px; max-width:860px;">
+    <nav class="uc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span>
+        <a href="/events">Events</a> <span aria-hidden="true">/</span>
+        <span>@Model.Title</span>
+    </nav>
+    <article class="uc-card uc-card-accent-gold">
+        <span class="uc-status uc-status-info">@Model.Category &bull; @Model.Date</span>
+        <h1 style="font-size:30px; margin:12px 0;">@Model.Title</h1>
+        <p style="font-size:14px; color:#475569; margin:0 0 16px;"><strong>Venue:</strong> @Model.Venue &bull; <strong>Time:</strong> @Model.Time &bull; <strong>Organizer:</strong> @Model.Organizer</p>
+        <p style="font-size:15px; color:#182230; line-height:1.75; margin-bottom:24px;">@Model.Description</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="/events" class="uc-btn uc-btn-outline">All Events</a>
+            <a href="/Account/Login" class="uc-btn uc-btn-primary">Sign In to Register (Student ERP)</a>
+        </div>
+    </article>
+</section>

@@ -1,98 +1,240 @@
+@using UniChristBackend.Models
 @{
     Layout = "_PublicLayout";
     ViewData["Title"] = "Excellence and Service • Bangalore Yeshwanthpur Campus";
+    var schools = PublicCatalogData.Schools;
+    var programmes = PublicCatalogData.Programmes.Values.ToList();
+    var news = PublicCatalogData.NewsArticles;
+    var events = PublicCatalogData.Events;
 }
 
-<!-- 1. Editorial Campus Hero Section -->
-<section class="editorial-hero" style="background:#0B2343; color:#FFFFFF; padding:64px 0; border-bottom:3px solid var(--christ-gold);">
-    <div class="editorial-hero-grid" style="max-width:1280px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center;">
+<!-- 1. Cinematic Institutional Hero -->
+<section style="background:#0B2343; color:#FFFFFF; padding:72px 0; border-bottom:3px solid #C5A059;">
+    <div class="uc-container uc-grid-asymmetric" style="align-items:center; gap:48px;">
         <div>
-            <div style="display:inline-block; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--christ-gold); font-weight:700; margin-bottom:12px;">
-                Estd. 1969 &bull; Deemed to be University &bull; NAAC A+
+            <div style="font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:#DFBF7A; font-weight:700; margin-bottom:14px;">
+                CHRIST (Deemed to be University) &bull; Bangalore Yeshwanthpur Campus
             </div>
-            <h1 style="font-family:'Source Serif 4', Georgia, serif; font-size:46px; line-height:1.15; font-weight:700; margin-bottom:18px;">
+            <h1 style="color:#FFFFFF; font-size:clamp(38px, 5vw, 62px); line-height:1.1; margin-bottom:20px;">
                 Excellence and Service
             </h1>
-            <p style="font-size:17px; line-height:1.65; color:#E2E8F0; margin-bottom:28px; max-width:540px;">
-                CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus nurtures holistic education, interdisciplinary scientific research, and ethical academic leadership.
+            <p style="font-size:17px; line-height:1.7; color:#E2E8F0; max-width:540px; margin-bottom:28px;">
+                A multidisciplinary university campus along the Nagasandra–Tumkur Road corridor nurturing scholarly inquiry, ethical formation, and holistic student life across six academic schools.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:14px;">
-                <a href="/admissions" style="background:var(--christ-gold); color:var(--christ-navy); font-weight:600; padding:12px 24px; border-radius:4px; text-decoration:none; font-size:14px;">Explore Programmes</a>
-                <a href="/Account/Login" style="border:1px solid rgba(255,255,255,0.45); color:#FFFFFF; font-weight:500; padding:12px 24px; border-radius:4px; text-decoration:none; font-size:14px;">University ERP Sign In</a>
+                <a href="#programme-finder" class="uc-btn uc-btn-gold">Explore Programmes</a>
+                <a href="/campus-life" class="uc-btn uc-btn-outline" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.45);">Discover Campus</a>
             </div>
         </div>
         <div>
-            <img src="~/images/prompt_campus_aerial.jpg" alt="CHRIST Yeshwanthpur Campus Aerial View" style="width:100%; height:360px; object-fit:cover; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.15);" />
+            <img src="~/images/campus_hero_byc.jpg" alt="CHRIST University Bangalore Yeshwanthpur Campus" width="640" height="420"
+                 style="width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,0.18); box-shadow:0 16px 36px rgba(0,0,0,0.35);" />
         </div>
     </div>
 </section>
 
-<!-- 2. Institutional Facts Strip -->
-<section style="background:#FFFFFF; border-bottom:1px solid #E2E8F0; padding:24px 0;">
-    <div style="max-width:1280px; margin:0 auto; padding:0 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:20px; text-align:center;">
-        <div><strong style="font-family:'Source Serif 4', serif; font-size:24px; color:#0B2343;">1969</strong><div style="font-size:12px; color:#64748B;">University Founded</div></div>
-        <div><strong style="font-family:'Source Serif 4', serif; font-size:24px; color:#0B2343;">2022</strong><div style="font-size:12px; color:#64748B;">Yeshwanthpur Campus (BYC)</div></div>
-        <div><strong style="font-family:'Source Serif 4', serif; font-size:24px; color:#0B2343;">NAAC A+</strong><div style="font-size:12px; color:#64748B;">Institutional Accreditation</div></div>
-        <div><strong style="font-family:'Source Serif 4', serif; font-size:24px; color:#0B2343;">6 Campuses</strong><div style="font-size:12px; color:#64748B;">Bengaluru, NCR &amp; Lavasa</div></div>
-    </div>
-</section>
-
-<!-- 3. Official Notices & Announcements -->
-<section style="background:#FFFFFF; padding:48px 0; border-bottom:1px solid #E2E8F0;">
-    <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:24px; border-bottom:2px solid var(--christ-navy); padding-bottom:8px;">
-            <h2 style="font-family:'Source Serif 4', serif; font-size:26px; color:var(--christ-navy); margin:0;">Important University Announcements</h2>
-            <a href="/news" style="font-size:13px; color:var(--christ-navy); text-decoration:none; font-weight:600;">View All Notices &rarr;</a>
+<!-- 2. Editorial University Introduction -->
+<section style="background:#FFFFFF; padding:72px 0; border-bottom:1px solid #E2E8F0;">
+    <div class="uc-container uc-grid-asymmetric" style="align-items:center; gap:48px;">
+        <div>
+            <img src="~/images/campus_academic_block.jpg" alt="Academic Block at Yeshwanthpur Campus" width="600" height="380"
+                 style="width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:6px; border:1px solid #E2E8F0;" />
         </div>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
-            <div style="border-left:3px solid var(--christ-gold); padding:10px 16px; background:#F8FAFC;">
-                <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Admissions 2026</span>
-                <h3 style="font-size:16px; font-weight:600; color:var(--christ-navy); margin:6px 0 8px;">UG &amp; PG Entrance Applications Open</h3>
-                <p style="font-size:13px; color:#475569; margin:0; line-height:1.5;">Applications for Session 2026 across Sciences, Management, Commerce, and Humanities are open.</p>
-            </div>
-            <div style="border-left:3px solid var(--christ-navy); padding:10px 16px; background:#F8FAFC;">
-                <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Controller of Exams</span>
-                <h3 style="font-size:16px; font-weight:600; color:var(--christ-navy); margin:6px 0 8px;">Semester Examination Schedules</h3>
-                <p style="font-size:13px; color:#475569; margin:0; line-height:1.5;">Timetables and eligibility status are available inside the authenticated Student ERP portal.</p>
-            </div>
-            <div style="border-left:3px solid var(--christ-gold); padding:10px 16px; background:#F8FAFC;">
-                <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Research &amp; Innovation</span>
-                <h3 style="font-size:16px; font-weight:600; color:var(--christ-navy); margin:6px 0 8px;">Interdisciplinary Research Grants</h3>
-                <p style="font-size:13px; color:#475569; margin:0; line-height:1.5;">Annual research proposals invited from faculty and postgraduate scholars across BYC.</p>
+        <div>
+            <span class="uc-status uc-status-info">Estd. 1969 &bull; BYC 2022 &bull; NAAC 'A+'</span>
+            <h2 style="font-size:clamp(28px, 3vw, 38px); margin:12px 0 16px;">Rooted in Heritage, Built for Inquiry</h2>
+            <p style="font-size:15.5px; color:#475569; line-height:1.75; margin-bottom:20px;">
+                Originated in 1969 as Christ College and conferred Deemed to be University status in 2008, CHRIST opened its Bangalore Yeshwanthpur Campus in 2022. Designed around collaborative laboratories, seminar halls, and quiet reading commons, BYC integrates academic rigour with community service.
+            </p>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="/about/history" class="uc-btn uc-btn-primary uc-btn-sm">History &amp; Heritage</a>
+                <a href="/about/vision-mission" class="uc-btn uc-btn-outline uc-btn-sm">Vision &amp; Mission</a>
+                <a href="/about/leadership" class="uc-btn uc-btn-outline uc-btn-sm">Leadership</a>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 4. Academic Schools & Campus Facilities -->
-<section style="background:#F6F5F1; padding:56px 0; border-bottom:1px solid #E2E8F0;">
-    <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
-        <h2 style="font-family:'Source Serif 4', serif; font-size:28px; color:var(--christ-navy); margin-bottom:24px; text-align:center;">Academic Schools &amp; Campus Life</h2>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
-            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; overflow:hidden;">
-                <img src="~/images/prompt_academic_excellence.jpg" alt="Academic Excellence" style="width:100%; height:170px; object-fit:cover;" />
-                <div style="padding:20px;">
-                    <h3 style="font-family:'Source Serif 4', serif; font-size:18px; color:var(--christ-navy); margin:0 0 8px;">Schools &amp; Programmes</h3>
-                    <p style="font-size:13.5px; color:#475569; line-height:1.6; margin-bottom:14px;">Sciences, Business &amp; Management, Commerce, and Humanities with outcome-based curricula.</p>
-                    <a href="/academics" style="font-size:13px; font-weight:600; color:var(--christ-navy); text-decoration:none;">Explore Academics &rarr;</a>
+<!-- 3. Interactive Programme Finder -->
+<section id="programme-finder" style="background:#F6F5F1; padding:72px 0; border-bottom:1px solid #E2E8F0;">
+    <div class="uc-container">
+        <div style="max-width:700px; margin-bottom:24px;">
+            <h2 style="font-size:clamp(28px, 3vw, 38px); margin-bottom:8px;">Find Your Programme</h2>
+            <p style="font-size:15px; color:#475569; margin:0;">Filter undergraduate and postgraduate degrees across the six academic schools at Bangalore Yeshwanthpur Campus.</p>
+        </div>
+        <div class="uc-card" style="margin-bottom:20px;">
+            <div class="uc-grid-3">
+                <div>
+                    <label for="pfLevel" class="uc-label">Degree Level</label>
+                    <select id="pfLevel" class="uc-select">
+                        <option value="">All Levels (UG &amp; PG)</option>
+                        <option value="UG">Undergraduate (UG)</option>
+                        <option value="PG">Postgraduate (PG)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="pfSchool" class="uc-label">Academic School</label>
+                    <select id="pfSchool" class="uc-select">
+                        <option value="">All 6 Schools</option>
+                        @foreach (var s in schools)
+                        {
+                            <option value="@s.Slug">@s.Name</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label for="pfQuery" class="uc-label">Keyword</label>
+                    <input id="pfQuery" type="search" class="uc-input" placeholder="e.g., BCA, Data Science, Finance..." />
                 </div>
             </div>
-            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; overflow:hidden;">
-                <img src="~/images/campus_library.jpg" alt="Knowledge Commons Library" style="width:100%; height:170px; object-fit:cover;" />
-                <div style="padding:20px;">
-                    <h3 style="font-family:'Source Serif 4', serif; font-size:18px; color:var(--christ-navy); margin:0 0 8px;">Research &amp; Knowledge Commons</h3>
-                    <p style="font-size:13.5px; color:#475569; line-height:1.6; margin-bottom:14px;">Central Library OPAC, computing laboratories, and doctoral research centres.</p>
-                    <a href="/research" style="font-size:13px; font-weight:600; color:var(--christ-navy); text-decoration:none;">View Research &rarr;</a>
+        </div>
+        <div id="pfResults" class="uc-grid-3">
+            @foreach (var p in programmes.Take(6))
+            {
+                <a href="/academics/programme/@p.Code" class="uc-card pf-item" data-level="@p.Level" data-school="@p.SchoolSlug" style="text-decoration:none; color:inherit;">
+                    <span class="uc-status uc-status-info">@p.Level &bull; @p.Code</span>
+                    <h3 style="font-size:17px; margin:8px 0 4px;">@p.Name</h3>
+                    <p style="font-size:12.5px; color:#475569; margin:0 0 8px;">@p.SchoolName &bull; @p.Duration</p>
+                    <span style="font-size:12.5px; font-weight:600; color:#164B82;">View Curriculum &amp; Eligibility &rarr;</span>
+                </a>
+            }
+            @foreach (var p in programmes.Skip(6))
+            {
+                <a href="/academics/programme/@p.Code" class="uc-card pf-item" data-level="@p.Level" data-school="@p.SchoolSlug" style="display:none; text-decoration:none; color:inherit;">
+                    <span class="uc-status uc-status-info">@p.Level &bull; @p.Code</span>
+                    <h3 style="font-size:17px; margin:8px 0 4px;">@p.Name</h3>
+                    <p style="font-size:12.5px; color:#475569; margin:0 0 8px;">@p.SchoolName &bull; @p.Duration</p>
+                    <span style="font-size:12.5px; font-weight:600; color:#164B82;">View Curriculum &amp; Eligibility &rarr;</span>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 4. Six Verified Academic Schools -->
+<section style="background:#FFFFFF; padding:72px 0; border-bottom:1px solid #E2E8F0;">
+    <div class="uc-container">
+        <div class="uc-card-header" style="border-bottom:2px solid #0B2343;">
+            <h2 style="font-size:clamp(28px, 3vw, 36px); margin:0;">Six Academic Schools at BYC</h2>
+            <a href="/academics/schools" style="font-size:13.5px; font-weight:600; color:#164B82; text-decoration:none;">Explore All Schools &rarr;</a>
+        </div>
+        <div class="uc-grid-3">
+            @foreach (var s in schools)
+            {
+                <article class="uc-card">
+                    <span class="uc-status uc-status-neutral">@s.Code &bull; @s.Block</span>
+                    <h3 style="font-size:18px; margin:10px 0 6px;">@s.Name</h3>
+                    <p style="font-size:13px; color:#475569; margin-bottom:12px;">@s.Summary</p>
+                    <a href="/academics/schools/@s.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">School Overview &amp; Programmes &rarr;</a>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 5. Life at CHRIST & Research -->
+<section style="background:#F6F5F1; padding:72px 0; border-bottom:1px solid #E2E8F0;">
+    <div class="uc-container uc-grid-2" style="gap:36px;">
+        <article class="uc-card" style="padding:0; overflow:hidden;">
+            <img src="~/images/campus_central_lawn.jpg" alt="Central Lawn at BYC" width="600" height="320" style="width:100%; height:220px; object-fit:cover;" />
+            <div style="padding:24px;">
+                <h2 style="font-size:22px; margin-bottom:8px;">Life at CHRIST (BYC)</h2>
+                <p style="font-size:14px; color:#475569; margin-bottom:16px;">Knowledge Commons library, auditorium, sports complex, ACM &amp; Natya clubs, CSA social outreach, and campus wellness.</p>
+                <a href="/campus-life" class="uc-btn uc-btn-primary uc-btn-sm">Explore Campus Life</a>
+            </div>
+        </article>
+        <article class="uc-card" style="padding:0; overflow:hidden;">
+            <img src="~/images/campus_library.jpg" alt="Knowledge Commons Research Library" width="600" height="320" style="width:100%; height:220px; object-fit:cover;" />
+            <div style="padding:24px;">
+                <h2 style="font-size:22px; margin-bottom:8px;">Research, Innovation &amp; Placements</h2>
+                <p style="font-size:14px; color:#475569; margin-bottom:16px;">Interdisciplinary computing laboratories, doctoral fellowships, startup incubation, and structured career readiness.</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="/research" class="uc-btn uc-btn-primary uc-btn-sm">Research Centres</a>
+                    <a href="/placements" class="uc-btn uc-btn-outline uc-btn-sm">Placements</a>
                 </div>
             </div>
-            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; overflow:hidden;">
-                <img src="~/images/prompt_life_at_christ.jpg" alt="Life at CHRIST" style="width:100%; height:170px; object-fit:cover;" />
-                <div style="padding:20px;">
-                    <h3 style="font-family:'Source Serif 4', serif; font-size:18px; color:var(--christ-navy); margin:0 0 8px;">Campus Services &amp; Placements</h3>
-                    <p style="font-size:13.5px; color:#475569; line-height:1.6; margin-bottom:14px;">Smart Cafeteria, Parking, Grievance Redressal, Clubs, and Career Guidance.</p>
-                    <a href="/campus-life" style="font-size:13px; font-weight:600; color:var(--christ-navy); text-decoration:none;">Explore Campus Life &rarr;</a>
-                </div>
+        </article>
+    </div>
+</section>
+
+<!-- 6. Editorial News & Upcoming Events -->
+<section style="background:#FFFFFF; padding:72px 0; border-bottom:1px solid #E2E8F0;">
+    <div class="uc-container uc-grid-asymmetric" style="gap:36px;">
+        <div>
+            <div class="uc-card-header" style="border-bottom:2px solid #0B2343;">
+                <h2 style="font-size:26px; margin:0;">Latest University News</h2>
+                <a href="/news" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">View All News &rarr;</a>
+            </div>
+            <div style="display:grid; gap:16px;">
+                @foreach (var n in news)
+                {
+                    <article class="uc-card" style="border-left:3px solid #C5A059;">
+                        <span class="uc-status uc-status-neutral">@n.Category &bull; @n.Date</span>
+                        <h3 style="font-size:18px; margin:8px 0 6px;">@n.Title</h3>
+                        <p style="font-size:13.5px; color:#475569; margin-bottom:10px;">@n.Excerpt</p>
+                        <a href="/news/details/@n.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">Read More &rarr;</a>
+                    </article>
+                }
+            </div>
+        </div>
+
+        <div>
+            <div class="uc-card-header" style="border-bottom:2px solid #C5A059;">
+                <h2 style="font-size:24px; margin:0;">Upcoming Events</h2>
+                <a href="/events" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">All Events &rarr;</a>
+            </div>
+            <div style="display:grid; gap:14px;">
+                @foreach (var ev in events)
+                {
+                    <article class="uc-card">
+                        <span class="uc-status uc-status-info">@ev.Date</span>
+                        <h3 style="font-size:16px; margin:8px 0 4px;">@ev.Title</h3>
+                        <p style="font-size:12.5px; color:#475569; margin-bottom:8px;">@ev.Venue &bull; @ev.Time</p>
+                        <a href="/events/details/@ev.Slug" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Event Details &rarr;</a>
+                    </article>
+                }
             </div>
         </div>
     </div>
 </section>
+
+<!-- 7. Campus Visit & Admissions CTA -->
+<section style="background:#0B2343; color:#FFFFFF; padding:56px 0;">
+    <div class="uc-container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;">
+        <div>
+            <h2 style="color:#FFFFFF; font-size:28px; margin-bottom:8px;">Visit Bangalore Yeshwanthpur Campus</h2>
+            <p style="color:#CBD5E1; font-size:14.5px; margin:0;">Nagasandra, Near Tumkur Road, Bengaluru 560073 &bull; 500m from Nagasandra Metro Station (Green Line).</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="/admissions/apply" class="uc-btn uc-btn-gold">Admissions Pathway</a>
+            <a href="/contact" class="uc-btn uc-btn-outline" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.45);">Contact &amp; Directions</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    function filterProgrammes() {
+        var lvl = document.getElementById('pfLevel').value;
+        var sch = document.getElementById('pfSchool').value;
+        var q = document.getElementById('pfQuery').value.trim().toLowerCase();
+        var cards = document.querySelectorAll('.pf-item');
+        var shown = 0;
+        cards.forEach(function (c) {
+            var ok = (!lvl || c.getAttribute('data-level') === lvl)
+                && (!sch || c.getAttribute('data-school') === sch)
+                && (!q || c.textContent.toLowerCase().includes(q));
+            if (ok && (lvl || sch || q || shown < 6)) {
+                c.style.display = '';
+                shown++;
+            } else {
+                c.style.display = 'none';
+            }
+        });
+    }
+    ['pfLevel', 'pfSchool'].forEach(function (id) { document.getElementById(id).addEventListener('change', filterProgrammes); });
+    document.getElementById('pfQuery').addEventListener('input', filterProgrammes);
+})();
+</script>
+}

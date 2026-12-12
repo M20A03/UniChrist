@@ -1,0 +1,61 @@
+@model List<UniChristBackend.Models.SchoolInfo>
+@using UniChristBackend.Models
+@{
+    Layout = "_PublicLayout";
+    var selected = ViewBag.SelectedSchool as SchoolInfo;
+    ViewData["Title"] = selected != null ? selected.Name : "Six Academic Schools (BYC)";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span aria-hidden="true">/</span>
+            @if (selected != null)
+            {
+                <a href="/academics/schools" style="color:#DFBF7A;">Schools</a> <span aria-hidden="true">/</span>
+                <span>@selected.Name</span>
+            }
+            else
+            {
+                <span>Schools of Study</span>
+            }
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">@(selected != null ? selected.Name : "Six Academic Schools at BYC")</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">@(selected != null ? selected.Summary : "Explore all six official academic schools at Bangalore Yeshwanthpur Campus and their degree programmes.")</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    @if (selected != null)
+    {
+        <div class="uc-card uc-card-accent-gold" style="margin-bottom:24px;">
+            <span class="uc-status uc-status-info">@selected.Code &bull; @selected.Block</span>
+            <h2 style="font-size:22px; margin:8px 0 6px;">Programmes Offered in @selected.Name</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                @foreach (var code in selected.Programmes)
+                {
+                    <a href="/academics/programme/@code" class="uc-btn uc-btn-primary uc-btn-sm">View @code &rarr;</a>
+                }
+                <a href="/academics/schools" class="uc-btn uc-btn-outline uc-btn-sm">All 6 Schools</a>
+            </div>
+        </div>
+    }
+
+    <div class="uc-grid-2">
+        @foreach (var s in Model)
+        {
+            <article class="uc-card @(selected?.Slug == s.Slug ? "uc-card-accent-navy" : "")">
+                <span class="uc-status uc-status-neutral">@s.Code &bull; @s.Block</span>
+                <h2 style="font-size:20px; margin:8px 0 6px;">@s.Name</h2>
+                <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">@s.Summary</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    @foreach (var code in s.Programmes)
+                    {
+                        <a href="/academics/programme/@code" class="uc-btn uc-btn-outline uc-btn-sm">@code</a>
+                    }
+                    <a href="/academics/schools/@s.Slug" style="margin-left:auto; align-self:center; font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">School Page &rarr;</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>

@@ -1,0 +1,10 @@
+# UniChrist 2.0 — Public Information Architecture
+- **Home** (`/`)
+- **About** (`/about`, `/about/history`, `/about/vision-mission`, `/about/leadership`)
+- **Academics** (`/academics`, `/academics/schools`, `/academics/schools/{slug}`, `/academics/departments`, `/academics/programme/{code}`)
+- **Admissions** (`/admissions`, `/admissions/process`, `/admissions/eligibility`, `/admissions/fees`, `/admissions/selection-process`, `/admissions/apply`, `/admissions/faq`)
+- **Research** (`/research`)
+- **Campus Life** (`/campus-life`)
+- **Placements** (`/placements`)
+- **News & Events** (`/news`, `/news/details/{slug}`, `/events`, `/events/details/{slug}`, `/announcements`)
+- **Contact & Search** (`/contact`, `/search`, `/Home/Privacy`, `/Home/NotFoundPage`, `/Account/Login`)

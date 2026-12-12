@@ -1,0 +1,7 @@
+{
+  "tasks": [
+    { "taskId": "TASK-101", "contextId": "CTX-PHASE1", "sender": "master-orchestrator", "recipient": "uiux-director", "objective": "Audit Public Website & design Mega Menu + dedicated About/History/Vision/Leadership/Schools/Departments pages", "requirements": ["REQ-002", "REQ-004"], "status": "COMPLETED" },
+    { "taskId": "TASK-102", "contextId": "CTX-PHASE1", "sender": "master-orchestrator", "recipient": "interaction-engineer", "objective": "Audit all 65+ Razor views for dead buttons, missing routes, form validation, and cross-workspace workflow links", "requirements": ["REQ-007", "REQ-012"], "status": "COMPLETED" },
+    { "taskId": "TASK-103", "contextId": "CTX-PHASE1", "sender": "master-orchestrator", "recipient": "independent-critic", "objective": "Review specialist audits and flagship Public Website upgrades against Quality Gates 1-10", "requirements": ["REQ-001", "REQ-013"], "status": "COMPLETED_WITH_FIXES" }
+  ]
+}

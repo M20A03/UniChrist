@@ -1,44 +1,34 @@
-# 🏛️ UNICHRIST REENGINEERING DIRECTIVE & ENGINEERING GUIDELINES
+# UniChrist — Primary Persistent Engineering Directives
 
-You are the Lead Software Architect, University Digital Experience Director, and Full-Stack Engineering Team responsible for UniChrist — the institutional web platform and campus ERP for CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus (BYC).
+## 1. Project Identity
+- **Platform**: UniChrist — Integrated Campus Life & Location Services Management System
+- **Institution**: CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus (BYC)
+- **Course**: `BCA381-4` (DBMS Project, Class `4BCA-B`, Academic Year 2025–2029)
+- **Guide**: Dr Hemanth K S | **Team**: Mayank Raj Gupta (`2543115`), Sonti Sri Lakshmi Aslesha (`2543140`), Aadiya Naresh (`2543163`)
+- **Repository**: `https://github.com/M20A03/UniChrist`
 
----
+## 2. Canonical Architecture & Current Phase
+- **Canonical Frontend**: ASP.NET Core 8.0 MVC Razor Views (`UniChristBackend/Views/`, `UniChristBackend/Areas/*/Views/`), shared layouts (`_PublicLayout`, `_StudentLayout`, `_FacultyLayout`, `_HodLayout`, `_AdminLayout`), and `wwwroot/css/unichrist-ui.css`.
+- **Backend & Database**: C# ASP.NET Core + EF Core 8 (`Pomelo.EntityFrameworkCore.MySql`) + MySQL 8.0+ (`unichrist_db`) with stored procedures, triggers, views, and cursors.
+- **Current Approved Phase**: **FRONTEND ONLY** (Phase 1). Do not redesign the MySQL schema, create migrations, rewrite backend services, or alter production authentication without explicit user approval.
 
-## 🎯 CORE PRINCIPLES & ARCHITECTURAL STANDARDS
+## 3. Approved Design & Feature Preservation
+- **Design System**: Navy `#0B2343`, Academic Blue `#164B82`, Heritage Gold `#C5A059`, Warm Ivory `#F6F5F1`, White `#FFFFFF`, Text `#182230` / `#475569`, Borders `#E2E8F0`.
+- **Typography**: `Source Serif 4` (headings) + `Inter` (UI, forms, tables).
+- **Five Isolated Workspaces**: `Public` (no role switchers), `Student`, `Faculty`, `HOD`, `Admin`.
+- **12 Core SRS Modules**: Smart Cafeteria, Bookstore, Medical Room, Lost & Found, Library OPAC, Smart Parking, Campus Events, College Clubs, Faculty Timetable & Location (schedule-based), Grievance Management, Academic Resources, Campus Map — plus retained student ERP features.
 
-### 1. Institutional Credibility & Human-Centered Design
-- **No Vibe-Coding**: Eliminate neon glows, floating card animations, waxy gradients, emoji spam, AI buzzwords ("delve", "tapestry", "game-changer", "testament"), and fake live indicators.
-- **Academic Restraint**: Use Stanford, Oxford, and Harvard as institutional design benchmarks. Emphasize editorial typography, authentic campus photography, clear information hierarchy, and calm readability.
-- **Typography**: Exactly two typography families:
-  - **Source Serif 4** for public editorial headings and institutional identity.
-  - **Inter** for UI, navigation, application forms, tables, and student dashboards.
-- **Color System**:
-  - Primary Institutional Navy: `#0B2343`
-  - Academic Blue: `#164B82`
-  - Heritage Gold (Accent): `#C5A059`
-  - Warm Ivory (Content backgrounds): `#F6F5F1`
-  - Foundation White: `#FFFFFF`
-  - Slate Borders & Accessible Text: `#182230`, `#475569`, `#E2E8F0`
+## 4. Mandatory Documents to Read on Startup
+1. `memory/PROJECT_CONTEXT.md`
+2. `memory/USER_REQUIREMENTS.md`
+3. `memory/DECISIONS.md`
+4. `memory/PROGRESS.md`
+5. `memory/KNOWN_ISSUES.md`
+6. `memory/SESSION_HANDOFF.md`
+7. Relevant files in `docs/requirements/` (`SRS.md`, `UNIVERSITY_RUBRIC.md`, `DATABASE_DESIGN.md`, `FRONTEND_MASTER_PLAN.md`, `REQUIREMENTS_TRACEABILITY.md`).
 
-### 2. Architecture & Workspace Isolation
-- **Completely Separate Workspaces**:
-  1. `Public`: Institutional university website (Home, About, Admissions, Academics, Research, Campus Life, News, Contact). **NO student sidebar, NO mobile dock, NO public role switchers.**
-  2. `Student ERP`: Academic dashboard, attendance calculator, timetable, CIA/SGPA, Yellow/Blue forms, OPAC, ID card, campus logistics.
-  3. `Faculty`: Teaching registers, attendance marking, student requests, academic schedules.
-  4. `HOD`: Departmental approvals, faculty timetables, course moderation.
-  5. `Admin`: User and role management, facility booking approvals, audit logs, system status.
-- **Razor Views & MVC Structure**:
-  - The canonical presentation layer is built with ASP.NET Core MVC Razor Views (`.cshtml`), shared layouts (`_PublicLayout.cshtml`, `_StudentLayout.cshtml`, `_FacultyLayout.cshtml`, `_AdminLayout.cshtml`), controllers, ViewModels, and ViewComponents.
-
-### 3. Database Integrity & MySQL Backend
-- **Relational Integrity**: Strict enforcement of Primary Keys, Foreign Keys, Unique Constraints, Transactions, and Referential Integrity across `unichrist_db`.
-- **Entity Framework Core**: Use EF Core 8.0 with `Pomelo.EntityFrameworkCore.MySql` and parameterized LINQ queries.
-- **Security & Authorization**:
-  - Cookie-based authentication and role-based authorization (`[Authorize(Roles = "Student,Faculty,HOD,Admin")]`).
-  - No plain-text passwords or client-side role impersonation.
-  - Demonstration student IDs and passes must carry `SAMPLE — NOT VALID` watermarks.
-  - Academic prototype disclosure must be prominently visible on public footers.
-
-### 4. Quality Assurance & Real Testing
-- **Never Test with `file://`**: Always run Playwright tests against an active HTTP local server or ASP.NET Core endpoint (`http://localhost:...`).
-- **Comprehensive Verification**: Verify route transitions, CSS asset loading, font rendering, responsive viewport fidelity (320px to 1920px), and calculation accuracy before certifying completion.
+## 5. Testing, Security & Completion Criteria
+- Never test with `file://`. Run Playwright against an active HTTP server across `320px–1920px`.
+- Zero `href="#"` dead links; every button must perform a real action.
+- Label demo/mock data clearly (`DEMONSTRATION DATA` / `SAMPLE — NOT VALID`).
+- Never fabricate build, database, or test results. Update `memory/PROGRESS.md`, `memory/KNOWN_ISSUES.md`, and `memory/SESSION_HANDOFF.md` at the end of every task.

@@ -1,0 +1,185 @@
+namespace UniChristBackend.Models
+{
+    public record SchoolInfo(string Slug, string Code, string Name, string Block, string Summary, string[] Programmes);
+
+    public record ProgrammeInfo(
+        string Code,
+        string Name,
+        string Level,
+        string SchoolSlug,
+        string SchoolName,
+        string Department,
+        string Duration,
+        string Overview,
+        string Eligibility,
+        string[] Curriculum,
+        string[] Outcomes,
+        string[] Careers,
+        string IndicativeFee);
+
+    public record NewsArticleInfo(string Slug, string Category, string Date, string Title, string Excerpt, string Body, string Image);
+
+    public record CampusEventInfo(string Slug, string Category, string Date, string Time, string Venue, string Organizer, string Title, string Description);
+
+    public static class PublicCatalogData
+    {
+        public static readonly List<SchoolInfo> Schools = new()
+        {
+            new("sciences", "SCI", "School of Sciences", "Block B",
+                "Offers computing, data science, mathematics, and statistics programmes anchored in laboratory practicums and applied research.",
+                new[] { "BCA", "BSCDS", "MCA", "MSC-DS" }),
+            new("business-management", "SBM", "School of Business and Management", "Block A",
+                "Prepares ethical business leaders through specializations in Finance, Marketing Analytics, Strategy, and International Business.",
+                new[] { "BBA", "MBA" }),
+            new("commerce-finance", "SCFA", "School of Commerce, Finance and Accountancy", "Block A",
+                "Integrates honours commerce curricula with corporate finance, international accountancy, and analytics.",
+                new[] { "BCOM", "MCOM" }),
+            new("social-sciences", "SSS", "School of Social Sciences", "Block C",
+                "Examines economics, public policy, and societal transformation through quantitative and qualitative inquiry.",
+                new[] { "BA-ECON" }),
+            new("humanities-performing-arts", "SHPA", "School of Humanities and Performing Arts", "Block C",
+                "Cultivates critical communication, media studies, English, and cultural scholarship.",
+                new[] { "BA-ENG" }),
+            new("psychological-sciences-education", "SPSES", "School of Psychological Sciences, Education and Social Work", "Block C",
+                "Focuses on human behaviour, clinical and counselling foundations, and community well-being.",
+                new[] { "BSC-PSY" })
+        };
+
+        public static readonly Dictionary<string, ProgrammeInfo> Programmes = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["BCA"] = new("BCA", "Bachelor of Computer Applications (BCA Honours)", "UG", "sciences", "School of Sciences",
+                "Department of Computer Science", "3 / 4 Years (Honours)",
+                "Comprehensive undergraduate computing degree covering relational databases, algorithms, full-stack web engineering, and software architecture.",
+                "Pass in 10+2 / PUC / equivalent from a recognized board with Mathematics / Computer Science / Statistics.",
+                new[] { "Sem 1–2: C Programming, Digital Logic, Discrete Mathematics, Web Foundations", "Sem 3–4: Data Structures, Relational DBMS (BCA302), Operating Systems, Software Engineering", "Sem 5–6: Full-Stack .NET & Cloud, AI/ML Foundations, Major Capstone Project" },
+                new[] { "Design normalized BCNF relational schemas and transaction-safe applications.", "Architect full-stack web platforms with secure role-based access control." },
+                new[] { "Software Engineer", "Database Administrator", "Full-Stack Developer", "Systems Analyst" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["BSCDS"] = new("BSCDS", "BSc Data Science & Statistics (Honours)", "UG", "sciences", "School of Sciences",
+                "Department of Computer Science & Statistics", "3 / 4 Years (Honours)",
+                "Interdisciplinary quantitative programme blending statistical inference, Python/R computing, and predictive modelling.",
+                "Pass in 10+2 / PUC with Mathematics and Statistics / Computer Science.",
+                new[] { "Sem 1–2: Probability Theory, Linear Algebra, Python Programming", "Sem 3–4: Statistical Inference, SQL & Data Warehousing, Machine Learning", "Sem 5–6: Deep Learning, Big Data Analytics, Applied Research Thesis" },
+                new[] { "Build reproducible statistical pipelines and validated predictive models.", "Communicate quantitative findings through clear data visualizations." },
+                new[] { "Data Analyst", "Junior Data Scientist", "Quantitative Researcher", "BI Engineer" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["BBA"] = new("BBA", "Bachelor of Business Administration (BBA Honours)", "UG", "business-management", "School of Business and Management",
+                "Department of Management Studies", "3 / 4 Years (Honours)",
+                "Structured management degree building analytical capability in corporate finance, marketing strategy, operations, and business analytics.",
+                "Pass in 10+2 / PUC in any stream from a recognized board.",
+                new[] { "Sem 1–2: Principles of Management, Financial Accounting, Microeconomics", "Sem 3–4: Corporate Finance, Marketing Analytics, Organizational Behaviour", "Sem 5–6: Strategic Management, Entrepreneurship, Industry Internship" },
+                new[] { "Evaluate corporate financial statements and capital allocation decisions.", "Formulate data-informed marketing and operational strategies." },
+                new[] { "Business Analyst", "Management Trainee", "Marketing Strategist", "Financial Associate" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["BCOM"] = new("BCOM", "Bachelor of Commerce (BCom Finance & Accountancy)", "UG", "commerce-finance", "School of Commerce, Finance and Accountancy",
+                "Department of Commerce", "3 / 4 Years (Honours)",
+                "Rigorous commerce programme aligned with international accounting standards, corporate taxation, and financial modelling.",
+                "Pass in 10+2 / PUC with Commerce / Accountancy / Mathematics.",
+                new[] { "Sem 1–2: Financial Accounting, Business Law, Cost Accounting", "Sem 3–4: Corporate Accounting, Direct & Indirect Taxation, Auditing", "Sem 5–6: International Financial Reporting, Investment Management" },
+                new[] { "Prepare audited corporate financial statements and tax compliance filings.", "Analyze portfolio risk and capital market instruments." },
+                new[] { "Financial Analyst", "Audit Associate", "Tax Consultant", "Corporate Accountant" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["BA-ECON"] = new("BA-ECON", "BA Economics (Honours)", "UG", "social-sciences", "School of Social Sciences",
+                "Department of Economics", "3 / 4 Years (Honours)",
+                "Combines macroeconomic theory, econometrics, and public policy analysis for economic research and consulting careers.",
+                "Pass in 10+2 / PUC from a recognized board; Mathematics recommended.",
+                new[] { "Sem 1–2: Microeconomics, Macroeconomics, Mathematical Economics", "Sem 3–4: Econometrics, Public Finance, Development Economics", "Sem 5–6: International Trade, Policy Evaluation Dissertation" },
+                new[] { "Apply econometric models to empirical policy and market datasets.", "Evaluate fiscal and monetary policy impacts." },
+                new[] { "Economic Analyst", "Policy Researcher", "Financial Consultant" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["BA-ENG"] = new("BA-ENG", "BA English & Communication Studies", "UG", "humanities-performing-arts", "School of Humanities and Performing Arts",
+                "Department of English and Cultural Studies", "3 / 4 Years (Honours)",
+                "Explores literary criticism, cultural studies, media writing, and professional communication.",
+                "Pass in 10+2 / PUC from a recognized board.",
+                new[] { "Sem 1–2: Literary Foundations, Academic Writing, Cultural History", "Sem 3–4: Media & Communication Theory, Postcolonial Literature", "Sem 5–6: Editorial Publishing, Research Dissertation" },
+                new[] { "Produce publication-grade critical essays and editorial communications.", "Analyze media narratives across cultural contexts." },
+                new[] { "Editorial Specialist", "Corporate Communications", "Media Researcher" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["BSC-PSY"] = new("BSC-PSY", "BSc Psychology (Honours)", "UG", "psychological-sciences-education", "School of Psychological Sciences, Education and Social Work",
+                "Department of Psychology", "3 / 4 Years (Honours)",
+                "Grounded in cognitive, developmental, and experimental psychology with supervised laboratory practicals.",
+                "Pass in 10+2 / PUC from a recognized board.",
+                new[] { "Sem 1–2: Foundations of Psychology, Biological Bases of Behaviour", "Sem 3–4: Cognitive Psychology, Psychometrics, Research Methodology", "Sem 5–6: Clinical Foundations, Counselling Practicum" },
+                new[] { "Design ethical behavioural experiments and interpret psychometric assessments.", "Apply evidence-based counselling frameworks." },
+                new[] { "Counselling Assistant", "HR Specialist", "Behavioural Researcher" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["MCA"] = new("MCA", "Master of Computer Applications (MCA)", "PG", "sciences", "School of Sciences",
+                "Department of Computer Science", "2 Years (4 Semesters)",
+                "Postgraduate computing degree focused on enterprise software engineering, distributed databases, cloud infrastructure, and cybersecurity.",
+                "Bachelor's degree with 50%+ aggregate and Mathematics at 10+2 or graduation level.",
+                new[] { "Sem 1–2: Advanced DBMS, Algorithms, Cloud Architecture, Enterprise .NET", "Sem 3–4: Distributed Systems, AI Engineering, Industry Internship & Thesis" },
+                new[] { "Architect scalable enterprise systems and database-backed microservices.", "Lead technical teams through full SDLC verification." },
+                new[] { "Senior Software Engineer", "Solutions Architect", "Cloud Engineer" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["MSC-DS"] = new("MSC-DS", "MSc Data Science", "PG", "sciences", "School of Sciences",
+                "Department of Computer Science & Statistics", "2 Years (4 Semesters)",
+                "Advanced postgraduate training in statistical learning, NLP, distributed data pipelines, and applied AI.",
+                "Bachelor's degree in CS, Mathematics, Statistics, or Engineering with 50%+ aggregate.",
+                new[] { "Sem 1–2: Statistical Learning, Big Data Engineering, Optimization", "Sem 3–4: Deep Learning, MLOps, Industry Capstone" },
+                new[] { "Deploy production machine learning systems with rigorous evaluation.", "Design scalable ETL and analytical data warehouses." },
+                new[] { "Data Scientist", "ML Engineer", "Analytics Lead" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["MBA"] = new("MBA", "Master of Business Administration (MBA)", "PG", "business-management", "School of Business and Management",
+                "Department of Management Studies", "2 Years (Trimester / Semester)",
+                "Postgraduate management programme cultivating strategic decision-making, financial leadership, and global business acumen.",
+                "Bachelor's degree with 50%+ aggregate plus valid MAT / CAT / XAT / CMAT / ATMA score.",
+                new[] { "Year 1: Managerial Economics, Corporate Finance, Marketing, Operations", "Year 2: Functional Electives, Summer Internship, Strategy Capstone" },
+                new[] { "Lead cross-functional business units with financial and ethical rigour.", "Execute market-entry and operational transformation plans." },
+                new[] { "Management Consultant", "Product Manager", "Investment Analyst" },
+                "Refer to official christuniversity.in fee schedule for 2026–27"),
+
+            ["MCOM"] = new("MCOM", "Master of Commerce (MCom)", "PG", "commerce-finance", "School of Commerce, Finance and Accountancy",
+                "Department of Commerce", "2 Years (4 Semesters)",
+                "Advanced study in corporate finance, IFRS reporting, econometric research, and taxation.",
+                "BCom / BBM / BBA degree with 50%+ aggregate.",
+                new[] { "Year 1: Advanced Financial Management, Corporate Governance, Research Methods", "Year 2: Derivatives, International Finance, Thesis" },
+                new[] { "Conduct empirical financial research and corporate valuation.", "Advise organizations on regulatory and tax compliance." },
+                new[] { "Corporate Controller", "Financial Researcher", "Lecturer" },
+                "Refer to official christuniversity.in fee schedule for 2026–27")
+        };
+
+        public static readonly List<NewsArticleInfo> NewsArticles = new()
+        {
+            new("dbms-bca381-evaluation", "Academic Notice", "December 2026",
+                "BCA381-4 DBMS Project Architecture & Demonstration Schedule",
+                "Department of Computer Science publishes evaluation guidelines for Semester IV relational database and ASP.NET Core MVC projects.",
+                "The Department of Computer Science at Bangalore Yeshwanthpur Campus has issued the Semester IV evaluation schedule for BCA381-4. Teams must demonstrate normalized BCNF schemas, stored procedures, triggers, views, and end-to-end MVC integration in Block B Lab 201.",
+                "/images/campus_academic_block.jpg"),
+            new("smart-campus-services-launch", "Campus Services", "December 2026",
+                "Unified Smart Cafeteria Token Queue & Block A/B Parking Directory",
+                "Enrolled students and faculty can pre-order cafeteria meals and view Block A/B parking availability via UniChrist ERP.",
+                "To reduce morning and lunch break queues, the UniChrist Smart Cafeteria module generates digital pickup tokens while decrementing kitchen inventory atomically. Smart Parking tracks two-wheeler, four-wheeler, and EV charging slots across Blocks A and B.",
+                "/images/campus_central_lawn.jpg"),
+            new("admissions-2026-cycle", "Admissions", "November 2026",
+                "Admissions Cycle 2026–2027 Guidelines Published for BYC Programmes",
+                "Prospective applicants can review UG and PG eligibility criteria, selection rounds, and official application pathways.",
+                "CHRIST (Deemed to be University) invites applications for Undergraduate and Postgraduate programmes across all six schools at the Bangalore Yeshwanthpur Campus. Selection includes Entrance Assessment, Skill Assessment, Micro-Presentation, and Personal Interview.",
+                "/images/prompt_campus_aerial.jpg")
+        };
+
+        public static readonly List<CampusEventInfo> Events = new()
+        {
+            new("byc-tech-symposium-2026", "Academic & Technical", "December 18, 2026", "09:30 AM – 04:30 PM",
+                "Main Auditorium, Block A", "Department of Computer Science",
+                "CHRIST BYC Tech Symposium 2026",
+                "Annual computing symposium featuring student database demonstrations, industry keynote talks, and technical paper presentations."),
+            new("dbms-hackathon-2026", "Technical Contest", "December 22, 2026", "10:00 AM – 05:00 PM",
+                "Lab 201, Block B", "ACM Student Chapter (BYC)",
+                "Inter-Departmental Coding & DBMS Challenge",
+                "Team-based relational schema optimization and full-stack rapid prototyping challenge open to UG and PG scholars."),
+            new("darpan-cultural-evening", "Cultural", "January 9, 2027", "04:00 PM – 07:30 PM",
+                "Central Lawn, BYC", "Student Welfare & Cultural Council",
+                "Annual Cultural Evening — Darpan",
+                "Performing arts, music, and theatre showcase by BYC student clubs and associations.")
+        };
+    }
+}

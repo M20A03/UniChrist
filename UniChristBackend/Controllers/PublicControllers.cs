@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using UniChristBackend.Data;
+using UniChristBackend.Models;
 using UniChristBackend.Services;
 
 namespace UniChristBackend.Controllers
@@ -39,24 +40,72 @@ namespace UniChristBackend.Controllers
     public class AboutController : Controller
     {
         public IActionResult Index() => View();
+
+        [HttpGet("/about/history")]
+        public IActionResult History() => View();
+
+        [HttpGet("/about/vision-mission")]
+        public IActionResult VisionMission() => View();
+
+        [HttpGet("/about/leadership")]
+        public IActionResult Leadership() => View();
     }
 
     public class AcademicsController : Controller
     {
-        public IActionResult Index() => View();
+        public IActionResult Index() => View(PublicCatalogData.Schools);
+
+        [HttpGet("/academics/schools")]
+        [HttpGet("/academics/schools/{slug}")]
+        public IActionResult Schools(string? slug = null)
+        {
+            if (!string.IsNullOrWhiteSpace(slug))
+            {
+                var match = PublicCatalogData.Schools.FirstOrDefault(s => s.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase));
+                if (match == null)
+                {
+                    Response.StatusCode = 404;
+                    return View("~/Views/Home/NotFoundPage.cshtml");
+                }
+                ViewBag.SelectedSchool = match;
+            }
+            return View(PublicCatalogData.Schools);
+        }
+
+        [HttpGet("/academics/departments")]
+        [HttpGet("/academics/departments/{slug}")]
+        public IActionResult Departments(string? slug = null)
+        {
+            ViewBag.DepartmentSlug = slug;
+            return View(PublicCatalogData.Schools);
+        }
 
         [HttpGet("/academics/programme")]
         [HttpGet("/academics/programme/{code}")]
-        public IActionResult Programme(string? code = "BCA")
+        public IActionResult Programme(string? code = null)
         {
-            ViewBag.ProgrammeCode = (code ?? "BCA").ToUpperInvariant();
-            return View();
+            if (string.IsNullOrWhiteSpace(code) || !PublicCatalogData.Programmes.TryGetValue(code.Trim(), out var prog))
+            {
+                Response.StatusCode = 404;
+                return View("~/Views/Home/NotFoundPage.cshtml");
+            }
+            return View(prog);
         }
     }
 
     public class AdmissionsController : Controller
     {
         public IActionResult Index() => View();
+
+        [HttpGet("/admissions/process")]
+        [HttpGet("/admissions/eligibility")]
+        [HttpGet("/admissions/fees")]
+        [HttpGet("/admissions/selection-process")]
+        [HttpGet("/admissions/faq")]
+        public IActionResult IndexSection() => View("Index");
+
+        [HttpGet("/admissions/apply")]
+        public IActionResult Apply() => View();
     }
 
     public class ResearchController : Controller
@@ -73,14 +122,37 @@ namespace UniChristBackend.Controllers
 
     public class NewsController : Controller
     {
-        public IActionResult Index() => View();
+        public IActionResult Index() => View(PublicCatalogData.NewsArticles);
 
-        [HttpGet("/news/details/{id?}")]
-        public IActionResult Details(string? id = "1")
+        [HttpGet("/news/details/{slug}")]
+        public IActionResult Details(string slug)
         {
-            ViewBag.ArticleId = id ?? "1";
-            return View();
+            var article = PublicCatalogData.NewsArticles.FirstOrDefault(a => a.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase));
+            if (article == null)
+            {
+                Response.StatusCode = 404;
+                return View("~/Views/Home/NotFoundPage.cshtml");
+            }
+            return View(article);
         }
+
+        [HttpGet("/events")]
+        public IActionResult Events() => View(PublicCatalogData.Events);
+
+        [HttpGet("/events/details/{slug}")]
+        public IActionResult EventDetails(string slug)
+        {
+            var ev = PublicCatalogData.Events.FirstOrDefault(e => e.Slug.Equals(slug, StringComparison.OrdinalIgnoreCase));
+            if (ev == null)
+            {
+                Response.StatusCode = 404;
+                return View("~/Views/Home/NotFoundPage.cshtml");
+            }
+            return View(ev);
+        }
+
+        [HttpGet("/announcements")]
+        public IActionResult Announcements() => View(PublicCatalogData.NewsArticles);
     }
 
     public class ContactController : Controller

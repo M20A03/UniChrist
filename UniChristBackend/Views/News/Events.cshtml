@@ -1,0 +1,29 @@
+@model List<UniChristBackend.Models.CampusEventInfo>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Upcoming Campus Events";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <span>Events</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">University Events Calendar</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Symposia, technical challenges, and cultural evenings at Bangalore Yeshwanthpur Campus.</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    <div class="uc-grid-3">
+        @foreach (var ev in Model)
+        {
+            <article class="uc-card uc-card-accent-gold">
+                <span class="uc-status uc-status-info">@ev.Category &bull; @ev.Date</span>
+                <h2 style="font-size:18px; margin:10px 0 6px;">@ev.Title</h2>
+                <p style="font-size:13px; color:#475569; margin-bottom:12px;">@ev.Venue &bull; @ev.Time<br />@ev.Description</p>
+                <a href="/events/details/@ev.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">View Event Details &rarr;</a>
+            </article>
+        }
+    </div>
+</section>

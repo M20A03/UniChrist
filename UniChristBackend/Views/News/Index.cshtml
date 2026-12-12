@@ -1,27 +1,49 @@
+@model List<UniChristBackend.Models.NewsArticleInfo>
 @{
     Layout = "_PublicLayout";
-    ViewData["Title"] = "News & Events";
+    ViewData["Title"] = "News & Notices";
 }
-
-<section style="background:#0B2343; color:#FFFFFF; padding:56px 32px;">
-    <div style="max-width:1200px; margin:0 auto;">
-        <span style="color:#C5A059; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;">University Press &amp; Notices</span>
-        <h1 style="font-family:'Source Serif 4', serif; font-size:40px; margin:8px 0 12px;">News, Notices &amp; Academic Events</h1>
-        <p style="font-size:16px; color:#CBD5E1; max-width:720px; line-height:1.6;">
-            Official announcements, academic calendar milestones, symposia, and campus updates from Bangalore Yeshwanthpur Campus.
-        </p>
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <span>News &amp; Notices</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">University News &amp; Notices</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Campus updates, academic notices, and departmental highlights from Bangalore Yeshwanthpur Campus.</p>
     </div>
 </section>
 
-<section style="max-width:1200px; margin:40px auto; padding:0 32px; display:grid; gap:16px;">
-    <article style="background:#FFFFFF; border:1px solid #E2E8F0; border-left:4px solid #C5A059; border-radius:6px; padding:20px 24px;">
-        <span style="font-size:12px; font-weight:600; color:#164B82;">ACADEMIC NOTICE &bull; SEMESTER IV</span>
-        <h2 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin:6px 0;">BCA381-4 DBMS Project Evaluations &amp; System Demonstrations</h2>
-        <p style="font-size:14px; color:#475569; margin:0; line-height:1.6;">Department of Computer Science schedules end-semester database architecture and ASP.NET Core MVC demonstrations in Block B Lab 201.</p>
-    </article>
-    <article style="background:#FFFFFF; border:1px solid #E2E8F0; border-left:4px solid #0B2343; border-radius:6px; padding:20px 24px;">
-        <span style="font-size:12px; font-weight:600; color:#164B82;">CAMPUS SERVICES</span>
-        <h2 style="font-family:'Source Serif 4', serif; font-size:20px; color:#0B2343; margin:6px 0;">Digital Cafeteria Token Queue &amp; Smart Parking Integration</h2>
-        <p style="font-size:14px; color:#475569; margin:0; line-height:1.6;">Students and faculty can pre-order cafeteria meals and view Block A/B parking availability directly through the authenticated UniChrist ERP portal.</p>
-    </article>
+<section class="uc-container" style="padding:40px 24px;">
+    <div class="uc-card" style="margin-bottom:20px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <label for="newsSearch" class="skip-link">Search news articles</label>
+        <input id="newsSearch" type="search" class="uc-input" placeholder="Search news or notices..." style="max-width:320px;" />
+        <a href="/events" class="uc-btn uc-btn-outline uc-btn-sm">View Upcoming Events &rarr;</a>
+    </div>
+
+    <div id="newsGrid" class="uc-grid-3">
+        @foreach (var n in Model)
+        {
+            <article class="uc-card news-card" style="padding:0; overflow:hidden;">
+                <img src="@n.Image" alt="@n.Title" width="420" height="220" style="width:100%; height:180px; object-fit:cover;" />
+                <div style="padding:20px;">
+                    <span class="uc-status uc-status-info">@n.Category &bull; @n.Date</span>
+                    <h2 style="font-size:18px; margin:8px 0 6px;">@n.Title</h2>
+                    <p style="font-size:13px; color:#475569; margin-bottom:12px;">@n.Excerpt</p>
+                    <a href="/news/details/@n.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">Read Full Article &rarr;</a>
+                </div>
+            </article>
+        }
+    </div>
 </section>
+
+@section Scripts {
+<script>
+document.getElementById('newsSearch').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.news-card').forEach(function (card) {
+        card.style.display = (!q || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+});
+</script>
+}

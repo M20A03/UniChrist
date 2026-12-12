@@ -1,0 +1,70 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Academic Departments";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
+            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span aria-hidden="true">/</span>
+            <span>Departments</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">Academic Departments Directory</h1>
+        <p style="color:#CBD5E1; max-width:720px; margin:0;">Departmental offices, campus block locations, and offered degree programmes at BYC.</p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    <div class="uc-card" style="margin-bottom:16px;">
+        <label for="deptSearch" class="skip-link">Search departments, schools, or blocks</label>
+        <input id="deptSearch" type="search" class="uc-input" placeholder="Search departments, schools, or blocks..." style="max-width:360px;" />
+    </div>
+    <div class="uc-table-wrap">
+        <table class="uc-table" id="deptTable">
+            <thead>
+                <tr><th>Department</th><th>Parent School</th><th>Block &amp; Floor</th><th>Programmes</th><th>Contact</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Department of Computer Science</strong></td>
+                    <td>School of Sciences</td>
+                    <td>Block B, Floors 2–3</td>
+                    <td><a href="/academics/programme/BCA">BCA</a>, <a href="/academics/programme/MCA">MCA</a></td>
+                    <td><a href="mailto:cs.byc@christuniversity.in">cs.byc@christuniversity.in</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Department of Management Studies</strong></td>
+                    <td>School of Business &amp; Management</td>
+                    <td>Block A, Floors 3–4</td>
+                    <td><a href="/academics/programme/BBA">BBA</a></td>
+                    <td><a href="mailto:sbm.byc@christuniversity.in">sbm.byc@christuniversity.in</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Department of Commerce &amp; Finance</strong></td>
+                    <td>School of Commerce, Finance &amp; Accountancy</td>
+                    <td>Block A, Floor 2</td>
+                    <td><a href="/admissions">BCom (Honours)</a></td>
+                    <td><a href="mailto:commerce.byc@christuniversity.in">commerce.byc@christuniversity.in</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Department of Psychology &amp; Economics</strong></td>
+                    <td>School of Arts &amp; Humanities</td>
+                    <td>Block C, Floor 1</td>
+                    <td><a href="/admissions">BA Honours</a></td>
+                    <td><a href="mailto:humanities.byc@christuniversity.in">humanities.byc@christuniversity.in</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+document.getElementById('deptSearch').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#deptTable tbody tr').forEach(function (tr) {
+        tr.style.display = (!q || tr.textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+});
+</script>
+}

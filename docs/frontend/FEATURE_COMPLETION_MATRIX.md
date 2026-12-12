@@ -1,25 +1,21 @@
-# UniChrist 2.0 — Feature Completion Matrix (Phase 1 Frontend)
+# UniChrist 2.0 — Feature Completion Matrix (7-State Taxonomy)
 
-| Module / Feature | Classification | Workspace | Frontend Status | Backend Integration |
-|---|---|---|---|---|
-| Public University Website (14 pages) | Complete | Public | Complete Razor Views + Search + 404 | Presentation only |
-| Student Dashboard & Profile | Complete | Student | Live DB counts + `UniChristDemoStore` | Partial (DB counts wired) |
-| Attendance & Margin Calculator | Complete | Student | Interactive 85% margin calculator | Phase 2 DB register |
-| CIA Marks & SGPA Calculator | Complete | Student | Subject-wise credits/GP + zero-credit validation | Phase 2 DB marks |
-| Yellow & Blue Leave Forms | Complete | Student / Faculty | Connected via `UniChristDemoStore` | Phase 2 DB persistence |
-| 1. Smart Cafeteria | Complete | Student | DB-backed order + token + menu | Wired to `CafeteriaService` |
-| 2. University Bookstore | Complete | Student | Search, category filter, stock & reservation preview | Phase 2 DB table |
-| 3. Medical Room & CCHS | Complete | Student | Appointment preview & visit history | Phase 2 DB table |
-| 4. Lost & Found | Complete | Student | Search, filter, report, ownership claim | Phase 2 DB table |
-| 5. Library OPAC | Complete | Student | DB-backed book search & availability | Wired to `LibraryBooks` |
-| 6. Smart Parking | Complete | Student / Admin | DB-backed slot toggle & entry/exit logs | Wired to `ParkingService` |
-| 7. Campus Events | Complete | Student | Filter, registration preview, sample pass | Phase 2 DB table |
-| 8. College Clubs | Complete | Student | Directory, details, membership application | Phase 2 DB table |
-| 9. Faculty Location & Timetable | Complete | Student / Faculty | DB-backed `sp_GetFacultyCurrentLocation` | Wired to `FacultyLocationService` |
-| 10. Grievance Management | Complete | Student / Faculty / HOD | DB-backed ticket lodge, status & SLA cursor | Wired to `GrievanceService` |
-| 11. Academic Resources | Complete | Student | Notes & PYQ directory + Library link | Phase 2 file storage |
-| 12. Campus Map | Complete | Student | DB-backed blocks & rooms directory | Wired to `CampusBlocks` |
-| Retained Services (Transit, Print, COE, ID) | Complete | Student | Dedicated views + Services Directory | Phase 2 / Sample ID |
-| Faculty Attendance & CIA Entry | Complete | Faculty | Course -> Section -> Register/Marks validation | Phase 2 DB persistence |
-| HOD Analytics & Approvals | Complete | HOD | Course filter drill-down + SLA cursor trigger | Partial (`GrievanceService`) |
-| Admin User Management | Complete | Admin | Search, role filter, Add-User preview modal | Partial (`Users` table) |
+**Allowed States**: `Not Started` | `Design Implemented` | `Interaction Implemented` | `Browser Tested` | `Visual QA Passed` | `Backend Integration Pending` | `Fully Integrated`
+
+> [!NOTE]
+> Because `dotnet`, `node`, and `mysql` are not installed on the current CachyOS Linux host (`ISS-001`), no feature is marked `Browser Tested` or `Visual QA Passed` yet.
+
+| Feature / Module | Workspace | Current Status | Notes |
+|---|---|---|---|
+| Flagship Public Homepage (Hero, Finder, 6 Schools, News/Events) | Public | `Interaction Implemented` | Programme Finder, 6 BYC Schools, News/Events links |
+| Accessible Mega Menu (`About` & `Academics`) + Mobile Drawer | Public | `Interaction Implemented` | ARIA, hover intent, arrow keys, Escape, 44px mobile targets |
+| Dedicated About Subpages (`History`, `VisionMission`, `Leadership`) | Public | `Interaction Implemented` | Breadcrumbs + cross-links; Leadership marked Demo Directory |
+| 6 Academic Schools & 11 Unique Programme Pages + 404 Handling | Public | `Interaction Implemented` | Unknown codes return HTTP 404 (`NotFoundPage`) |
+| Admissions Journey & `/admissions/apply` Pathway | Public | `Interaction Implemented` | Non-official demo preview + official `christuniversity.in` link |
+| Unique News Articles, Events & Announcements | Public | `Interaction Implemented` | Individual `/news/details/{slug}` & `/events/details/{slug}` |
+| Global Public Search (`/search`) | Public | `Interaction Implemented` | Searches Programmes, Schools, News, Events, Admissions, Contact |
+| Student Dashboard, Attendance, SGPA, Yellow/Blue Forms | Student | `Interaction Implemented` | Connected to `UniChristDemoStore`; `Backend Integration Pending` |
+| 12 Core SRS Modules (4 DB-wired + 8 Demo-wired) | Student | `Interaction Implemented` | Cafeteria/Faculty/Grievance/Parking DB-wired; 8 via `UniChristDemoStore` |
+| Faculty Portal (Timetable, Overrides, Attendance, Marks, Requests) | Faculty | `Interaction Implemented` | Validation & cross-workspace `UniChristDemoStore` sync |
+| HOD Portal (Workload, Approvals, SLA Cursor, Analytics) | HOD | `Interaction Implemented` | Dept/course filter + Leave Form final approval |
+| Admin Portal (Users, Bookings, Approvals, Audit Logs) | Admin | `Interaction Implemented` | Search, role filter, Add-User preview modal |

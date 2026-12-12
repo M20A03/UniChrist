@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "TASK-101": [],
+    "TASK-102": [],
+    "TASK-103": ["TASK-101", "TASK-102"]
+  }
+}

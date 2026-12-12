@@ -1,0 +1,19 @@
+@model List<UniChristBackend.Models.NewsArticleInfo>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Official Announcements";
+}
+<section class="uc-container" style="padding:48px 24px; max-width:960px;">
+    <h1 style="font-size:32px; margin-bottom:18px;">Official Announcements</h1>
+    <div style="display:grid; gap:14px;">
+        @foreach (var a in Model)
+        {
+            <article class="uc-card" style="border-left:4px solid #0B2343;">
+                <span class="uc-status uc-status-neutral">@a.Category &bull; @a.Date</span>
+                <h2 style="font-size:19px; margin:6px 0;">@a.Title</h2>
+                <p style="font-size:13.5px; color:#475569; margin:0 0 8px;">@a.Excerpt</p>
+                <a href="/news/details/@a.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">Read Notice &rarr;</a>
+            </article>
+        }
+    </div>
+</section>
