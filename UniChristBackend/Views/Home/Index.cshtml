@@ -1,66 +1,16 @@
 @using UniChristBackend.Models
 @{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Excellence and Service • Bangalore Yeshwanthpur Campus";
-    var schools = PublicCatalogData.Schools;
-    var programmes = PublicCatalogData.Programmes.Values.ToList();
-    var news = PublicCatalogData.NewsArticles;
-    var events = PublicCatalogData.Events;
+ Layout = "_PublicLayout";
+ ViewData["Title"] = "Explore Bangalore Yeshwanthpur Campus";
+ var schools = PublicCatalogData.Schools;
+ var programmes = PublicCatalogData.Programmes.Values.ToList();
 }
-
-<!-- 1. Cinematic Institutional Hero -->
-<section class="uc-section" style="background:#0B2343; color:#FFFFFF; border-bottom:3px solid #C5A059;">
-    <div class="uc-container uc-hero-grid">
-        <div>
-            <div style="font-size:12px; letter-spacing:1.4px; text-transform:uppercase; color:#DFBF7A; font-weight:700; margin-bottom:14px;">
-                CHRIST (Deemed to be University) &bull; Bangalore Yeshwanthpur Campus
-            </div>
-            <h1 style="color:#FFFFFF; font-size:clamp(38px, 5vw, 62px); line-height:1.1; margin-bottom:20px;">
-                Excellence and Service
-            </h1>
-            <p style="font-size:17px; line-height:1.7; color:#E2E8F0; max-width:540px; margin-bottom:28px;">
-                A multidisciplinary university campus along the Nagasandra–Tumkur Road corridor nurturing scholarly inquiry, ethical formation, and holistic student life across six academic schools.
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:14px;">
-                <a href="#programme-finder" class="uc-btn uc-btn-gold">Explore Programmes</a>
-                <a href="/campus-life" class="uc-btn uc-btn-outline" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.45);">Discover Campus</a>
-            </div>
-        </div>
-        <div>
-            <img src="~/images/prompt_campus_aerial.jpg" alt="CHRIST University Bangalore Yeshwanthpur Campus" width="640" height="420" fetchpriority="high" decoding="async"
-                 style="width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:6px; border:1px solid rgba(255,255,255,0.18); box-shadow:0 16px 36px rgba(0,0,0,0.35);" />
-        </div>
-    </div>
-</section>
-
-<!-- 2. Editorial University Introduction -->
-<section style="background:#FFFFFF; padding:72px 0; border-bottom:1px solid #E2E8F0;">
-    <div class="uc-container uc-grid-asymmetric" style="align-items:center; gap:48px;">
-        <div>
-            <img src="~/images/prompt_academic_excellence.jpg" alt="Knowledge Commons and Academic Block at Yeshwanthpur Campus" width="600" height="380"
-                 style="width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:6px; border:1px solid #E2E8F0;" />
-        </div>
-        <div>
-            <span class="uc-status uc-status-info">Estd. 1969 &bull; BYC 2022 &bull; NAAC 'A+'</span>
-            <h2 style="font-size:clamp(28px, 3vw, 38px); margin:12px 0 16px;">Rooted in Heritage, Built for Inquiry</h2>
-            <p style="font-size:15.5px; color:#475569; line-height:1.75; margin-bottom:20px;">
-                Originated in 1969 as Christ College and conferred Deemed to be University status in 2008, CHRIST opened its Bangalore Yeshwanthpur Campus in 2022. Designed around collaborative laboratories, seminar halls, and quiet reading commons, BYC integrates academic rigour with community service.
-            </p>
-            <div style="display:flex; gap:14px; flex-wrap:wrap;">
-                <a href="/about/history" class="uc-btn uc-btn-primary uc-btn-sm">History &amp; Heritage</a>
-                <a href="/about/vision-mission" class="uc-btn uc-btn-outline uc-btn-sm">Vision &amp; Mission</a>
-                <a href="/about/leadership" class="uc-btn uc-btn-outline uc-btn-sm">Leadership</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 3. Interactive Programme Finder -->
-<section id="programme-finder" style="background:#F6F5F1; padding:72px 0; border-bottom:1px solid #E2E8F0;">
-    <div class="uc-container">
+@section Styles { <link rel="stylesheet" href="~/css/byc-flagship.css" /> }
+<div class="byc-home"><section class="byc-hero"><div class="byc-frame byc-hero-grid"><div class="byc-hero-copy"><span class="byc-kicker">Bangalore Yeshwanthpur Campus · Independent academic project</span><h1>A campus.<br>A community.<br><em>A future.</em></h1><p>Explore the academic environment, campus life and student services of CHRIST at Yeshwanthpur. UniChrist brings campus discovery and a demonstration service portal together.</p><div class="byc-actions"><a class="byc-primary" href="#programme-finder">Explore programmes →</a><a class="byc-secondary" href="/campus-life">Discover campus life →</a></div></div><figure class="byc-hero-visual"><svg viewBox="0 0 520 520" role="img" aria-label="Abstract architectural illustration"><defs><pattern id="bycgrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#95abc1" stroke-opacity=".18"/></pattern></defs><rect x="30" y="30" width="460" height="460" rx="230" fill="url(#bycgrid)"/><circle cx="260" cy="260" r="222" fill="none" stroke="#7592ac" stroke-opacity=".45"/><g class="byc-orbit"><circle cx="260" cy="260" r="239" fill="none" stroke="#c5a059" stroke-dasharray="80 22 5 25 110 20"/><circle cx="260" cy="21" r="5" fill="#e7c98b"/></g><path d="M85 352L260 240 435 352 260 455Z" fill="#123657" stroke="#7592ac"/><path d="M85 352V218L260 106V240Z" fill="#244764" stroke="#c5a059"/><path d="M260 106L435 218V352L260 240Z" fill="#173d5d" stroke="#c5a059"/><g fill="none" stroke="#9bb2c6" stroke-opacity=".8"><path d="M110 333V233L235 153V253M143 312V216M176 291V195M209 270V174M285 253V153L410 233V333M318 274V174M351 295V195M384 316V216"/><path d="M85 263L260 151 435 263M85 308L260 196 435 308M260 240V455M85 352L260 455 435 352"/></g><path class="byc-line-reveal" d="M85 352L85 218 260 106 435 218 435 352 260 455Z" fill="none" stroke="#e4c88f" stroke-width="2"/><circle cx="260" cy="106" r="6" fill="#e4c88f"/><text x="260" y="501" fill="#becdd9" font-size="11" text-anchor="middle" letter-spacing="5">BYC / 2022</text></svg><figcaption>Original conceptual artwork · not a photograph or floor plan</figcaption></figure></div></section><section class="byc-facts" aria-label="Campus facts"><div class="byc-frame byc-facts-grid"><div class="byc-fact"><strong>2022</strong><span>Campus established</span></div><div class="byc-fact"><strong>6</strong><span>Academic schools</span></div><div class="byc-fact"><strong>UG · PG · PhD</strong><span>Levels of study</span></div></div></section><section class="byc-band"><div class="byc-frame byc-split"><div><span class="byc-kicker">Academics</span><h2 class="byc-heading">Six schools.<br>Many directions.</h2><p class="byc-copy">Explore science, business, commerce, social sciences, humanities and psychological sciences. Confirm current programme and admissions information with the university.</p><a class="byc-text-link" href="/academics/schools">Explore academic schools →</a><p class="byc-finder-note">Source: <a href="https://byc.christuniversity.in/bangalore-yeshwanthpur-campus" target="_blank" rel="noopener noreferrer">Official campus profile <span aria-hidden="true">↗</span></a></p></div><div class="byc-school-list"><a href="/academics/schools/sciences"><small>01</small><strong>School of Sciences</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/business-management"><small>02</small><strong>School of Business and Management</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/commerce-finance"><small>03</small><strong>School of Commerce, Finance and Accountancy</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/social-sciences"><small>04</small><strong>School of Social Sciences</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/humanities-performing-arts"><small>05</small><strong>School of Humanities and Performing Arts</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/psychological-sciences-education"><small>06</small><strong>School of Psychological Sciences, Education and Social Work</strong><span aria-hidden="true">→</span></a></div></div></section><section id="programme-finder" class="byc-band byc-paper">
+    <div class="byc-frame">
         <div style="max-width:700px; margin-bottom:24px;">
-            <h2 style="font-size:clamp(28px, 3vw, 38px); margin-bottom:8px;">Find Your Programme</h2>
-            <p style="font-size:15px; color:#475569; margin:0;">Filter undergraduate and postgraduate degrees across the six academic schools at Bangalore Yeshwanthpur Campus.</p>
+            <span class="byc-kicker">Programme discovery</span><h2 class="byc-heading">Find your direction.</h2>
+            <p style="font-size:15px; color:#475569; margin:0;">Explore the prototype catalogue. Confirm actual offerings, eligibility, duration and fees with the official university.</p>
         </div>
         <div class="uc-card" style="margin-bottom:20px;">
             <div class="uc-grid-3">
@@ -88,153 +38,26 @@
                 </div>
             </div>
         </div>
-        <div id="pfResults" class="uc-grid-3">
+        <p class="byc-finder-note"><a href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Verify official programmes <span aria-hidden="true">↗</span></a></p><div class="byc-finder-tools"><span id="bycPfStatus" role="status" aria-live="polite"></span><button type="button" id="bycPfReset" class="uc-btn uc-btn-outline uc-btn-sm">Reset filters</button></div><div id="pfResults" class="uc-grid-3">
             @foreach (var p in programmes.Take(6))
             {
                 <a href="/academics/programme/@p.Code" class="uc-card pf-item" data-level="@p.Level" data-school="@p.SchoolSlug" style="text-decoration:none; color:inherit;">
                     <span class="uc-status uc-status-info">@p.Level &bull; @p.Code</span>
                     <h3 style="font-size:17px; margin:8px 0 4px;">@p.Name</h3>
                     <p style="font-size:12.5px; color:#475569; margin:0 0 8px;">@p.SchoolName &bull; @p.Duration</p>
-                    <span style="font-size:12.5px; font-weight:600; color:#164B82;">View Curriculum &amp; Eligibility &rarr;</span>
+                    <span style="font-size:12.5px; font-weight:600; color:#164B82;">Explore prototype programme &rarr;</span>
                 </a>
             }
             @foreach (var p in programmes.Skip(6))
             {
-                <a href="/academics/programme/@p.Code" class="uc-card pf-item" data-level="@p.Level" data-school="@p.SchoolSlug" style="display:none; text-decoration:none; color:inherit;">
+                <a href="/academics/programme/@p.Code" class="uc-card pf-item" data-level="@p.Level" data-school="@p.SchoolSlug" style="text-decoration:none; color:inherit;">
                     <span class="uc-status uc-status-info">@p.Level &bull; @p.Code</span>
                     <h3 style="font-size:17px; margin:8px 0 4px;">@p.Name</h3>
                     <p style="font-size:12.5px; color:#475569; margin:0 0 8px;">@p.SchoolName &bull; @p.Duration</p>
-                    <span style="font-size:12.5px; font-weight:600; color:#164B82;">View Curriculum &amp; Eligibility &rarr;</span>
+                    <span style="font-size:12.5px; font-weight:600; color:#164B82;">Explore prototype programme &rarr;</span>
                 </a>
             }
         </div>
     </div>
-</section>
-
-<!-- 4. Six Verified Academic Schools -->
-<section style="background:#FFFFFF; padding:72px 0; border-bottom:1px solid #E2E8F0;">
-    <div class="uc-container">
-        <div class="uc-card-header" style="border-bottom:2px solid #0B2343;">
-            <h2 style="font-size:clamp(28px, 3vw, 36px); margin:0;">Six Academic Schools at BYC</h2>
-            <a href="/academics/schools" style="font-size:13.5px; font-weight:600; color:#164B82; text-decoration:none;">Explore All Schools &rarr;</a>
-        </div>
-        <div class="uc-grid-3">
-            @foreach (var s in schools)
-            {
-                <article class="uc-card">
-                    <span class="uc-status uc-status-neutral">@s.Code &bull; @s.Block</span>
-                    <h3 style="font-size:18px; margin:10px 0 6px;">@s.Name</h3>
-                    <p style="font-size:13px; color:#475569; margin-bottom:12px;">@s.Summary</p>
-                    <a href="/academics/schools/@s.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">School Overview &amp; Programmes &rarr;</a>
-                </article>
-            }
-        </div>
-    </div>
-</section>
-
-<!-- 5. Life at CHRIST & Research -->
-<section style="background:#F6F5F1; padding:72px 0; border-bottom:1px solid #E2E8F0;">
-    <div class="uc-container uc-grid-2" style="gap:36px;">
-        <article class="uc-card" style="padding:0; overflow:hidden;">
-            <img src="~/images/prompt_life_at_christ.jpg" alt="Student Cultural Life at BYC" width="600" height="320" style="width:100%; height:220px; object-fit:cover;" />
-            <div style="padding:24px;">
-                <h2 style="font-size:22px; margin-bottom:8px;">Life at CHRIST (BYC)</h2>
-                <p style="font-size:14px; color:#475569; margin-bottom:16px;">Knowledge Commons library, auditorium, sports complex, ACM &amp; Natya clubs, CSA social outreach, and campus wellness.</p>
-                <a href="/campus-life" class="uc-btn uc-btn-primary uc-btn-sm">Explore Campus Life</a>
-            </div>
-        </article>
-        <article class="uc-card" style="padding:0; overflow:hidden;">
-            <img src="~/images/prompt_academic_excellence.jpg" alt="Knowledge Commons Research Library" width="600" height="320" style="width:100%; height:220px; object-fit:cover;" />
-            <div style="padding:24px;">
-                <h2 style="font-size:22px; margin-bottom:8px;">Research, Innovation &amp; Placements</h2>
-                <p style="font-size:14px; color:#475569; margin-bottom:16px;">Interdisciplinary computing laboratories, doctoral fellowships, startup incubation, and structured career readiness.</p>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <a href="/research" class="uc-btn uc-btn-primary uc-btn-sm">Research Centres</a>
-                    <a href="/placements" class="uc-btn uc-btn-outline uc-btn-sm">Placements</a>
-                </div>
-            </div>
-        </article>
-    </div>
-</section>
-
-<!-- 6. Editorial News & Upcoming Events -->
-<section style="background:#FFFFFF; padding:72px 0; border-bottom:1px solid #E2E8F0;">
-    <div class="uc-container uc-grid-asymmetric" style="gap:36px;">
-        <div>
-            <div class="uc-card-header" style="border-bottom:2px solid #0B2343;">
-                <h2 style="font-size:26px; margin:0;">Latest University News</h2>
-                <a href="/news" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">View All News &rarr;</a>
-            </div>
-            <div style="display:grid; gap:16px;">
-                @foreach (var n in news)
-                {
-                    <article class="uc-card" style="border-left:3px solid #C5A059;">
-                        <span class="uc-status uc-status-neutral">@n.Category &bull; @n.Date</span>
-                        <h3 style="font-size:18px; margin:8px 0 6px;">@n.Title</h3>
-                        <p style="font-size:13.5px; color:#475569; margin-bottom:10px;">@n.Excerpt</p>
-                        <a href="/news/details/@n.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">Read More &rarr;</a>
-                    </article>
-                }
-            </div>
-        </div>
-
-        <div>
-            <div class="uc-card-header" style="border-bottom:2px solid #C5A059;">
-                <h2 style="font-size:24px; margin:0;">Upcoming Events</h2>
-                <a href="/events" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">All Events &rarr;</a>
-            </div>
-            <div class="uc-event-list">
-                @foreach (var ev in events)
-                {
-                    <article class="uc-event-row">
-                        <span class="uc-status uc-status-info">@ev.Date</span>
-                        <h3 style="font-size:16.5px; margin:8px 0 4px;">@ev.Title</h3>
-                        <p style="font-size:12.5px; color:#475569; margin-bottom:8px;">@ev.Venue &bull; @ev.Time</p>
-                        <a href="/events/details/@ev.Slug" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Event Details &rarr;</a>
-                    </article>
-                }
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 7. Campus Visit & Admissions CTA -->
-<section style="background:#0B2343; color:#FFFFFF; padding:56px 0;">
-    <div class="uc-container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;">
-        <div>
-            <h2 style="color:#FFFFFF; font-size:28px; margin-bottom:8px;">Visit Bangalore Yeshwanthpur Campus</h2>
-            <p style="color:#CBD5E1; font-size:14.5px; margin:0;">Nagasandra, Near Tumkur Road, Bengaluru 560073 &bull; 500m from Nagasandra Metro Station (Green Line).</p>
-        </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a href="/admissions/apply" class="uc-btn uc-btn-gold">Admissions Pathway</a>
-            <a href="/contact" class="uc-btn uc-btn-outline" style="background:transparent; color:#FFFFFF; border-color:rgba(255,255,255,0.45);">Contact &amp; Directions</a>
-        </div>
-    </div>
-</section>
-
-@section Scripts {
-<script>
-(function () {
-    function filterProgrammes() {
-        var lvl = document.getElementById('pfLevel').value;
-        var sch = document.getElementById('pfSchool').value;
-        var q = document.getElementById('pfQuery').value.trim().toLowerCase();
-        var cards = document.querySelectorAll('.pf-item');
-        var shown = 0;
-        cards.forEach(function (c) {
-            var ok = (!lvl || c.getAttribute('data-level') === lvl)
-                && (!sch || c.getAttribute('data-school') === sch)
-                && (!q || c.textContent.toLowerCase().includes(q));
-            if (ok && (lvl || sch || q || shown < 6)) {
-                c.style.display = '';
-                shown++;
-            } else {
-                c.style.display = 'none';
-            }
-        });
-    }
-    ['pfLevel', 'pfSchool'].forEach(function (id) { document.getElementById(id).addEventListener('change', filterProgrammes); });
-    document.getElementById('pfQuery').addEventListener('input', filterProgrammes);
-})();
-</script>
-}
+<div class="byc-frame"><p id="bycPfEmpty" hidden role="status">No matching prototype programmes. Reset filters or visit the official index.</p><a class="byc-text-link" href="/academics/programme-finder">Full programme finder →</a></div></section><section class="byc-band byc-dark"><div class="byc-frame byc-split"><div><span class="byc-kicker">Beyond the classroom</span><h2 class="byc-heading">Find your place on campus.</h2><p class="byc-copy">Discover student organisations, cultural activity, academic support and the campus service interfaces built for this project.</p><div class="byc-actions"><a class="byc-primary" href="/campus-life">Campus life →</a><a class="byc-secondary" href="/Account/Login">Demo portal →</a></div></div><div class="byc-life-grid"><a href="/campus-life/clubs"><i class="fa-solid fa-people-group" aria-hidden="true"></i><strong>Clubs &amp; communities</strong><span>Explore student organisations →</span></a><a href="/campus-life/sports"><i class="fa-solid fa-person-running" aria-hidden="true"></i><strong>Sports &amp; recreation</strong><span>Discover recreational facilities →</span></a><a href="/research"><i class="fa-solid fa-flask" aria-hidden="true"></i><strong>Research &amp; discovery</strong><span>Explore areas of inquiry →</span></a><a href="/placements"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><strong>Careers &amp; opportunities</strong><span>Prepare for your next step →</span></a></div></div></section><section class="byc-band"><div class="byc-frame"><div class="byc-heading-row"><div><span class="byc-kicker">Campus stories</span><h2 class="byc-heading">Life, in perspective.</h2></div><a href="https://campusnewsbyc.wordpress.com/" target="_blank" rel="noopener noreferrer">Read Campus Chronicle <span aria-hidden="true">↗</span></a></div><div class="byc-stories"><article class="byc-story-lead"><span class="byc-date">10 November 2025 · Campus Chronicle</span><h3>Blossoms: celebrating student creativity</h3><p>The student welfare event brought academic schools together for cultural activities and competition.</p><a href="https://campusnewsbyc.wordpress.com/2025/11/10/blossoms-2025-students-welfare-office/" target="_blank" rel="noopener noreferrer">Read the original coverage <span aria-hidden="true">↗</span></a></article><div><article class="byc-story-row"><span class="byc-date">7 July 2026 · Campus Chronicle</span><h3>IRIS association inauguration</h3><p>The Department of English and Cultural Studies opened its association for the academic year.</p><a href="https://campusnewsbyc.wordpress.com/2026/07/07/inauguration-of-iris-department-of-english-and-cultural-studies/" target="_blank" rel="noopener noreferrer">Read coverage <span aria-hidden="true">↗</span></a></article><article class="byc-story-row"><span class="byc-date">Video · Public campus media</span><h3>A Christmas at BYC</h3><p>Explore a video published under the Christ University Yeshwanthpur Campus channel name.</p><a href="https://www.youtube.com/watch?v=7tEAmXaXPtg" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a></article><article class="byc-story-row"><span class="byc-date">Independent video</span><h3>A student-view campus tour</h3><p>Watch a publicly available student perspective, not an official visitor guide.</p><a href="https://www.youtube.com/watch?v=tcbVj1re3cc" target="_blank" rel="noopener noreferrer">Watch the tour <span aria-hidden="true">↗</span></a></article></div></div><p class="byc-finder-note">Historical coverage, not upcoming event announcements. <a href="/news">Prototype news records</a> · <a href="/events">Prototype event calendar</a></p></div></section><section class="byc-band byc-paper"><div class="byc-frame byc-split"><div><span class="byc-kicker">Visit us</span><h2 class="byc-heading">Come discover Yeshwanthpur.</h2><p class="byc-copy">Nagasandra, near Tumkur Road, Bengaluru 560073. The university's published directions place the campus approximately 2 km from Nagasandra Metro station.</p><div class="byc-actions"><a href="/contact/directions" class="byc-primary">Get directions →</a><a href="/contact/visit-campus" class="byc-secondary">Plan a campus visit →</a></div></div><aside class="byc-contact-card"><h2>Official information</h2><p>University enquiries and applications must use official channels, not this independent academic project.</p><p><a href="tel:+918069896666">+91 80 6989 6666</a><br><a href="mailto:mail.yeshwanthpur@christuniversity.in">mail.yeshwanthpur@christuniversity.in</a></p><a href="https://byc.christuniversity.in/bangalore-yeshwanthpur-campus" target="_blank" rel="noopener noreferrer">Official campus website <span aria-hidden="true">↗</span></a><br><a href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official programme index <span aria-hidden="true">↗</span></a></aside></div></section></div>
+@section Scripts { <script src="~/js/byc-home.js"></script> }
