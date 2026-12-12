@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact &amp; Campus Visit - CHRIST (Deemed to be University) | Bangalore Yeshwanthpur</title>
+    <title>Academic contacts - UniChrist Academic Prototype</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/css/unichrist-ui.css" />
     <link rel="stylesheet" href="/css/responsive-portal.css" />
     
+<link rel="stylesheet" href="/css/byc-flagship.css" />
 </head>
 <body data-workspace="public" data-static-preview="true">
 <div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
@@ -30,12 +31,12 @@
                     <span class="mobile-only-sub">BYC &bull; Bengaluru</span>
                 </span>
                 <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
-                <a href="/admissions" class="utility-link utility-hide-mobile">Admissions 2026</a>
+                <a href="/admissions" class="utility-link utility-hide-mobile">Admissions</a>
                 <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
                 <a href="/about" class="utility-link utility-hide-mobile">NAAC A+ Accredited</a>
             </div>
             <div class="utility-right">
-                <a href="/contact" class="utility-link utility-hide-mobile">Campus Directory</a>
+                <a href="/contact/directory" class="utility-link utility-hide-mobile">Campus Directory</a>
                 <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
                 <a href="/Account/Login" class="utility-link" style="font-weight:600; color:#DFBF7A;">
                     <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Portal Sign In
@@ -293,59 +294,8 @@
     </nav>
 
     <main id="main-content" class="public-editorial-main">
-        
-<section class="uc-editorial-band-white">
-    <div class="uc-container uc-split-feature">
-        <div>
-            <nav class="uc-breadcrumb" aria-label="Breadcrumb">
-                <a href="/">Home</a> <span aria-hidden="true">/</span>
-                <span>Contact &amp; Campus Visit</span>
-            </nav>
-            <h1 style="font-size:clamp(30px, 4vw, 42px); margin:10px 0 12px;">Contact &amp; Visit Yeshwanthpur Campus</h1>
-            <p style="font-size:15.5px; color:#475569; line-height:1.75; margin-bottom:12px;">
-                <strong>CHRIST (Deemed to be University) — Bangalore Yeshwanthpur Campus</strong><br />
-                Nagasandra, Tumkur Road, Bengaluru, Karnataka 560073<br />
-                500 metres from Nagasandra Metro Station (Namma Metro Green Line).
-            </p>
-            <p style="font-size:13.5px; color:#475569;">Phone: <a href="tel:+918040129100">+91 80 4012 9100</a> &bull; Official Web: <a href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">byc.christuniversity.in &nearr;</a></p>
-        </div>
-        <div>
-            <img src="/images/prompt_campus_aerial.jpg" alt="CHRIST Yeshwanthpur Campus" class="editorial-img" style="width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:6px;" />
-        </div>
-    </div>
-</section>
-
-<section class="uc-container uc-grid-asymmetric" style="padding:48px 24px; gap:32px;">
-    <div>
-        <h2 style="font-size:22px; margin-bottom:12px;">Searchable BYC Office Directory</h2>
-        <div style="margin-bottom:14px;">
-            <label for="dirQ" class="skip-link">Search campus offices</label>
-            <input id="dirQ" type="search" class="uc-input" placeholder="Filter by office, block, or email..." style="max-width:360px;" />
-        </div>
-        <div class="uc-ruled-list" id="contactDirList">
-            <div class="uc-ruled-row c-row"><div><strong>Admissions &amp; Verification Office</strong><br /><span style="font-size:13px; color:#475569;">Block A, Ground Floor</span></div><a href="mailto:admissions.byc@christuniversity.in">admissions.byc@christuniversity.in</a></div>
-            <div class="uc-ruled-row c-row"><div><strong>Department of Computer Science</strong><br /><span style="font-size:13px; color:#475569;">Block B, Floors 2–3</span></div><a href="mailto:cs.byc@christuniversity.in">cs.byc@christuniversity.in</a></div>
-            <div class="uc-ruled-row c-row"><div><strong>School of Business &amp; Management</strong><br /><span style="font-size:13px; color:#475569;">Block A, Floors 3–4</span></div><a href="mailto:sbm.byc@christuniversity.in">sbm.byc@christuniversity.in</a></div>
-            <div class="uc-ruled-row c-row"><div><strong>Medical Room &amp; Campus Security</strong><br /><span style="font-size:13px; color:#475569;">Block A Ground Floor / Main Gate</span></div><a href="tel:+918040129110">+91 80 4012 9110</a></div>
-        </div>
-    </div>
-
-    <aside class="uc-card" style="height:fit-content;">
-        <h2 style="font-size:19px; margin-bottom:8px;">Visitor Enquiry (Preview)</h2>
-        <p style="font-size:12.5px; color:#92400E; background:#FFFBEB; padding:8px 10px; border-radius:4px; margin-bottom:12px;">Prototype demo only — does not send emails to CHRIST University.</p>
-        <form id="contactPreviewForm" style="display:grid; gap:10px;">
-            <label for="cpName" class="skip-link">Your Name</label>
-            <input id="cpName" type="text" class="uc-input" required placeholder="Your Name" />
-            <label for="cpMsg" class="skip-link">Message</label>
-            <textarea id="cpMsg" class="uc-textarea" rows="3" required placeholder="Campus visit date or general question..."></textarea>
-            <button type="submit" class="uc-btn uc-btn-primary uc-btn-sm">Preview Enquiry</button>
-        </form>
-        <div id="cpStatus" role="status" style="display:none; margin-top:10px; font-size:12.5px; color:#166534;"></div>
-    </aside>
-</section>
-
-
-    </main>
+<div class="byc-contact"><section class="byc-contact-hero"><div class="byc-frame"><nav class="uc-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/contact">Contact</a> / Academic contacts</nav><span class="byc-kicker">Bangalore Yeshwanthpur Campus</span><h1>Academic contacts</h1><p class="byc-copy">Explore the six academic schools and confirm department contacts with the university.</p><nav class="byc-contact-nav" aria-label="Contact sections"><a href="/contact">Overview</a><a href="/contact/directory">Campus directory</a><a href="/contact/departments" aria-current="page">Academic contacts</a><a href="/contact/directions">Directions</a><a href="/contact/visit-campus">Plan a visit</a><a href="/contact/enquiry">Enquiry</a></nav></div></section><section class="byc-band"><div class="byc-frame byc-split"><div><h2 class="byc-heading">Find your school.</h2><div class="byc-school-list"><a href="/academics/schools/sciences"><small>01</small><strong>School of Sciences</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/business-management"><small>02</small><strong>School of Business and Management</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/commerce-finance"><small>03</small><strong>School of Commerce, Finance and Accountancy</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/social-sciences"><small>04</small><strong>School of Social Sciences</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/humanities-performing-arts"><small>05</small><strong>School of Humanities and Performing Arts</strong><span aria-hidden="true">→</span></a><a href="/academics/schools/psychological-sciences-education"><small>06</small><strong>School of Psychological Sciences, Education and Social Work</strong><span aria-hidden="true">→</span></a></div></div><aside class="byc-contact-card"><h2>Department enquiries</h2><p>Faculty details and room assignments change. Use the university's administration information or ask the campus office to direct your enquiry.</p><a href="https://byc.christuniversity.in/administration" target="_blank" rel="noopener noreferrer">Official academic administration <span aria-hidden="true">↗</span></a><p><a href="mailto:mail.yeshwanthpur@christuniversity.in">Email the campus</a></p></aside></div></section></div>
+</main>
 
     <!-- Institutional Footer -->
     <footer class="institutional-footer" style="background:#07172C; color:#CBD5E1; padding:48px 0 24px; border-top:3px solid var(--christ-gold);">
@@ -496,20 +446,8 @@
         })();
     </script>
     
-<script>
-document.getElementById('dirQ').addEventListener('input', function (e) {
-    var q = e.target.value.trim().toLowerCase();
-    document.querySelectorAll('.c-row').forEach(function (r) {
-        r.style.display = (!q || r.textContent.toLowerCase().includes(q)) ? '' : 'none';
-    });
-});
-document.getElementById('contactPreviewForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var st = document.getElementById('cpStatus');
-    st.style.display = 'block';
-    st.textContent = 'Preview recorded locally for ' + document.getElementById('cpName').value.trim() + '. Use official CHRIST contacts for live enquiries.';
-});
-</script>
 
+
+<script src="/js/byc-contact.js"></script>
 </body>
 </html>

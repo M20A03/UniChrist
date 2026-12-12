@@ -283,11 +283,15 @@ namespace UniChristBackend.Controllers
         public IActionResult Index() => View();
 
         [HttpGet("/contact/directory")]
+        public IActionResult Directory() => View();
         [HttpGet("/contact/departments")]
+        public IActionResult Departments() => View();
         [HttpGet("/contact/directions")]
+        public IActionResult Directions() => View();
         [HttpGet("/contact/visit-campus")]
+        public IActionResult VisitCampus() => View();
         [HttpGet("/contact/enquiry")]
-        public IActionResult SubPage() => View("Index");
+        public IActionResult Enquiry() => View();
     }
 
     public class AccountController : Controller

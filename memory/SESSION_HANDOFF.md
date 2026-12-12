@@ -7,3 +7,8 @@
 ## ChatGPT flagship branch — batch 01
 - Phase 1 remains open; Phase 2 on hold. Shared ERP shell, Faculty/HOD/Admin dashboards, internship and dining pages implemented on separate branch. See docs/frontend/CHATGPT_FLAGSHIP_BATCH_01.md.
 - Runtime verification, remaining page-specific redesigns, and user visual approval pending. Earlier PASS reports apply to base only.
+
+
+## ChatGPT flagship branch — batches 02/03
+- Phase 1 remains open; homepage and six distinct Contact views implemented with verified official source references, source-linked media and four-part loop rule. See docs/frontend/CHATGPT_FLAGSHIP_BATCH_02.md and CHATGPT_FLAGSHIP_BATCH_03.md.
+- Static source checks passed; actual build/browser/screenshot verification and full remaining-page, feature and content audit pending. Existing prototype records must not be represented as official. No Phase 2; no merge.
