@@ -2,7 +2,118 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "Online Printing & Spiral Binding";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin:0 0 8px;">Central Xerox &amp; Printing Queue</h1>
-    <p style="font-size:13px; color:#475569;">Located in Block A Ground Floor. Submit lab records and spiral binding requests during 08:30 AM – 04:30 PM.</p>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Central Xerox & Printing Queue", "Block A Ground Floor • Calculate cost and submit print/binding queue requests.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-grid-asymmetric">
+    <div class="uc-card uc-card-accent-navy">
+        <h2 style="font-size:18px; margin-bottom:12px;">Submit Print Job (Preview)</h2>
+        <form id="printForm">
+            <div class="uc-field">
+                <label class="uc-label" for="prtDoc">Document Filename</label>
+                <input id="prtDoc" class="uc-input" required placeholder="e.g., BCA381_Project_Report.pdf" />
+            </div>
+            <div class="uc-grid-2">
+                <div class="uc-field">
+                    <label class="uc-label" for="prtPages">Pages</label>
+                    <input id="prtPages" type="number" class="uc-input" value="20" min="1" max="500" required />
+                </div>
+                <div class="uc-field">
+                    <label class="uc-label" for="prtCopies">Copies</label>
+                    <input id="prtCopies" type="number" class="uc-input" value="1" min="1" max="50" required />
+                </div>
+            </div>
+            <div class="uc-grid-2">
+                <div class="uc-field">
+                    <label class="uc-label" for="prtMode">Print Mode</label>
+                    <select id="prtMode" class="uc-select">
+                        <option value="1">B&amp;W Double-Sided (INR 1/pg)</option>
+                        <option value="2">B&amp;W Single-Sided (INR 2/pg)</option>
+                        <option value="8">Color Print (INR 8/pg)</option>
+                    </select>
+                </div>
+                <div class="uc-field">
+                    <label class="uc-label" for="prtBind">Binding</label>
+                    <select id="prtBind" class="uc-select">
+                        <option value="0">Staple (INR 0)</option>
+                        <option value="25">Spiral Binding (INR 25)</option>
+                        <option value="60">Hard Bind (INR 60)</option>
+                    </select>
+                </div>
+            </div>
+            <p id="prtCostPreview" style="font-size:14px; font-weight:700; color:#0B2343; margin-bottom:12px;">Estimated Cost: INR 20.00</p>
+            <button type="submit" class="uc-btn uc-btn-primary" style="width:100%;">Queue Print Job (Preview)</button>
+        </form>
+    </div>
+
+    <div class="uc-card">
+        <h2 style="font-size:18px; margin-bottom:12px;">My Print Queue &amp; Pickup Tokens</h2>
+        <div id="printQueueWrap"></div>
+    </div>
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    function calcCost() {
+        var p = parseInt(document.getElementById('prtPages').value, 10) || 1;
+        var c = parseInt(document.getElementById('prtCopies').value, 10) || 1;
+        var m = parseInt(document.getElementById('prtMode').value, 10) || 1;
+        var b = parseInt(document.getElementById('prtBind').value, 10) || 0;
+        var total = (p * c * m) + (b * c);
+        document.getElementById('prtCostPreview').textContent = 'Estimated Cost: INR ' + total.toFixed(2);
+        return total;
+    }
+
+    function render() {
+        var s = UniChristDemoStore.load();
+        var wrap = document.getElementById('printQueueWrap');
+        if (!s.printJobs.length) {
+            wrap.innerHTML = '<p style="color:#64748B;">No print jobs in queue.</p>';
+            return;
+        }
+        wrap.innerHTML = '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Token</th><th>Document</th><th>Cost</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+            s.printJobs.map(function (j) {
+                return '<tr><td><strong>' + j.token + '</strong></td><td>' + j.docName + '<br/><span style="font-size:11.5px; color:#64748B;">' + j.pages + ' pgs x ' + j.copies + ' &bull; ' + j.binding + '</span></td><td>INR ' + j.cost + '</td><td><span class="uc-status uc-status-info">' + j.status + '</span></td>' +
+                    '<td><button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-cancel="' + j.id + '">Cancel</button></td></tr>';
+            }).join('') + '</tbody></table></div>';
+
+        wrap.querySelectorAll('[data-cancel]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var s2 = UniChristDemoStore.load();
+                s2.printJobs = s2.printJobs.filter(function (x) { return x.id !== btn.getAttribute('data-cancel'); });
+                UniChristDemoStore.save(s2);
+                render();
+            });
+        });
+    }
+
+    ['prtPages', 'prtCopies', 'prtMode', 'prtBind'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', calcCost);
+    });
+    document.getElementById('printForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var s = UniChristDemoStore.load();
+        var modeEl = document.getElementById('prtMode');
+        var bindEl = document.getElementById('prtBind');
+        s.printJobs.unshift({
+            id: 'PRT-' + (502 + s.printJobs.length),
+            docName: document.getElementById('prtDoc').value.trim(),
+            pages: parseInt(document.getElementById('prtPages').value, 10),
+            copies: parseInt(document.getElementById('prtCopies').value, 10),
+            mode: modeEl.options[modeEl.selectedIndex].text,
+            binding: bindEl.options[bindEl.selectedIndex].text,
+            cost: calcCost(),
+            token: 'P-' + (15 + s.printJobs.length),
+            status: 'QUEUED_DEMO'
+        });
+        UniChristDemoStore.save(s);
+        e.target.reset();
+        calcCost();
+        render();
+    });
+    calcCost();
+    render();
+})();
+</script>
+}

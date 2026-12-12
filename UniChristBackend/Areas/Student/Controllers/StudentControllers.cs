@@ -224,5 +224,23 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/student/idcard")]
         [HttpGet("/Student/Campus/IdCard")]
         public IActionResult IdCard() => View();
+
+        [HttpGet("/student/bookstore")]
+        public IActionResult Bookstore() => View();
+
+        [HttpGet("/student/medical")]
+        public IActionResult Medical() => View();
+
+        [HttpGet("/student/events")]
+        public IActionResult Events() => View();
+
+        [HttpGet("/student/clubs")]
+        public IActionResult Clubs() => View();
+
+        [HttpGet("/student/profile")]
+        public IActionResult Profile() => View();
+
+        [HttpGet("/student/directory")]
+        public IActionResult Directory() => View();
     }
 }

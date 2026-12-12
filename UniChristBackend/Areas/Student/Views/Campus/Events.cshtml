@@ -1,0 +1,57 @@
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Campus Events";
+}
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Campus Events & Registrations", "Academic symposia, technical contests, and cultural programmes.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-card" style="margin-bottom:18px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <select id="evtFilter" class="uc-select" style="max-width:220px;">
+            <option value="">All Categories</option>
+            <option value="Academic">Academic</option>
+            <option value="Technical">Technical</option>
+            <option value="Cultural">Cultural</option>
+        </select>
+    </div>
+</div>
+<div id="evtGrid" class="uc-grid-3"></div>
+
+@section Scripts {
+<script>
+(function () {
+    function render() {
+        var s = UniChristDemoStore.load();
+        var cat = document.getElementById('evtFilter').value;
+        var grid = document.getElementById('evtGrid');
+        grid.innerHTML = '';
+        s.events.filter(function (e) { return !cat || e.category === cat; }).forEach(function (ev) {
+            var card = document.createElement('div');
+            card.className = 'uc-card';
+            card.innerHTML =
+                '<span class="uc-status uc-status-info">' + ev.category + '</span>' +
+                '<h3 style="font-size:17px; margin:8px 0 6px;">' + ev.title + '</h3>' +
+                '<p style="font-size:13px; color:#475569; margin:0 0 12px;">' + ev.date + ' &bull; ' + ev.venue + '<br/>Seats Left: ' + ev.seatsLeft + '</p>' +
+                (ev.registered
+                    ? '<span class="uc-status uc-status-success">REGISTERED (SAMPLE PASS)</span>'
+                    : '<button type="button" class="uc-btn uc-btn-primary uc-btn-sm" data-reg="' + ev.id + '">Register (Preview)</button>');
+            grid.appendChild(card);
+        });
+        grid.querySelectorAll('[data-reg]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var s2 = UniChristDemoStore.load();
+                var target = s2.events.find(function (x) { return x.id === btn.getAttribute('data-reg'); });
+                if (target && !target.registered) {
+                    target.registered = true;
+                    target.seatsLeft = Math.max(0, target.seatsLeft - 1);
+                    UniChristDemoStore.save(s2);
+                    render();
+                }
+            });
+        });
+    }
+    document.getElementById('evtFilter').addEventListener('change', render);
+    render();
+})();
+</script>
+}

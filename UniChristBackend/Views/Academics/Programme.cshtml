@@ -1,0 +1,43 @@
+@{
+    Layout = "_PublicLayout";
+    var code = (string?)ViewBag.ProgrammeCode ?? "BCA";
+    ViewData["Title"] = $"{code} Programme Details";
+}
+<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
+    <div class="uc-container">
+        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
+            <a href="/" style="color:#DFBF7A;">Home</a> <span>/</span>
+            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span>/</span>
+            <span>@code</span>
+        </nav>
+        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0 8px;">
+            @(code == "MCA" ? "Master of Computer Applications (MCA)" : code == "BBA" ? "Bachelor of Business Administration (BBA)" : "Bachelor of Computer Applications (BCA Honours)")
+        </h1>
+        <p style="color:#CBD5E1; max-width:700px; margin:0;">
+            Offered at CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus. Outcome-based curriculum integrating core theory, laboratory practicums, and industry projects.
+        </p>
+    </div>
+</section>
+
+<section class="uc-container" style="padding:40px 24px;">
+    <div class="uc-grid-asymmetric">
+        <div class="uc-card">
+            <h2 style="font-size:22px; margin-bottom:12px;">Programme Structure &amp; Highlights</h2>
+            <ul style="font-size:14px; color:#475569; line-height:1.8; padding-left:20px;">
+                <li>Core Tracks: Relational Database Management Systems, Data Structures, Operating Systems, Full-Stack Engineering.</li>
+                <li>Assessment Pattern: Continuous Internal Assessment (CIA 1, 2, 3 — 50%) and End-Semester Examination (50%).</li>
+                <li>Attendance Requirement: Minimum 85% aggregate attendance per semester.</li>
+            </ul>
+        </div>
+        <div class="uc-card uc-card-accent-gold">
+            <h3 style="font-size:18px; margin-bottom:10px;">Admissions Pathway</h3>
+            <p style="font-size:13.5px; color:#475569; margin-bottom:16px;">
+                Review eligibility criteria, entrance assessment dates, and fee information before starting your application.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="/admissions" class="uc-btn uc-btn-primary">Proceed to Admissions Desk</a>
+                <a href="/academics" class="uc-btn uc-btn-outline">All Programmes</a>
+            </div>
+        </div>
+    </div>
+</section>

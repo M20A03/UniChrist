@@ -52,6 +52,93 @@
     }
 </div>
 
+<div class="uc-card uc-card-accent-gold" style="margin-bottom:24px;">
+    <div class="uc-card-header">
+        <h2 style="font-size:18px; margin:0;">Multi-Item Cart &amp; Checkout Preview</h2>
+        <span id="cartTotalBadge" class="uc-status uc-status-info">Total: INR 0.00</span>
+    </div>
+    <p style="font-size:12.5px; color:#475569; margin-top:0;">Add items below for multi-item cart preview, or use the direct DB order buttons above.</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        @foreach (var vendor in vendors)
+        {
+            foreach (var item in vendor.Items)
+            {
+                <button type="button" class="uc-btn uc-btn-outline uc-btn-sm demo-add-cart"
+                        data-id="@item.ItemId" data-name="@item.ItemName" data-price="@item.Price">
+                    + @item.ItemName (INR @item.Price.ToString("F0"))
+                </button>
+            }
+        }
+    </div>
+    <div id="demoCartList" style="font-size:13px; margin-bottom:12px;"></div>
+    <button type="button" id="demoCheckoutBtn" class="uc-btn uc-btn-primary uc-btn-sm">Checkout Preview</button>
+    <div id="demoCheckoutMsg" class="uc-alert uc-alert-success" style="display:none; margin-top:12px;"></div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    function renderCart() {
+        var s = UniChristDemoStore.load();
+        var list = document.getElementById('demoCartList');
+        var total = 0;
+        if (!s.cafeteriaCart.length) {
+            list.innerHTML = '<span style="color:#64748B;">Cart is empty.</span>';
+            document.getElementById('cartTotalBadge').textContent = 'Total: INR 0.00';
+            return;
+        }
+        list.innerHTML = s.cafeteriaCart.map(function (c, idx) {
+            total += c.price * c.qty;
+            return '<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #F1F5F9;">' +
+                '<span><strong>' + c.name + '</strong> x ' + c.qty + ' (INR ' + (c.price * c.qty).toFixed(2) + ')</span>' +
+                '<div style="display:flex; gap:6px;">' +
+                '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-qty="' + idx + ':1">+</button>' +
+                '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-qty="' + idx + ':-1">-</button>' +
+                '</div></div>';
+        }).join('');
+        document.getElementById('cartTotalBadge').textContent = 'Total: INR ' + total.toFixed(2);
+        list.querySelectorAll('[data-qty]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var parts = b.getAttribute('data-qty').split(':');
+                var i = parseInt(parts[0], 10);
+                var delta = parseInt(parts[1], 10);
+                var s2 = UniChristDemoStore.load();
+                s2.cafeteriaCart[i].qty += delta;
+                if (s2.cafeteriaCart[i].qty <= 0) s2.cafeteriaCart.splice(i, 1);
+                UniChristDemoStore.save(s2);
+                renderCart();
+            });
+        });
+    }
+    document.querySelectorAll('.demo-add-cart').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var s = UniChristDemoStore.load();
+            var id = btn.getAttribute('data-id');
+            var existing = s.cafeteriaCart.find(function (x) { return x.id === id; });
+            if (existing) existing.qty += 1;
+            else s.cafeteriaCart.push({ id: id, name: btn.getAttribute('data-name'), price: parseFloat(btn.getAttribute('data-price')), qty: 1 });
+            UniChristDemoStore.save(s);
+            renderCart();
+        });
+    });
+    document.getElementById('demoCheckoutBtn').addEventListener('click', function () {
+        var s = UniChristDemoStore.load();
+        if (!s.cafeteriaCart.length) return;
+        var sum = s.cafeteriaCart.reduce(function (acc, c) { return acc + c.price * c.qty; }, 0);
+        var tok = 110 + s.cafeteriaOrders.length;
+        s.cafeteriaOrders.unshift({ orderId: 'ORD-' + (402 + s.cafeteriaOrders.length), token: tok, vendor: 'Campus Cafeteria', items: s.cafeteriaCart.map(function (c) { return c.name + ' x ' + c.qty; }), total: sum, status: 'PLACED_DEMO', time: 'Just now' });
+        s.cafeteriaCart = [];
+        UniChristDemoStore.save(s);
+        renderCart();
+        var msg = document.getElementById('demoCheckoutMsg');
+        msg.style.display = 'block';
+        msg.textContent = 'Checkout Preview Complete — Token #' + tok + ' | Total INR ' + sum.toFixed(2);
+    });
+    renderCart();
+})();
+</script>
+}
+
 <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; overflow-x:auto;">
     <div style="padding:16px 20px; border-bottom:1px solid #E2E8F0;">
         <h3 style="font-family:'Source Serif 4', serif; font-size:17px; color:#0B2343; margin:0;">My Recent Cafeteria Orders &amp; Tokens</h3>

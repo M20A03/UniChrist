@@ -1,0 +1,12 @@
+# UniChrist 2.0 — Reusable Component Library
+- **Shared Layouts**: `_PublicLayout.cshtml`, `_StudentLayout.cshtml`, `_FacultyLayout.cshtml`, `_HodLayout.cshtml`, `_AdminLayout.cshtml`
+- **Razor Partials (`Views/Shared/Partials/`)**:
+  - `_PageHeader.cshtml` — Breadcrumb + H1 + Subtitle
+  - `_DemoBanner.cshtml` — Explicit `FRONTEND PREVIEW — DEMONSTRATION DATA` status strip
+- **CSS Classes (`wwwroot/css/unichrist-ui.css`)**:
+  - Layout: `.uc-container`, `.uc-grid-2`, `.uc-grid-3`, `.uc-grid-4`, `.uc-grid-asymmetric`
+  - Surfaces: `.uc-card`, `.uc-card-accent-navy`, `.uc-card-accent-gold`, `.uc-card-header`
+  - Controls: `.uc-btn`, `.uc-btn-primary`, `.uc-btn-blue`, `.uc-btn-gold`, `.uc-btn-outline`, `.uc-btn-danger`, `.uc-btn-sm`
+  - Forms: `.uc-field`, `.uc-label`, `.uc-input`, `.uc-select`, `.uc-textarea`, `.uc-error-text`
+  - Data & Feedback: `.uc-table-wrap`, `.uc-table`, `.uc-status-*`, `.uc-alert-*`, `.uc-modal-backdrop`, `.uc-modal-dialog`, `.uc-portal-sidebar`, `.uc-mobile-toggle`
+- **JS Adapter (`wwwroot/js/unichrist-store.js`)**: `UniChristDemoStore.load()`, `.save()`, `.reset()`, `.openModal()`, `.closeModal()`, and accessible Escape/backdrop drawer listeners.

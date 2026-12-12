@@ -4,7 +4,8 @@
   "description": "UniChrist Autonomous Campus Operating System & AI Media Engine",
   "main": "index.html",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node tests/verify_unichrist_e2e.js",
+    "test:static": "python3 -c \"import glob; f=glob.glob('UniChristBackend/**/*.cshtml', recursive=True); d=[x for x in f if 'href=\\\"#\\\"' in open(x).read()]; assert not d, d; print('OK:', len(f), 'views, 0 dead links')\"",
     "promptfoo:eval": "promptfoo eval",
     "foley:gen": "python3 generate_foley_sfx.py",
     "erd:gen": "python3 generate_erd_4parts.py",

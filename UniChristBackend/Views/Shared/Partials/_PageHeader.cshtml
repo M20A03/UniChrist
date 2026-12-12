@@ -1,0 +1,15 @@
+@model (string Title, string Subtitle, string ParentLabel, string ParentUrl)
+<div class="uc-page-header">
+    <div>
+        <nav class="uc-breadcrumb" aria-label="Breadcrumb">
+            <a href="@Model.ParentUrl">@Model.ParentLabel</a>
+            <span aria-hidden="true">/</span>
+            <span>@Model.Title</span>
+        </nav>
+        <h1>@Model.Title</h1>
+        @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+        {
+            <p>@Model.Subtitle</p>
+        }
+    </div>
+</div>

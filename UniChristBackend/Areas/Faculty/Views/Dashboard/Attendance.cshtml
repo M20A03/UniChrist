@@ -2,7 +2,59 @@
     Layout = "_FacultyLayout";
     ViewData["Title"] = "Attendance Entry";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin-top:0;">Class Attendance Register</h1>
-    <p style="font-size:13px; color:#475569;">Select your assigned course from <a href="/faculty/timetable" style="color:#164B82; font-weight:600;">My Timetable</a> to record daily period attendance.</p>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Class Attendance Register", "Course -> Class -> Date/Period -> Student Register -> Review & Demo Save", "Faculty Portal", "/faculty/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-card" style="margin-bottom:18px;">
+    <div class="uc-grid-3">
+        <div class="uc-field">
+            <label class="uc-label" for="attCourse">Course</label>
+            <select id="attCourse" class="uc-select">
+                <option value="BCA302">BCA302 — Relational Database Management Systems</option>
+                <option value="BCA381">BCA381 — DBMS Project Lab</option>
+            </select>
+        </div>
+        <div class="uc-field">
+            <label class="uc-label" for="attSection">Class Section</label>
+            <select id="attSection" class="uc-select">
+                <option value="4BCA-B">4BCA-B</option>
+                <option value="4BCA-A">4BCA-A</option>
+            </select>
+        </div>
+        <div class="uc-field">
+            <label class="uc-label" for="attDate">Date &amp; Period</label>
+            <input id="attDate" type="date" class="uc-input" value="2026-12-12" />
+        </div>
+    </div>
 </div>
+
+<div class="uc-card">
+    <div class="uc-card-header">
+        <h2 style="font-size:18px; margin:0;">Student Register</h2>
+        <button type="button" id="saveAttBtn" class="uc-btn uc-btn-primary uc-btn-sm">Save Attendance (Preview)</button>
+    </div>
+    <div id="attSaveMsg" class="uc-alert uc-alert-success" style="display:none;" role="status"></div>
+    <div class="uc-table-wrap">
+        <table class="uc-table">
+            <thead><tr><th>Register No</th><th>Student Name</th><th>Status</th></tr></thead>
+            <tbody id="attRegBody">
+                <tr><td>2543115</td><td>Mayank Raj Gupta</td><td><select class="uc-select att-sel" style="max-width:140px;"><option value="PRESENT">PRESENT</option><option value="ABSENT">ABSENT</option></select></td></tr>
+                <tr><td>2543140</td><td>Sonti Sri Lakshmi Aslesha</td><td><select class="uc-select att-sel" style="max-width:140px;"><option value="PRESENT">PRESENT</option><option value="ABSENT">ABSENT</option></select></td></tr>
+                <tr><td>2543163</td><td>Aadiya Naresh</td><td><select class="uc-select att-sel" style="max-width:140px;"><option value="PRESENT">PRESENT</option><option value="ABSENT">ABSENT</option></select></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('saveAttBtn').addEventListener('click', function () {
+    var sels = document.querySelectorAll('.att-sel');
+    var present = 0;
+    sels.forEach(function (s) { if (s.value === 'PRESENT') present++; });
+    var msg = document.getElementById('attSaveMsg');
+    msg.style.display = 'block';
+    msg.textContent = 'Demo Save Recorded: ' + document.getElementById('attCourse').value + ' (' + document.getElementById('attSection').value + ') on ' + document.getElementById('attDate').value + ' — ' + present + '/' + sels.length + ' students marked PRESENT.';
+});
+</script>
+}

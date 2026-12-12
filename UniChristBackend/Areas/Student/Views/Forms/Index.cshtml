@@ -2,11 +2,74 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "Yellow & Blue Leave Forms";
 }
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Yellow & Blue Leave Forms", "Submit medical (Yellow) or co-curricular (Blue) attendance exemption requests.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
 
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px; max-width:840px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin:0 0 8px;">Yellow (Medical) &amp; Blue (Co-Curricular) Leave Forms</h1>
-    <p style="font-size:13px; color:#475569; line-height:1.6;">
-        Academic exemption claims require supporting documentation (medical certificate for Yellow Form; event authorization for Blue Form).
-        For formal campus issues or departmental escalations, submit a tracked ticket via the <a href="/student/grievance" style="color:#164B82; font-weight:600;">Student Grievance Portal</a>.
-    </p>
+<div class="uc-grid-asymmetric">
+    <div class="uc-card uc-card-accent-navy">
+        <h2 style="font-size:18px; margin-bottom:12px;">Submit Leave Claim (Preview)</h2>
+        <form id="leaveForm">
+            <div class="uc-field">
+                <label class="uc-label" for="lfType">Form Type</label>
+                <select id="lfType" class="uc-select">
+                    <option value="YELLOW">Yellow Form — Medical Leave</option>
+                    <option value="BLUE">Blue Form — Co-Curricular / Event Duty</option>
+                </select>
+            </div>
+            <div class="uc-field">
+                <label class="uc-label" for="lfDate">Absence Date</label>
+                <input id="lfDate" type="date" class="uc-input" required value="2026-12-12" />
+            </div>
+            <div class="uc-field">
+                <label class="uc-label" for="lfReason">Reason &amp; Hours Missed</label>
+                <textarea id="lfReason" class="uc-textarea" rows="3" required placeholder="Describe the medical or event duty reason"></textarea>
+            </div>
+            <div class="uc-field">
+                <label class="uc-label" for="lfAttachment">Supporting Document Filename (Demo Only — No Upload)</label>
+                <input id="lfAttachment" type="text" class="uc-input" placeholder="e.g., event_duty_letter.pdf" value="supporting_doc_demo.pdf" />
+            </div>
+            <button type="submit" class="uc-btn uc-btn-primary" style="width:100%;">Submit for HOD Review (Preview)</button>
+        </form>
+    </div>
+
+    <div class="uc-card">
+        <h2 style="font-size:18px; margin-bottom:12px;">My Leave Requests &amp; Status Timeline</h2>
+        <div id="leaveTable"></div>
+    </div>
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    function render() {
+        var s = UniChristDemoStore.load();
+        var el = document.getElementById('leaveTable');
+        el.innerHTML = '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>ID</th><th>Type</th><th>Date</th><th>Reason</th><th>Status</th></tr></thead><tbody>' +
+            s.leaveForms.map(function (f) {
+                var cls = f.status === 'APPROVED' ? 'uc-status-success' : f.status === 'REJECTED' ? 'uc-status-danger' : 'uc-status-warning';
+                return '<tr><td><strong>' + f.id + '</strong></td><td>' + f.type + '</td><td>' + f.date + '</td><td>' + f.reason + '<br/><span style="font-size:11px; color:#64748B;">' + f.updatedBy + '</span></td><td><span class="uc-status ' + cls + '">' + f.status + '</span></td></tr>';
+            }).join('') + '</tbody></table></div>';
+    }
+    document.getElementById('leaveForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var s = UniChristDemoStore.load();
+        s.leaveForms.unshift({
+            id: 'FRM-2026-' + (105 + s.leaveForms.length),
+            type: document.getElementById('lfType').value,
+            studentName: s.student.name,
+            regNo: s.student.regNo,
+            date: document.getElementById('lfDate').value,
+            reason: document.getElementById('lfReason').value.trim(),
+            attachment: document.getElementById('lfAttachment').value.trim() || 'demo_attachment.pdf',
+            status: 'PENDING_HOD',
+            updatedBy: 'Submitted — Pending Faculty/HOD Review',
+            timeline: ['Submitted by Student']
+        });
+        UniChristDemoStore.save(s);
+        e.target.reset();
+        render();
+    });
+    render();
+})();
+</script>
+}

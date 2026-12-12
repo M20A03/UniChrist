@@ -17,6 +17,21 @@ namespace UniChristBackend.Controllers
         [HttpGet("/Home/Placements")]
         public IActionResult Placements() => View();
 
+        [HttpGet("/search")]
+        [HttpGet("/Home/Search")]
+        public IActionResult Search(string? q = null)
+        {
+            ViewBag.Query = q?.Trim();
+            return View();
+        }
+
+        [HttpGet("/Home/NotFoundPage")]
+        public IActionResult NotFoundPage()
+        {
+            Response.StatusCode = 404;
+            return View();
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error() => View();
     }
@@ -29,6 +44,14 @@ namespace UniChristBackend.Controllers
     public class AcademicsController : Controller
     {
         public IActionResult Index() => View();
+
+        [HttpGet("/academics/programme")]
+        [HttpGet("/academics/programme/{code}")]
+        public IActionResult Programme(string? code = "BCA")
+        {
+            ViewBag.ProgrammeCode = (code ?? "BCA").ToUpperInvariant();
+            return View();
+        }
     }
 
     public class AdmissionsController : Controller
@@ -51,6 +74,13 @@ namespace UniChristBackend.Controllers
     public class NewsController : Controller
     {
         public IActionResult Index() => View();
+
+        [HttpGet("/news/details/{id?}")]
+        public IActionResult Details(string? id = "1")
+        {
+            ViewBag.ArticleId = id ?? "1";
+            return View();
+        }
     }
 
     public class ContactController : Controller

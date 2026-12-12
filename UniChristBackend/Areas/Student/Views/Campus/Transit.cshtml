@@ -1,8 +1,37 @@
 @{
     Layout = "_StudentLayout";
-    ViewData["Title"] = "Nagasandra Metro & BMTC Feeder";
+    ViewData["Title"] = "Nagasandra Metro & Campus Transit";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin:0 0 8px;">Nagasandra Metro &amp; Campus Transit</h1>
-    <p style="font-size:13px; color:#475569;">Nagasandra Metro Station (Namma Metro Green Line) is located 500m from the BYC Main Gate, with feeder shuttles operating 07:30 AM – 06:30 PM.</p>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Nagasandra Metro & Campus Transit", "Green Line feeder shuttle timings, BMTC bus routes, and campus gate distance.", "Student ERP", "/student/dashboard"))
+
+<div class="uc-card" style="margin-bottom:16px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <input id="trSearch" type="search" class="uc-input" placeholder="Filter by route, metro, or stop..." style="max-width:320px;" />
+        <span class="uc-status uc-status-success">Nagasandra Metro Gate 2: 500m Walk from BYC Main Gate</span>
+    </div>
 </div>
+
+<div class="uc-card">
+    <div id="transitWrap"></div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    function render() {
+        var s = UniChristDemoStore.load();
+        var q = document.getElementById('trSearch').value.trim().toLowerCase();
+        var rows = s.transitRoutes.filter(function (t) {
+            return !q || t.route.toLowerCase().includes(q) || t.origin.toLowerCase().includes(q) || t.mode.toLowerCase().includes(q);
+        });
+        document.getElementById('transitWrap').innerHTML =
+            '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Route</th><th>Mode</th><th>Origin &rarr; Destination</th><th>Frequency</th><th>Hours</th></tr></thead><tbody>' +
+            rows.map(function (t) {
+                return '<tr><td><strong>' + t.route + '</strong></td><td>' + t.mode + '</td><td>' + t.origin + ' &rarr; ' + t.destination + '</td><td>' + t.freq + '</td><td>' + t.first + ' – ' + t.last + '</td></tr>';
+            }).join('') + '</tbody></table></div>';
+    }
+    document.getElementById('trSearch').addEventListener('input', render);
+    render();
+})();
+</script>
+}

@@ -1,8 +1,86 @@
 @{
     Layout = "_StudentLayout";
-    ViewData["Title"] = "Academic Notes & PYQs";
+    ViewData["Title"] = "Academic Resources, Notes & PYQs";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin:0 0 8px;">Academic Resources, Syllabus &amp; PYQs</h1>
-    <p style="font-size:13px; color:#475569;">Department-indexed study materials and previous year question papers. Use <a href="/student/library" style="color:#164B82; font-weight:600;">Central Library OPAC</a> for textbook availability.</p>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Academic Resources, Notes & PYQs", "Filter syllabus documents, lecture notes, and previous year question papers.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-card" style="margin-bottom:16px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input id="resSearch" type="search" class="uc-input" placeholder="Search by course code or title..." style="flex:1; min-width:180px;" />
+        <select id="resSem" class="uc-select" style="width:160px;">
+            <option value="">All Semesters</option>
+            <option value="4">Semester IV</option>
+            <option value="2">Semester II</option>
+        </select>
+        <select id="resType" class="uc-select" style="width:160px;">
+            <option value="">All Types</option>
+            <option value="Notes">Notes</option>
+            <option value="PYQ">PYQ</option>
+            <option value="Syllabus">Syllabus</option>
+        </select>
+    </div>
 </div>
+
+<div class="uc-card">
+    <div id="resTableWrap"></div>
+</div>
+
+<div id="resPreviewModal" class="uc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resModTitle">
+    <div class="uc-modal-dialog">
+        <div class="uc-card-header">
+            <h2 id="resModTitle" style="font-size:18px; margin:0;">Resource Preview</h2>
+            <button type="button" class="uc-btn uc-btn-outline uc-btn-sm" onclick="UniChristDemoStore.closeModal('resPreviewModal')">Close</button>
+        </div>
+        <div id="resModBody" style="font-size:13.5px; color:#475569; line-height:1.6;"></div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    function render() {
+        var s = UniChristDemoStore.load();
+        var q = document.getElementById('resSearch').value.trim().toLowerCase();
+        var sem = document.getElementById('resSem').value;
+        var type = document.getElementById('resType').value;
+
+        var rows = s.academicResources.filter(function (r) {
+            return (!q || r.title.toLowerCase().includes(q) || r.code.toLowerCase().includes(q))
+                && (!sem || r.semester === sem)
+                && (!type || r.type === type);
+        });
+
+        var wrap = document.getElementById('resTableWrap');
+        if (!rows.length) {
+            wrap.innerHTML = '<p style="color:#64748B;">No academic resources matched your filters.</p>';
+            return;
+        }
+
+        wrap.innerHTML = '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Course</th><th>Title</th><th>Type</th><th>Faculty</th><th>Action</th></tr></thead><tbody>' +
+            rows.map(function (r) {
+                return '<tr><td><strong>' + r.code + '</strong> (Sem ' + r.semester + ')</td><td>' + r.title + '</td><td><span class="uc-status uc-status-info">' + r.type + '</span></td><td>' + r.faculty + '</td>' +
+                    '<td><button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-prev="' + r.id + '">Preview</button></td></tr>';
+            }).join('') + '</tbody></table></div>';
+
+        wrap.querySelectorAll('[data-prev]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var item = s.academicResources.find(function (x) { return x.id === btn.getAttribute('data-prev'); });
+                if (!item) return;
+                document.getElementById('resModBody').innerHTML =
+                    '<p><strong>' + item.code + ' — ' + item.title + '</strong></p>' +
+                    '<p>Category: ' + item.type + ' &bull; Semester ' + item.semester + ' &bull; Uploaded by ' + item.faculty + ' (' + item.updated + ')</p>' +
+                    '<p>This is a frontend demonstration preview. Physical PDFs are served from the departmental repository in Phase 2.</p>';
+                UniChristDemoStore.openModal('resPreviewModal');
+            });
+        });
+    }
+
+    ['resSearch', 'resSem', 'resType'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', render);
+        document.getElementById(id).addEventListener('change', render);
+    });
+    render();
+})();
+</script>
+}

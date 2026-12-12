@@ -1,0 +1,29 @@
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Campus Services Directory";
+}
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Campus Services Directory", "12 Core SRS Modules & Retained Campus Logistics", "Student ERP", "/student/dashboard"))
+
+<h2 style="font-size:18px; margin-bottom:12px;">12 Core SRS Campus Modules</h2>
+<div class="uc-grid-4" style="margin-bottom:28px;">
+    <a href="/student/cafeteria" class="uc-card" style="text-decoration:none; color:inherit;"><strong>1. Smart Cafeteria</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Menus, cart, tokens &amp; orders</p></a>
+    <a href="/student/bookstore" class="uc-card" style="text-decoration:none; color:inherit;"><strong>2. University Bookstore</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Lab manuals &amp; reservations</p></a>
+    <a href="/student/medical" class="uc-card" style="text-decoration:none; color:inherit;"><strong>3. Medical Room &amp; CCHS</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Consultations &amp; visit log</p></a>
+    <a href="/student/lostfound" class="uc-card" style="text-decoration:none; color:inherit;"><strong>4. Lost &amp; Found</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Item reports &amp; claims</p></a>
+    <a href="/student/library" class="uc-card" style="text-decoration:none; color:inherit;"><strong>5. Library OPAC</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Book search &amp; availability</p></a>
+    <a href="/student/parking" class="uc-card" style="text-decoration:none; color:inherit;"><strong>6. Smart Parking</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Slot allocation &amp; gate logs</p></a>
+    <a href="/student/events" class="uc-card" style="text-decoration:none; color:inherit;"><strong>7. Campus Events</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Calendar &amp; registrations</p></a>
+    <a href="/student/clubs" class="uc-card" style="text-decoration:none; color:inherit;"><strong>8. College Clubs</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Directory &amp; membership</p></a>
+    <a href="/student/timetable" class="uc-card" style="text-decoration:none; color:inherit;"><strong>9. Faculty Location</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Schedule &amp; cabin lookup</p></a>
+    <a href="/student/grievance" class="uc-card" style="text-decoration:none; color:inherit;"><strong>10. Grievances</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Tickets &amp; SLA tracking</p></a>
+    <a href="/student/resources" class="uc-card" style="text-decoration:none; color:inherit;"><strong>11. Academic Resources</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Syllabus, notes &amp; PYQs</p></a>
+    <a href="/student/map" class="uc-card" style="text-decoration:none; color:inherit;"><strong>12. Campus Map</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Blocks, floors &amp; rooms</p></a>
+</div>
+
+<h2 style="font-size:18px; margin-bottom:12px;">Retained Additional Campus Services</h2>
+<div class="uc-grid-4">
+    <a href="/student/transit" class="uc-card" style="text-decoration:none; color:inherit;"><strong>Nagasandra Metro &amp; Bus</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Feeder shuttle &amp; transit timings</p></a>
+    <a href="/student/printing" class="uc-card" style="text-decoration:none; color:inherit;"><strong>Printing &amp; Xerox Queue</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Block A print &amp; binding desk</p></a>
+    <a href="/student/examinations" class="uc-card" style="text-decoration:none; color:inherit;"><strong>Examinations (COE)</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Schedules &amp; sample pass</p></a>
+    <a href="/student/idcard" class="uc-card" style="text-decoration:none; color:inherit;"><strong>Digital Student ID</strong><p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Sample scholar identity pass</p></a>
+</div>

@@ -1,0 +1,42 @@
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "College Clubs & Associations";
+}
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Student Clubs & Associations", "Technical chapters, performing arts, and social service wings.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div id="clubsGrid" class="uc-grid-3"></div>
+
+@section Scripts {
+<script>
+(function () {
+    function render() {
+        var s = UniChristDemoStore.load();
+        var grid = document.getElementById('clubsGrid');
+        grid.innerHTML = '';
+        s.clubs.forEach(function (c) {
+            var card = document.createElement('div');
+            card.className = 'uc-card';
+            card.innerHTML =
+                '<span class="uc-status uc-status-neutral">' + c.category + '</span>' +
+                '<h3 style="font-size:17px; margin:8px 0 6px;">' + c.name + '</h3>' +
+                '<p style="font-size:13px; color:#475569; margin:0 0 12px;">Coordinator: ' + c.coordinator + '<br/>' + c.nextMeet + '</p>' +
+                (c.status === 'MEMBER'
+                    ? '<span class="uc-status uc-status-success">ACTIVE MEMBER</span>'
+                    : c.status === 'APPLIED'
+                        ? '<span class="uc-status uc-status-warning">APPLICATION SUBMITTED</span>'
+                        : '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-join="' + c.id + '">Apply to Join</button>');
+            grid.appendChild(card);
+        });
+        grid.querySelectorAll('[data-join]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var s2 = UniChristDemoStore.load();
+                var target = s2.clubs.find(function (x) { return x.id === btn.getAttribute('data-join'); });
+                if (target) { target.status = 'APPLIED'; UniChristDemoStore.save(s2); render(); }
+            });
+        });
+    }
+    render();
+})();
+</script>
+}

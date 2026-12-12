@@ -1,0 +1,25 @@
+@{
+    Layout = "_PublicLayout";
+    var id = (string?)ViewBag.ArticleId ?? "1";
+    ViewData["Title"] = "University Notice Details";
+}
+<section class="uc-container" style="padding:48px 24px; max-width:860px;">
+    <nav class="uc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <a href="/news">News &amp; Events</a> <span>/</span>
+        <span>Notice #@id</span>
+    </nav>
+    <article class="uc-card uc-card-accent-navy">
+        <span class="uc-status uc-status-info">OFFICIAL NOTICE</span>
+        <h1 style="font-size:28px; margin:12px 0;">
+            @(id == "2" ? "Digital Cafeteria Token Queue & Smart Parking Integration" : "BCA381-4 DBMS Project Evaluations & System Demonstrations")
+        </h1>
+        <p style="font-size:14px; color:#475569; line-height:1.75;">
+            The Department of Computer Science at Bangalore Yeshwanthpur Campus has published the semester evaluation guidelines and campus service workflows for enrolled scholars. Students and faculty can sign in to the UniChrist ERP to view schedules, submit forms, and track campus service requests.
+        </p>
+        <div style="margin-top:20px; display:flex; gap:12px;">
+            <a href="/news" class="uc-btn uc-btn-outline">Back to News &amp; Events</a>
+            <a href="/Account/Login" class="uc-btn uc-btn-primary">Open Portal</a>
+        </div>
+    </article>
+</section>

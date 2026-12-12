@@ -1,0 +1,97 @@
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "University Bookstore & Stationery";
+}
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("University Bookstore", "Academic lab manuals, workbooks, stationery, and official merchandise.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-grid-asymmetric">
+    <div>
+        <div class="uc-card" style="margin-bottom:16px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input id="bkSearch" type="search" class="uc-input" placeholder="Search catalogue..." style="flex:1; min-width:180px;" />
+                <select id="bkCategory" class="uc-select" style="width:180px;">
+                    <option value="">All Categories</option>
+                    <option value="Lab Manuals">Lab Manuals</option>
+                    <option value="Workbooks">Workbooks</option>
+                    <option value="Stationery">Stationery</option>
+                    <option value="Merchandise">Merchandise</option>
+                </select>
+            </div>
+        </div>
+        <div id="bkCatalog" class="uc-grid-2"></div>
+    </div>
+
+    <div class="uc-card uc-card-accent-gold">
+        <h2 style="font-size:18px; margin-bottom:12px;">Reservation History (Preview)</h2>
+        <div id="bkReservations" style="font-size:13px; color:#475569;"></div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    function render() {
+        var state = UniChristDemoStore.load();
+        var q = document.getElementById('bkSearch').value.trim().toLowerCase();
+        var cat = document.getElementById('bkCategory').value;
+        var container = document.getElementById('bkCatalog');
+        container.innerHTML = '';
+
+        var filtered = state.bookstoreCatalog.filter(function (item) {
+            return (!q || item.title.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q))
+                && (!cat || item.category === cat);
+        });
+
+        if (!filtered.length) {
+            container.innerHTML = '<div class="uc-card">No bookstore items matched your filter.</div>';
+        } else {
+            filtered.forEach(function (item) {
+                var card = document.createElement('div');
+                card.className = 'uc-card';
+                card.innerHTML =
+                    '<span class="uc-status uc-status-neutral">' + item.category + '</span>' +
+                    '<h3 style="font-size:16px; margin:8px 0 4px;">' + item.title + '</h3>' +
+                    '<p style="font-size:12.5px; color:#475569; margin:0 0 12px;">SKU: ' + item.sku + ' &bull; Stock: <strong>' + item.stock + '</strong></p>' +
+                    '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                    '<strong style="color:#0B2343;">INR ' + item.price + '</strong>' +
+                    '<button type="button" class="uc-btn uc-btn-primary uc-btn-sm" data-reserve="' + item.id + '">Reserve Copy</button>' +
+                    '</div>';
+                container.appendChild(card);
+            });
+        }
+
+        container.querySelectorAll('[data-reserve]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var id = btn.getAttribute('data-reserve');
+                var s = UniChristDemoStore.load();
+                var prod = s.bookstoreCatalog.find(function (x) { return x.id === id; });
+                if (!prod || prod.stock <= 0) return;
+                prod.stock -= 1;
+                s.bookstoreReservations.unshift({
+                    resId: 'RES-' + (100 + s.bookstoreReservations.length + 1),
+                    title: prod.title,
+                    price: prod.price,
+                    status: 'RESERVED_DEMO'
+                });
+                UniChristDemoStore.save(s);
+                render();
+            });
+        });
+
+        var resEl = document.getElementById('bkReservations');
+        if (!state.bookstoreReservations.length) {
+            resEl.textContent = 'No active bookstore reservations. Select "Reserve Copy" to test.';
+        } else {
+            resEl.innerHTML = state.bookstoreReservations.map(function (r) {
+                return '<div style="padding:8px 0; border-bottom:1px solid #F1F5F9;"><strong>' + r.resId + '</strong>: ' + r.title + ' (INR ' + r.price + ') <span class="uc-status uc-status-info">' + r.status + '</span></div>';
+            }).join('');
+        }
+    }
+
+    document.getElementById('bkSearch').addEventListener('input', render);
+    document.getElementById('bkCategory').addEventListener('change', render);
+    render();
+})();
+</script>
+}

@@ -1,21 +1,79 @@
 @{
     Layout = "_StudentLayout";
-    ViewData["Title"] = "CIA & SGPA Predictor";
+    ViewData["Title"] = "CIA Marks & SGPA/CGPA Calculator";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px; max-width:800px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin:0 0 8px;">CIA &amp; SGPA Predictor</h1>
-    <p style="font-size:13px; color:#475569; margin-bottom:16px;">Calculate your credit-weighted Semester Grade Point Average (SGPA).</p>
-    <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end;">
-        <div>
-            <label for="gpSum" style="display:block; font-size:12px; font-weight:600; color:#475569;">Total Credit Points Earned</label>
-            <input id="gpSum" type="number" value="184" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px;" />
-        </div>
-        <div>
-            <label for="crSum" style="display:block; font-size:12px; font-weight:600; color:#475569;">Total Credits Registered</label>
-            <input id="crSum" type="number" value="22" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px;" />
-        </div>
-        <button type="button" onclick="document.getElementById('sgpaOut').textContent = 'Projected SGPA: ' + (parseFloat(document.getElementById('gpSum').value) / parseFloat(document.getElementById('crSum').value)).toFixed(2);"
-                style="background:#0B2343; color:#FFFFFF; border:none; border-radius:4px; padding:9px 18px; font-size:13px; font-weight:600; cursor:pointer;">Compute</button>
-    </div>
-    <p id="sgpaOut" style="margin-top:14px; font-weight:600; color:#0B2343;"></p>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("CIA Marks & SGPA / CGPA Calculator", "Subject-wise internal assessment scores and credit-weighted GPA calculator.", "Student ERP", "/student/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-card" style="margin-bottom:20px;">
+    <h2 style="font-size:18px; margin-bottom:12px;">Subject-Wise CIA Performance (Semester IV)</h2>
+    <div id="ciaTableWrap"></div>
 </div>
+
+<div class="uc-card uc-card-accent-gold">
+    <h2 style="font-size:18px; margin-bottom:8px;">Subject-Wise SGPA Calculator</h2>
+    <p style="font-size:13px; color:#475569; margin-bottom:14px;">Enter credits and grade points (0–10) per subject. Zero-credit courses are validated and excluded cleanly.</p>
+    <div id="sgpaRows" style="display:grid; gap:10px; margin-bottom:14px;"></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button type="button" id="addRowBtn" class="uc-btn uc-btn-outline uc-btn-sm">+ Add Subject</button>
+        <button type="button" id="calcSgpaBtn" class="uc-btn uc-btn-primary uc-btn-sm">Calculate SGPA</button>
+        <span id="sgpaResult" style="font-size:14px; font-weight:700; color:#0B2343;"></span>
+    </div>
+    <div id="sgpaError" class="uc-error-text" role="alert"></div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    var s = UniChristDemoStore.load();
+    document.getElementById('ciaTableWrap').innerHTML =
+        '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Code</th><th>Course</th><th>Credits</th><th>CIA-1 (/20)</th><th>CIA-2 (/50)</th><th>CIA-3 (/20)</th></tr></thead><tbody>' +
+        s.subjects.map(function (sub) {
+            return '<tr><td><strong>' + sub.code + '</strong></td><td>' + sub.name + '</td><td>' + sub.credits + '</td><td>' + sub.cia1 + '</td><td>' + sub.cia2 + '</td><td>' + sub.cia3 + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+
+    var rowsEl = document.getElementById('sgpaRows');
+    function addRow(code, credits, gp) {
+        var row = document.createElement('div');
+        row.style.cssText = 'display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap:10px;';
+        row.innerHTML =
+            '<input type="text" class="uc-input sgpa-name" value="' + (code || '') + '" placeholder="Subject Code" />' +
+            '<input type="number" class="uc-input sgpa-cr" value="' + (credits ?? 4) + '" min="0" max="10" step="1" placeholder="Credits" />' +
+            '<input type="number" class="uc-input sgpa-gp" value="' + (gp ?? 8.5) + '" min="0" max="10" step="0.1" placeholder="Grade Point (0-10)" />';
+        rowsEl.appendChild(row);
+    }
+
+    s.subjects.forEach(function (sub) { addRow(sub.code, sub.credits, 9.0); });
+    document.getElementById('addRowBtn').addEventListener('click', function () { addRow('ELECTIVE', 3, 8.0); });
+
+    document.getElementById('calcSgpaBtn').addEventListener('click', function () {
+        var errEl = document.getElementById('sgpaError');
+        var resEl = document.getElementById('sgpaResult');
+        errEl.textContent = '';
+        resEl.textContent = '';
+
+        var crs = document.querySelectorAll('.sgpa-cr');
+        var gps = document.querySelectorAll('.sgpa-gp');
+        var totalCredits = 0;
+        var weightedSum = 0;
+
+        for (var i = 0; i < crs.length; i++) {
+            var c = parseFloat(crs[i].value);
+            var g = parseFloat(gps[i].value);
+            if (isNaN(c) || isNaN(g) || c < 0 || g < 0 || g > 10) {
+                errEl.textContent = 'Invalid input: Credits must be >= 0 and Grade Points must be between 0 and 10.';
+                return;
+            }
+            totalCredits += c;
+            weightedSum += (c * g);
+        }
+
+        if (totalCredits === 0) {
+            errEl.textContent = 'Total registered credits cannot be zero.';
+            return;
+        }
+        resEl.textContent = 'Calculated SGPA: ' + (weightedSum / totalCredits).toFixed(2) + ' (Total Credits: ' + totalCredits + ')';
+    });
+})();
+</script>
+}

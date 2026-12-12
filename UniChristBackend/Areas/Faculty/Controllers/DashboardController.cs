@@ -76,6 +76,9 @@ namespace UniChristBackend.Areas.Faculty.Controllers
         [HttpGet("/faculty/marks")]
         public IActionResult Marks() => View();
 
+        [HttpGet("/faculty/requests")]
+        public IActionResult Requests() => View();
+
         [HttpGet("/faculty/grievances")]
         public async Task<IActionResult> Grievances()
         {

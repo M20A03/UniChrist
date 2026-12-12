@@ -2,7 +2,65 @@
     Layout = "_FacultyLayout";
     ViewData["Title"] = "CIA Marks Entry";
 }
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px;">
-    <h1 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin-top:0;">Continuous Internal Assessment (CIA) Marks</h1>
-    <p style="font-size:13px; color:#475569;">Enter CIA-1, CIA-2, and CIA-3 evaluation scores for enrolled sections.</p>
+@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("CIA Marks Entry", "Course -> Assessment Selection -> Marks Validation -> Demo Save", "Faculty Portal", "/faculty/dashboard"))
+@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
+<div class="uc-card" style="margin-bottom:18px;">
+    <div class="uc-grid-2">
+        <div class="uc-field">
+            <label class="uc-label" for="ciaCourse">Course</label>
+            <select id="ciaCourse" class="uc-select">
+                <option value="BCA302">BCA302 — Relational Database Management Systems</option>
+                <option value="BCA381">BCA381 — DBMS Project Lab</option>
+            </select>
+        </div>
+        <div class="uc-field">
+            <label class="uc-label" for="ciaComponent">Assessment Component</label>
+            <select id="ciaComponent" class="uc-select">
+                <option value="20">CIA-1 (Max 20)</option>
+                <option value="50">CIA-2 Mid-Semester (Max 50)</option>
+                <option value="20">CIA-3 (Max 20)</option>
+            </select>
+        </div>
+    </div>
 </div>
+
+<div class="uc-card">
+    <div class="uc-card-header">
+        <h2 style="font-size:18px; margin:0;">Student Assessment Marks</h2>
+        <button type="button" id="saveMarksBtn" class="uc-btn uc-btn-primary uc-btn-sm">Validate &amp; Save (Preview)</button>
+    </div>
+    <div id="marksMsg" style="display:none; margin-bottom:12px;" role="status"></div>
+    <div class="uc-table-wrap">
+        <table class="uc-table">
+            <thead><tr><th>Register No</th><th>Student Name</th><th>Marks Obtained</th></tr></thead>
+            <tbody>
+                <tr><td>2543115</td><td>Mayank Raj Gupta</td><td><input type="number" class="uc-input cia-mark" value="18" min="0" style="max-width:120px;" /></td></tr>
+                <tr><td>2543140</td><td>Sonti Sri Lakshmi Aslesha</td><td><input type="number" class="uc-input cia-mark" value="19" min="0" style="max-width:120px;" /></td></tr>
+                <tr><td>2543163</td><td>Aadiya Naresh</td><td><input type="number" class="uc-input cia-mark" value="17" min="0" style="max-width:120px;" /></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('saveMarksBtn').addEventListener('click', function () {
+    var max = parseInt(document.getElementById('ciaComponent').value, 10);
+    var inputs = document.querySelectorAll('.cia-mark');
+    var msg = document.getElementById('marksMsg');
+    for (var i = 0; i < inputs.length; i++) {
+        var val = parseFloat(inputs[i].value);
+        if (isNaN(val) || val < 0 || val > max) {
+            msg.className = 'uc-alert uc-alert-danger';
+            msg.style.display = 'block';
+            msg.textContent = 'Validation Error: Marks must be between 0 and ' + max + '.';
+            return;
+        }
+    }
+    msg.className = 'uc-alert uc-alert-success';
+    msg.style.display = 'block';
+    msg.textContent = 'Demo Save Recorded: Validated ' + inputs.length + ' student scores for ' + document.getElementById('ciaCourse').value + ' (Max ' + max + ').';
+});
+</script>
+}

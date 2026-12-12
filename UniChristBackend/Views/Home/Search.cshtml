@@ -1,0 +1,47 @@
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Search Results";
+    var q = (string?)ViewBag.Query ?? "";
+}
+<section class="uc-container" style="padding:48px 24px;">
+    <h1 style="font-size:30px; margin-bottom:8px;">University Search</h1>
+    <form action="/search" method="get" style="display:flex; gap:10px; max-width:560px; margin-bottom:28px;">
+        <input name="q" value="@q" type="search" class="uc-input" placeholder="Search programmes, admissions, research, campus..." />
+        <button type="submit" class="uc-btn uc-btn-primary">Search</button>
+    </form>
+
+    <div id="searchResultsContainer" class="uc-grid-2">
+        <a href="/academics/programme/BCA" class="uc-card" style="text-decoration:none; color:inherit;">
+            <span class="uc-status uc-status-info">Academic Programme</span>
+            <h2 style="font-size:18px; margin:8px 0 4px;">Bachelor of Computer Applications (BCA Honours)</h2>
+            <p style="font-size:13px; color:#475569; margin:0;">School of Sciences &bull; 4-Year Undergraduate Programme at BYC.</p>
+        </a>
+        <a href="/admissions" class="uc-card" style="text-decoration:none; color:inherit;">
+            <span class="uc-status uc-status-warning">Admissions 2026</span>
+            <h2 style="font-size:18px; margin:8px 0 4px;">Admissions Process, Eligibility &amp; Fee Information</h2>
+            <p style="font-size:13px; color:#475569; margin:0;">Step-by-step selection process, entrance assessment, and campus visit details.</p>
+        </a>
+        <a href="/research" class="uc-card" style="text-decoration:none; color:inherit;">
+            <span class="uc-status uc-status-neutral">Research</span>
+            <h2 style="font-size:18px; margin:8px 0 4px;">Centre for Research &amp; Doctoral Studies</h2>
+            <p style="font-size:13px; color:#475569; margin:0;">Computing &amp; Data Systems Lab, PhD Cell, and Incubation Hub.</p>
+        </a>
+        <a href="/campus-life" class="uc-card" style="text-decoration:none; color:inherit;">
+            <span class="uc-status uc-status-success">Campus Life</span>
+            <h2 style="font-size:18px; margin:8px 0 4px;">Bangalore Yeshwanthpur Campus Facilities</h2>
+            <p style="font-size:13px; color:#475569; margin:0;">Knowledge Commons Library, Auditorium, Central Lawn, and Student Clubs.</p>
+        </a>
+    </div>
+</section>
+
+@section Scripts {
+<script>
+    (function () {
+        var q = "@(q.Replace("\"", "\\\""))".trim().toLowerCase();
+        if (!q) return;
+        document.querySelectorAll('#searchResultsContainer a').forEach(function (card) {
+            card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+    })();
+</script>
+}

@@ -37,10 +37,25 @@
     </div>
 </div>
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-bottom:24px;">
+<div class="uc-card" style="margin-bottom:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+    <label for="pkBlockFilter" style="font-size:12.5px; font-weight:600;">Filter Block:</label>
+    <select id="pkBlockFilter" class="uc-select" style="max-width:160px;">
+        <option value="">All Blocks</option>
+        <option value="BLK-A">Block A</option>
+        <option value="BLK-B">Block B</option>
+    </select>
+    <label for="pkTypeFilter" style="font-size:12.5px; font-weight:600;">Vehicle Type:</label>
+    <select id="pkTypeFilter" class="uc-select" style="max-width:180px;">
+        <option value="">All Vehicles</option>
+        <option value="TWO_WHEELER">Two Wheeler</option>
+        <option value="FOUR_WHEELER">Four Wheeler</option>
+    </select>
+</div>
+
+<div id="pkSlotsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-bottom:24px;">
     @foreach (var slot in Model)
     {
-        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-top:3px solid @(slot.IsOccupied ? "#B91C1C" : "#166534"); border-radius:6px; padding:16px;">
+        <div class="pk-slot-card" data-block="@(slot.Block?.BlockCode ?? "BLK-A")" data-type="@slot.VehicleType" style="background:#FFFFFF; border:1px solid #E2E8F0; border-top:3px solid @(slot.IsOccupied ? "#B91C1C" : "#166534"); border-radius:6px; padding:16px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <strong style="font-size:16px; color:#0B2343;">@slot.SlotCode</strong>
                 <span style="font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px; background:@(slot.IsOccupied ? "#FEE2E2" : "#DCFCE7"); color:@(slot.IsOccupied ? "#991B1B" : "#166534");">
@@ -107,3 +122,20 @@
         </tbody>
     </table>
 </div>
+
+@section Scripts {
+<script>
+(function () {
+    function filterSlots() {
+        var blk = document.getElementById('pkBlockFilter').value;
+        var typ = document.getElementById('pkTypeFilter').value;
+        document.querySelectorAll('.pk-slot-card').forEach(function (el) {
+            var ok = (!blk || el.getAttribute('data-block') === blk) && (!typ || el.getAttribute('data-type') === typ);
+            el.style.display = ok ? '' : 'none';
+        });
+    }
+    document.getElementById('pkBlockFilter').addEventListener('change', filterSlots);
+    document.getElementById('pkTypeFilter').addEventListener('change', filterSlots);
+})();
+</script>
+}
