@@ -18,3 +18,5 @@
 - Public campus video: https://www.youtube.com/watch?v=7tEAmXaXPtg; independent student tour: https://www.youtube.com/watch?v=tcbVj1re3cc. Link, do not copy media.
 - Instagram: no verified accessible official post or account established. Do not invent handles or facts.
 - Artwork: original conceptual SVG, not campus photography or verified building geometry. Existing asset provenance pending.
+
+- Official BYC BCA course page https://byc.christuniversity.in/courses/Nzc3 confirms degree pathways and an eight-semester/four-year model; source admission dates refer to 2026, not a live new-cycle application date. The legacy model still requires detailed correction. Other exported programme pages must be regenerated from the canonical view after build.

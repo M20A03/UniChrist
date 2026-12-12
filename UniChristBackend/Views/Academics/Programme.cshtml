@@ -3,6 +3,8 @@
     Layout = "_PublicLayout";
     ViewData["Title"] = Model.Name;
 }
+<aside role="note" class="uc-container" style="padding-block:14px;background:#fff9e9;color:#624318;font-size:13px;line-height:1.7;"><strong>Programme information notice.</strong> This is a prototype catalogue entry. Confirm the exact title, current availability, duration, curriculum, eligibility and fees on the official website before making an application. <a href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official programme index ↗</a></aside>
+@if (Model.Code == "BCA") { <aside role="note" class="uc-container" style="padding-block:14px;background:#eef5fa;color:#0b2343;font-size:13px;line-height:1.7;"><strong>Verified BCA reference.</strong> The official BYC course page identifies BCA, Honours and Honours with Research pathways and an eight-semester/four-year model. Exact entry/exit options and current admission requirements are governed by the university. <a href="https://byc.christuniversity.in/courses/Nzc3" target="_blank" rel="noopener noreferrer">Official BCA programme ↗</a></aside> }
 <section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
     <div class="uc-container">
         <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
@@ -55,7 +57,7 @@
                 <p style="font-size:13px; color:#475569; margin-bottom:12px;">@Model.IndicativeFee</p>
                 <div style="display:flex; flex-direction:column; gap:8px;">
                     <a href="/admissions/apply" class="uc-btn uc-btn-primary">Apply / Admissions Pathway</a>
-                    <a href="/admissions" class="uc-btn uc-btn-outline">Selection Process</a>
+                    <a href="/admissions/selection-process" class="uc-btn uc-btn-outline">Selection Process</a>
                     <a href="/academics/schools/@Model.SchoolSlug" class="uc-btn uc-btn-outline">Back to @Model.SchoolName</a>
                 </div>
             </div>
