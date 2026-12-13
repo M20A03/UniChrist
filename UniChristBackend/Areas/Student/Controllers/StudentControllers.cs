@@ -65,10 +65,26 @@ namespace UniChristBackend.Areas.Student.Controllers
 
     [Area("Student")]
     [Authorize(Roles = "STUDENT,ADMIN")]
-    public class FormsController : Controller
+    public class FormsController(LeaveRequestService leave) : Controller
     {
         [HttpGet("/student/forms")]
-        public IActionResult Index() => View();
+        public async Task<IActionResult> Index(CancellationToken ct)
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0) return Unauthorized();
+            return View(await leave.MineAsync(id, ct));
+        }
+
+        [Authorize(Roles = "STUDENT")]
+        [HttpPost("/student/forms")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Submit(string? formType, DateOnly? absenceDate, string? reason, CancellationToken ct)
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0) return Unauthorized();
+            if (!ModelState.IsValid) { TempData["Error"] = "Enter a valid absence date."; return RedirectToAction(nameof(Index)); }
+            var (ok, message) = await leave.SubmitAsync(id, formType, absenceDate, reason, ct);
+            TempData[ok ? "Success" : "Error"] = message;
+            return RedirectToAction(nameof(Index));
+        }
     }
 
     [Area("Student")]
@@ -98,7 +114,7 @@ namespace UniChristBackend.Areas.Student.Controllers
             _env = env;
         }
 
-        private int CurrentUserId => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 1;
+        private int CurrentUserId => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
 
         [HttpGet("/student/timetable")]
         [HttpGet("/student/faculty")]

@@ -27,6 +27,7 @@ builder.Services.AddControllersWithViews()
 
 // Register Application & DBMS Services
 builder.Services.AddScoped<IPasswordService, PasswordService>();
+builder.Services.AddScoped<LeaveRequestService>();
 builder.Services.AddScoped<IFacultyLocationService, FacultyLocationService>();
 builder.Services.AddScoped<ICafeteriaService, CafeteriaService>();
 builder.Services.AddScoped<IGrievanceService, GrievanceService>();

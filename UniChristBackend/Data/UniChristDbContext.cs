@@ -9,6 +9,7 @@ namespace UniChristBackend.Data
         {
         }
 
+        public DbSet<LeaveRequest> LeaveRequests => Set<LeaveRequest>();
         public DbSet<Role> Roles => Set<Role>();
         public DbSet<User> Users => Set<User>();
         public DbSet<School> Schools => Set<School>();
@@ -33,6 +34,14 @@ namespace UniChristBackend.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<LeaveRequest>(entity =>
+            {
+                entity.HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Restrict);
+                entity.HasOne(x => x.Reviewer).WithMany().HasForeignKey(x => x.ReviewedByUserId).OnDelete(DeleteBehavior.Restrict);
+                entity.HasIndex(x => new { x.StudentId, x.CreatedAt });
+                entity.HasIndex(x => new { x.Status, x.CreatedAt });
+            });
 
             // Users & Roles
             modelBuilder.Entity<Role>(entity =>

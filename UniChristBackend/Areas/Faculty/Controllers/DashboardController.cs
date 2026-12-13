@@ -106,7 +106,21 @@ namespace UniChristBackend.Areas.Faculty.Controllers
         public IActionResult Marks() => View();
 
         [HttpGet("/faculty/requests")]
-        public IActionResult Requests() => View();
+        public async Task<IActionResult> Requests([FromServices] LeaveRequestService leave, CancellationToken ct)
+        {
+            if (CurrentUserId <= 0) return Unauthorized();
+            return View(await leave.ReviewQueueAsync(CurrentUserId, User.IsInRole("ADMIN"), ct));
+        }
+
+        [HttpPost("/faculty/requests/review")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ReviewRequest(int requestId, string? decision, string? note, [FromServices] LeaveRequestService leave, CancellationToken ct)
+        {
+            if (CurrentUserId <= 0) return Unauthorized();
+            var (ok, message) = await leave.ReviewAsync(CurrentUserId, User.IsInRole("ADMIN"), requestId, decision, note, ct);
+            TempData[ok ? "Success" : "Error"] = message;
+            return RedirectToAction(nameof(Requests));
+        }
 
         [HttpGet("/faculty/grievances")]
         public async Task<IActionResult> Grievances()

@@ -1,81 +1,32 @@
+@model IReadOnlyList<UniChristBackend.Models.LeaveRequestRow>
 @{
     Layout = "_StudentLayout";
     ViewData["Title"] = "Yellow & Blue Leave Forms";
 }
-<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Student request workspace</h1><p>Prepare a local demonstration leave request and review its status.</p><a class="uc-btn uc-btn-gold" href="/student/grievance">Student concerns →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-file-lines"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Choose request category</span></div><div><b>02</b><span>Prepare example details</span></div><div><b>03</b><span>Review local status</span></div></div>
-@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
-
+<section class="uw-intro"><div><span class="uw-kicker">Student workspace / Academic requests</span><h1>Leave requests</h1><p>Submit an absence request, then follow the decision in your personal request history.</p></div></section>
+<div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Choose request category</span></div><div><b>02</b><span>Submit for review</span></div><div><b>03</b><span>Track the decision</span></div></div>
+@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
+@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
 <div class="uc-grid-asymmetric">
-    <div class="uc-card uc-card-accent-navy">
-        <h2 style="font-size:18px; margin-bottom:12px;">Submit Leave Claim (Preview)</h2>
-        <form id="leaveForm">
-            <div class="uc-field">
-                <label class="uc-label" for="lfType">Form Type</label>
-                <select id="lfType" class="uc-select">
-                    <option value="YELLOW">Yellow Form — Medical Leave</option>
-                    <option value="BLUE">Blue Form — Co-Curricular / Event Duty</option>
-                </select>
-            </div>
-            <div class="uc-field">
-                <label class="uc-label" for="lfDate">Absence Date</label>
-                <input id="lfDate" type="date" class="uc-input" required value="2026-12-12" />
-            </div>
-            <div class="uc-field">
-                <label class="uc-label" for="lfReason">Reason &amp; Hours Missed</label>
-                <textarea id="lfReason" class="uc-textarea" rows="3" required placeholder="Describe the medical or event duty reason"></textarea>
-            </div>
-            <div class="uc-field">
-                <label class="uc-label" for="lfAttachment">Supporting Document Filename (Demo Only — No Upload)</label>
-                <input id="lfAttachment" type="text" class="uc-input" placeholder="e.g., event_duty_letter.pdf" value="supporting_doc_demo.pdf" />
-            </div>
-            <button type="submit" class="uc-btn uc-btn-primary" style="width:100%;">Submit for HOD Review (Preview)</button>
+    <section class="uc-card uc-card-accent-navy">
+        <h2>New request</h2>
+        <form action="/student/forms" method="post">
+            @Html.AntiForgeryToken()
+            <div class="uc-field"><label class="uc-label" for="lfType">Form type</label><select id="lfType" name="formType" class="uc-select" required><option value="YELLOW">Yellow — Medical leave</option><option value="BLUE">Blue — Activity leave</option></select></div>
+            <div class="uc-field"><label class="uc-label" for="lfDate">Absence date</label><input id="lfDate" name="absenceDate" type="date" class="uc-input" required /></div>
+            <div class="uc-field"><label class="uc-label" for="lfReason">Brief reason</label><textarea id="lfReason" name="reason" class="uc-textarea" rows="3" maxlength="500" required placeholder="Provide only the minimum information needed for review"></textarea></div>
+            <p>Do not include medical records or sensitive clinical details. Document uploads are not available.</p>
+            <button type="submit" class="uc-btn uc-btn-primary">Submit for review</button>
         </form>
-    </div>
-
-    <div class="uc-card">
-        <h2 style="font-size:18px; margin-bottom:12px;">My Leave Requests &amp; Status Timeline</h2>
-        <div id="leaveStatusMsg" role="status" style="display:none; margin-bottom:12px; padding:10px 12px; background:#F0FDF4; border:1px solid #BBF7D0; color:#166534; border-radius:4px; font-size:13px;"></div>
-        <div id="leaveTable"></div>
-    </div>
+    </section>
+    <section class="uc-card"><h2>My request history</h2>
+        @if (Model.Count == 0) { <p>No requests submitted yet.</p> }
+        else {
+            <div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Request</th><th>Date</th><th>Status</th><th>Review note</th></tr></thead><tbody>
+            @foreach (var row in Model) {
+                <tr><td><strong>#@row.RequestId</strong> @row.FormType<br />@row.Reason</td><td>@row.AbsenceDate.ToString("dd MMM yyyy")</td><td><span class="uc-status @(row.Status == "APPROVED" ? "uc-status-success" : row.Status == "REJECTED" ? "uc-status-danger" : "uc-status-warning")">@row.Status</span></td><td>@(row.ReviewNote ?? "—")</td></tr>
+            }
+            </tbody></table></div>
+        }
+    </section>
 </div>
-
-@section Scripts {
-<script>
-(function () {
-    var esc = UniChristDemoStore.escapeHtml;
-    function render() {
-        var s = UniChristDemoStore.load();
-        var el = document.getElementById('leaveTable');
-        el.innerHTML = '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>ID</th><th>Type</th><th>Date</th><th>Reason</th><th>Status</th></tr></thead><tbody>' +
-            s.leaveForms.map(function (f) {
-                var cls = f.status === 'APPROVED' ? 'uc-status-success' : f.status === 'REJECTED' ? 'uc-status-danger' : 'uc-status-warning';
-                return '<tr><td><strong>' + esc(f.id) + '</strong></td><td>' + esc(f.type) + '</td><td>' + esc(f.date) + '</td><td>' + esc(f.reason) + '<br/><span style="font-size:11px; color:#64748B;">' + esc(f.updatedBy) + '</span></td><td><span class="uc-status ' + cls + '">' + esc(f.status) + '</span></td></tr>';
-            }).join('') + '</tbody></table></div>';
-    }
-    document.getElementById('leaveForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var s = UniChristDemoStore.load();
-        var newId = 'FRM-2026-' + (105 + s.leaveForms.length);
-        s.leaveForms.unshift({
-            id: newId,
-            type: document.getElementById('lfType').value,
-            studentName: s.student.name,
-            regNo: s.student.regNo,
-            date: document.getElementById('lfDate').value,
-            reason: document.getElementById('lfReason').value.trim(),
-            attachment: document.getElementById('lfAttachment').value.trim() || 'demo_attachment.pdf',
-            status: 'PENDING_HOD',
-            updatedBy: 'Submitted — Pending Faculty/HOD Review',
-            timeline: ['Submitted by Student']
-        });
-        UniChristDemoStore.save(s);
-        e.target.reset();
-        var msg = document.getElementById('leaveStatusMsg');
-        msg.style.display = 'block';
-        msg.textContent = 'Leave form ' + newId + ' submitted to Faculty/HOD review preview.';
-        render();
-    });
-    render();
-})();
-</script>
-}
