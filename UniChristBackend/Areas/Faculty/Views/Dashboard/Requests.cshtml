@@ -2,7 +2,7 @@
     Layout = "_FacultyLayout";
     ViewData["Title"] = "Student Leave Requests (Yellow/Blue Forms)";
 }
-@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Student Leave Form Reviews", "Review Yellow & Blue leave claims submitted by students (synchronized demo state).", "Faculty Portal", "/faculty/dashboard"))
+<section class="uw-intro"><div><span class="uw-kicker">Faculty workspace / UniChrist</span><h1>Student request reviews</h1><p>Review synthetic leave requests and local demonstration decisions.</p><a class="uc-btn uc-btn-gold" href="/faculty/grievances">Assigned concerns →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-inbox"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Inspect request details</span></div><div><b>02</b><span>Review current decision</span></div><div><b>03</b><span>Use available review action</span></div></div>
 @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
 
 <div class="uc-card">

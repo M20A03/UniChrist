@@ -2,7 +2,7 @@
     Layout = "_FacultyLayout";
     ViewData["Title"] = "Attendance Entry";
 }
-@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Class Attendance Register", "Course -> Class -> Date/Period -> Student Register -> Review & Demo Save", "Faculty Portal", "/faculty/dashboard"))
+<section class="uw-intro"><div><span class="uw-kicker">Faculty workspace / UniChrist</span><h1>Attendance register</h1><p>Record class attendance with a clear review step.</p><a class="uc-btn uc-btn-gold" href="/faculty/timetable">Teaching schedule →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-clipboard-check"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Choose course and class</span></div><div><b>02</b><span>Review student register</span></div><div><b>03</b><span>Save the demonstration record</span></div></div>
 @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
 
 <div class="uc-card" style="margin-bottom:18px;">
@@ -39,8 +39,8 @@
             <thead><tr><th>Register No</th><th>Student Name</th><th>Status</th></tr></thead>
             <tbody id="attRegBody">
                 <tr><td>DEMO-STU-001</td><td>Demo Scholar A</td><td><select class="uc-select att-sel" style="max-width:140px;"><option value="PRESENT">PRESENT</option><option value="ABSENT">ABSENT</option></select></td></tr>
-                <tr><td>2543140</td><td>Sonti Sri Lakshmi Aslesha</td><td><select class="uc-select att-sel" style="max-width:140px;"><option value="PRESENT">PRESENT</option><option value="ABSENT">ABSENT</option></select></td></tr>
-                <tr><td>2543163</td><td>Aadiya Naresh</td><td><select class="uc-select att-sel" style="max-width:140px;"><option value="PRESENT">PRESENT</option><option value="ABSENT">ABSENT</option></select></td></tr>
+                <tr><td>DEMO-STU-002</td><td>Demo Scholar B</td><td><select class="uc-select att-sel" style="max-width:140px;"><option value="PRESENT">PRESENT</option><option value="ABSENT">ABSENT</option></select></td></tr>
+                <tr><td>DEMO-STU-003</td><td>Demo Scholar C</td><td><select class="uc-select att-sel" style="max-width:140px;"><option value="PRESENT">PRESENT</option><option value="ABSENT">ABSENT</option></select></td></tr>
             </tbody>
         </table>
     </div>

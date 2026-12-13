@@ -3,8 +3,7 @@
     Layout = "_FacultyLayout";
     ViewData["Title"] = "Faculty Timetable";
 }
-@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("My Assigned Teaching Timetable", "Filter lecture slots by day of week and verify classroom allocations.", "Faculty Portal", "/faculty/dashboard"))
-
+<section class="uw-intro"><div><span class="uw-kicker">Faculty workspace / UniChrist</span><h1>Teaching schedule</h1><p>Explore assigned periods using the existing day filter.</p><a class="uc-btn uc-btn-gold" href="/faculty/location">Availability settings →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-calendar-days"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Choose a day</span></div><div><b>02</b><span>Review assigned classes</span></div><div><b>03</b><span>Verify room information</span></div></div>
 <div class="uc-card" style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <label for="ftDayFilter" class="skip-link">Filter by day of week</label>

@@ -5,6 +5,7 @@
     ViewData["Title"] = "Availability & Location Overrides";
     var rooms = ViewBag.Rooms as List<CampusRoom> ?? new List<CampusRoom>();
 }
+<section class="uw-intro"><div><span class="uw-kicker">Faculty workspace / UniChrist</span><h1>Availability &amp; schedule</h1><p>Manage schedule-based availability, not personal location tracking.</p><a class="uc-btn uc-btn-gold" href="/faculty/timetable">Teaching schedule →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-location-dot"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review schedule-based presence</span></div><div><b>02</b><span>Choose an availability override</span></div><div><b>03</b><span>Confirm scope and duration</span></div></div>
 
 @if (TempData["Success"] != null)
 {

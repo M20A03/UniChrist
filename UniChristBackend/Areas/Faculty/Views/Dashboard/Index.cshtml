@@ -7,8 +7,9 @@
     var grievances = ViewBag.OpenGrievances as List<Grievance> ?? new List<Grievance>();
     var demo = (User.FindFirst("RegisterNumber")?.Value ?? "").StartsWith("DEMO-", StringComparison.Ordinal);
 }
+<section class="uw-intro"><div><span class="uw-kicker">Faculty workspace / UniChrist</span><h1>Teaching overview</h1><p>Plan your teaching day and review assigned responsibilities.</p><a class="uc-btn uc-btn-gold" href="/faculty/timetable">Teaching schedule →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-chalkboard-user"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review assigned classes</span></div><div><b>02</b><span>Prepare teaching records</span></div><div><b>03</b><span>Review student requests</span></div></div>
 <div class="fg-overview">
-<section class="fg-welcome"><div><span class="fg-eyebrow">Faculty workspace • Teaching & learning</span><h1>Your teaching workspace</h1><p>Plan classes, record attendance, review student requests and manage your schedule in one place.</p></div><div><a class="uc-btn uc-btn-gold" href="/faculty/timetable">Open timetable &rarr;</a></div></section>
+
 @if (demo) { <div class="fg-preview" role="note">Demonstration account. Sample schedule is illustrative; database-backed counts reflect the records currently returned by the application.</div> }
 <section aria-label="Faculty overview" class="fg-metrics">
 <a class="fg-metric" href="/faculty/timetable"><span class="fg-metric-top">Assigned lecture slots<span class="fg-metric-icon"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span></span><strong>@timetable.Count</strong><small>View schedule &rarr;</small></a>
