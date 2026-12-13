@@ -20,3 +20,10 @@ body[data-student-page="cafeteria"] .sp-hero-art,body[data-student-page="booksto
 @media(max-width:1050px){.sp-top{padding-inline:16px;gap:8px}.sp-top-actions{gap:6px}.sp-top-actions a{padding-inline:9px}.sp-top>strong{display:none}}
 @media(max-width:760px){.sp-top{min-height:64px;padding:9px max(12px,env(safe-area-inset-right)) 9px max(12px,env(safe-area-inset-left));gap:6px}.sp-top>div:first-child{flex:none}.sp-top .sp-mobile{min-width:56px;min-height:44px;padding-inline:8px;font-size:14px}.sp-top-actions{flex:1;justify-content:flex-end;min-width:0;gap:5px}.sp-top-actions a{min-height:44px;padding-inline:9px;font-size:13px}.sp-top .sp-top-label{display:none}.sp-main{padding:16px 12px;grid-template-columns:minmax(0,1fr)}.sp-main>*{min-width:0}.sp-panel{padding:16px}.sp-btn{white-space:normal;overflow-wrap:anywhere}.sp-nav-group a{min-height:44px}.sp-field input,.sp-field select,.sp-field textarea{max-width:100%;min-width:0;font-size:16px}.sp-sidebar{width:min(320px,88vw);padding-top:max(16px,env(safe-area-inset-top))}}
 @media(max-width:360px){.sp-top-actions a{padding-inline:7px;font-size:12px}.sp-top .sp-mobile{min-width:48px;font-size:12px;padding-inline:6px}.sp-main{padding-inline:10px}.sp-panel{padding:14px}}
+
+/* Final mobile interaction polish: responsive, low-cost touch feedback. */
+.sp-top-actions a,.sp-exit-links a,.sp-mobile,.sp-drawer-close{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background-color .14s,color .14s,border-color .14s}
+.sp-top-actions a:active,.sp-exit-links a:active,.sp-mobile:active,.sp-drawer-close:active{background:#dce7ee;color:#102A43;border-color:#9bb3c5}
+.sp-top-actions a:focus-visible,.sp-exit-links a:focus-visible{outline:3px solid #b5843e;outline-offset:2px}
+@media(max-width:760px){.sp-top-actions .sp-home-link{box-shadow:0 1px 2px #102a4315}.sp-top-actions a{letter-spacing:.005em}.sp-nav-group a{touch-action:manipulation}.sp-top-actions .sp-home-link:active{background:#235B79;color:white}}
+@media(prefers-reduced-motion:reduce){.sp-top-actions a,.sp-exit-links a,.sp-mobile,.sp-drawer-close{transition:none}}
