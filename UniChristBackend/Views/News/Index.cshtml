@@ -1,50 +1,5 @@
 @model List<UniChristBackend.Models.NewsArticleInfo>
-@{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "News & Notices";
-}
-<aside class="uc-container" role="note" style="padding-block:14px;font-size:13px;line-height:1.65;color:#624318;background:#fff9e9;"><strong>Demonstration records — not official announcements.</strong> These sample entries illustrate UniChrist's news and event interfaces. For actual current campus updates, see <a href="https://campusnewsbyc.wordpress.com/" target="_blank" rel="noopener noreferrer">Campus Chronicle</a> or the <a href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">official university website</a>.</aside>
-<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-            <span>News &amp; Notices</span>
-        </nav>
-        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">Prototype News &amp; Notices</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Sample records for testing the campus news interface.</p>
-    </div>
-</section>
-
-<section class="uc-container" style="padding:40px 24px;">
-    <div class="uc-card" style="margin-bottom:20px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-        <label for="newsSearch" class="skip-link">Search news articles</label>
-        <input id="newsSearch" type="search" class="uc-input" placeholder="Search news or notices..." style="max-width:320px;" />
-        <a href="/events" class="uc-btn uc-btn-outline uc-btn-sm">View Upcoming Events &rarr;</a>
-    </div>
-
-    <div id="newsGrid" class="uc-grid-3">
-        @foreach (var n in Model)
-        {
-            <article class="uc-card news-card" style="padding:0; overflow:hidden;">
-                <img src="@n.Image" alt="@n.Title" width="420" height="220" style="width:100%; height:180px; object-fit:cover;" />
-                <div style="padding:20px;">
-                    <span class="uc-status uc-status-info">@n.Category &bull; @n.Date</span>
-                    <h2 style="font-size:18px; margin:8px 0 6px;">@n.Title</h2>
-                    <p style="font-size:13px; color:#475569; margin-bottom:12px;">@n.Excerpt</p>
-                    <a href="/news/details/@n.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">Read Full Article &rarr;</a>
-                </div>
-            </article>
-        }
-    </div>
-</section>
-
-@section Scripts {
-<script>
-document.getElementById('newsSearch').addEventListener('input', function (e) {
-    var q = e.target.value.trim().toLowerCase();
-    document.querySelectorAll('.news-card').forEach(function (card) {
-        card.style.display = (!q || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
-    });
-});
-</script>
-}
+@{ Layout="_PublicLayout"; ViewData["Title"]="Campus newsroom"; }
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Campus stories</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Newsroom</span><h1>Stories from campus.</h1><p>Follow actual campus sources or explore sample news records.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-newspaper"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Newsroom sections"><a href="/news">News</a><a href="/events">Events</a><a href="/announcements">Announcements</a><a href="/campus-life/gallery">Campus gallery</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic prototype.</strong> Example records are not actual notices or upcoming events. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus updates ↗</a> · <a class="fx-link" href="https://campusnewsbyc.wordpress.com/" target="_blank" rel="noopener noreferrer">Campus Chronicle ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Published campus coverage</span><h2>Discover real campus stories.</h2><div class="fx-split"><figure class="fx-image"><img src="/images/prompt_life_at_christ.jpg" alt="Bhasha Utsav cultural performance" loading="lazy"><figcaption><a class="fx-link" href="https://collegedunia.com/university/64887-christ-university-bangalore-yeshwanthpur-campus-bangalore/gallery" target="_blank" rel="noopener noreferrer">Collegedunia campus gallery ↗</a></figcaption></figure><div class="fx-side"><h3>Campus Chronicle</h3><p>Read original campus reporting directly from its publisher.</p><a class="fx-link" href="https://campusnewsbyc.wordpress.com/" target="_blank" rel="noopener noreferrer">Read campus coverage ↗</a></div></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Prototype archive</span><h2>Search example news.</h2><label class="fx-field">Search news<input id="newsSearch" type="search" placeholder="Search example records"></label><div class="fx-rows" id="newsGrid"><article class="news-card"><span class="fx-number">01</span><div><span class="fx-kicker">DEMONSTRATION RECORD</span><h3>Academic project evaluation</h3><p>An example announcement record illustrating project assessment information.</p></div><a class="fx-button" href="/news/details/dbms-bca381-evaluation">Read example →</a></article><article class="news-card"><span class="fx-number">02</span><div><span class="fx-kicker">DEMONSTRATION RECORD</span><h3>Campus service prototype</h3><p>An example story about campus services in the academic project.</p></div><a class="fx-button" href="/news/details/smart-campus-services-launch">Read example →</a></article><article class="news-card"><span class="fx-number">03</span><div><span class="fx-kicker">DEMONSTRATION RECORD</span><h3>Admission information</h3><p>A sample archive item; consult official current programme information.</p></div><a class="fx-button" href="/news/details/admissions-2026-cycle">Read example →</a></article></div><p id="fx-news-status" role="status"></p></div></section></div>
+@section Scripts { <script src="~/js/flagship-public.js"></script> }

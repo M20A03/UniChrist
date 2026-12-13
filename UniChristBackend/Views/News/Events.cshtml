@@ -1,30 +1,4 @@
 @model List<UniChristBackend.Models.CampusEventInfo>
-@{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Prototype Campus Events";
-}
-<aside class="uc-container" role="note" style="padding-block:14px;font-size:13px;line-height:1.65;color:#624318;background:#fff9e9;"><strong>Demonstration records — not official announcements.</strong> These sample entries illustrate UniChrist's news and event interfaces. For actual current campus updates, see <a href="https://campusnewsbyc.wordpress.com/" target="_blank" rel="noopener noreferrer">Campus Chronicle</a> or the <a href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">official university website</a>.</aside>
-<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-            <span>Events</span>
-        </nav>
-        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">Demonstration Events Calendar</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Sample event records for demonstrating campus event discovery and registration.</p>
-    </div>
-</section>
-
-<section class="uc-container" style="padding:40px 24px;">
-    <div class="uc-grid-3">
-        @foreach (var ev in Model)
-        {
-            <article class="uc-card uc-card-accent-gold">
-                <span class="uc-status uc-status-info">@ev.Category &bull; @ev.Date</span>
-                <h2 style="font-size:18px; margin:10px 0 6px;">@ev.Title</h2>
-                <p style="font-size:13px; color:#475569; margin-bottom:12px;">@ev.Venue &bull; @ev.Time<br />@ev.Description</p>
-                <a href="/events/details/@ev.Slug" style="font-size:13px; font-weight:600; color:#164B82; text-decoration:none;">View Event Details &rarr;</a>
-            </article>
-        }
-    </div>
-</section>
+@{ Layout="_PublicLayout"; ViewData["Title"]="Campus events"; }
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Campus stories</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Newsroom</span><h1>Campus moments.</h1><p>Explore example event formats, not an official event schedule.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-calendar-days"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Newsroom sections"><a href="/news">News</a><a href="/events">Events</a><a href="/announcements">Announcements</a><a href="/campus-life/gallery">Campus gallery</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic prototype.</strong> Example records are not actual notices or upcoming events. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus updates ↗</a> · <a class="fx-link" href="https://campusnewsbyc.wordpress.com/" target="_blank" rel="noopener noreferrer">Campus Chronicle ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Example events</span><h2>Explore activities.</h2><div class="fx-rows" id="fx-event-list"><article class="fx-event-row"><span class="fx-number">01</span><div><span class="fx-kicker">DEMONSTRATION RECORD</span><h3>Technology symposium</h3><p>Example academic activity; no confirmed schedule.</p></div><a class="fx-button" href="/events/details/byc-tech-symposium-2026">Read example →</a></article><article class="fx-event-row"><span class="fx-number">02</span><div><span class="fx-kicker">DEMONSTRATION RECORD</span><h3>Coding and database challenge</h3><p>Example collaborative problem-solving event.</p></div><a class="fx-button" href="/events/details/dbms-hackathon-2026">Read example →</a></article><article class="fx-event-row"><span class="fx-number">03</span><div><span class="fx-kicker">DEMONSTRATION RECORD</span><h3>Cultural evening</h3><p>Example performing arts activity.</p></div><a class="fx-button" href="/events/details/darpan-cultural-evening">Read example →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Current activity</span><h2>Find genuine event information.</h2><a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus site ↗</a></div></section></div>
