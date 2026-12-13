@@ -18,7 +18,7 @@ async function main(){
  const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({headless:true});
  const failures=[],results=[];
  try{
- assert.equal(pages.length,115,'Static route inventory changed; update expected scope explicitly');
+ assert.equal(pages.length,122,'Static route inventory changed; update expected scope explicitly');
  for(const width of [390,1440]){
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
  // Keep this test deterministic: external CDN requests are excluded; local assets still load.
