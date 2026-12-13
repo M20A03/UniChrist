@@ -44,3 +44,5 @@
         font-size: 32px !important;
     }
 }
+
+.uc-mobile-search{display:none}@media(max-width:960px){.uc-mobile-search{display:list-item}.uc-mobile-search a{display:flex;min-height:44px;align-items:center}}
