@@ -2,16 +2,16 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "Online Printing & Spiral Binding";
 }
-<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Document studio</h1><p>Prepare a local print configuration, estimate and sample token.</p><a class="uc-btn uc-btn-gold" href="/student/bookstore">Academic supplies →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-print"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Configure example job</span></div><div><b>02</b><span>Calculate sample cost</span></div><div><b>03</b><span>Review local token history</span></div></div>
+<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Document studio</h1><p>Choose a local PDF, configure a print estimate and prepare a sample token.</p><a class="uc-btn uc-btn-gold" href="/student/bookstore">Academic supplies →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-print"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Configure example job</span></div><div><b>02</b><span>Calculate sample cost</span></div><div><b>03</b><span>Review local token history</span></div></div>
 @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
 
 <div class="uc-grid-asymmetric">
     <div class="uc-card uc-card-accent-navy">
         <h2 style="font-size:18px; margin-bottom:12px;">Submit Print Job (Preview)</h2>
-        <form id="printForm">
+        <form id="printForm"><div class="pdf-picker" data-pdf-picker data-pages="prtPages" data-doc="prtDoc"><label class="pdf-drop"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><strong>Choose or drop a PDF</strong><span>PDF only · maximum 25 MB · stays on this device</span><input type="file" accept="application/pdf,.pdf" data-pdf-input aria-label="Choose PDF for print preview"></label><div class="pdf-info" hidden><strong data-pdf-name></strong><small data-pdf-size></small><div class="pdf-actions"><a data-pdf-open target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-outline">Open local PDF preview ↗</a><button type="button" data-pdf-remove class="uc-btn uc-btn-outline">Remove PDF</button></div></div><p data-pdf-status role="status" aria-live="polite">Select a sample PDF, or continue with a manual page estimate. Enter the total pages shown in your PDF viewer.</p></div>
             <div class="uc-field">
                 <label class="uc-label" for="prtDoc">Document Filename</label>
-                <input id="prtDoc" class="uc-input" required placeholder="e.g., BCA381_Project_Report.pdf" />
+                <input id="prtDoc" class="uc-input" required placeholder="Sample document label" maxlength="100" value="Sample document" />
             </div>
             <div class="uc-grid-2">
                 <div class="uc-field">
@@ -52,7 +52,9 @@
     </div>
 </div>
 
+@section Styles { <link rel="stylesheet" href="~/css/campus-service-upgrade.css" /> }
 @section Scripts {
+<script src="~/js/pdf-print-picker.js" defer></script>
 <script>
 (function () {
     function calcCost() {
@@ -74,7 +76,7 @@
         }
         wrap.innerHTML = '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Token</th><th>Document</th><th>Cost</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
             s.printJobs.map(function (j) {
-                return '<tr><td><strong>' + j.token + '</strong></td><td>' + j.docName + '<br/><span style="font-size:11.5px; color:#64748B;">' + j.pages + ' pgs x ' + j.copies + ' &bull; ' + j.binding + '</span></td><td>INR ' + j.cost + '</td><td><span class="uc-status uc-status-info">' + j.status + '</span></td>' +
+                return '<tr><td><strong>' + j.token + '</strong></td><td>' + UniChristDemoStore.escapeHtml(j.docName) + '<br/><span style="font-size:11.5px; color:#64748B;">' + j.pages + ' pgs x ' + j.copies + ' &bull; ' + j.binding + '</span></td><td>INR ' + j.cost + '</td><td><span class="uc-status uc-status-info">' + j.status + '</span></td>' +
                     '<td><button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-cancel="' + j.id + '">Cancel</button></td></tr>';
             }).join('') + '</tbody></table></div>';
 
@@ -98,7 +100,7 @@
         var bindEl = document.getElementById('prtBind');
         s.printJobs.unshift({
             id: 'PRT-' + (502 + s.printJobs.length),
-            docName: document.getElementById('prtDoc').value.trim(),
+            docName: 'Sample document (not uploaded)',
             pages: parseInt(document.getElementById('prtPages').value, 10),
             copies: parseInt(document.getElementById('prtCopies').value, 10),
             mode: modeEl.options[modeEl.selectedIndex].text,
