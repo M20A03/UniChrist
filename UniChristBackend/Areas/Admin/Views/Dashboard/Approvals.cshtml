@@ -3,7 +3,7 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Grievance Administration";
 }
-@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Grievance Administration & SLA Queue", "Search, filter, inspect ticket timelines, assign staff, and record resolution actions.", "Admin Portal", "/admin/dashboard"))
+<section class="uw-intro"><div><span class="uw-kicker">Admin workspace / UniChrist</span><h1>Grievance administration</h1><p>Review and inspect ticket details using the existing administrative controls.</p><a class="uc-btn uc-btn-gold" href="/admin/logs">Audit trail →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-life-ring"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Filter ticket queue</span></div><div><b>02</b><span>Inspect details and timeline</span></div><div><b>03</b><span>Review assignment or resolution</span></div></div>
 @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
 
 <div class="uc-card" style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">

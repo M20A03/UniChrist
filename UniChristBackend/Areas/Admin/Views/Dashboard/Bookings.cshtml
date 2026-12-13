@@ -5,6 +5,7 @@
     var slots = ViewBag.ParkingSlots as List<ParkingSlot> ?? new List<ParkingSlot>();
     var orders = ViewBag.Orders as List<CafeteriaOrder> ?? new List<CafeteriaOrder>();
 }
+<section class="uw-intro"><div><span class="uw-kicker">Admin workspace / UniChrist</span><h1>Campus bookings</h1><p>Inspect current server-returned parking and cafeteria records.</p><a class="uc-btn uc-btn-gold" href="/admin/dashboard">Operations centre →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-calendar-check"></i></div></div></section><div class="uw-filter"><label for="uw-query">Filter returned records</label><input id="uw-query" class="uc-input" type="search" placeholder="Search current records"><span role="status"></span></div><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review parking state</span></div><div><b>02</b><span>Inspect recent orders</span></div><div><b>03</b><span>Check record availability</span></div></div>
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
     <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
         <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Parking Slot Status (@slots.Count)</h2>

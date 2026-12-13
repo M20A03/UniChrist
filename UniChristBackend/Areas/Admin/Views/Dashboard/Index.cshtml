@@ -3,8 +3,9 @@
     ViewData["Title"] = "System Administration Dashboard";
     var demo = (User.FindFirst("RegisterNumber")?.Value ?? "").StartsWith("DEMO-", StringComparison.Ordinal);
 }
+<section class="uw-intro"><div><span class="uw-kicker">Admin workspace / UniChrist</span><h1>Campus operations centre</h1><p>Manage authorized access, service records and operational review.</p><a class="uc-btn uc-btn-gold" href="/admin/approvals">Grievance administration →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-gauge-high"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review operational records</span></div><div><b>02</b><span>Inspect access and service queues</span></div><div><b>03</b><span>Review audit trail</span></div></div>
 <div class="fg-overview">
-<section class="fg-welcome"><div><span class="fg-eyebrow">Administration • Campus operations</span><h1>Campus operations centre</h1><p>Manage access, review campus service activity and oversee grievances and audit records.</p></div><div><a class="uc-btn uc-btn-gold" href="/admin/approvals">Review grievance queue &rarr;</a></div></section>
+
 @if (demo) { <div class="fg-preview" role="note">Demonstration account. Server counts reflect current database responses, not fabricated operational totals. Demo workflows are labelled on their respective pages.</div> }
 <section class="fg-metrics" aria-label="System overview">
 <a class="fg-metric" href="/admin/users"><span class="fg-metric-top">Registered users<span class="fg-metric-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span></span><strong>@ViewBag.TotalUsers</strong><small>Manage user accounts &rarr;</small></a>

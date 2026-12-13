@@ -5,8 +5,9 @@
     var live = ViewBag.LiveFaculty as List<FacultyLiveLocationDto> ?? new List<FacultyLiveLocationDto>();
     var demo = (User.FindFirst("RegisterNumber")?.Value ?? "").StartsWith("DEMO-", StringComparison.Ordinal);
 }
+<section class="uw-intro"><div><span class="uw-kicker">HOD workspace / UniChrist</span><h1>Department overview</h1><p>Coordinate departmental teaching and review responsibilities.</p><a class="uc-btn uc-btn-gold" href="/hod/analytics">Academic reports →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-building-columns"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review departmental records</span></div><div><b>02</b><span>Inspect faculty workload</span></div><div><b>03</b><span>Review academic approvals</span></div></div>
 <div class="fg-overview">
-<section class="fg-welcome"><div><span class="fg-eyebrow">Department leadership • Academic operations</span><h1>Department overview</h1><p>Coordinate faculty workloads, review approvals and monitor departmental academic performance.</p></div><div><a class="uc-btn uc-btn-gold" href="/hod/analytics">View academic reports &rarr;</a></div></section>
+
 @if (demo) { <div class="fg-preview" role="note">Demonstration account. Sample staff workload is illustrative; counters remain connected to existing server data.</div> }
 <section class="fg-metrics" aria-label="Department overview">
 <a class="fg-metric" href="/hod/faculty"><span class="fg-metric-top">Department faculty<span class="fg-metric-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></span></span><strong>@ViewBag.FacultyCount</strong><small>Explore faculty roster &rarr;</small></a>
