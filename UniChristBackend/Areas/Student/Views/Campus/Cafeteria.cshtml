@@ -5,6 +5,7 @@
     var vendors = ViewBag.Vendors as List<CafeteriaVendor> ?? new List<CafeteriaVendor>();
     var orders = ViewBag.MyOrders as List<CafeteriaOrder> ?? new List<CafeteriaOrder>();
 }
+<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Campus dining</h1><p>Browse server-returned vendors and items; separate actual server actions from the local cart preview.</p><a class="uc-btn uc-btn-gold" href="/student/directory">Campus services →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-utensils"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review menu records</span></div><div><b>02</b><span>Choose quantity</span></div><div><b>03</b><span>Review order or demo cart</span></div></div>
 
 @if (TempData["Success"] != null)
 {
@@ -19,7 +20,7 @@
     </div>
 }
 
-<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px; margin-bottom:24px;">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:20px; margin-bottom:24px;">
     @foreach (var vendor in vendors)
     {
         <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
@@ -90,7 +91,7 @@
         list.innerHTML = s.cafeteriaCart.map(function (c, idx) {
             total += c.price * c.qty;
             return '<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #F1F5F9;">' +
-                '<span><strong>' + c.name + '</strong> x ' + c.qty + ' (INR ' + (c.price * c.qty).toFixed(2) + ')</span>' +
+                '<span><strong>' + UniChristDemoStore.escapeHtml(c.name) + '</strong> x ' + c.qty + ' (INR ' + (c.price * c.qty).toFixed(2) + ')</span>' +
                 '<div style="display:flex; gap:6px;">' +
                 '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-qty="' + idx + ':1">+</button>' +
                 '<button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-qty="' + idx + ':-1">-</button>' +

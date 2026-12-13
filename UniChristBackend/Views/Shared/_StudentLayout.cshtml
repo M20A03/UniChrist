@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="~/css/unichrist-ui.css" />
     <link rel="stylesheet" href="~/css/responsive-portal.css" />
     @await RenderSectionAsync("Styles", required: false)
+<link rel="stylesheet" href="~/css/authenticated-flagship.css" />
 </head>
 <body data-workspace="student">
     <div id="ucDrawerBackdrop" class="uc-drawer-backdrop" aria-hidden="true"></div>
@@ -112,5 +113,6 @@
         })();
     </script>
     @await RenderSectionAsync("Scripts", required: false)
+<script src="~/js/authenticated-flagship.js"></script>
 </body>
 </html>

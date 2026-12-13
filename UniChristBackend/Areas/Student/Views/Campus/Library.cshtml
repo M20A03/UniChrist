@@ -3,8 +3,7 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "Central Library OPAC";
 }
-@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Knowledge Commons Library OPAC", "Search catalog, reserve available titles, and review borrowed books.", "Student ERP", "/student/dashboard"))
-
+<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Knowledge Centre</h1><p>Search the existing server catalogue and review illustrative borrowing tools.</p><a class="uc-btn uc-btn-gold" href="/student/resources">Learning resources →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-book-open"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Search catalogue</span></div><div><b>02</b><span>Review available records</span></div><div><b>03</b><span>Inspect sample reservations</span></div></div>
 <div class="uc-card" style="margin-bottom:20px;">
     <form method="get" action="/student/library" style="display:flex; gap:10px; max-width:540px;">
         <input type="text" name="query" value="@ViewBag.Query" placeholder="Search by title, author, or ISBN..." class="uc-input" />
