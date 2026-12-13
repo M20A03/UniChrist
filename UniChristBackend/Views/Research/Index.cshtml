@@ -1,57 +1,7 @@
 @{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Research & Innovation";
+ Layout="_PublicLayout";
+ 
+ ViewData["Title"]="Questions that shape tomorrow.";
 }
-
-<section style="background:#0B2343; color:#FFFFFF; padding:56px 0; border-bottom:3px solid #C5A059;">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-            <span>Research</span>
-        </nav>
-        <h1 style="color:#FFFFFF; font-size:clamp(30px, 4vw, 44px); margin:10px 0 12px;">Research, Innovation &amp; Doctoral Inquiry</h1>
-        <p style="font-size:16px; color:#E2E8F0; max-width:740px; line-height:1.7;">
-            Advancing interdisciplinary scholarship across Computing Systems, Quantitative Finance, Data Science, and Behavioural Inquiry at Bangalore Yeshwanthpur Campus.
-        </p>
-        <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;">
-            <a href="/research/centres" class="uc-btn uc-btn-gold uc-btn-sm">Research Centres (3)</a>
-            <a href="/research/areas" class="uc-btn uc-btn-outline-light uc-btn-sm">Research Areas</a>
-            <a href="/research/doctoral" class="uc-btn uc-btn-outline-light uc-btn-sm">Doctoral (PhD)</a>
-        </div>
-    </div>
-</section>
-
-<section class="uc-container uc-section">
-    <h2 style="font-size:clamp(24px, 3vw, 32px); margin-bottom:16px;">BYC Research Centres &amp; Laboratories</h2>
-    <div class="uc-grid-3" style="gap:20px; margin-bottom:48px;">
-        @foreach (var c in UniChristBackend.Models.PublicCatalogData.ResearchCentres)
-        {
-            <article class="uc-card uc-card-flex" style="border-top:3px solid #164B82;">
-                <span class="uc-status uc-status-info">@c.Block</span>
-                <h3 style="font-size:19px; margin:10px 0 6px;">@c.Name</h3>
-                <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">@c.Summary</p>
-                <a href="/research/centres/@c.Slug" style="color:#164B82; font-weight:600; font-size:13px; text-decoration:none;">Centre Profile &amp; Labs &rarr;</a>
-            </article>
-        }
-    </div>
-
-    <h2 style="font-size:24px; margin-bottom:14px;">Explore Research Ecosystem</h2>
-    <div class="uc-event-list">
-        <div class="uc-event-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <div><strong>Research Areas</strong> &mdash; Interdisciplinary priority domains across six schools</div>
-            <a href="/research/areas" class="uc-btn uc-btn-outline uc-btn-sm">View Areas &rarr;</a>
-        </div>
-        <div class="uc-event-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <div><strong>Publications &amp; Digital Repositories</strong> &mdash; Knowledge Commons &amp; official CHRIST research archive</div>
-            <a href="/research/publications" class="uc-btn uc-btn-outline uc-btn-sm">View Publications &rarr;</a>
-        </div>
-        <div class="uc-event-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <div><strong>Innovation &amp; Incubation</strong> &mdash; Student prototype mentoring and technical architecture reviews</div>
-            <a href="/research/innovation" class="uc-btn uc-btn-outline uc-btn-sm">View Innovation &rarr;</a>
-        </div>
-        <div class="uc-event-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-            <div><strong>Student Research Opportunities</strong> &mdash; Honours dissertations and summer research fellowships</div>
-            <a href="/research/student-opportunities" class="uc-btn uc-btn-outline uc-btn-sm">View Opportunities &rarr;</a>
-        </div>
-    </div>
-</section>
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Inquiry &amp; discovery</span><h1>Questions that shape tomorrow.</h1><p>Explore research interests, knowledge resources and academic preparation.</p></div><figure class="fx-image"><img src="/images/prompt_academic_excellence.jpg" alt="Yeshwanthpur Library and Information Centre" decoding="async"><figcaption><a href="https://christuniversity.in/photos/72177720328905291" target="_blank" rel="noopener noreferrer">CHRIST official library gallery ↗</a></figcaption></figure></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/research" aria-current="page">Overview</a><a href="/research/centres">Research themes</a><a href="/research/areas">Areas of inquiry</a><a href="/research/publications">Publication discovery</a><a href="/research/innovation">Innovation</a><a href="/research/doctoral">Doctoral</a><a href="/research/student-opportunities">Student research</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Research exploration</span><h2>Find your question.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Computing &amp; data systems</h3><p>Explore databases, algorithms and the design of reliable software.</p></div><a class="fx-button" href="/research/centres/computing-data-systems">Explore theme →</a></article><article><span class="fx-number">02</span><div><h3>Quantitative finance &amp; analytics</h3><p>Explore financial analysis, data modelling and business decision-making.</p></div><a class="fx-button" href="/research/centres/quantitative-finance-analytics">Explore theme →</a></article><article><span class="fx-number">03</span><div><h3>Behavioural &amp; social inquiry</h3><p>Explore human behaviour, social questions and ethical research methods.</p></div><a class="fx-button" href="/research/centres/behavioural-social-inquiry">Explore theme →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Knowledge journey</span><h2>From inquiry to discovery.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Research areas</h3><p>Explore possible interdisciplinary topics.</p></div><a class="fx-button" href="/research/areas">Explore →</a></article><article><span class="fx-number">02</span><div><h3>Publications</h3><p>Discover example publication themes and official resources.</p></div><a class="fx-button" href="/research/publications">Explore →</a></article><article><span class="fx-number">03</span><div><h3>Innovation</h3><p>Plan a project or prototype.</p></div><a class="fx-button" href="/research/innovation">Explore →</a></article><article><span class="fx-number">04</span><div><h3>Doctoral study</h3><p>Prepare for research admissions.</p></div><a class="fx-button" href="/research/doctoral">Explore →</a></article><article><span class="fx-number">05</span><div><h3>Student research</h3><p>Build your research plan.</p></div><a class="fx-button" href="/research/student-opportunities">Explore →</a></article></div></div></section></div>

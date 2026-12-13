@@ -1,66 +1,7 @@
 @{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Placements & Career Guidance";
+ Layout="_PublicLayout";
+ 
+ ViewData["Title"]="Prepare for what comes next.";
 }
-
-<section style="background:#0B2343; color:#FFFFFF; padding:56px 0; border-bottom:3px solid #C5A059;">
-    <div class="uc-container uc-hero-grid">
-        <div>
-            <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-                <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-                <span>Placements</span>
-            </nav>
-            <h1 style="color:#FFFFFF; font-size:clamp(30px, 4vw, 44px); margin:10px 0 12px;">Placements &amp; Career Guidance</h1>
-            <p style="font-size:16px; color:#E2E8F0; line-height:1.7; margin-bottom:20px;">
-                The Centre for Placement &amp; Career Guidance prepares Bangalore Yeshwanthpur Campus scholars for industry careers, internships, and higher studies through structured training and transparent campus drives.
-            </p>
-            <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                <a href="/placements/recruitment" class="uc-btn uc-btn-gold uc-btn-sm">Recruitment Process</a>
-                <a href="/placements/reports" class="uc-btn uc-btn-outline-light uc-btn-sm">Official Reports &amp; Disclosures</a>
-            </div>
-        </div>
-        <div class="uc-card" style="background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.18); color:#FFFFFF;">
-            <span class="uc-status uc-status-gold">Academic Integrity Notice</span>
-            <h2 style="color:#FFFFFF; font-size:20px; margin:10px 0 8px;">Verified Institutional Disclosures</h2>
-            <p style="color:#CBD5E1; font-size:13.5px; line-height:1.65; margin-bottom:14px;">UniChrist does not fabricate salary packages, placement percentages, or recruiter logos. Official placement statistics are published directly by CHRIST University.</p>
-            <a href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-outline-light uc-btn-sm">Visit Official Placement Cell &nearr;</a>
-        </div>
-    </div>
-</section>
-
-<section class="uc-container uc-section">
-    <h2 style="font-size:clamp(24px, 3vw, 32px); margin-bottom:8px;">Placement &amp; Career Pathways</h2>
-    <p style="color:#475569; margin-bottom:24px;">Explore dedicated guides for career services, campus recruitment, internships, aptitude training, and student opportunities.</p>
-    <div class="uc-grid-3" style="gap:20px;">
-        <article class="uc-card uc-card-flex">
-            <h3 style="font-size:19px; margin-bottom:8px;">Career Services</h3>
-            <p style="font-size:13.5px; color:#475569;">1-on-1 resume clinics, portfolio mentoring, and higher-studies advising from Semester III onward.</p>
-            <a href="/placements/career-services" style="color:#164B82; font-weight:600; font-size:13px; text-decoration:none;">Explore Career Services &rarr;</a>
-        </article>
-        <article class="uc-card uc-card-flex">
-            <h3 style="font-size:19px; margin-bottom:8px;">Recruitment Process</h3>
-            <p style="font-size:13.5px; color:#475569;">Pre-placement talks, aptitude rounds, technical evaluations, and final panel interviews.</p>
-            <a href="/placements/recruitment" style="color:#164B82; font-weight:600; font-size:13px; text-decoration:none;">View Hiring Workflow &rarr;</a>
-        </article>
-        <article class="uc-card uc-card-flex">
-            <h3 style="font-size:19px; margin-bottom:8px;">Internships</h3>
-            <p style="font-size:13.5px; color:#475569;">Summer and final-semester credit-bearing internships across technology, finance, and analytics.</p>
-            <a href="/placements/internships" style="color:#164B82; font-weight:600; font-size:13px; text-decoration:none;">Internship Guidelines &rarr;</a>
-        </article>
-        <article class="uc-card uc-card-flex">
-            <h3 style="font-size:19px; margin-bottom:8px;">Training &amp; Workshops</h3>
-            <p style="font-size:13.5px; color:#475569;">Quantitative aptitude, SQL/DBMS problem-solving, mock interviews, and communication labs.</p>
-            <a href="/placements/training" style="color:#164B82; font-weight:600; font-size:13px; text-decoration:none;">Training Curriculum &rarr;</a>
-        </article>
-        <article class="uc-card uc-card-flex">
-            <h3 style="font-size:19px; margin-bottom:8px;">Placement Reports</h3>
-            <p style="font-size:13.5px; color:#475569;">Access official NIRF and university-published annual career progression reports.</p>
-            <a href="/placements/reports" style="color:#164B82; font-weight:600; font-size:13px; text-decoration:none;">View Disclosures &rarr;</a>
-        </article>
-        <article class="uc-card uc-card-flex">
-            <h3 style="font-size:19px; margin-bottom:8px;">Student Opportunities</h3>
-            <p style="font-size:13.5px; color:#475569;">Hackathons, case competitions, ACM chapter showcases, and peer mentorship roles.</p>
-            <a href="/placements/student-opportunities" style="color:#164B82; font-weight:600; font-size:13px; text-decoration:none;">Explore Opportunities &rarr;</a>
-        </article>
-    </div>
-</section>
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/placements">Careers</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Career development</span><h1>Prepare for what comes next.</h1><p>Explore career readiness, internships and recruitment preparation.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-briefcase"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/placements" aria-current="page">Overview</a><a href="/placements/career-services">Career services</a><a href="/placements/recruitment">Recruitment</a><a href="/placements/internships">Internships</a><a href="/placements/training">Training</a><a href="/placements/reports">Reports</a><a href="/placements/student-opportunities">Student opportunities</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Career pathways</span><h2>Plan your next step.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Career services</h3><p>Prepare a strong application and portfolio.</p></div><a class="fx-button" href="/placements/career-services">Explore →</a></article><article><span class="fx-number">02</span><div><h3>Recruitment</h3><p>Understand a typical hiring journey.</p></div><a class="fx-button" href="/placements/recruitment">Explore →</a></article><article><span class="fx-number">03</span><div><h3>Internships</h3><p>Plan meaningful work experience.</p></div><a class="fx-button" href="/placements/internships">Explore →</a></article><article><span class="fx-number">04</span><div><h3>Training</h3><p>Build skills and practise interviews.</p></div><a class="fx-button" href="/placements/training">Explore →</a></article><article><span class="fx-number">05</span><div><h3>Reports</h3><p>Locate official outcome disclosures.</p></div><a class="fx-button" href="/placements/reports">Explore →</a></article><article><span class="fx-number">06</span><div><h3>Student opportunities</h3><p>Build evidence of your skills.</p></div><a class="fx-button" href="/placements/student-opportunities">Explore →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Career evidence</span><h2>Use official outcome information.</h2><p>UniChrist does not publish invented placement rates, salary figures or recruiter guarantees.</p><a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">Official placement information ↗</a></div></section></div>

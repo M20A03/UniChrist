@@ -1,30 +1,7 @@
 @{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Placement Reports & Disclosures";
+ Layout="_PublicLayout";
+ 
+ ViewData["Title"]="Outcomes with context.";
 }
-<section class="uc-editorial-band-white">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a> <span aria-hidden="true">/</span>
-            <a href="/placements">Placements</a> <span aria-hidden="true">/</span>
-            <span>Reports &amp; Disclosures</span>
-        </nav>
-        <h1 style="font-size:clamp(28px, 4vw, 40px); margin:10px 0 8px;">Verified Placement Reports &amp; NIRF Disclosures</h1>
-        <p style="font-size:15.5px; color:#475569; max-width:740px; margin:0;">UniChrist links directly to official institutional disclosures rather than publishing unverified prototype statistics.</p>
-    </div>
-</section>
-
-<section class="uc-container uc-grid-2" style="padding:48px 24px; gap:24px;">
-    <article class="uc-card">
-        <span class="uc-status uc-status-gold">Official Source</span>
-        <h2 style="font-size:20px; margin:10px 0 8px;">CHRIST University Placement Cell</h2>
-        <p style="font-size:14px; color:#475569; line-height:1.7;">Access verified annual placement summaries, recruiter guidelines, and campus coordinator contacts.</p>
-        <a href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-primary uc-btn-sm">Open Official Placement Portal &nearr;</a>
-    </article>
-    <article class="uc-card">
-        <span class="uc-status uc-status-info">Statutory Filing</span>
-        <h2 style="font-size:20px; margin:10px 0 8px;">NIRF &amp; IQAC Graduation Outcomes</h2>
-        <p style="font-size:14px; color:#475569; line-height:1.7;">Review statutory graduation and higher-studies progression metrics filed under NIRF.</p>
-        <a href="https://christuniversity.in/iqac" target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-outline uc-btn-sm">View IQAC Disclosures &nearr;</a>
-    </article>
-</section>
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/placements">Careers</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Career development</span><h1>Outcomes with context.</h1><p>Use published university reports rather than invented statistics.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-chart-column"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/placements">Overview</a><a href="/placements/career-services">Career services</a><a href="/placements/recruitment">Recruitment</a><a href="/placements/internships">Internships</a><a href="/placements/training">Training</a><a href="/placements/reports" aria-current="page">Reports</a><a href="/placements/student-opportunities">Student opportunities</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Official disclosures</span><h2>Find the evidence.</h2><div class="fx-split"><div><p>Compare published outcome definitions, reporting periods and programme coverage before interpreting placement statistics.</p><a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">University placement information ↗</a></div><aside class="fx-side"><h3>What to check</h3><div class="fx-checklist"><label><input type="checkbox"><span>Reporting year</span></label><label><input type="checkbox"><span>Campus and programme coverage</span></label><label><input type="checkbox"><span>Definition of placement</span></label><label><input type="checkbox"><span>Source and methodology</span></label></div></aside></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Further guidance</span><h2>Prepare your own career pathway.</h2><a class="fx-button" href="/placements/career-services">Career services →</a></div></section></div>

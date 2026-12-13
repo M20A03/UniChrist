@@ -1,29 +1,7 @@
-@model List<UniChristBackend.Models.ResearchCentreInfo>
 @{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Research Centres";
+ Layout="_PublicLayout";
+ 
+ ViewData["Title"]="Explore research themes.";
 }
-<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-            <a href="/research" style="color:#DFBF7A;">Research</a> <span aria-hidden="true">/</span>
-            <span>Research Centres</span>
-        </nav>
-        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">BYC Research Centres</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Specialized laboratories and interdisciplinary cells supporting faculty and student scholarship.</p>
-    </div>
-</section>
-
-<section class="uc-container uc-grid-3" style="padding:48px 24px; gap:20px;">
-    @foreach (var c in Model)
-    {
-        <article class="uc-card uc-card-flex">
-            <span class="uc-status uc-status-info">@c.Block</span>
-            <h2 style="font-size:20px; margin:10px 0 6px;">@c.Name</h2>
-            <p style="font-size:13px; color:#64748B; margin:0 0 8px;">@c.Focus</p>
-            <p style="font-size:13.5px; color:#475569; margin-bottom:14px;">@c.Summary</p>
-            <a href="/research/centres/@c.Slug" class="uc-btn uc-btn-primary uc-btn-sm">View Centre Details &rarr;</a>
-        </article>
-    }
-</section>
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Inquiry &amp; discovery</span><h1>Explore research themes.</h1><p>Three example research profiles, not verified campus laboratory names.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-flask"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/research">Overview</a><a href="/research/centres" aria-current="page">Research themes</a><a href="/research/areas">Areas of inquiry</a><a href="/research/publications">Publication discovery</a><a href="/research/innovation">Innovation</a><a href="/research/doctoral">Doctoral</a><a href="/research/student-opportunities">Student research</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Research discovery</span><h2>Choose an area of inquiry.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Computing &amp; data systems</h3><p>Explore databases, algorithms and the design of reliable software.</p></div><a class="fx-button" href="/research/centres/computing-data-systems">Explore theme →</a></article><article><span class="fx-number">02</span><div><h3>Quantitative finance &amp; analytics</h3><p>Explore financial analysis, data modelling and business decision-making.</p></div><a class="fx-button" href="/research/centres/quantitative-finance-analytics">Explore theme →</a></article><article><span class="fx-number">03</span><div><h3>Behavioural &amp; social inquiry</h3><p>Explore human behaviour, social questions and ethical research methods.</p></div><a class="fx-button" href="/research/centres/behavioural-social-inquiry">Explore theme →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Official research information</span><h2>Find actual centres and contacts.</h2><p>Confirm current centre names, infrastructure and supervisors with the university.</p><a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">University research information ↗</a></div></section></div>
