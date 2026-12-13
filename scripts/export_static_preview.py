@@ -135,8 +135,9 @@ def main() -> None:
     parser.add_argument("--base-url", default="http://127.0.0.1:5000")
     args = parser.parse_args()
 
-    if PUBLIC_OUT.exists():
-        shutil.rmtree(PUBLIC_OUT)
+    # The student preview is maintained separately from canonical MVC snapshots.
+    # Never delete the complete public tree: it contains 22 authored student routes,
+    # their CSS/JS and the credential-free Vercel entry.
     PUBLIC_OUT.mkdir(parents=True, exist_ok=True)
 
     for folder in ("css", "js", "images"):
@@ -147,7 +148,16 @@ def main() -> None:
     dead_links = []
     token_leaks = []
     for route, rel_out in ROUTES:
+        # Keep the intentionally credential-free static entry instead of exporting
+        # the authenticated server's sign-in form onto a static host.
+        if route == "/Account/Login" and (PUBLIC_OUT / rel_out).exists():
+            existing = (PUBLIC_OUT / rel_out).read_text(encoding="utf-8")
+            if "/preview/student/dashboard" in existing and 'id="loginForm"' not in existing:
+                continue
         html = fetch_html(args.base_url, route)
+        if route == "/":
+            html = html.replace("</head>", '<script src="/js/legacy-navigation.js"></script>\n</head>', 1)
+            html = html.replace('class="byc-actions">', 'class="byc-actions"><a class="byc-secondary" href="/preview/student/dashboard">Student workspace →</a>', 1)
         html = re.sub(r'<input[^>]*name="__RequestVerificationToken"[^>]*>', '', html, flags=re.IGNORECASE)
         html = re.sub(r"<body([^>]*)>", r'<body\1 data-static-preview="true">\n' + PREVIEW_BANNER, html, count=1, flags=re.IGNORECASE)
         out_path = PUBLIC_OUT / rel_out

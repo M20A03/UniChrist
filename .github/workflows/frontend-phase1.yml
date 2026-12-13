@@ -1,0 +1,44 @@
+name: Phase 1 frontend verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'UniChristBackend/**'
+      - 'unichrist-web/public/**'
+      - 'tests/**'
+      - '.github/workflows/frontend-phase1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/flagship-playwright" playwright@1.50.1
+          "$RUNNER_TEMP/flagship-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check static preview in Chromium
+        env:
+          NODE_PATH: ${{ runner.temp }}/flagship-playwright/node_modules
+        run: node tests/verify_flagship_static.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flagship-browser-evidence
+          path: artifacts/flagship-qa
+          if-no-files-found: warn
+  canonical-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build UniChristBackend/UniChristBackend.csproj --configuration Release

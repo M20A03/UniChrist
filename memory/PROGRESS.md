@@ -36,3 +36,9 @@
 
 ## Batch 08 — individual student preview rebuild
 - 22/22 static student preview page bodies rebuilt on main across 08A/B/C. Dedicated charts, schedules, forms, original illustrated products, catalogue layouts, service workflows, schematic map and dimensional motion effects. Existing control IDs preserved; browser QA and authenticated MVC parity still pending. No backend/database changes. Remaining public routes still require individual redesign and source review.
+
+
+## Phase 1 implementation handoff
+- All 115 static page files and 38 authenticated area views modified against baseline. 22 student preview bodies individually rebuilt; authenticated pages enhanced while preserving existing workflows.
+- Added reproducible static Chromium verification and canonical build CI; results not yet available. See docs/frontend/PHASE1_IMPLEMENTATION_HANDOFF.md.
+- Phase 1 remains open pending actual browser/build evidence, visual acceptance, and remaining content/asset checks. Phase 2 on hold. Do not claim all buttons or routes verified without successful tests.
