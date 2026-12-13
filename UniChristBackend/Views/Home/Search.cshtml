@@ -28,11 +28,12 @@
     items.Add(("Contact", "BYC Campus Directory & Directions", "Nagasandra, Tumkur Road, Bengaluru 560073", "/contact"));
 }
 
-<section class="uc-container" style="padding:48px 24px;">
-    <h1 style="font-size:32px; margin-bottom:12px;">University Search</h1>
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / UniChrist</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic prototype</span><h1>Find the information you need.</h1><p>Search the academic prototype by keyword and category.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-magnifying-glass"></i></span></div></div></section><aside class="fx-source fx-frame" role="note">Search results include example programmes, news and events, not a live official university index.</aside><section class="uc-container" style="padding:48px 24px;">
+    <h2 style="font-size:24px; margin-bottom:12px;">Explore results</h2>
     <form action="/search" method="get" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
         <label for="globalSearchBox" class="skip-link">Search public university content</label>
-        <input id="globalSearchBox" name="q" value="@q" type="search" class="uc-input" style="max-width:420px;" placeholder="Search programmes, schools, news, events..." />
+        <input id="globalSearchBox" name="q" value="@q" type="search" class="uc-input" style="max-width:420px;" placeholder="Search example programmes, schools or services" />
         <select id="searchCatFilter" class="uc-select" style="max-width:180px;" aria-label="Filter by category">
             <option value="">All Categories</option>
             <option value="Programme">Programmes</option>
@@ -47,7 +48,7 @@
 
     <p id="searchCount" style="font-size:13px; color:#475569; margin-bottom:16px;"></p>
 
-    <div id="searchResultsContainer" class="uc-grid-2">
+    <div id="searchResultsContainer" class="fx-programme-list">
         @foreach (var item in items)
         {
             <a href="@item.Url" class="uc-card sr-card" data-cat="@item.Category" style="text-decoration:none; color:inherit;">
@@ -65,6 +66,7 @@
     </div>
 </section>
 
+</div>
 @section Scripts {
 <script>
 (function () {

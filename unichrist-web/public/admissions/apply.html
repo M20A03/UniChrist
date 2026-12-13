@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/css/unichrist-ui.css" />
     <link rel="stylesheet" href="/css/responsive-portal.css" />
     
+<link rel="stylesheet" href="/css/flagship-public.css">
 </head>
 <body data-workspace="public" data-static-preview="true">
 <div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
@@ -292,19 +293,7 @@
         </div>
     </nav>
 
-    <main id="main-content" class="public-editorial-main">
-        
-<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-            <a href="/admissions" style="color:#DFBF7A;">Admissions</a> <span aria-hidden="true">/</span>
-            <span>Apply Online</span>
-        </nav>
-        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">Admissions Application Pathway</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Step-by-step admissions journey for CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus.</p>
-    </div>
-</section>
+    <main id="main-content" class="public-editorial-main"><div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / UniChrist</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic prototype</span><h1>Start with the official application.</h1><p>Prepare a synthetic application summary or follow the official application pathway.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-file-signature"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Applicant guide"><a href="/admissions">Admissions overview</a><a href="/admissions/process">Process</a><a href="/admissions/eligibility">Eligibility</a><a href="/admissions/fees">Fees</a><a href="/admissions/faq">FAQs</a><a href="/admissions/apply">Application</a><a href="/admissions/enquiry">Enquiry</a></nav><div class="fx-paper">
 
 <section class="uc-container" style="padding:40px 24px;">
     <div class="uc-demo-banner" role="status">
@@ -330,11 +319,11 @@
                 </div>
                 <div class="uc-field">
                     <label class="uc-label" for="appName">Applicant Name (Sample)</label>
-                    <input id="appName" class="uc-input" required placeholder="e.g., Arjun Sharma (Demo)" />
+                    <input id="appName" maxlength="100" class="uc-input" required placeholder="e.g., Arjun Sharma (Demo)" />
                 </div>
                 <div class="uc-field">
                     <label class="uc-label" for="appBoard">10+2 / Qualifying Stream</label>
-                    <input id="appBoard" class="uc-input" required placeholder="e.g., CBSE Science / Commerce" />
+                    <input id="appBoard" maxlength="100" class="uc-input" required placeholder="e.g., CBSE Science / Commerce" />
                 </div>
                 <button type="submit" class="uc-btn uc-btn-primary">Generate Non-Official Preview Summary</button>
             </form>
@@ -356,7 +345,7 @@
 </section>
 
 
-    </main>
+    </div></div></main>
 
     <!-- Institutional Footer -->
     <footer class="institutional-footer" style="background:#07172C; color:#CBD5E1; padding:48px 0 24px; border-top:3px solid var(--christ-gold);">

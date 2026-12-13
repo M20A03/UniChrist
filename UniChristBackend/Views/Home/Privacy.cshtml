@@ -1,16 +1,3 @@
-@{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Privacy & Academic Prototype Disclosure";
-}
-
-<section style="max-width:900px; margin:48px auto; padding:0 32px;">
-    <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:32px;">
-        <h1 style="font-family:'Source Serif 4', serif; font-size:28px; color:#0B2343; margin-top:0;">Privacy Policy &amp; Academic Prototype Disclosure</h1>
-        <p style="font-size:14px; color:#475569; line-height:1.7;">
-            UniChrist is an academic software engineering and Database Management Systems (BCA381-4) project developed for CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus.
-        </p>
-        <p style="font-size:14px; color:#475569; line-height:1.7;">
-            Authentication uses HTTP-only cookies and PBKDF2 password hashing. Demonstration records (including sample Student ID cards and COE hall tickets) carry explicit <code>SAMPLE — NOT VALID</code> watermarks and are not official university credentials.
-        </p>
-    </div>
-</section>
+@{ Layout="_PublicLayout"; ViewData["Title"]="Privacy and prototype disclosure."; }
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / UniChrist</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic prototype</span><h1>Privacy and prototype disclosure.</h1><p>Understand what this independent academic project does and does not do.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-shield-halved"></i></span></div></div></section><section class="fx-section"><div class="fx-frame fx-split"><div><h2>Data and purpose.</h2><p>UniChrist is an independent academic project demonstrating campus service workflows. The Vercel preview uses synthetic examples and browser-side interactions; it does not authenticate users or connect to university services.</p><p>Do not enter real credentials, private records, payment information or medical documents into the preview.</p></div><aside class="fx-side"><h3>Separate authenticated application</h3><p>The canonical ASP.NET application has its own server-side authentication and database configuration. This disclosure is not a certification of deployment security.</p><a class="fx-button" href="/contact">Contact information →</a></aside></div></section></div>

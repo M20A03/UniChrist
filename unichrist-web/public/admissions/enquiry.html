@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/css/unichrist-ui.css" />
     <link rel="stylesheet" href="/css/responsive-portal.css" />
     
+<link rel="stylesheet" href="/css/flagship-public.css">
 </head>
 <body data-workspace="public" data-static-preview="true">
 <div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
@@ -292,19 +293,7 @@
         </div>
     </nav>
 
-    <main id="main-content" class="public-editorial-main">
-        
-<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-            <a href="/admissions" style="color:#DFBF7A;">Admissions</a> <span aria-hidden="true">/</span>
-            <span>Enquiry</span>
-        </nav>
-        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">Admissions Enquiry (Demonstration)</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Preview enquiry interface. For official admissions support, contact the CHRIST Office of Admissions.</p>
-    </div>
-</section>
+    <main id="main-content" class="public-editorial-main"><div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / UniChrist</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic prototype</span><h1>Get the right answer.</h1><p>Use sample data only. The demonstration enquiry never sends information to the university.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-envelope-open-text"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Applicant guide"><a href="/admissions">Admissions overview</a><a href="/admissions/process">Process</a><a href="/admissions/eligibility">Eligibility</a><a href="/admissions/fees">Fees</a><a href="/admissions/faq">FAQs</a><a href="/admissions/apply">Application</a><a href="/admissions/enquiry">Enquiry</a></nav><div class="fx-paper">
 
 <section class="uc-container uc-grid-asymmetric" style="padding:48px 24px; gap:32px;">
     <div class="uc-card">
@@ -313,8 +302,8 @@
         </div>
         <form id="admEnquiryForm" style="display:grid; gap:14px;">
             <div>
-                <label for="enqName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Applicant Name</label>
-                <input id="enqName" type="text" class="uc-input" required placeholder="e.g., Prospective Scholar" />
+                <label for="enqName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Sample applicant name</label>
+                <input id="enqName" maxlength="100" type="text" class="uc-input" required placeholder="e.g., Prospective Scholar" />
             </div>
             <div>
                 <label for="enqProg" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Programme of Interest</label>
@@ -335,7 +324,7 @@
             </div>
             <div>
                 <label for="enqQuestion" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Enquiry Details</label>
-                <textarea id="enqQuestion" class="uc-textarea" rows="3" required placeholder="Ask about eligibility, campus visit, or selection rounds..."></textarea>
+                <textarea id="enqQuestion" maxlength="1200" class="uc-textarea" rows="3" required placeholder="Ask about eligibility, campus visit, or selection rounds..."></textarea>
             </div>
             <button type="submit" class="uc-btn uc-btn-primary">Preview Enquiry Submission</button>
         </form>
@@ -349,7 +338,7 @@
 </section>
 
 
-    </main>
+    </div></div></main>
 
     <!-- Institutional Footer -->
     <footer class="institutional-footer" style="background:#07172C; color:#CBD5E1; padding:48px 0 24px; border-top:3px solid var(--christ-gold);">
