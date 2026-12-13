@@ -445,14 +445,7 @@
         })();
     </script>
     
-<script>
-document.getElementById('newsSearch').addEventListener('input', function (e) {
-    var q = e.target.value.trim().toLowerCase();
-    document.querySelectorAll('.news-card').forEach(function (card) {
-        card.style.display = (!q || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
-    });
-});
-</script>
+
 
 </body>
 </html>
