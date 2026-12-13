@@ -31,6 +31,7 @@
                     <span style="font-size:11px; color:#64748B;">Student Knowledge Pro</span>
                 </div>
             </div>
+            <a href="/" class="erp-sidebar-home">← Back to main homepage</a>
 
             <div style="margin-bottom:14px;">
                 <label for="dir-filter-input" class="skip-link">Filter student portals</label>
@@ -88,6 +89,7 @@
                     <a href="/student/profile" style="color:#0B2343; text-decoration:none; font-weight:600; max-width:190px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                         @(User.Identity?.Name ?? "Demo Scholar") <span class="desktop-only-sub">(@(User.FindFirst("RegisterNumber")?.Value ?? "DEMO-STU-001"))</span>
                     </a>
+                    <a href="/" class="erp-home-link" aria-label="Back to main homepage">← Home</a>
                     <a href="/Account/Logout" style="color:#991B1B; text-decoration:none; font-weight:600; white-space:nowrap;">Sign Out</a>
                 </div>
             </header>

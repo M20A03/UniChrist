@@ -27,6 +27,7 @@
                     <span style="font-size:11px; color:#C5A059;">System Administration</span>
                 </div>
             </div>
+            <a href="/" class="erp-sidebar-home">← Back to main homepage</a>
 
             @{
                 var path = Context.Request.Path.Value?.ToLowerInvariant() ?? "";
@@ -54,6 +55,7 @@
                 </div>
                 <div style="display:flex; align-items:center; gap:14px; font-size:12px; color:#475569;">
                     <span><strong>@(User.Identity?.Name ?? "Administrator")</strong></span>
+                    <a href="/" class="erp-home-link" aria-label="Back to main homepage">← Home</a>
                     <a href="/Account/Logout" style="color:#991B1B; text-decoration:none; font-weight:600;">Sign Out</a>
                 </div>
             </header>
