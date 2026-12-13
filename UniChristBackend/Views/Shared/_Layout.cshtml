@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="~/css/editorial.css" />
+    <link rel="stylesheet" href="~/css/editorial.css" asp-append-version="true" />
 </head>
 <body>
     <!-- Institutional Master Header -->
@@ -23,7 +23,7 @@
         <div class="system-badges">
             <a href="/" class="telemetry-pill" style="text-decoration: none;">
                 <span class="indicator-dot"></span>
-                <span>PUBLIC PORTAL</span>
+                <span>RETURN TO PUBLIC WEBSITE</span>
             </a>
             <div class="telemetry-pill">
                 <span>C# .NET 8 MVC CORE</span>
@@ -35,17 +35,17 @@
     </header>
 
     <!-- Strict Functional Navigation Strip -->
-    <nav class="nav-strip">
-        <button class="nav-link active" onclick="activateTab('tab-faculty', this)">Faculty Schedule Engine</button>
-        <button class="nav-link" onclick="activateTab('tab-cafeteria', this)">Cafeteria &amp; YouPI-PG</button>
-        <button class="nav-link" onclick="activateTab('tab-grievances', this)">SLA Grievance Audit</button>
-        <button class="nav-link" onclick="activateTab('tab-parking', this)">Smart Parking Telemetry</button>
-        <button class="nav-link" onclick="activateTab('tab-library', this)">Library OPAC Catalog</button>
-        <button class="nav-link" onclick="activateTab('tab-infrastructure', this)">DevSecOps &amp; Inference</button>
+    <nav class="nav-strip" aria-label="Campus services">
+        <button type="button" class="nav-link active" onclick="activateTab('tab-faculty', this)">Faculty Schedule Engine</button>
+        <button type="button" class="nav-link" onclick="activateTab('tab-cafeteria', this)">Cafeteria &amp; YouPI-PG</button>
+        <button type="button" class="nav-link" onclick="activateTab('tab-grievances', this)">SLA Grievance Audit</button>
+        <button type="button" class="nav-link" onclick="activateTab('tab-parking', this)">Smart Parking Telemetry</button>
+        <button type="button" class="nav-link" onclick="activateTab('tab-library', this)">Library OPAC Catalog</button>
+        <button type="button" class="nav-link" onclick="activateTab('tab-infrastructure', this)">DevSecOps &amp; Inference</button>
     </nav>
 
     <!-- Main View Workspace -->
-    <main class="container">
+    <main class="container" id="main-content">
         @RenderBody()
     </main>
 
