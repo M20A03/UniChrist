@@ -9,7 +9,7 @@
     <div class="uc-card uc-card-accent-navy">
         <h2 style="font-size:18px; margin-bottom:12px;">Submit Print Job (Preview)</h2>
         <form id="printForm"><div class="pdf-picker" data-pdf-picker data-pages="prtPages" data-doc="prtDoc"><label class="pdf-drop"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><strong>Choose or drop a PDF</strong><span>PDF only · maximum 25 MB · stays on this device</span><input type="file" accept="application/pdf,.pdf" data-pdf-input aria-label="Choose PDF for print preview"></label><div class="pdf-info" hidden><strong data-pdf-name></strong><small data-pdf-size></small><div class="pdf-actions"><a data-pdf-open target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-outline">Open local PDF preview ↗</a><button type="button" data-pdf-remove class="uc-btn uc-btn-outline">Remove PDF</button></div></div><p data-pdf-status role="status" aria-live="polite">Select a sample PDF, or continue with a manual page estimate. Enter the total pages shown in your PDF viewer.</p></div>
-            <div class="uc-field">
+            <label class="sp-field" for="prtCentre">Pickup centre<select id="prtCentre" required><option value="Library reprographic centre">Library reprographic centre</option><option value="Academic block food-court centre">Academic block food-court centre</option></select></label><p style="font-size:12px;margin:0 0 16px">Locations listed in the 2024–25 <a href="https://christuniversity.in/uploads/cmsmenu/student%20handbook_20241010121954.pdf#page=33" target="_blank" rel="noopener noreferrer">university handbook ↗</a>. Verify current opening hours and prices on campus.</p><div class="uc-field">
                 <label class="uc-label" for="prtDoc">Document Filename</label>
                 <input id="prtDoc" class="uc-input" required placeholder="Sample document label" maxlength="100" value="Sample document" />
             </div>
@@ -100,7 +100,7 @@
         var bindEl = document.getElementById('prtBind');
         s.printJobs.unshift({
             id: 'PRT-' + (502 + s.printJobs.length),
-            docName: 'Sample document (not uploaded)',
+            docName: 'Sample document (not uploaded) · ' + document.getElementById('prtCentre').value,
             pages: parseInt(document.getElementById('prtPages').value, 10),
             copies: parseInt(document.getElementById('prtCopies').value, 10),
             mode: modeEl.options[modeEl.selectedIndex].text,

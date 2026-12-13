@@ -1,0 +1,35 @@
+name: Import licensed BYC campus photo
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-campus-photo.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-photo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch fixed CC0 photograph and verify original SHA-1
+        run: |
+          curl --fail --location --max-time 60 --retry 2 --proto '=https' --user-agent 'UniChristAcademicPrototype/1.0 (CC0 campus image import; github.com/M20A03/UniChrist)' 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Christ_University_Campus_in_Nagasandra%2C_Bangalore.jpg' -o /tmp/byc-original.jpg
+          echo 'ceccbdb813c18487557304df2eb12da6d57dc7be  /tmp/byc-original.jpg' | sha1sum --check
+          python -m pip install --disable-pip-version-check Pillow==11.1.0
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          im = ImageOps.exif_transpose(Image.open('/tmp/byc-original.jpg')).convert('RGB')
+          im.thumbnail((1440,1440))
+          im.save('unichrist-web/public/images/byc-nagasandra-cc0.jpg', 'JPEG', quality=85, optimize=True)
+          im.save('UniChristBackend/wwwroot/images/byc-nagasandra-cc0.jpg', 'JPEG', quality=85, optimize=True)
+          print('Verified licensed photo:', im.size)
+          PY
+      - name: Commit only the verified image assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add unichrist-web/public/images/byc-nagasandra-cc0.jpg UniChristBackend/wwwroot/images/byc-nagasandra-cc0.jpg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'assets: import checksum-verified CC0 Nagasandra campus photograph'
+          git push origin HEAD:main
