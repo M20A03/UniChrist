@@ -1006,3 +1006,6 @@ body[data-workspace="public"] .mega-link-list a{line-height:1.5;overflow-wrap:an
 body[data-workspace="public"] .brand-seal-lockup{min-width:0}.university-names{min-width:0}
 @media(max-width:960px){body[data-workspace="public"] .mega-menu-panel{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain}}
 @media(max-width:380px){body[data-workspace="public"] .header-content{gap:8px;padding-inline:12px}.brand-seal-lockup{gap:8px}.portal-subtitle{font-size:10px;overflow-wrap:anywhere}.uc-mobile-toggle{flex-shrink:0}.utility-content{padding-inline:10px}.utility-content .utility-meta-item{font-size:11px}}
+
+/* Mobile header: campus name stays visible, not clipped behind the menu. */
+@media(max-width:600px){body[data-workspace="public"] .main-header .brand-seal-lockup{flex:1 1 auto;min-width:0}body[data-workspace="public"] .university-names{min-width:0;flex:1}body[data-workspace="public"] .portal-subtitle{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3;font-size:11px}body[data-workspace="public"]>div[role="note"]{font-size:11px!important;line-height:1.4;padding:6px 12px!important}}

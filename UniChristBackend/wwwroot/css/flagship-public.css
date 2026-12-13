@@ -3,3 +3,21 @@
 /* Academic, admissions, research, news and placement editorial hierarchy. */
 .fx-hero h1{font-weight:400;line-height:1.12}.fx-kicker{font-size:12px;letter-spacing:.075em}.fx-breadcrumb,.fx-source,.fx-subnav a{font-size:14px}.fx-section h2{font-weight:400;line-height:1.18}.fx-section h3{font-family:system-ui,sans-serif!important;font-weight:650;line-height:1.35}.fx-section p{font-size:16px}.fx-image figcaption{font-size:12px}.fx-button,.fx-link{font-size:15px}.fx-field{font-size:14px}.fx-field :is(input,select){min-height:44px;font-size:16px}.fx-programme-code{box-shadow:none;border:1px solid #dce3e6}.fx-art>span{border-radius:8px}.fx-source a{overflow-wrap:anywhere}.fx-subnav a{min-height:40px}.fx-page :focus-visible{outline-color:#235B79}.fx-hero :focus-visible{outline-color:#D6B778}
 @media(max-width:480px){.fx-hero h1{font-size:36px}.fx-rows article{grid-template-columns:32px minmax(0,1fr)}.fx-number{font-size:23px}.fx-source{font-size:13px}}
+
+/* Editorial hierarchy: photo-led landing pages, compact content-led detail pages.
+   Decorative font icons must never leave empty hero tiles when a CDN is blocked. */
+.fx-hero:has(.fx-art){background:#F8F6F1;color:#102A43;border-bottom:1px solid #dce3e6;border-top:3px solid #D6B778}
+.fx-hero-grid:has(.fx-art){grid-template-columns:minmax(0,1fr);min-height:0;gap:0;padding-block:clamp(30px,4.7vw,68px)}
+.fx-hero .fx-art{display:none}
+.fx-hero:has(.fx-art) h1{color:#102A43;font-size:clamp(34px,4.7vw,64px);max-width:1000px;margin:9px 0 13px}
+.fx-hero:has(.fx-art) p{color:#44596b;max-width:800px;font-size:17px;line-height:1.65}
+.fx-hero:has(.fx-art) .fx-kicker{color:#725522}
+.fx-hero:has(.fx-art) .fx-breadcrumb{color:#526579;margin-bottom:19px}
+.fx-hero:has(.fx-art) .fx-breadcrumb a{color:#235B79}
+.fx-page:has(.fx-subnav[aria-label="Admissions sections"]) .fx-hero:has(.fx-art){background:#edf3f5;border-top-color:#235B79}
+.fx-page:has(.fx-subnav[aria-label="Newsroom sections"]) .fx-hero:has(.fx-art){background:#f2f3ef;border-top-color:#778572}
+.fx-page:has(.fx-subnav a[href="/research/areas"]) .fx-hero:has(.fx-art){background:#eef2f0;border-top-color:#486b60}
+.fx-page:has(.fx-subnav a[href="/placements/career-services"]) .fx-hero:has(.fx-art){background:#edf2f6;border-top-color:#496986}
+.fx-hero:has(.fx-art) :focus-visible{outline-color:#235B79}
+.fx-subnav{gap:6px 22px}.fx-subnav a{padding:10px 0}
+@media(max-width:800px){.fx-hero-grid:has(.fx-art){padding-block:25px 30px}.fx-hero:has(.fx-art) h1{font-size:clamp(30px,7.5vw,42px);overflow-wrap:anywhere}.fx-hero:has(.fx-art) p{font-size:16px}.fx-hero:has(.fx-art) .fx-breadcrumb{margin-bottom:15px}.fx-hero:has(.fx-image) .fx-image{max-height:230px}.fx-hero:has(.fx-image) .fx-image img{max-height:195px}.fx-subnav{gap:4px 16px}}

@@ -6,3 +6,24 @@
 /* WebKit native controls can have a larger intrinsic width than their grid track. */
 .nx-form-options,.nx-two{min-width:0}.nx-form-options>article,.nx-two>section,.nx-panel .sp-form,.nx-panel .sp-field{min-width:0;max-width:100%}.nx-panel .sp-form :is(input,select,textarea){display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}.nx-panel .sp-form input[type=date]{appearance:none;-webkit-appearance:none}.nx-panel .sp-form input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}.nx-panel .sp-form select{overflow:hidden;text-overflow:ellipsis}.nx-panel .sp-form .sp-btn{white-space:normal;overflow-wrap:anywhere}.nx-review{overflow-wrap:anywhere}
 @media(max-width:760px){.nx-form-options{grid-template-columns:minmax(0,1fr)}.nx-form-options>article{padding:18px}.nx-two{grid-template-columns:minmax(0,1fr)}}
+
+/* Task-first portal headers; keep meaningful attendance visualization and real campus photos. */
+.nx-hero:has(.nx-object){grid-template-columns:minmax(0,1fr);min-height:0;background:#fff;color:#102A43;border:1px solid #dce3e8;border-left:4px solid #D6B778}
+.nx-hero:has(.nx-object) .nx-art{display:none}
+.nx-hero:has(.nx-object)>div:first-child{padding:clamp(20px,3vw,34px)}
+.nx-hero:has(.nx-object) h1{color:#102A43;font-size:clamp(27px,3.2vw,42px);margin:0 0 9px}
+.nx-hero:has(.nx-object) p{color:#526579;max-width:800px}
+.nx-hero:has(.nx-object) .nx-kicker{color:#745b2e;margin-bottom:10px}
+/* Faculty subpages are working tools, not repeated campus-tour banners. */
+.sp-shell:has(.sp-brand[href="/preview/faculty/dashboard"]):not(:has(a[href="/preview/faculty/dashboard"][aria-current="page"])) .nx-hero{grid-template-columns:minmax(0,1fr);min-height:0;background:white;border:1px solid #dce3e8;border-left:4px solid #235B79}
+.sp-shell:has(.sp-brand[href="/preview/faculty/dashboard"]):not(:has(a[href="/preview/faculty/dashboard"][aria-current="page"])) .nx-hero .nx-photo{display:none}
+.sp-shell:has(.sp-brand[href="/preview/faculty/dashboard"]):not(:has(a[href="/preview/faculty/dashboard"][aria-current="page"])) .nx-hero h1{color:#102A43;font-size:clamp(27px,3.2vw,42px)}
+.sp-shell:has(.sp-brand[href="/preview/faculty/dashboard"]):not(:has(a[href="/preview/faculty/dashboard"][aria-current="page"])) .nx-hero p{color:#526579}
+.sp-shell:has(.sp-brand[href="/preview/faculty/dashboard"]):not(:has(a[href="/preview/faculty/dashboard"][aria-current="page"])) .nx-hero .nx-kicker{color:#235B79}
+.sp-shell:has(.sp-brand[href="/preview/faculty/dashboard"]):not(:has(a[href="/preview/faculty/dashboard"][aria-current="page"])) .nx-hero>div:first-child{padding:clamp(20px,3vw,34px)}
+/* Native date/select widgets must not enlarge their grid container in WebKit. */
+#demo-form .sp-field{display:flex;flex-direction:column;align-items:stretch;min-inline-size:0;max-inline-size:100%}
+#demo-form .sp-field>select,#demo-form .sp-field>input{inline-size:100%;max-inline-size:100%;min-inline-size:0}
+#demo-form .sp-field>input[type=date]{min-height:44px}
+#demo-form{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){.nx-hero:has(.nx-object)>div:first-child{padding:22px}.nx-photo{min-height:140px}.nx-hero:has(.nx-photo)>div:first-child{padding:22px}.nx-hero:has(.nx-photo){min-height:0}.nx-art:has(.nx-donut){min-height:120px;padding:15px}.nx-art .nx-donut{width:104px}.nx-art:has(.nx-donut){gap:12px}#demo-form .sp-field{contain:inline-size}#demo-form .sp-field select{font-size:16px}}
