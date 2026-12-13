@@ -5,6 +5,7 @@
     ViewData["Title"] = "Student Grievance Redressal";
     var rooms = ViewBag.Rooms as List<CampusRoom> ?? new List<CampusRoom>();
 }
+<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Student concerns</h1><p>Prepare a service request using the existing authorized grievance workflow.</p><a class="uc-btn uc-btn-gold" href="/student/forms">Student forms →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-life-ring"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Choose concern category</span></div><div><b>02</b><span>Review details</span></div><div><b>03</b><span>Track returned ticket records</span></div></div>
 
 @if (TempData["Success"] != null)
 {

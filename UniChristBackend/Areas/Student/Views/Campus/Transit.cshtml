@@ -2,8 +2,7 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "Nagasandra Metro & Campus Transit";
 }
-@await Html.PartialAsync("~/Views/Shared/Partials/_PageHeader.cshtml", ("Nagasandra Metro & Campus Transit", "Green Line feeder shuttle timings, BMTC bus routes, and campus gate distance.", "Student ERP", "/student/dashboard"))
-
+<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Travel guidance</h1><p>Explore campus transport information. Verify all live schedules with official providers.</p><a class="uc-btn uc-btn-gold" href="/student/map">Campus map →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-train-subway"></i></div></div></section><aside class="fg-preview" role="note">Existing transit records are illustrative, not current schedules. <a href="/contact/directions">Official-source travel guidance</a>.</aside><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review travel options</span></div><div><b>02</b><span>Confirm current transport</span></div><div><b>03</b><span>Plan last-mile travel</span></div></div>
 <div class="uc-card" style="margin-bottom:16px;">
     <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
         <input id="trSearch" type="search" class="uc-input" placeholder="Filter by route, metro, or stop..." style="max-width:320px;" />
