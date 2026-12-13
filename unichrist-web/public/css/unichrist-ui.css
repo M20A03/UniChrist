@@ -999,3 +999,10 @@ body[data-workspace="public"] .uc-section{padding-block:clamp(40px,6vw,80px)}
 .uc-card{border-color:#dce3e8;box-shadow:none}.uc-btn{min-height:42px;font-size:14px}.uc-btn-sm{min-height:36px;font-size:13px}.uc-label{font-size:14px}.uc-input,.uc-select,.uc-textarea{font-size:15px;min-height:42px}.uc-table{font-variant-numeric:tabular-nums}
 body[data-workspace]:not([data-workspace="public"]) .uc-card{box-shadow:none;border-radius:8px}
 @media(max-width:760px){.uc-input,.uc-select,.uc-textarea{font-size:16px}.uc-btn{min-height:44px}}
+
+/* Public header refinements: visible focus, stronger navigation, long-label wrapping. */
+body[data-workspace="public"] .pub-nav-item,body[data-workspace="public"] .pub-nav-trigger{font-size:14px;font-weight:600}
+body[data-workspace="public"] .mega-link-list a{line-height:1.5;overflow-wrap:anywhere}
+body[data-workspace="public"] .brand-seal-lockup{min-width:0}.university-names{min-width:0}
+@media(max-width:960px){body[data-workspace="public"] .mega-menu-panel{max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain}}
+@media(max-width:380px){body[data-workspace="public"] .header-content{gap:8px;padding-inline:12px}.brand-seal-lockup{gap:8px}.portal-subtitle{font-size:10px;overflow-wrap:anywhere}.uc-mobile-toggle{flex-shrink:0}.utility-content{padding-inline:10px}.utility-content .utility-meta-item{font-size:11px}}
