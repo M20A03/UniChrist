@@ -329,3 +329,37 @@ body {
   align-items: center;
 }
 
+
+/* Responsive campus workspace: preserve the institutional design on small screens. */
+.brand-text, .brand-wrapper, .grid-2col > *, .grid-4col > * { min-width: 0; }
+.brand-crest { flex-shrink: 0; }
+.nav-link { flex: 0 0 auto; min-height: 44px; white-space: nowrap; }
+.editorial-card { min-width: 0; overflow-wrap: anywhere; }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 4px;
+}
+@media (max-width: 960px) {
+  .site-header, .site-footer { flex-wrap: wrap; gap: 16px; padding: 18px 24px; }
+  .container { padding: 24px; }
+  .nav-strip { padding-inline: 24px; }
+  .grid-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .site-header, .site-footer { padding: 16px; }
+  .brand-wrapper { align-items: flex-start; gap: 12px; }
+  .brand-text h1 { font-size: clamp(15px, 4.3vw, 20px); }
+  .system-badges { flex-wrap: wrap; max-width: 100%; }
+  .container { padding: 16px; }
+  .nav-strip { padding-inline: 12px; }
+  .grid-2col, .grid-4col { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .editorial-card { padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+  .card-title-bar { flex-wrap: wrap; gap: 8px; }
+  .dense-table { min-width: 480px; }
+  .btn-editorial { min-height: 44px; }
+  .form-input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel.active { animation: none; }
+  .nav-link, .btn-editorial { transition: none; }
+}
