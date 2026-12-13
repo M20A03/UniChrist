@@ -30,7 +30,7 @@ namespace UniChristBackend.Models
 
     public record NewsArticleInfo(string Slug, string Category, string Date, string Title, string Excerpt, string Body, string Image);
 
-    public record CampusEventInfo(string Slug, string Category, string Date, string Time, string Venue, string Organizer, string Title, string Description);
+    public record CampusEventInfo(string Slug, string Category, string Date, string Time, string Venue, string Organizer, string Title, string Description, string Source = "", string Status = "", string SecondarySource = "");
 
     public record ResearchCentreInfo(string Slug, string Name, string Block, string Focus, string Summary, string[] Facilities, string[] StudentTracks);
 
@@ -211,18 +211,18 @@ namespace UniChristBackend.Models
 
         public static readonly List<CampusEventInfo> Events = new()
         {
-            new("byc-tech-symposium-2026", "Academic & Technical", "December 18, 2026", "09:30 AM – 04:30 PM",
-                "Main Auditorium, Block A", "Department of Computer Science",
-                "CHRIST BYC Tech Symposium 2026",
-                "Annual computing symposium featuring student database demonstrations, industry keynote talks, and technical paper presentations."),
-            new("dbms-hackathon-2026", "Technical Contest", "December 22, 2026", "10:00 AM – 05:00 PM",
-                "Lab 201, Block B", "ACM Student Chapter (BYC)",
-                "Inter-Departmental Coding & DBMS Challenge",
-                "Team-based relational schema optimization and full-stack rapid prototyping challenge open to UG and PG scholars."),
-            new("darpan-cultural-evening", "Cultural", "January 9, 2027", "04:00 PM – 07:30 PM",
-                "Central Lawn, BYC", "Student Welfare & Cultural Council",
-                "Annual Cultural Evening — Darpan",
-                "Performing arts, music, and theatre showcase by BYC student clubs and associations.")
+            new("cubyc-fest-2027", "Culture", "January 2027 · exact dates unconfirmed", "", "BYC", "CHRIST Yeshwanthpur", "CUBYC FEST 2027", "A third-party calendar lists a January cultural fest. The linked university fest site exists, but its schedule could not be independently read. Confirm dates and registration before making plans.", "https://campass.in/events/cubyc-fest-2027", "Unconfirmed upcoming", "https://cubycfest.christuniversity.in/"),
+            new("lumina-2026", "Culture", "10 December 2026", "", "BYC", "Campus programme", "LUMINA — Illuminating Life with Joy", "The university gallery documents this December campus activity.", "https://byc.christuniversity.in/student-life/yeshwanthpur-campus/", "Gallery record", ""),
+            new("rotaract-installation-2026", "Service", "4 November 2026", "", "BYC", "Rotaract Club", "Rotaract Club Installation", "The campus gallery lists the installation of the Rotaract Club.", "https://byc.christuniversity.in/department-activities/statistics_and-_data_science/support-and-assistance/main-campus/blog/our-programmes/DP%28PHD%29/blog/our-programmes/DP%28PHD%29/blog/our-programmes/DP%28PHD%29/our-programmes/DP%28PHD%29/27", "Gallery record", ""),
+            new("aarambh-2026", "Culture", "18 September 2026", "", "Activity Hub, Central Block", "School of Sciences Student’s Association", "AARAMBH 2026 (SRISHTI)", "The sciences association announced a cultural contest spanning dance, theatre, music and fashion, with the Computer Science and Statistics & Data Science departments.", "https://byc.christuniversity.in/events/34527", "Past announcement", ""),
+            new("cubyc-spo-2026", "Sports", "15 September 2026 · inauguration", "", "BYC", "Department of Physical Education", "CUBYC-SPO 2026–27", "The national-level intercollegiate tournament includes football, basketball, beach volleyball, table tennis, yoga and chess.", "https://byc.christuniversity.in/events/34464", "Past announcement", "https://sites.google.com/christuniversity.in/cubycspo/home"),
+            new("samagra-valedictory-2026", "Technology", "25 February 2026", "", "BYC", "SAMAGRA", "SAMAGRA Association Valedictory", "The university event archive records the association valedictory.", "https://byc.christuniversity.in/events/31680", "Past announcement", ""),
+            new("fractal-2026", "Academic", "19 February 2026", "", "BYC", "Abhisaran / Mathematics", "FRACTAL 2026", "An intercollegiate mathematics festival focused on reasoning, problem solving and collaborative competitions.", "https://byc.christuniversity.in/uploads/festivals/Intercollegiate%20Fest%20-%20Fractal%202026_20260401114015.pdf", "Activity report", ""),
+            new("vizerion-drive-2025", "Technology", "22 August 2025", "", "A Block T-Junction", "Vizerion / SAMAGRA", "Vizerion Gaming Club Promotion Drive", "The Computer Science department documented a gaming club recruitment and promotion activity.", "https://byc.christuniversity.in/uploads/activities/22_20251120043852.pdf", "Activity report", ""),
+            new("swo-orientation-2024", "Culture", "6 July 2024", "", "C511", "Student Welfare Office", "SWO Orientation", "An orientation introduced welfare activities, cultural festivals and choir auditions.", "https://byc.christuniversity.in/uploads/activities/SWO_Report_20250915035830.pdf", "Activity report", ""),
+            new("byc-tech-symposium-2026", "Archive", "No confirmed date", "", "Not applicable", "UniChrist academic prototype", "Retired sample: Technology symposium", "This earlier example was not an official university announcement. Explore the source-linked campus event catalogue instead.", "https://byc.christuniversity.in/events", "Retired prototype", ""),
+            new("dbms-hackathon-2026", "Archive", "No confirmed date", "", "Not applicable", "UniChrist academic prototype", "Retired sample: Coding and database challenge", "This earlier example was not an official university announcement. Explore the source-linked campus event catalogue instead.", "https://byc.christuniversity.in/events", "Retired prototype", ""),
+            new("darpan-cultural-evening", "Archive", "No confirmed date", "", "Not applicable", "UniChrist academic prototype", "Retired sample: Cultural evening", "This earlier example was not an official university announcement. Explore the source-linked campus event catalogue instead.", "https://byc.christuniversity.in/events", "Retired prototype", "")
         };
 
         public static readonly List<ResearchCentreInfo> ResearchCentres = new()
