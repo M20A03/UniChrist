@@ -1,58 +1,9 @@
 @model List<UniChristBackend.Models.DepartmentInfo>
 @{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Academic Departments";
+ Layout="_PublicLayout";
+ ViewData["Title"]="Department directory";
+ 
 }
-<section style="background:#0B2343; color:#FFFFFF; padding:48px 0;">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-            <a href="/academics" style="color:#DFBF7A;">Academics</a> <span aria-hidden="true">/</span>
-            <span>Departments</span>
-        </nav>
-        <h1 style="color:#FFFFFF; font-size:36px; margin:8px 0;">Academic Departments Directory</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Explore departmental offices, laboratories, campus block locations, and offered degree programmes at Bangalore Yeshwanthpur Campus.</p>
-    </div>
-</section>
-
-<section class="uc-container" style="padding:40px 24px;">
-    <div class="uc-card" style="margin-bottom:16px;">
-        <label for="deptSearch" class="skip-link">Search departments, schools, or blocks</label>
-        <input id="deptSearch" type="search" class="uc-input" placeholder="Search departments, schools, or blocks..." style="max-width:360px;" />
-    </div>
-    <div class="uc-table-wrap">
-        <table class="uc-table" id="deptTable">
-            <thead>
-                <tr><th>Department</th><th>Parent School</th><th>Block &amp; Floor</th><th>Programmes</th><th>Contact</th></tr>
-            </thead>
-            <tbody>
-                @foreach (var d in Model)
-                {
-                    <tr>
-                        <td><strong><a href="/academics/departments/@d.Slug" style="color:#0B2343; text-decoration:none;">@d.Name &rarr;</a></strong></td>
-                        <td><a href="/academics/schools/@d.SchoolSlug" style="color:#164B82;">@d.SchoolName</a></td>
-                        <td>@d.BlockAndFloor</td>
-                        <td>
-                            @foreach (var p in d.ProgrammeCodes)
-                            {
-                                <a href="/academics/programme/@p" style="margin-right:8px;">@p</a>
-                            }
-                        </td>
-                        <td><a href="mailto:@d.ContactEmail">@d.ContactEmail</a></td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-</section>
-
-@section Scripts {
-<script>
-document.getElementById('deptSearch').addEventListener('input', function (e) {
-    var q = e.target.value.trim().toLowerCase();
-    document.querySelectorAll('#deptTable tbody tr').forEach(function (tr) {
-        tr.style.display = (!q || tr.textContent.toLowerCase().includes(q)) ? '' : 'none';
-    });
-});
-</script>
-}
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/academics">Academics</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic discovery</span><h1>Explore academic departments.</h1><p>An example directory, without unverified room numbers or individual email addresses.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-building-columns"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Academic sections"><a href="/academics">Overview</a><a href="/academics/schools">Schools</a><a href="/academics/departments">Departments</a><a href="/academics/undergraduate">Undergraduate</a><a href="/academics/postgraduate">Postgraduate</a><a href="/academics/doctoral">Doctoral</a><a href="/academics/programme-finder">Programme finder</a><a href="/academics/calendar">Calendar</a></nav><aside class="fx-source fx-frame" role="note"><strong>Academic catalogue notice.</strong> Programme titles, availability and departmental groupings below may be prototype examples. Check official programme descriptions, eligibility, duration and fees before applying. <a class="fx-link" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official programme index ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Directory</span><h2>Find an academic area.</h2><label class="fx-field">Search departments<input id="deptSearch" type="search" placeholder="Department or school"></label><div class="uc-table-wrap"><table class="uc-table" id="deptTable"><thead><tr><th>Example department grouping</th><th>School</th><th>Example programmes</th><th>Contact</th></tr></thead><tbody>@foreach(var d in Model) { <tr><td><a href="/academics/departments/@d.Slug">@d.Name</a></td><td>@d.SchoolName</td><td>@foreach(var code in d.ProgrammeCodes) { <a href="/academics/programme/@code">@code</a> <span> </span> }</td><td><a href="/contact/departments">Campus contacts</a></td></tr> }</tbody></table></div><p id="fx-dept-status" role="status"></p></div></section></div>
+@section Scripts { <script src="~/js/flagship-public.js"></script> }
