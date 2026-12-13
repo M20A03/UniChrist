@@ -325,6 +325,7 @@ namespace UniChristBackend.Controllers
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
+        [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("login")]
         public async Task<IActionResult> Login(string registerNumberOrEmail, string password, string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
@@ -373,7 +374,7 @@ namespace UniChristBackend.Controllers
                     ?? user.FacultyProfile?.Department?.DeptName
                     ?? department;
             }
-            else if (_env.IsDevelopment() && dbUnavailable && TryMatchDevelopmentFixture(regNo, password, out var devUser))
+            else if (_env.IsDevelopment() && _config.GetValue<bool>("DemoAuth:AllowOfflineFixture") && dbUnavailable && TryMatchDevelopmentFixture(regNo, password, out var devUser))
             {
                 userId = devUser.UserId;
                 fullName = devUser.FullName;

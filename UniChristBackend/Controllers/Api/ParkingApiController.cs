@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UniChristBackend.Models;
@@ -29,11 +31,11 @@ namespace UniChristBackend.Controllers.Api
                 totalSlots = total,
                 occupiedSlots = occupied,
                 availableSlots = available,
-                slots
+                slots = slots.Select(s => new { s.SlotId, s.BlockId, s.SlotCode, s.VehicleType, s.IsEvCharging, s.IsOccupied })
             });
         }
 
-        [Authorize]
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme, Roles = "SECURITY_STAFF,ADMIN")]
         [HttpGet("logs")]
         public async Task<IActionResult> GetLogs()
         {
@@ -41,10 +43,12 @@ namespace UniChristBackend.Controllers.Api
             return Ok(logs);
         }
 
-        [Authorize]
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme)]
         [HttpPost("toggle")]
         public async Task<IActionResult> ToggleSlot([FromBody] ToggleParkingSlotDto request)
         {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var actor) || actor <= 0) return Unauthorized();
+            request.UserId = actor;
             var (success, message, slot) = await _parkingService.ToggleSlotAsync(request);
             if (!success || slot == null)
             {

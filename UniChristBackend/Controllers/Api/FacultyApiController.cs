@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UniChristBackend.Models;
@@ -16,6 +18,7 @@ namespace UniChristBackend.Controllers.Api
             _facultyService = facultyService;
         }
 
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme)]
         [HttpGet("live-status")]
         public async Task<ActionResult<IEnumerable<FacultyLiveLocationDto>>> GetLiveFacultyStatus(
             [FromQuery] string? day = null,
@@ -26,6 +29,7 @@ namespace UniChristBackend.Controllers.Api
             return Ok(results);
         }
 
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme)]
         [HttpGet("{facultyId}/timetable")]
         public async Task<IActionResult> GetTimetable(int facultyId)
         {
@@ -33,10 +37,12 @@ namespace UniChristBackend.Controllers.Api
             return Ok(timetable);
         }
 
-        [Authorize(Roles = "FACULTY,HOD,ADMIN")]
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme, Roles = "FACULTY,HOD,ADMIN")]
         [HttpPost("simulate-override")]
         public async Task<IActionResult> SimulateStatusOverride([FromBody] SimulateOverrideDto request)
         {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var actor) || actor <= 0) return Unauthorized();
+            if (!User.IsInRole("ADMIN") && request.FacultyId != actor) return Forbid(BearerTokenDefaults.AuthenticationScheme);
             var entry = await _facultyService.AddOverrideAsync(request);
             return Ok(new
             {

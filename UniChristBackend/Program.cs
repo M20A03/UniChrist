@@ -1,4 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.BearerToken;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
+using MySqlConnector;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using UniChristBackend.Data;
@@ -37,34 +41,30 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.AccessDeniedPath = "/Account/AccessDenied";
         options.Cookie.Name = "UniChrist.Auth";
         options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
-    });
+    })
+    .AddBearerToken(BearerTokenDefaults.AuthenticationScheme, options => options.BearerTokenExpiration = TimeSpan.FromHours(1));
 
 builder.Services.AddAuthorization();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("login", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true }));
+});
 
 // Configure Database Connection (Supports Railway MySQL Service & appsettings)
 var connectionString = BuildConnectionString(builder.Configuration);
 
 builder.Services.AddDbContext<UniChristDbContext>(options =>
 {
-    try
-    {
-        var serverVersion = ServerVersion.AutoDetect(connectionString);
-        options.UseMySql(connectionString, serverVersion, mySqlOptions =>
-        {
-            mySqlOptions.EnableRetryOnFailure(
-                maxRetryCount: 3,
-                maxRetryDelay: TimeSpan.FromSeconds(5),
-                errorNumbersToAdd: null);
-        });
-    }
-    catch (Exception)
-    {
-        // Fallback to MySQL standard version specification if AutoDetect fails before DB is running
-        options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 36)));
-    }
+    // A fixed provider version avoids database network I/O while resolving the context.
+    // Services using explicit transactions must not run under an implicit retry strategy.
+    options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 36)));
 });
 
 // Configure Restricted CORS
@@ -142,6 +142,7 @@ app.UseStatusCodePagesWithReExecute("/Home/NotFoundPage");
 
 app.UseRouting();
 app.UseCors("UniChristCors");
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();
@@ -175,7 +176,7 @@ static string BuildConnectionString(IConfiguration config)
     if (!string.IsNullOrEmpty(mysqlHost) && !string.IsNullOrEmpty(mysqlUser))
     {
         Console.WriteLine($"[Config] Detected Railway MySQL Service: {mysqlHost}:{mysqlPort} (DB: {mysqlDb})");
-        return $"Server={mysqlHost};Port={mysqlPort};Database={mysqlDb};User={mysqlUser};Password={mysqlPass};CharSet=utf8mb4;";
+        return new MySqlConnectionStringBuilder { Server = mysqlHost, Port = uint.Parse(mysqlPort), Database = mysqlDb, UserID = mysqlUser, Password = mysqlPass ?? "", CharacterSet = "utf8mb4" }.ConnectionString;
     }
 
     // 2. Check for MYSQL_URL or DATABASE_URL (URI format: mysql://user:pass@host:port/db)
@@ -185,13 +186,13 @@ static string BuildConnectionString(IConfiguration config)
         try
         {
             var uri = new Uri(mysqlUrl);
-            var userInfo = uri.UserInfo.Split(':');
-            var user = userInfo[0];
-            var pass = userInfo.Length > 1 ? userInfo[1] : "";
+            var userInfo = uri.UserInfo.Split(':', 2);
+            var user = Uri.UnescapeDataString(userInfo[0]);
+            var pass = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : "";
             var db = uri.AbsolutePath.TrimStart('/');
             var p = uri.Port > 0 ? uri.Port : 3306;
             Console.WriteLine($"[Config] Detected Railway MYSQL_URL: {uri.Host}:{p}");
-            return $"Server={uri.Host};Port={p};Database={db};User={user};Password={pass};CharSet=utf8mb4;";
+            return new MySqlConnectionStringBuilder { Server = uri.Host, Port = (uint)p, Database = Uri.UnescapeDataString(db), UserID = user, Password = pass, CharacterSet = "utf8mb4" }.ConnectionString;
         }
         catch (Exception ex)
         {

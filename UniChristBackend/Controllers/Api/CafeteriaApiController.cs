@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UniChristBackend.Models;
@@ -20,13 +22,15 @@ namespace UniChristBackend.Controllers.Api
         public async Task<IActionResult> GetMenu()
         {
             var vendors = await _cafeteriaService.GetMenuAsync();
-            return Ok(vendors);
+            return Ok(vendors.Select(v => new { v.VendorId, v.VendorName, v.BlockId, v.IsOpen, Items = v.Items.Where(i => i.IsAvailable).Select(i => new { i.ItemId, i.VendorId, i.ItemName, i.Category, i.Price, i.IsAvailable, i.CurrentStockQty }) }));
         }
 
-        [Authorize]
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme)]
         [HttpPost("order")]
         public async Task<IActionResult> CreateOrder([FromBody] CreateOrderRequestDto request)
         {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var actor) || actor <= 0) return Unauthorized();
+            request.UserId = actor;
             var (success, error, order) = await _cafeteriaService.PlaceOrderAsync(request);
             if (!success)
             {
@@ -35,15 +39,17 @@ namespace UniChristBackend.Controllers.Api
             return Ok(order);
         }
 
-        [Authorize]
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme)]
         [HttpGet("orders/{userId}")]
         public async Task<IActionResult> GetUserOrders(int userId)
         {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var actor) || actor <= 0) return Unauthorized();
+            if (actor != userId && !User.IsInRole("ADMIN")) return Forbid(BearerTokenDefaults.AuthenticationScheme);
             var orders = await _cafeteriaService.GetUserOrdersAsync(userId);
             return Ok(orders);
         }
 
-        [Authorize(Roles = "VENDOR,ADMIN")]
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme, Roles = "ADMIN")]
         [HttpPost("orders/{orderId}/status")]
         public async Task<IActionResult> UpdateOrderStatus(int orderId, [FromBody] string newStatus)
         {

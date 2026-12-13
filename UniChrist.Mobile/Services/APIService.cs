@@ -118,7 +118,7 @@ public class APIService : IAPIService
     {
         try
         {
-            var res = await _http.GetAsync($"/api/GrievanceApi/student/{studentId}");
+            var res = await _http.GetAsync($"/api/GrievanceApi?studentId={studentId}");
             if (res.IsSuccessStatusCode)
             {
                 return await res.Content.ReadFromJsonAsync<List<GrievanceDto>>(_jsonOptions) ?? new();
