@@ -7,10 +7,11 @@ const routes=walk(root).filter(x=>x.endsWith('.html')).map(x=>'/'+path.relative(
 const important=new Set(['/','/academics','/academics/programme/BCA','/academics/programme-finder','/admissions','/campus-life','/campus-life/gallery','/Account/Login','/preview/student/dashboard','/preview/student/forms','/preview/student/cafeteria','/preview/student/printing','/preview/faculty/dashboard','/preview/faculty/attendance','/search','/contact']);
 fs.mkdirSync(out,{recursive:true});
 async function main(){
- const expected=fs.readFileSync(path.join(root,'css/flagship-public.css'),'utf8').trim();
+ const revisionFiles=['css/flagship-public.css','css/student-preview.css','js/student-preview.js','js/public-navigation.js','preview/student/dashboard.html'];
+ const expected=revisionFiles.map(file=>[file,fs.readFileSync(path.join(root,file),'utf8').trim()]);
  let matched=false;
- for(let i=0;i<20;i++){try{const response=await fetch(base+'/css/flagship-public.css?qa='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(10000)});if(response.ok&&(await response.text()).trim()===expected){matched=true;break}}catch{}await new Promise(r=>setTimeout(r,6000))}
- if(!matched)throw Error('Production stylesheet does not match checked-out revision; refusing to report stale results.');
+ for(let i=0;i<20;i++){try{const matches=await Promise.all(expected.map(async ([file,content])=>{const url=base+'/'+file.replace(/\.html$/,'')+'?qa='+Date.now();const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});return response.ok&&(await response.text()).trim()===content;}));if(matches.every(Boolean)){matched=true;break}}catch{}await new Promise(r=>setTimeout(r,6000))}
+ if(!matched)throw Error('Production assets do not match checked-out revision; refusing to report stale results.');
  const browser=await chromium.launch({headless:true}),results=[],failures=[];
  try{await Promise.all([390,1440].map(async width=>{
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference'});
@@ -24,6 +25,7 @@ async function main(){
  try{const res=await page.goto(base+route,{waitUntil:'load',timeout:30000});if(!res||(!res.ok()&&!(route==='/404'&&res.status()===404)))issues.push('Route HTTP '+res?.status());await page.evaluate(()=>document.fonts?.ready);await page.waitForTimeout(250);
  const v=await page.evaluate(()=>{const nav=performance.getEntriesByType('navigation')[0],rr=performance.getEntriesByType('resource');return {heading:document.querySelector('main h1')?.textContent?.trim()||document.querySelector('h1')?.textContent?.trim(),scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src')),broken:[...document.images].filter(i=>i.getClientRects().length&&i.complete&&!i.naturalWidth&&i.getAttribute('src')).map(i=>i.getAttribute('src')),metrics:{loadMs:Math.round(nav?.loadEventEnd||0),ttfbMs:Math.round(nav?.responseStart||0),lcpMs:window.__audit?.lcp,layoutShiftSum:window.__audit?.cls,resourceCount:rr.length,reportedTransferBytes:rr.reduce((a,b)=>a+b.transferSize,0)}}});
  metrics=v.metrics;if(!v.heading)issues.push('Missing H1');if(v.scrollWidth>v.viewport+4)issues.push('Horizontal overflow '+v.scrollWidth+' > '+v.viewport);for(const i of v.broken)issues.push('Broken visible image '+i);if(v.missingAlt.length)issues.push('Missing image alternative text: '+v.missingAlt.join(', '));
+ if(route.startsWith('/preview/')){const home=page.locator('.sp-top .sp-home-link');if(await home.count()!==1||!(await home.isVisible())||await home.getAttribute('href')!=='/')issues.push('Missing visible homepage return');else{const box=await home.boundingBox();if(!box||box.height<44||box.x<0||box.x+box.width>width+1)issues.push('Homepage return outside viewport or too small');}}
  }catch(e){issues.push(e.message)}
  if(important.has(route)||issues.length||external.length){try{await page.screenshot({path:path.join(out,slug+'-'+width+'.png'),fullPage:true,animations:'disabled',timeout:10000})}catch(e){issues.push('Screenshot: '+e.message)}}
  const record={route,width,metrics,issues:[...new Set(issues)],externalAssetIssues:[...new Set(external)]};results.push(record);if(issues.length)failures.push(record);
