@@ -4,7 +4,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const assert = require('node:assert/strict');
-const { chromium } = require('playwright');
+const playwright = require('playwright');
+const engine = process.env.FLAGSHIP_BROWSER || 'chromium';
+const widths = engine === 'chromium' ? [320,390,768,1024,1440,1920] : [390,1440];
+if(!['chromium','firefox','webkit'].includes(engine))throw Error('Unsupported browser: '+engine);
 const root = path.resolve(__dirname, '../unichrist-web/public');
 const out = path.resolve(process.env.FLAGSHIP_QA_OUT || 'artifacts/flagship-qa');
 fs.mkdirSync(out,{recursive:true});
@@ -15,30 +18,34 @@ function resolve(url){let p=decodeURIComponent(new URL(url,'http://localhost').p
 const server=http.createServer((req,res)=>{try{const f=resolve(req.url);if(!f){res.writeHead(404);res.end('Not found');return;}res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);}catch(e){res.writeHead(400);res.end('Invalid request');}});
 async function main(){
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({headless:true});
+ const base='http://127.0.0.1:'+server.address().port,browser=await playwright[engine].launch({headless:true});
  const failures=[],results=[];
  try{
  assert.equal(pages.length,122,'Static route inventory changed; update expected scope explicitly');
- for(const width of [390,1440]){
- const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+ for(const width of widths){
+ const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:[390,1440].includes(width)?'reduce':'no-preference'});
  // Keep this test deterministic: external CDN requests are excluded; local assets still load.
  await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
  const page=await ctx.newPage();let errors=[];
+ await page.addInitScript(()=>{window.__ucAudit={lcp:null,cls:0};try{new PerformanceObserver(list=>{for(const e of list.getEntries())window.__ucAudit.lcp=e.startTime;}).observe({type:'largest-contentful-paint',buffered:true});}catch{}try{new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__ucAudit.cls+=e.value;}).observe({type:'layout-shift',buffered:true});}catch{}});
  page.on('pageerror',err=>errors.push(err.message));
  page.on('response',r=>{if(r.url().startsWith(base+'/')&&r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
  for(const route of pages){
- errors=[];try{
+ errors=[];let metrics=null;try{
  const res=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:20000});
  if(!res||res.status()!==200)throw Error('Route did not render');
+ await page.waitForLoadState('load',{timeout:20000});
  const info=await page.evaluate(()=>({title:document.title,heading:document.querySelector('main h1')?.textContent?.trim()||document.querySelector('h1')?.textContent?.trim(),ids:[...document.querySelectorAll('[id]')].map(x=>x.id),links:[...document.querySelectorAll('a[href]')].map(x=>x.getAttribute('href')),width:document.documentElement.scrollWidth,viewport:innerWidth}));
  if(!info.heading)errors.push('Missing H1');
  if(new Set(info.ids).size!==info.ids.length)errors.push('Duplicate IDs');
  if(info.width>info.viewport+4)errors.push('Horizontal overflow '+info.width+' > '+info.viewport);
  for(const h of info.links){if(h==='#'){errors.push('Dead href=#');continue;}if(h.startsWith('/')&&!h.startsWith('//')&&!resolve(h))errors.push('Missing local destination '+h);}
  const slug=route==='/'?'home':route.slice(1).replaceAll('/','--');
- await page.screenshot({path:path.join(out,slug+'-'+width+'.png'),fullPage:true,animations:'disabled',timeout:20000});
+ if(engine==='chromium'&&[390,1440].includes(width))await page.screenshot({path:path.join(out,slug+'-'+width+'.png'),fullPage:true,animations:'disabled',timeout:20000});
+ const audit=await page.evaluate(()=>{const nav=performance.getEntriesByType('navigation')[0];const res=performance.getEntriesByType('resource');return {metrics:{domContentLoadedMs:Math.round(nav?.domContentLoadedEventEnd||0),loadMs:Math.round(nav?.loadEventEnd||0),lcpMs:window.__ucAudit?.lcp??null,layoutShiftSum:window.__ucAudit?.cls??null,resourceCount:res.length,localEncodedBytes:res.filter(x=>x.name.startsWith(location.origin+'/')).reduce((s,x)=>s+x.encodedBodySize,0)},broken:[...document.images].filter(i=>i.getClientRects().length&&i.complete&&!i.naturalWidth&&i.getAttribute('src')).map(i=>i.getAttribute('src')),missingAlt:[...document.images].filter(i=>!i.hasAttribute('alt')).map(i=>i.getAttribute('src'))};});
+ metrics=audit.metrics;for(const src of audit.broken)errors.push('Broken visible image '+src);if(audit.missingAlt.length)metrics.missingAlt=audit.missingAlt;
  }catch(e){errors.push(e.message);}
- results.push({route,width,errors:[...new Set(errors)]});if(errors.length)failures.push({route,width,errors:[...new Set(errors)]});
+ results.push({route,width,engine,metrics,errors:[...new Set(errors)]});if(errors.length)failures.push({route,width,errors:[...new Set(errors)]});
  }
  await ctx.close();
  }
@@ -54,6 +61,8 @@ async function main(){
  await check('print page range and invalid input',async()=>{await p.goto(base+'/preview/student/printing');await p.locator('#pages').fill('10');await p.locator('#copies').fill('2');await p.locator('#binding').selectOption('25');await p.locator('#print-range').fill('1-3, 3, 5');assert.equal(await p.locator('#print-cost').innerText(),'₹58');await p.locator('#print-range').fill('11');assert(await p.locator('#print-form button[type=submit]').isDisabled());await p.locator('#print-range').fill('');assert.equal(await p.locator('#print-cost').innerText(),'₹70');});
  await check('dining outlet search and deep link',async()=>{await p.goto(base+'/preview/student/cafeteria?outlet=bakery');assert.match(await p.locator('#dx-menu-title').innerText(),/pastry/i);await p.locator('#dx-outlet-search').fill('bakery');assert.equal(await p.locator('[data-outlet]:visible').count(),1);await p.locator('#dx-outlet-search').fill('');assert.equal(await p.locator('[data-outlet]:visible').count(),10);await p.locator('[data-outlet="restaurant-2"]').click();assert.match(p.url(),/outlet=restaurant-2/);});
  await check('public keyboard and mobile search navigation',async()=>{await p.setViewportSize({width:390,height:900});await p.goto(base+'/academics');await p.locator('#pubNavToggle').click();assert(await p.locator('.uc-mobile-search a').isVisible());await p.locator('.pub-nav-trigger').first().focus();await p.keyboard.press('ArrowDown');assert.equal(await p.locator('.pub-nav-trigger').first().getAttribute('aria-expanded'),'true');await p.keyboard.press('Escape');assert.equal(await p.locator('.pub-nav-trigger').first().getAttribute('aria-expanded'),'false');await p.keyboard.press('Escape');assert.equal(await p.locator('#pubNavToggle').getAttribute('aria-expanded'),'false');await p.setViewportSize({width:1440,height:900});});
+ await check('desktop hover then click pins menu',async()=>{await p.setViewportSize({width:1440,height:900});await p.goto(base+'/academics');const button=p.locator('.pub-nav-trigger').first();await button.hover();await p.waitForFunction(()=>document.querySelector('.pub-nav-trigger').getAttribute('aria-expanded')==='true');await button.click();assert.equal(await button.getAttribute('aria-expanded'),'true');await p.keyboard.press('Escape');assert.equal(await button.getAttribute('aria-expanded'),'false');});
+ await check('mobile portal drawer keyboard containment',async()=>{await p.setViewportSize({width:390,height:900});try{await p.goto(base+'/preview/student/dashboard');await p.locator('#menu').click();assert.equal(await p.locator('#sidebar').getAttribute('aria-modal'),'true');assert(await p.locator('.sp-drawer-close').isVisible());assert(await p.locator('#main').evaluate(el=>!!el.closest('[inert]')));await p.keyboard.press('Shift+Tab');assert(await p.evaluate(()=>document.querySelector('#sidebar').contains(document.activeElement)));await p.locator('#nav-search').fill('no-such-service');assert.equal(await p.locator('#sp-nav-status').innerText(),'0 matching services');await p.keyboard.press('Escape');assert.equal(await p.locator('#menu').getAttribute('aria-expanded'),'false');assert(await p.locator('#menu').evaluate(el=>el===document.activeElement));assert(!(await p.locator('#main').evaluate(el=>!!el.closest('[inert]'))));}finally{await p.setViewportSize({width:1440,height:900});}});
  await check('ID reverse',async()=>{await p.goto(base+'/preview/student/idcard');await p.locator('#nx-flip-id').click();assert(await p.locator('#nx-id-back').isVisible());assert(!(await p.locator('#nx-id-front').isVisible()));});
  await check('timetable day',async()=>{await p.goto(base+'/preview/student/timetable');await p.locator('[data-focus-day="1"]').first().click();assert.equal(await p.locator('[data-day="1"]').getAttribute('aria-pressed'),'true');assert.match(await p.locator('#schedule').innerText(),/Operating systems/);});
  await check('workspace selector and faculty attendance',async()=>{await p.goto(base+'/Account/Login');await p.locator('a[href="/preview/faculty/dashboard"]').first().click();await p.locator('a[href="/preview/faculty/attendance"]').first().click();await p.locator('#fac-date').fill('2026-12-13');await p.locator('.fac-att').first().selectOption('Absent');await p.locator('#fac-attendance button').click();assert.match(await p.locator('#fac-result').innerText(),/3 of 4 present/);});
@@ -61,7 +70,7 @@ async function main(){
  await check('ten outlet menus and multi-outlet cart',async()=>{await p.goto(base+'/preview/student/cafeteria');assert.equal(await p.locator('[data-outlet]').count(),10);await p.locator('[data-food="Masala dosa"]').click();await p.locator('[data-outlet="bakery"]').click();assert.equal(await p.locator('.dx-food:visible').count(),3);await p.locator('[data-food="Eggless cupcake"]').click();assert.match(await p.locator('#cart-total').innerText(),/80/);await p.locator('[data-outlet="cafe-5"]').click();assert.match(await p.locator('#dx-menu-title').innerText(),/5/);});
  await check('browser-local PDF selection and removal',async()=>{await p.goto(base+'/preview/student/printing');const f=p.locator('[data-pdf-input]');await f.setInputFiles({name:'sample.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n% demonstration fixture\n%%EOF')});await p.locator('[data-pdf-name]').waitFor({state:'visible'});assert.equal(await p.locator('[data-pdf-name]').innerText(),'sample.pdf');assert.match(await p.locator('[data-pdf-open]').getAttribute('href'),/^blob:/);assert.equal(await p.locator('#pages').inputValue(),'');await p.locator('#pages').fill('5');await p.locator('#print-form button[type=submit]').click();assert.match(await p.locator('#result').innerText(),/DEMO-PRINT/);await p.locator('[data-pdf-remove]').click();assert(!(await p.locator('.pdf-info').isVisible()));await f.setInputFiles({name:'invalid.pdf',mimeType:'application/pdf',buffer:Buffer.from('not a PDF')});await p.locator('[data-pdf-status]').filter({hasText:'does not have a PDF signature'}).waitFor();});
  await context.close();
- }finally{await browser.close();server.close();fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({pages:pages.length,results,failures},null,2));}
- if(failures.length){console.error(JSON.stringify(failures,null,2));process.exitCode=1;}else console.log('PASS: '+pages.length+' routes × two viewport sizes and twelve workflow checks.');
+ }finally{await browser.close();server.close();fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({browser:engine,viewports:widths,pages:pages.length,network:'local assets only; external CDNs blocked',results,failures},null,2));}
+ if(failures.length){console.error(JSON.stringify(failures,null,2));process.exitCode=1;}else console.log('PASS: '+engine+' · '+pages.length+' routes × '+widths.length+' viewport sizes and '+results.filter(r=>r.name&&r.pass).length+' workflow checks.');
 }
 main().catch(e=>{console.error(e);server.close();process.exitCode=1;});
