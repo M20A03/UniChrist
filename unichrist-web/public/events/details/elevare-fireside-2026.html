@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fireside Chat on Student Engagement | UniChrist</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="/css/design-tokens.css" />
+    <link rel="stylesheet" href="/css/byc-portal.css" />
+    <link rel="stylesheet" href="/css/unichrist-ui.css" />
+    <link rel="stylesheet" href="/css/responsive-portal.css" />
+    
+<link rel="stylesheet" href="/css/flagship-public.css">
+<script defer src="/js/flagship-public.js"></script>
+<link rel="stylesheet" href="/css/campus-events.css"></head>
+<body data-workspace="public" data-static-preview="true">
+<div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- 1. Top Institutional Utility Strip (No public role switchers) -->
+    <div class="top-utility-strip">
+        <div class="utility-content">
+            <div class="utility-left">
+                <span class="utility-meta-item">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span class="desktop-only-sub">Bangalore Yeshwanthpur Campus (BYC)</span>
+                    <span class="mobile-only-sub">BYC &bull; Bengaluru</span>
+                </span>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
+                <a href="/admissions" class="utility-link utility-hide-mobile">Admissions 2026</a>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
+                <a href="/about" class="utility-link utility-hide-mobile">NAAC A+ Accredited</a>
+            </div>
+            <div class="utility-right">
+                <a href="/contact" class="utility-link utility-hide-mobile">Campus Directory</a>
+                <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
+                <a href="/Account/Login" class="utility-link" style="font-weight:600; color:#DFBF7A;">
+                    <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Portal Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Main Institutional Brand Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <a href="/" class="brand-seal-lockup" style="text-decoration:none;">
+                <img src="/images/christ_official_emblem.png" alt="CHRIST (Deemed to be University)" width="56" height="56" class="official-christ-crest-img" />
+                <div class="university-names">
+                    <span class="motto-banner">Excellence and Service &bull; Estd. 1969</span>
+                    <span class="christ-title">CHRIST</span>
+                    <span class="portal-subtitle desktop-only-sub">(Deemed to be University) &bull; Bangalore Yeshwanthpur Campus</span>
+                    <span class="portal-subtitle mobile-only-sub">Bangalore Yeshwanthpur Campus</span>
+                </div>
+            </a>
+
+            <div class="header-actions" style="display:flex; align-items:center; gap:12px;">
+                <form action="/search" method="get" role="search" style="position:relative;">
+                    <label for="pubSearchInput" class="skip-link">Search programmes, notices, or campus</label>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#64748B;"></i>
+                    <input id="pubSearchInput" name="q" type="search" placeholder="Search programmes, campus..."
+                           style="padding:8px 12px 8px 34px; border-radius:4px; border:1px solid #CBD5E1; font-size:13px; width:240px;" />
+                </form>
+                <a href="/admissions/apply" class="uc-btn uc-btn-gold uc-btn-sm">Apply Online</a>
+            </div>
+
+            <button type="button" id="pubNavToggle" class="uc-mobile-toggle" aria-expanded="false" aria-controls="pubNavBar">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+            </button>
+        </div>
+    </header>
+
+    <!-- 3. Primary Institutional Navigation Bar with Accessible Mega Menu -->
+    <nav id="pubNavBar" class="institutional-nav-bar" aria-label="Primary Navigation" style="background:var(--christ-navy); border-top:1px solid rgba(255,255,255,0.1); border-bottom:2px solid var(--christ-gold);">
+        <div class="header-content" style="display:flex; align-items:center; justify-content:space-between; min-height:48px;">
+            <ul class="nav-links-list" style="display:flex; list-style:none; margin:0; padding:0; gap:20px;">
+                <li><a href="/" class="pub-nav-item ">Home</a></li>
+
+                <li class="pub-nav-item-wrap" data-mega-item>
+                    <button type="button" class="pub-nav-trigger " aria-expanded="false" aria-controls="mega-about">
+                        About <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i>
+                    </button>
+                    <div id="mega-about" class="mega-menu-panel" role="region" aria-label="About submenu" hidden>
+                        <div class="uc-container mega-menu-grid">
+                            <div>
+                                <div class="mega-col-title">Institution</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/about">University Overview</a></li>
+                                    <li><a href="/about/history">History &amp; Heritage (Estd. 1969)</a></li>
+                                    <li><a href="/about/vision-mission">Vision, Mission &amp; Core Values</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="mega-col-title">Governance &amp; Campus</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/about/leadership">University Leadership</a></li>
+                                    <li><a href="/about/governance">Institutional Governance</a></li>
+                                    <li><a href="/about/accreditation">NAAC 'A+' Accreditation</a></li>
+                                    <li><a href="/about/yeshwanthpur-campus">Yeshwanthpur Campus (BYC)</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-feature-box">
+                                <strong style="color:#0B2343; display:block; margin-bottom:4px;">Bangalore Yeshwanthpur Campus (BYC)</strong>
+                                <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">Established 2022 along the Nagasandra–Tumkur Road corridor with specialized Sciences, Business, and Commerce blocks.</p>
+                                <a href="/campus-life" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Explore Campus Life &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="pub-nav-item-wrap" data-mega-item>
+                    <button type="button" class="pub-nav-trigger " aria-expanded="false" aria-controls="mega-academics">
+                        Academics <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i>
+                    </button>
+                    <div id="mega-academics" class="mega-menu-panel" role="region" aria-label="Academics submenu" hidden>
+                        <div class="uc-container mega-menu-grid">
+                            <div>
+                                <div class="mega-col-title">6 Academic Schools (BYC)</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/academics/schools/sciences">School of Sciences</a></li>
+                                    <li><a href="/academics/schools/business-management">School of Business &amp; Management</a></li>
+                                    <li><a href="/academics/schools/commerce-finance">School of Commerce, Finance &amp; Accountancy</a></li>
+                                    <li><a href="/academics/schools/social-sciences">School of Social Sciences</a></li>
+                                    <li><a href="/academics/schools/humanities-performing-arts">School of Humanities &amp; Performing Arts</a></li>
+                                    <li><a href="/academics/schools/psychological-sciences-education">School of Psychological Sciences &amp; Education</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="mega-col-title">Directory &amp; Programmes</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/academics">Academic Overview</a></li>
+                                    <li><a href="/academics/programme-finder">Interactive Programme Finder</a></li>
+                                    <li><a href="/academics/undergraduate">Undergraduate (UG)</a></li>
+                                    <li><a href="/academics/postgraduate">Postgraduate (PG)</a></li>
+                                    <li><a href="/academics/doctoral">Doctoral Studies (PhD)</a></li>
+                                    <li><a href="/academics/departments">Academic Departments</a></li>
+                                    <li><a href="/academics/calendar">Academic Calendar</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-feature-box">
+                                <strong style="color:#0B2343; display:block; margin-bottom:4px;">Admissions &amp; Research</strong>
+                                <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">Explore eligibility criteria, selection rounds, and official application pathways.</p>
+                                <a href="/admissions/apply" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Start Admissions Journey &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="pub-nav-item-wrap" data-mega-item>
+                    <button type="button" class="pub-nav-trigger " aria-expanded="false" aria-controls="mega-admissions">
+                        Admissions <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i>
+                    </button>
+                    <div id="mega-admissions" class="mega-menu-panel" role="region" aria-label="Admissions submenu" hidden>
+                        <div class="uc-container mega-menu-grid">
+                            <div>
+                                <div class="mega-col-title">Applicant Journey</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/admissions">Admissions Overview</a></li>
+                                    <li><a href="/admissions/process">Application Process</a></li>
+                                    <li><a href="/admissions/eligibility">Eligibility Criteria</a></li>
+                                    <li><a href="/admissions/selection-process">Selection Rounds (ET/SA/MP/PI)</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="mega-col-title">Fees &amp; Support</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/admissions/fees">Fee Information &amp; Aid</a></li>
+                                    <li><a href="/admissions/faq">Admissions FAQs</a></li>
+                                    <li><a href="/admissions/enquiry">Admissions Enquiry (Preview)</a></li>
+                                    <li><a href="/admissions/apply">Apply Online Pathway</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-feature-box">
+                                <strong style="color:#0B2343; display:block; margin-bottom:4px;">2026–2027 Intake</strong>
+                                <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">Official applications are accepted exclusively on christuniversity.in.</p>
+                                <a href="/admissions/apply" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">View Application Pathway &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="pub-nav-item-wrap" data-mega-item>
+                    <button type="button" class="pub-nav-trigger " aria-expanded="false" aria-controls="mega-research">
+                        Research <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i>
+                    </button>
+                    <div id="mega-research" class="mega-menu-panel" role="region" aria-label="Research submenu" hidden>
+                        <div class="uc-container mega-menu-grid">
+                            <div>
+                                <div class="mega-col-title">Research Ecosystem</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/research">Research Overview</a></li>
+                                    <li><a href="/research/areas">Research Areas</a></li>
+                                    <li><a href="/research/centres">BYC Research Centres</a></li>
+                                    <li><a href="/research/publications">Publications &amp; Repositories</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="mega-col-title">Innovation &amp; Scholars</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/research/innovation">Innovation &amp; Incubation</a></li>
+                                    <li><a href="/research/student-opportunities">Student Research Opportunities</a></li>
+                                    <li><a href="/research/doctoral">Doctoral (PhD) Programme</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-feature-box">
+                                <strong style="color:#0B2343; display:block; margin-bottom:4px;">Computing &amp; Data Systems Lab</strong>
+                                <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">Block B Lab 201 supports relational systems and applied ML inquiry.</p>
+                                <a href="/research/centres/computing-data-systems" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Explore Lab Profile &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="pub-nav-item-wrap" data-mega-item>
+                    <button type="button" class="pub-nav-trigger " aria-expanded="false" aria-controls="mega-campus">
+                        Campus Life <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i>
+                    </button>
+                    <div id="mega-campus" class="mega-menu-panel" role="region" aria-label="Campus Life submenu" hidden>
+                        <div class="uc-container mega-menu-grid">
+                            <div>
+                                <div class="mega-col-title">Spaces &amp; Facilities</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/campus-life">Campus Life Overview</a></li>
+                                    <li><a href="/campus-life/infrastructure">Infrastructure &amp; Blocks</a></li>
+                                    <li><a href="/campus-life/library">Knowledge Commons Library</a></li>
+                                    <li><a href="/campus-life/sports">Sports &amp; Recreation</a></li>
+                                    <li><a href="/campus-life/gallery">Campus Photo Gallery</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="mega-col-title">Community &amp; Care</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/campus-life/clubs">Clubs &amp; Associations</a></li>
+                                    <li><a href="/campus-life/cultural-activities">Cultural Activities</a></li>
+                                    <li><a href="/campus-life/wellness">Medical Room &amp; CCHS Wellness</a></li>
+                                    <li><a href="/campus-life/dining">Dining &amp; Smart Cafeteria</a></li>
+                                    <li><a href="/campus-life/student-support">Student Support</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-feature-box">
+                                <strong style="color:#0B2343; display:block; margin-bottom:4px;">Campus Photo Archive</strong>
+                                <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">Browse authorized photographs of BYC architecture, library, and Bhasha Utsav.</p>
+                                <a href="/campus-life/gallery" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">Open Gallery &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="pub-nav-item-wrap" data-mega-item>
+                    <button type="button" class="pub-nav-trigger " aria-expanded="false" aria-controls="mega-placements">
+                        Placements <i class="fa-solid fa-chevron-down" style="font-size:10px;" aria-hidden="true"></i>
+                    </button>
+                    <div id="mega-placements" class="mega-menu-panel" role="region" aria-label="Placements submenu" hidden>
+                        <div class="uc-container mega-menu-grid">
+                            <div>
+                                <div class="mega-col-title">Career Readiness</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/placements">Placements Overview</a></li>
+                                    <li><a href="/placements/career-services">Career Services</a></li>
+                                    <li><a href="/placements/training">Training &amp; Workshops</a></li>
+                                    <li><a href="/placements/internships">Internships</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="mega-col-title">Hiring &amp; Reports</div>
+                                <ul class="mega-link-list">
+                                    <li><a href="/placements/recruitment">Recruitment Process</a></li>
+                                    <li><a href="/placements/reports">Placement Reports &amp; Disclosures</a></li>
+                                    <li><a href="/placements/student-opportunities">Student Opportunities</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-feature-box">
+                                <strong style="color:#0B2343; display:block; margin-bottom:4px;">Transparent Disclosures</strong>
+                                <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">Official placement reports are linked directly to CHRIST University disclosures.</p>
+                                <a href="/placements/reports" style="font-size:12.5px; font-weight:600; color:#164B82; text-decoration:none;">View Reports Policy &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="/news" class="pub-nav-item ">News</a></li>
+                <li><a href="/events" class="pub-nav-item active">Events</a></li>
+                <li><a href="/contact" class="pub-nav-item ">Contact</a></li>
+            </ul>
+            <div class="portal-quick-link">
+                <a href="/Account/Login" style="color:#F6F5F1; font-size:13px; text-decoration:none; display:flex; align-items:center; gap:6px; font-weight:500;">
+                    <i class="fa-solid fa-graduation-cap" style="color:var(--christ-gold);" aria-hidden="true"></i> University ERP
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="public-editorial-main"><div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/events">Events</a></nav><span class="fx-kicker">Business / Campus news</span><h1>Fireside Chat on Student Engagement</h1><p>29 October 2026 · Seminar Hall 1</p></div><div class="fx-art" aria-hidden="true"><span></span></div></div></section><section class="fx-section"><div class="fx-frame"><div class="fx-split"><div><h2>About this event</h2><p>The BBA club organised a discussion on student engagement.</p><p><strong>Organiser:</strong> Elevare · School of Business and Management</p><p>This is an archival record, not a current registration notice.</p><div class="ce-actions"><a class="ce-primary" href="/events">← All campus events</a><a href="/campus-life/clubs">Explore clubs →</a></div></div><aside class="fx-side"><h3>Original campus report</h3><p>Reviewed 13 December 2026.</p><div class="ce-actions"><a href="https://campusnewsbyc.wordpress.com/page/3/" target="_blank" rel="noopener noreferrer">Read campus source ↗</a></div><p class="ce-note">No registration or payment is collected by UniChrist.</p></aside></div></div></section></div></main>
+
+    <!-- Institutional Footer -->
+    <footer class="institutional-footer" style="background:#07172C; color:#CBD5E1; padding:48px 0 24px; border-top:3px solid var(--christ-gold);">
+        <div class="uc-container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:32px;">
+            <div>
+                <h2 style="font-family:'Source Serif 4', serif; color:#FFFFFF; margin-bottom:14px; font-size:16px;">CHRIST (Deemed to be University)</h2>
+                <p style="font-size:13px; line-height:1.6; color:#CBD5E1;">Bangalore Yeshwanthpur Campus<br />Nagasandra, Tumkur Road<br />Bengaluru, Karnataka 560073</p>
+                <p style="font-size:12px; color:#CBD5E1; margin-top:12px;">Estd. 1969 &bull; Excellence and Service</p>
+            </div>
+            <div>
+                <h2 style="font-family:'Source Serif 4', serif; color:#FFFFFF; margin-bottom:14px; font-size:16px;">Academics &amp; Admissions</h2>
+                <ul style="list-style:none; padding:0; margin:0; font-size:13px; line-height:2;">
+                    <li><a href="/academics/schools" style="color:#CBD5E1; text-decoration:none;">Schools of Study</a></li>
+                    <li><a href="/academics/departments" style="color:#CBD5E1; text-decoration:none;">Academic Departments</a></li>
+                    <li><a href="/admissions" style="color:#CBD5E1; text-decoration:none;">Admissions Process &amp; Eligibility</a></li>
+                    <li><a href="/placements" style="color:#CBD5E1; text-decoration:none;">Placements &amp; Career Guidance</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 style="font-family:'Source Serif 4', serif; color:#FFFFFF; margin-bottom:14px; font-size:16px;">Campus &amp; Portals</h2>
+                <ul style="list-style:none; padding:0; margin:0; font-size:13px; line-height:2;">
+                    <li><a href="/about/history" style="color:#CBD5E1; text-decoration:none;">History &amp; Heritage</a></li>
+                    <li><a href="/about/leadership" style="color:#CBD5E1; text-decoration:none;">University Leadership</a></li>
+                    <li><a href="/Account/Login" style="color:#CBD5E1; text-decoration:none;">University ERP Sign In</a></li>
+                    <li><a href="/Home/Privacy" style="color:#CBD5E1; text-decoration:none;">Privacy &amp; Prototype Disclosure</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 style="font-family:'Source Serif 4', serif; color:#FFFFFF; margin-bottom:14px; font-size:16px;">Academic Prototype Disclosure</h2>
+                <p style="font-size:12px; line-height:1.55; color:#CBD5E1;">
+                    UniChrist is an academic software engineering and DBMS project (BCA381-4) for Bangalore Yeshwanthpur Campus. Official university inquiries should be directed to the University Registrar.
+                </p>
+            </div>
+        </div>
+        <div class="uc-container" style="margin-top:28px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.12); font-size:12px; color:#CBD5E1; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span>&copy; 2026 UniChrist Academic Prototype &bull; CHRIST (Deemed to be University) BYC</span>
+            <a href="/Home/Privacy" style="color:#94A3B8; text-decoration:none;">Privacy &amp; Terms</a>
+        </div>
+    </footer>
+
+    <script src="/js/unichrist-store.js"></script>
+    <script src="/js/public-navigation.js" defer></script>
+    
+</body>
+</html>
