@@ -28,3 +28,9 @@
 - prompt_life_at_christ.jpg (existing, visually matched): https://collegedunia.com/university/64887-christ-university-bangalore-yeshwanthpur-campus-bangalore/gallery
 - Campus library facilities and contact: https://library.christuniversity.in/christ_library/campus-yeshwanthpur.php
 - Seven campus_*.jpg files inspected and found to be notebook photographs; do not use as campus media. Remaining references need audit. Existing photographs' reuse permissions remain unverified; credits do not establish rights. No newly downloaded media.
+
+## Campus media and facility follow-up
+- User reports two large restaurants, one cake/pastry shop, five cafeteria cafés and two further outlets elsewhere on campus. The prototype models ten outlets; individual vendor names, prices, menus and photos not confirmed.
+- CC0 candidate: https://commons.wikimedia.org/wiki/File:Christ_University_Campus_in_Nagasandra,_Bangalore.jpg — Prof tpms, 4 May 2025. Wikimedia metadata identifies Nagasandra camera location and CC0 dedication. Download failed due environment DNS restrictions; not embedded or committed. Verify visible scene before using.
+- Official BYC gallery references for future authorized photo selection: https://byc.christuniversity.in/photos/72177720329661282 (academic audit); https://byc.christuniversity.in/photos/72177720332086424 (CAPS Confluence). Linking does not establish permission to copy.
+- Existing three source-identified contextual photographs are not proof of actual outlet or printing-shop appearance. Collect current authorized campus photos of all ten storefronts/menu boards, both printing facilities, laboratories, library, auditorium, sports facilities, entrances, parking, classrooms and common areas. Do not include identifiable students without permission, private records, or faces unnecessarily.
