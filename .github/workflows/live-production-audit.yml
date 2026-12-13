@@ -1,0 +1,37 @@
+name: UniChrist live production browser audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'unichrist-web/public/**'
+      - 'tests/verify_live_production.js'
+      - '.github/workflows/live-production-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: unichrist-production-audit
+  cancel-in-progress: true
+jobs:
+  live-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/live-playwright" playwright@1.50.1
+          "$RUNNER_TEMP/live-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Visit deployed public routes
+        env:
+          NODE_PATH: ${{ runner.temp }}/live-playwright/node_modules
+        run: node tests/verify_live_production.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-browser-evidence
+          path: artifacts/production-qa
+          if-no-files-found: warn
