@@ -27,3 +27,8 @@
 
 ## Student preview delivery
 - 22 dedicated static student pages added for Vercel, separate from authenticated MVC. Legacy hash compatibility added; login preview replaced with credential-free entry. Phase 1 open; runtime visual QA pending. See docs/frontend/CHATGPT_STUDENT_PREVIEW.md.
+
+
+## Main delivery — media and student refinement
+- Batch 06 replaced conceptual homepage hero with source-matched campus photo and redesigned Campus Life, Infrastructure, Gallery and Library. Batch 07 refines all 22 static student pages via shared page-specific enhancement. See docs/frontend/CHATGPT_FLAGSHIP_BATCH_06.md and docs/frontend/CHATGPT_FLAGSHIP_BATCH_07.md.
+- Seven misleading notebook photos identified, three existing real campus photos matched to sources (reuse permission pending). Remaining reference audit, individual page bodies, authenticated MVC parity and browser QA remain open. Phase 2 on hold.

@@ -1,0 +1,5 @@
+# Batch 07 — shared student preview refinement
+
+All 22 existing static student pages receive individually mapped contextual headings, related service links, photo or purpose-specific artwork, refined shared shell and motion through existing common JavaScript/CSS. Eight pages use three existing source-matched campus photographs. No additional photo downloads; rights pending. Other pages use service icons, not misleading facility photos. Existing HTML and controls retained; enhancement is progressive (original pages remain usable without it). Print sample token local sequence added: true.
+
+Static checks: 22 route configurations and 44 related destinations validated against mapping; entire JS parses. Browser/.NET execution not performed. This is a shared presentation enhancement, not a complete independent rebuild of all page bodies. Canonical authenticated workspace parity, deeper interaction audits, image reference cleanup and full visual QA remain open. No DB or auth changes. Phase 1 open.
