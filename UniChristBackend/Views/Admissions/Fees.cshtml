@@ -1,28 +1,7 @@
 @{
-    Layout = "_PublicLayout";
-    ViewData["Title"] = "Fee Structure & Scholarships";
+ Layout="_PublicLayout";
+ ViewData["Title"]="Plan the cost of your education.";
 }
-<section style="background:#0B2343; color:#FFFFFF; padding:48px 0; border-bottom:3px solid #C5A059;">
-    <div class="uc-container">
-        <nav class="uc-breadcrumb" style="color:#CBD5E1;" aria-label="Breadcrumb">
-            <a href="/" style="color:#DFBF7A;">Home</a> <span aria-hidden="true">/</span>
-            <a href="/admissions" style="color:#DFBF7A;">Admissions</a> <span aria-hidden="true">/</span>
-            <span>Fee Information</span>
-        </nav>
-        <h1 style="color:#FFFFFF; font-size:clamp(28px, 4vw, 40px); margin:8px 0;">Fee Information &amp; Financial Aid</h1>
-        <p style="color:#CBD5E1; max-width:720px; margin:0;">Official fee schedules are published per academic cycle by CHRIST (Deemed to be University) Office of Admissions.</p>
-    </div>
-</section>
-
-<section class="uc-container uc-grid-2" style="padding:48px 24px; gap:24px;">
-    <article class="uc-card">
-        <h2 style="font-size:20px; margin-bottom:10px;">Official Fee Schedule Policy</h2>
-        <p style="color:#475569; font-size:14px; line-height:1.7;">To prevent outdated or inaccurate fee quotes in this academic prototype, programme-wise tuition, registration, and Karnataka/Non-Karnataka/NRI fee slabs are referenced directly from the official university portal.</p>
-        <a href="https://christuniversity.in/admissions" target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-primary uc-btn-sm">Official Fee Schedule (christuniversity.in) &nearr;</a>
-    </article>
-    <article class="uc-card">
-        <h2 style="font-size:20px; margin-bottom:10px;">Merit &amp; Financial Assistance</h2>
-        <p style="color:#475569; font-size:14px; line-height:1.7;">CHRIST offers Merit Scholarships, Financial Assistance for economically disadvantaged scholars, and Alumni Association grants subject to institutional review after admission confirmation.</p>
-        <a href="/admissions/faq" class="uc-btn uc-btn-outline uc-btn-sm">Read Admissions FAQs &rarr;</a>
-    </article>
-</section>
+@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/admissions">Admissions</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Applicant guide</span><h1>Plan the cost of your education.</h1><p>Use current official schedules instead of estimated university charges.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-wallet"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Admissions sections"><a href="/admissions">Overview</a><a href="/admissions/process">Process</a><a href="/admissions/eligibility">Eligibility</a><a href="/admissions/selection-process">Selection</a><a href="/admissions/fees" aria-current="page">Fees &amp; aid</a><a href="/admissions/faq">FAQs</a><a href="/admissions/apply">Application</a><a href="/admissions/enquiry">Enquiry</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic prototype.</strong> Check the applicable admission cycle, deadlines, fees and selection rules directly with the university. <a class="fx-link" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official programme index ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Financial planning</span><h2>Build your own planning estimate.</h2><div class="fx-split"><div><form id="fx-budget"><label class="fx-field">Tuition from official schedule (₹)<input id="fx-cost-0" type="number" min="0" max="10000000" value="0" required></label><label class="fx-field">Estimated living and travel (₹)<input id="fx-cost-1" type="number" min="0" max="10000000" value="0" required></label><label class="fx-field">Other planned costs (₹)<input id="fx-cost-2" type="number" min="0" max="10000000" value="0" required></label><button class="fx-button" type="submit">Calculate personal estimate</button></form><output class="fx-output" id="fx-budget-result" aria-live="polite">Enter your own figures. No university charges are assumed.</output></div><div><div class="fx-side"><h3>Official fees &amp; financial assistance</h3><p>Review the applicable fee schedule, refund policy and scholarship requirements with the university.</p><a class="fx-link" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">View current programme fees ↗</a></div></div></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Before payment</span><h2>Check these details</h2><div class="fx-checklist"><label><input type="checkbox"><span>Confirm admission-cycle fee schedule</span></label><label><input type="checkbox"><span>Check deadlines and refund terms</span></label><label><input type="checkbox"><span>Review scholarship eligibility</span></label><label><input type="checkbox"><span>Use only official payment channels</span></label></div></div></section></div>
+@section Scripts { <script src="~/js/flagship-public.js"></script> }
