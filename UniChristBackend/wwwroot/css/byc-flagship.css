@@ -49,3 +49,6 @@
 .byc-route-list{display:grid;gap:0;border-top:1px solid #d9dedc}.byc-route-list article{display:grid;grid-template-columns:85px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid #d9dedc}.byc-route-list strong{font:600 26px/1 "Source Serif 4",Georgia,serif;color:#0b2343}.byc-route-list h3{font-size:18px;margin:0 0 6px;color:#0b2343}.byc-route-list p{font-size:14px;line-height:1.65;color:#526579;margin:0}
 .byc-contact .fg-checklist{margin:20px 0}.byc-contact .uc-input,.byc-contact .uc-textarea{max-width:100%;width:100%}.byc-contact [hidden]{display:none!important}
 @media(max-width:480px){.byc-route-list article{grid-template-columns:65px minmax(0,1fr);gap:12px}.byc-contact-list>a,.byc-contact-list>div{grid-template-columns:minmax(0,1fr)}}
+
+/* Licensed campus documentary photograph. */
+.byc-verified-photo{margin:20px 0 0;overflow:hidden;border-radius:12px;background:#f1f4f6;border:1px solid #dce4e9}.byc-verified-photo img{display:block;width:100%;height:auto;object-fit:contain}.byc-verified-photo figcaption{font-size:11px;color:#526579;padding:12px;line-height:1.6}.byc-verified-photo figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px}

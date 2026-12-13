@@ -39,3 +39,5 @@
 - Wikimedia photograph: https://commons.wikimedia.org/wiki/File:Christ_University_Campus_in_Nagasandra,_Bangalore.jpg. Prof tpms, 4 May 2025, CC0 1.0; original SHA-1 ceccbdb813c18487557304df2eb12da6d57dc7be. Fixed-source import job verifies exact checksum and compresses the original. No new image displayed until its actual bytes and visual scene are verified.
 - https://christuniversity.in/uploads/cmsmenu/student%20handbook_20241010121954.pdf#page=33 (2024–25 handbook): reprographic centres in library and near food court on academic-block ground floor; current hours and prices not confirmed. Added pickup choices to both print interfaces. 
 - Official photo galleries linked to publishers, not copied. No actual outlet or printing-shop photo acquired.
+
+- CC0 import succeeded (commit 5bf17c4). Downloaded image visually checked: entrance gate with the CHRIST UNIVERSITY YESHWANTHPUR CAMPUS lettering. JPEG optimized to 1440×1080, source and date retained. Used in gallery, directions, campus profile, workspace selection, student map and transit. This is a documentary photograph, not a live camera feed or a photograph of the cafeteria or print shop.
