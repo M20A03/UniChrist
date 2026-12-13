@@ -1,0 +1,3 @@
+# Batch 08C — 5 account and logistics products
+
+Transit: published-distance route timeline, external route links, travel checklist. Printing: CSS dimensional paper preview, step indicator, live line-item estimate and token history. Directory: categorized searchable service collection. Digital ID: clearly non-valid front/reverse preview, no official credential. Profile: structured sample details, notification centre, reduced-motion preference. All 37 pre-existing IDs retained, no duplicates; JS parsed. All 22 static student page bodies now individually rebuilt across 08A/B/C. This does not certify browser behavior or complete the 93 public/utility routes or authenticated MVC workspaces. Phase 2 remains on hold.

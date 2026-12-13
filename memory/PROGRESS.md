@@ -32,3 +32,7 @@
 ## Main delivery — media and student refinement
 - Batch 06 replaced conceptual homepage hero with source-matched campus photo and redesigned Campus Life, Infrastructure, Gallery and Library. Batch 07 refines all 22 static student pages via shared page-specific enhancement. See docs/frontend/CHATGPT_FLAGSHIP_BATCH_06.md and docs/frontend/CHATGPT_FLAGSHIP_BATCH_07.md.
 - Seven misleading notebook photos identified, three existing real campus photos matched to sources (reuse permission pending). Remaining reference audit, individual page bodies, authenticated MVC parity and browser QA remain open. Phase 2 on hold.
+
+
+## Batch 08 — individual student preview rebuild
+- 22/22 static student preview page bodies rebuilt on main across 08A/B/C. Dedicated charts, schedules, forms, original illustrated products, catalogue layouts, service workflows, schematic map and dimensional motion effects. Existing control IDs preserved; browser QA and authenticated MVC parity still pending. No backend/database changes. Remaining public routes still require individual redesign and source review.
