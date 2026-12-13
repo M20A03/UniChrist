@@ -1,7 +1,7 @@
 /* ==========================================================================
    CHRIST (Deemed to be University) - Bangalore Yeshwanthpur Campus (BYC)
    Official Institutional Academic Portal & Knowledge Pro ERP Theme
-   Colors: Christ Official Blue (#1A365D / #002147), Gold Accent (#C5A059 / #B38E46),
+   Colors: Christ Official Blue (#1A365D / #002147), Gold Accent (#D6B778 / #B38E46),
    Corporate Slate Gray, Crisp Administrative Cards, Functional High-Density Grids.
    ========================================================================== */
 
@@ -355,7 +355,7 @@ body {
 
 .page-view {
     display: none;
-    animation: fadeIn 0.18s ease-in-out;
+
 }
 
 .page-view.active {
@@ -829,7 +829,7 @@ body {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(0, 21, 46, 0.6);
-    backdrop-filter: blur(4px);
+
     z-index: 5000;
     display: none;
     align-items: flex-start;
@@ -1117,11 +1117,11 @@ body.high-contrast-mode .main-header,
 body.high-contrast-mode .sidebar-card {
     background: #111111 !important;
     color: #FFFFFF !important;
-    border-color: #C5A059 !important;
+    border-color: #D6B778 !important;
 }
 body.high-contrast-mode .academic-table th {
     background: #222222 !important;
-    color: #C5A059 !important;
+    color: #D6B778 !important;
 }
 body.high-contrast-mode .academic-table td {
     color: #FFFFFF !important;
@@ -1234,7 +1234,7 @@ body.high-contrast-mode .academic-table td {
     justify-content: center;
     cursor: pointer;
     font-size: 11px;
-    transition: all 0.2s ease;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
     padding: 0;
     box-shadow: 0 1px 2px rgba(0,0,0,0.05);
 }
@@ -1257,7 +1257,7 @@ body.high-contrast-mode .academic-table td {
     justify-content: center;
     cursor: pointer;
     font-size: 11px;
-    transition: all 0.15s;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
     flex-shrink: 0;
 }
 .sidebar-view-btn:hover, .sidebar-view-btn.active {
@@ -1357,7 +1357,7 @@ body.high-contrast-mode .academic-table td {
     padding: 4px 10px;
     border-radius: 3px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
     display: inline-flex;
     align-items: center;
     gap: 6px;
