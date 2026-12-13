@@ -5,20 +5,20 @@
 
 :root {
     /* Primary Institutional Color Palette */
-    --christ-navy: #0B2343;          /* Dominant Institutional Blue */
+    --christ-navy: #102A43;          /* Dominant Institutional Blue */
     --christ-navy-dark: #07172C;     /* Deep Foundation Navy */
     --christ-navy-light: #16365C;    /* Hover State Navy */
     
-    --christ-blue: #164B82;          /* Academic Action Blue */
+    --christ-blue: #235B79;          /* Academic Action Blue */
     --christ-blue-light: #2563EB;    /* Interactive Accent Blue */
     --christ-blue-subtle: #EFF6FF;   /* Soft Ice Blue Background */
     
-    --christ-gold: #C5A059;          /* Heritage Metallic Gold */
+    --christ-gold: #D6B778;          /* Heritage Metallic Gold */
     --christ-gold-dark: #9A7B38;     /* Accessible High-Contrast Gold */
     --christ-gold-light: #DFBF7A;    /* Highlight Gold */
     --christ-gold-subtle: #FFFBEB;   /* Warm Gold Surface */
     
-    --christ-ivory: #F6F5F1;         /* Academic Warm Paper Ivory */
+    --christ-ivory: #F8F6F1;         /* Academic Warm Paper Ivory */
     --christ-white: #FFFFFF;         /* Pure Content Surface */
     
     /* Functional Semantic Palette */
@@ -43,7 +43,7 @@
     --surface-subtle: #F1F5F9;       /* Input & Table Header Background */
     --border-color: #E2E8F0;         /* Restrained Neutral Border (1px) */
     --border-subtle: #F1F5F9;
-    --border-focus: #164B82;
+    --border-focus: #235B79;
 
     /* Spacing System (8px Baseline) */
     --space-1: 4px;
@@ -60,8 +60,8 @@
     --space-24: 96px;
 
     /* Typography Scale */
-    --font-serif: 'Source Serif 4', 'Cinzel', Georgia, 'Times New Roman', serif;
-    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     
     --text-xs: 0.75rem;    /* 12px */
     --text-sm: 0.875rem;   /* 14px */
@@ -173,7 +173,7 @@ body[data-workspace="admin"] .portal-body {
    ========================================================================== */
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-family: var(--font-sans) !important;
     color: var(--text-primary) !important;
     background-color: var(--surface-page) !important;
     line-height: 1.6 !important;
@@ -181,29 +181,29 @@ body {
 }
 
 h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
-    font-family: 'Source Serif 4', Georgia, serif !important;
-    letter-spacing: -0.015em;
-    font-weight: 700;
+    font-family: var(--font-serif) !important;
+    letter-spacing: -0.025em;
+    font-weight: 600;
     color: var(--christ-navy);
 }
 
 /* Clear hierarchy for components */
 .card-main-title {
-    font-family: 'Inter', sans-serif !important;
+    font-family: var(--font-sans) !important;
     font-size: var(--text-base) !important;
     font-weight: 700 !important;
     color: var(--christ-navy) !important;
 }
 
 .feature-heading {
-    font-family: 'Inter', sans-serif !important;
+    font-family: var(--font-sans) !important;
     font-size: var(--text-sm) !important;
     font-weight: 700 !important;
     color: var(--christ-navy) !important;
 }
 
 .feature-desc {
-    font-family: 'Inter', sans-serif !important;
+    font-family: var(--font-sans) !important;
     font-size: var(--text-xs) !important;
     color: var(--text-muted) !important;
     line-height: 1.5 !important;
@@ -235,7 +235,7 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
     align-items: center !important;
     gap: 9px !important;
     cursor: pointer !important;
-    transition: all 0.2s ease !important;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease !important;
     user-select: none !important;
 }
 
@@ -328,7 +328,7 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
 }
 
 .editorial-title {
-    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-family: var(--font-serif) !important;
     font-size: 38px !important;
     line-height: 1.2 !important;
     color: var(--christ-navy) !important;
@@ -361,7 +361,7 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
 }
 
 .editorial-subheading {
-    font-family: 'Source Serif 4', Georgia, serif !important;
+    font-family: var(--font-serif) !important;
     font-size: 22px !important;
     color: var(--christ-navy) !important;
     margin: 24px 0 12px 0 !important;
@@ -377,7 +377,7 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
 }
 
 .institutional-quote-card blockquote {
-    font-family: 'Source Serif 4', Georgia, serif;
+    font-family: var(--font-serif);
     font-style: italic;
     font-size: 16px;
     line-height: 1.6;
@@ -425,7 +425,7 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
 }
 
 .fact-card-title {
-    font-family: 'Source Serif 4', serif !important;
+    font-family: var(--font-serif) !important;
     font-size: 17px !important;
     color: var(--christ-navy) !important;
     margin: 0 0 14px 0 !important;
@@ -486,7 +486,7 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
 }
 
 .school-name {
-    font-family: 'Source Serif 4', serif !important;
+    font-family: var(--font-serif) !important;
     font-size: 18px !important;
     color: var(--christ-navy) !important;
     margin: 0 !important;
@@ -548,7 +548,7 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
 }
 
 .adm-step-number {
-    font-family: 'Source Serif 4', serif;
+    font-family: var(--font-serif);
     font-size: 32px;
     font-weight: 800;
     color: var(--christ-gold-dark);
@@ -578,3 +578,14 @@ h1, h2, h3, .billboard-title, .christ-title, .hero-editorial-title {
         font-size: 28px !important;
     }
 }
+
+/* December 2026 — restrained institutional typography; system UI requires no font download. */
+body { font-size: 16px; }
+body[data-workspace="public"] { background-color: var(--christ-white) !important; }
+body[data-workspace="public"] .editorial-title { font-size: clamp(32px, 4.2vw, 56px) !important; font-weight: 400 !important; line-height: 1.12 !important; }
+body[data-workspace="public"] .editorial-lead, body[data-workspace="public"] .editorial-prose { font-size: 16px; line-height: 1.75; }
+body[data-workspace="public"] .editorial-page-container { padding: clamp(28px, 5vw, 64px) clamp(18px, 4vw, 48px); }
+body[data-workspace="public"] .editorial-page-header { border-bottom: 1px solid var(--border-color); }
+body[data-workspace]:not([data-workspace="public"]) :is(h1,h2,h3,.card-main-title,.feature-heading,.fact-card-title) { font-family: var(--font-sans) !important; }
+body[data-workspace]:not([data-workspace="public"]) .uc-page-header h1 { font-size: clamp(25px, 3vw, 34px); line-height: 1.2; }
+@media (max-width: 680px) { body[data-workspace="public"] .editorial-split-grid { grid-template-columns: minmax(0,1fr); gap: 24px; } }
