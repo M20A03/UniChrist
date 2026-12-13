@@ -208,3 +208,6 @@ static string BuildConnectionString(IConfiguration config)
 }
 
 
+
+// Enables ASP.NET Core integration tests against the actual application pipeline.
+public partial class Program { }

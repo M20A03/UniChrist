@@ -1,0 +1,47 @@
+name: UniChrist Phase 2 MySQL integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'UniChristBackend/**'
+      - 'UniChristBackend.Tests/**'
+      - '.github/workflows/backend-phase2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mysql-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: isolated-ci-root
+          MYSQL_DATABASE: unichrist_phase2_ci
+          MYSQL_USER: unichrist_ci
+          MYSQL_PASSWORD: isolated-ci-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      UNICHRIST_CONNECTION_STRING: Server=127.0.0.1;Port=3306;Database=unichrist_phase2_ci;User=unichrist_ci;Password=isolated-ci-password;SslMode=Disabled
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Test real MySQL and HTTP authentication
+        run: dotnet test UniChristBackend.Tests/UniChristBackend.Tests.csproj --configuration Release --filter Category=MySql --logger "trx;LogFileName=phase2-mysql.trx"
+      - name: Existing service regression suite
+        run: dotnet test UniChristBackend.Tests/UniChristBackend.Tests.csproj --configuration Release --filter Category!=MySql --logger "trx;LogFileName=phase2-regression.trx"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-phase2-test-results
+          path: UniChristBackend.Tests/TestResults
+          if-no-files-found: warn

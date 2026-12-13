@@ -1,0 +1,106 @@
+using System.Net;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using UniChristBackend.Data;
+using UniChristBackend.Models;
+using UniChristBackend.Services;
+using Xunit;
+
+namespace UniChristBackend.Tests;
+
+public sealed class Phase2MySqlTests
+{
+    [Fact]
+    [Trait("Category", "MySql")]
+    public async Task AuthOwnershipAndLeaveWorkflowPersistInMySql()
+    {
+        var connection = Environment.GetEnvironmentVariable("UNICHRIST_CONNECTION_STRING");
+        Assert.False(string.IsNullOrWhiteSpace(connection), "Set an isolated test-only UNICHRIST_CONNECTION_STRING.");
+        var parsed = new MySqlConnector.MySqlConnectionStringBuilder(connection);
+        Assert.Equal("unichrist_phase2_ci", parsed.Database);
+        await using var factory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder => builder.UseEnvironment("Testing"));
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false });
+        const string password = "Synthetic-CI-fixture-only!2026";
+        int studentId, otherId, reviewerId, outsideId;
+        var suffix = Guid.NewGuid().ToString("N")[..10];
+
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            await db.Database.EnsureCreatedAsync();
+            var passwords = scope.ServiceProvider.GetRequiredService<IPasswordService>();
+            var studentRole = await db.Roles.FirstOrDefaultAsync(x => x.RoleName == "STUDENT") ?? new Role { RoleName = "STUDENT" };
+            var facultyRole = await db.Roles.FirstOrDefaultAsync(x => x.RoleName == "FACULTY") ?? new Role { RoleName = "FACULTY" };
+            var school = new School { SchoolName = "CI school " + suffix };
+            var d1 = new Department { School = school, DeptName = "CI A " + suffix };
+            var d2 = new Department { School = school, DeptName = "CI B " + suffix };
+            User NewUser(string code, Role role) {
+                var user = new User { Role = role, RegisterNumber = code + suffix, FullName = "Synthetic " + code, Email = code + suffix + "@example.invalid" };
+                user.PasswordHash = passwords.HashPassword(user, password);
+                return user;
+            }
+            var student = NewUser("STU", studentRole);
+            var other = NewUser("OTHER", studentRole);
+            var reviewer = NewUser("FAC", facultyRole);
+            var outside = NewUser("OUT", facultyRole);
+            db.Students.AddRange(new Student { User = student, Department = d1 }, new Student { User = other, Department = d2 });
+            db.Faculties.AddRange(new Faculty { User = reviewer, Department = d1 }, new Faculty { User = outside, Department = d2 });
+            await db.SaveChangesAsync();
+            studentId = student.UserId; otherId = other.UserId; reviewerId = reviewer.UserId; outsideId = outside.UserId;
+        }
+
+        var unauthenticated = await client.GetAsync("/api/CafeteriaApi/orders/" + studentId);
+        Assert.Equal(HttpStatusCode.Unauthorized, unauthenticated.StatusCode);
+        var wrong = await client.PostAsJsonAsync("/api/AuthApi/login", new LoginRequestDto { RegisterNumberOrEmail = "STU" + suffix, Password = "incorrect" });
+        Assert.Equal(HttpStatusCode.Unauthorized, wrong.StatusCode);
+        var login = await client.PostAsJsonAsync("/api/AuthApi/login", new LoginRequestDto { RegisterNumberOrEmail = "STU" + suffix, Password = password });
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        var result = await login.Content.ReadFromJsonAsync<LoginResponseDto>();
+        Assert.NotNull(result);
+        Assert.Equal(studentId, result!.UserId);
+        Assert.False(string.IsNullOrWhiteSpace(result.Token));
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", result.Token);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/CafeteriaApi/orders/" + studentId)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/CafeteriaApi/orders/" + otherId)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/ParkingApi/logs")).StatusCode);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "invalid-token");
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/CafeteriaApi/orders/" + studentId)).StatusCode);
+
+        int requestId;
+        var date = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(5.5));
+        using (var scope = factory.Services.CreateScope())
+        {
+            var service = scope.ServiceProvider.GetRequiredService<LeaveRequestService>();
+            Assert.False((await service.SubmitAsync(studentId, "INVALID", date, "test")).Success);
+            Assert.False((await service.SubmitAsync(studentId, "BLUE", date, new string('x',501))).Success);
+            Assert.True((await service.SubmitAsync(studentId, "BLUE", date, "Synthetic event duty")).Success);
+        }
+        using (var scope = factory.Services.CreateScope())
+        {
+            var service = scope.ServiceProvider.GetRequiredService<LeaveRequestService>();
+            var row = Assert.Single(await service.MineAsync(studentId));
+            requestId = row.RequestId;
+            Assert.Equal("PENDING", row.Status);
+            Assert.Empty(await service.MineAsync(otherId));
+            Assert.Empty(await service.ReviewQueueAsync(outsideId, false));
+            Assert.False((await service.ReviewAsync(outsideId,false,requestId,"APPROVED",null)).Success);
+            Assert.Single(await service.ReviewQueueAsync(reviewerId,false));
+            Assert.True((await service.ReviewAsync(reviewerId,false,requestId,"APPROVED","Synthetic approved")).Success);
+        }
+        using (var scope = factory.Services.CreateScope())
+        {
+            var service = scope.ServiceProvider.GetRequiredService<LeaveRequestService>();
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            Assert.Equal("APPROVED", Assert.Single(await service.MineAsync(studentId)).Status);
+            Assert.False((await service.ReviewAsync(reviewerId,false,requestId,"REJECTED",null)).Success);
+            var persisted = await db.LeaveRequests.SingleAsync(x => x.RequestId == requestId);
+            Assert.Equal(reviewerId, persisted.ReviewedByUserId);
+            Assert.NotNull(persisted.ReviewedAt);
+        }
+    }
+}
