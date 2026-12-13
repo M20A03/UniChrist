@@ -20,3 +20,11 @@
 - Artwork: original conceptual SVG, not campus photography or verified building geometry. Existing asset provenance pending.
 
 - Official BYC BCA course page https://byc.christuniversity.in/courses/Nzc3 confirms degree pathways and an eight-semester/four-year model; source admission dates refer to 2026, not a live new-cycle application date. The legacy model still requires detailed correction. Other exported programme pages must be regenerated from the canonical view after build.
+
+
+## Batch 06: image identity audit
+- prompt_campus_aerial.jpg (existing, visually matched): https://www.collegebatch.com/19386-christ-university-yeshwanthpur-campus-tour-bangalore
+- prompt_academic_excellence.jpg (existing, visually matched): https://christuniversity.in/photos/72177720328905291
+- prompt_life_at_christ.jpg (existing, visually matched): https://collegedunia.com/university/64887-christ-university-bangalore-yeshwanthpur-campus-bangalore/gallery
+- Campus library facilities and contact: https://library.christuniversity.in/christ_library/campus-yeshwanthpur.php
+- Seven campus_*.jpg files inspected and found to be notebook photographs; do not use as campus media. Remaining references need audit. Existing photographs' reuse permissions remain unverified; credits do not establish rights. No newly downloaded media.
