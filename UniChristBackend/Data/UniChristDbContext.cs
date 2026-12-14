@@ -50,8 +50,11 @@ namespace UniChristBackend.Data
         public DbSet<FacultyStatusOverride> FacultyStatusOverrides => Set<FacultyStatusOverride>();
         public DbSet<CafeteriaVendor> CafeteriaVendors => Set<CafeteriaVendor>();
         public DbSet<CafeteriaItem> CafeteriaItems => Set<CafeteriaItem>();
+        public DbSet<CafeteriaPhoto> CafeteriaPhotos => Set<CafeteriaPhoto>();
+        public DbSet<CafeteriaCheckout> CafeteriaCheckouts => Set<CafeteriaCheckout>();
         public DbSet<CafeteriaOrder> CafeteriaOrders => Set<CafeteriaOrder>();
         public DbSet<CafeteriaOrderItem> CafeteriaOrderItems => Set<CafeteriaOrderItem>();
+        public DbSet<ParkingReservation> ParkingReservations => Set<ParkingReservation>();
         public DbSet<ParkingSlot> ParkingSlots => Set<ParkingSlot>();
         public DbSet<ParkingLog> ParkingLogs => Set<ParkingLog>();
         public DbSet<Grievance> Grievances => Set<Grievance>();
@@ -124,6 +127,19 @@ namespace UniChristBackend.Data
                 .HasIndex(r => new { r.BlockId, r.RoomNumber })
                 .IsUnique();
 
+            modelBuilder.Entity<CafeteriaPhoto>().HasOne(x=>x.Item).WithOne().HasForeignKey<CafeteriaPhoto>(x=>x.ItemId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<CafeteriaCheckout>(e=>{
+                e.HasIndex(x=>new{x.UserId,x.RequestKey}).IsUnique();
+                e.HasOne(x=>x.User).WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x=>x.Order).WithMany().HasForeignKey(x=>x.OrderId).OnDelete(DeleteBehavior.Restrict);
+            });
+            modelBuilder.Entity<ParkingReservation>(e=>{
+                e.HasOne(x=>x.Student).WithMany().HasForeignKey(x=>x.StudentId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x=>x.Slot).WithMany().HasForeignKey(x=>x.SlotId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x=>new{x.SlotId,x.StartUtc,x.Active}).IsUnique();
+                e.HasIndex(x=>new{x.StudentId,x.StartUtc,x.Active}).IsUnique();
+                e.HasIndex(x=>new{x.VehicleRegistration,x.StartUtc,x.Active}).IsUnique();
+            });
             // ParkingSlot slot_code unique
             modelBuilder.Entity<ParkingSlot>()
                 .HasIndex(p => p.SlotCode)

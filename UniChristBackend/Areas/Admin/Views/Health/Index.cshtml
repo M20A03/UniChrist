@@ -1,0 +1,5 @@
+@model Dictionary<string,int>
+@{Layout="_AdminLayout";ViewData["Title"]="Database health";}
+<section class="uw-intro"><div><h1>Database health</h1><p>Protected read-only checks. No credentials or private records are shown.</p></div></section>
+<section class="uc-card"><h2>Readiness</h2><p>Provider: @ViewBag.Provider</p><p>Required schema and query checks: @(ViewBag.Ready==true?"Passed":"Unavailable")</p><p>Checked (UTC): @ViewBag.CheckedAt</p></section>
+<section class="uc-card"><h2>Aggregate counts</h2>@if(Model.Count==0){<p>Counts unavailable.</p>}@foreach(var row in Model){<p>@row.Key: @row.Value</p>}</section>

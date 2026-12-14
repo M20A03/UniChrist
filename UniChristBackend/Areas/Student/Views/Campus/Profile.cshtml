@@ -2,6 +2,16 @@
 @{ Layout="_StudentLayout"; ViewData["Title"]="Project account and recent updates"; var leave=ViewBag.Leave as List<UniChristBackend.Models.LeaveRequest> ?? new(); var orders=ViewBag.Orders as List<UniChristBackend.Models.CafeteriaOrder> ?? new(); var loans=ViewBag.Loans as List<UniChristBackend.Models.LibraryRequest> ?? new(); }
 <section class="uw-intro"><div><h1>Your project account</h1><p>Account details and current database-backed statuses.</p></div></section>
 <section class="uc-card"><h2>Account details</h2><p>@Model.User?.FullName · @Model.User?.RegisterNumber</p><p>@Model.Department?.DeptName · @Model.ClassSection · Semester @Model.Semester</p></section>
+@if(TempData["Success"] is string success){<p role="status">@success</p>}
+@if(TempData["Error"] is string error){<p role="alert">@error</p>}
+<section class="uc-card"><h2>Contact details</h2>
+<form action="/student/profile" method="post">
+@Html.AntiForgeryToken()
+<div class="uc-field"><label for="phoneNumber">Phone number</label><input id="phoneNumber" class="uc-input" name="phoneNumber" type="tel" maxlength="20" autocomplete="tel" value="@Model.User?.PhoneNumber"/></div>
+<p>Academic information is managed by the project administrator.</p>
+<button type="submit" class="uc-btn uc-btn-primary">Save contact details</button>
+</form></section>
+<section class="uc-card"><h2>Notifications</h2><a href="/notifications">View notification history and unread updates</a></section>
 <section class="uc-card"><h2>Recent leave requests</h2>@if(leave.Count==0){<p>No requests.</p>}@foreach(var row in leave){<p>#@row.RequestId · @row.Status</p>}<a href="/student/forms">View all leave requests</a></section>
 <section class="uc-card"><h2>Recent orders</h2>@if(orders.Count==0){<p>No orders.</p>}@foreach(var row in orders){<p>Token @row.TokenNumber · @row.OrderStatus</p>}<a href="/student/cafeteria">View orders</a></section>
 <section class="uc-card"><h2>Library updates</h2>@if(loans.Count==0){<p>No library requests.</p>}@foreach(var row in loans){<p>@row.Book?.Title · @row.Status · @row.DueDate</p>}<a href="/student/library">View library</a></section>

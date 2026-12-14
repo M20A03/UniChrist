@@ -1,0 +1,81 @@
+name: UniChrist real HTTP recovery journeys
+on:
+  push:
+    branches: [main, phase3-recovery-audit]
+    paths:
+      - 'UniChristBackend/**'
+      - 'tests/verify_recovery_http.js'
+      - '.github/workflows/live-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-mysql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:9
+        env:
+          MYSQL_ROOT_PASSWORD: isolated-ci-root
+          MYSQL_DATABASE: unichrist_browser_ci
+          MYSQL_USER: unichrist_ci
+          MYSQL_PASSWORD: isolated-ci-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      UNICHRIST_CONNECTION_STRING: Server=127.0.0.1;Port=3306;Database=unichrist_browser_ci;User=unichrist_ci;Password=isolated-ci-password;SslMode=Required
+      ASPNETCORE_ENVIRONMENT: Development
+      Hosting__EdgeTerminatesTls: 'true'
+      Database__InitializeEmpty: 'true'
+      Database__ApplyPhase2Additions: 'true'
+      Bootstrap__EnableProjectAdmin: 'true'
+      Bootstrap__AdminIdentifier: CI-BROWSER-ADMIN
+      DemoAuth__AllowOfflineFixture: 'false'
+      Printing__Enabled: 'true'
+      PORT: '5099'
+      BASE_URL: http://127.0.0.1:5099
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/recovery-playwright" playwright@1.50.1
+          "$RUNNER_TEMP/recovery-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Build and start isolated HTTP application
+        run: |
+          dotnet build UniChristBackend/UniChristBackend.csproj -c Release
+          ci_password="$(openssl rand -hex 24)"
+          echo "::add-mask::$ci_password"
+          echo "CI_BROWSER_PASSWORD=$ci_password" >> "$GITHUB_ENV"
+          Bootstrap__AdminPassword="$ci_password" dotnet run --no-build -c Release --project UniChristBackend/UniChristBackend.csproj --no-launch-profile > "$RUNNER_TEMP/unichrist-http.log" 2>&1 &
+          echo "$!" > "$RUNNER_TEMP/unichrist-http.pid"
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "$BASE_URL/health/ready" >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          echo "Isolated application did not become ready"; exit 1
+      - name: Real authenticated browser journeys
+        env:
+          NODE_PATH: ${{ runner.temp }}/recovery-playwright/node_modules
+        run: node tests/verify_recovery_http.js
+      - name: Stop isolated app
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/unichrist-http.pid" ]; then kill "$(cat "$RUNNER_TEMP/unichrist-http.pid")" || true; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: isolated-browser-recovery-evidence
+          path: artifacts/recovery-http
+          if-no-files-found: warn

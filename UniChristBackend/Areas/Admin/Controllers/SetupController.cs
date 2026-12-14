@@ -28,6 +28,14 @@ public sealed class SetupController(UniChristDbContext db):Controller
         if(parent.SchoolId>0&&await db.Departments.AnyAsync(x=>x.SchoolId==parent.SchoolId&&x.DeptName==department,ct))return Result(false);
         db.Departments.Add(new Department{School=parent,DeptName=department});return await Save(ct);
     }
+    [HttpPost("/admin/setup/department/update"),ValidateAntiForgeryToken]
+    public async Task<IActionResult> UpdateDepartment(int id,string? name,CancellationToken ct)
+    {
+        if(!ModelState.IsValid||!Text(name,100))return Result(false);
+        var dept=await db.Departments.FindAsync(new object[]{id},ct);
+        if(dept==null||await db.Departments.AnyAsync(x=>x.DeptId!=id&&x.SchoolId==dept.SchoolId&&x.DeptName==name!.Trim(),ct))return Result(false);
+        dept.DeptName=name!.Trim();return await Save(ct);
+    }
     [HttpPost("/admin/setup/block"),ValidateAntiForgeryToken]
     public async Task<IActionResult> Block(string code,string name,int floors,CancellationToken ct)
     {

@@ -1,0 +1,18 @@
+@model UniChristBackend.Models.CafeteriaMenuAdminPage
+@{Layout="_AdminLayout";ViewData["Title"]="Cafeteria menu management";}
+<section class="uw-intro"><div><h1>Menu management</h1><p>Manage actual project catalogue prices and stock. Use only approved food photos; never label unverified prices as official campus prices.</p><a href="/admin/setup">Create outlets and items</a></div></section>
+@if(TempData["Success"] is string success){<p role="status">@success</p>}
+@if(TempData["Error"] is string error){<p role="alert">@error</p>}
+@if(Model.Items.Count==0){<p>No menu items configured.</p>}
+@foreach(var item in Model.Items){
+<section class="uc-card"><h2>@item.Vendor?.VendorName · @item.ItemName</h2>
+@if(Model.PhotoIds.Contains(item.ItemId)){<img src="/student/cafeteria/photo/@item.ItemId" alt="@item.ItemName" width="160" loading="lazy"/>}
+<form action="/admin/menu/update" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.ItemId"/>
+<label class="uc-label">Item name<input class="uc-input" name="name" value="@item.ItemName" maxlength="100" required/></label>
+<label class="uc-label">Category<input class="uc-input" name="category" value="@item.Category" maxlength="50" required/></label>
+<label class="uc-label">Price (INR)<input class="uc-input" type="number" name="price" min="0" max="10000" step=".01" value="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" required/></label>
+<label class="uc-label">Stock<input class="uc-input" type="number" name="stock" min="0" max="10000" value="@item.CurrentStockQty" required/></label>
+<button class="uc-btn uc-btn-primary">Save item</button></form>
+<form action="/admin/menu/photo" method="post" enctype="multipart/form-data">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.ItemId"/>
+<label class="uc-label">Approved photo (JPEG/PNG, up to 1 MB)<input class="uc-input" name="file" type="file" accept="image/jpeg,image/png" required/></label><button class="uc-btn uc-btn-outline">Upload photo</button></form>
+</section>}

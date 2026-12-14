@@ -38,11 +38,15 @@ namespace UniChristBackend.Services
                 return (false, "Cart is empty. Please select at least one item.", null);
             }
 
+            var requestKey=request.RequestKey?.ToString("N");
+            if(request.RequestKey==Guid.Empty)return(false,"Invalid checkout reference.",null);
             await using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
                 if (request.Items.Count > 50 || request.Items.Any(i => i.Quantity <= 0) || request.Items.Select(i => i.ItemId).Distinct().Count() != request.Items.Count)
                     return (false, "Use one positive quantity per item, up to 50 distinct items.", null);
+                if(requestKey!=null&&await _context.CafeteriaCheckouts.AnyAsync(x=>x.UserId==request.UserId&&x.RequestKey==requestKey))
+                    return(false,"This checkout has already been processed. Check your order history.",null);
                 var vendor = await _context.CafeteriaVendors.FindAsync(request.VendorId);
                 if (vendor == null || !vendor.IsOpen)
                     return (false, "Selected outlet is unavailable.", null);
@@ -98,6 +102,7 @@ namespace UniChristBackend.Services
                 await _context.SaveChangesAsync();
                 // New tokens derive from the globally unique order PK, above the legacy 101–1000 range.
                 newOrder.TokenNumber = checked(newOrder.OrderId + 1000);
+                if(requestKey!=null)_context.CafeteriaCheckouts.Add(new CafeteriaCheckout{UserId=request.UserId,RequestKey=requestKey,OrderId=newOrder.OrderId});
                 foreach (var requested in request.Items)
                 {
                     var item = dbItems[requested.ItemId];

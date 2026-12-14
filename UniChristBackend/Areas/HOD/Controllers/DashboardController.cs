@@ -41,7 +41,8 @@ namespace UniChristBackend.Areas.HOD.Controllers
                 ViewBag.FacultyCount = await _context.Faculties.CountAsync(f=>isAdmin||scope.Contains(f.DeptId));
                 ViewBag.StudentCount = await _context.Students.CountAsync(s=>isAdmin||scope.Contains(s.DeptId));
                 ViewBag.PendingGrievances = (await _grievanceService.GetGrievancesAsync(reviewerId: User.IsInRole("ADMIN") ? null : CurrentUserId)).Count(g => g.Status == "PENDING" || g.Status == "IN_PROGRESS");
-                ViewBag.LiveFaculty = await _facultyService.GetLiveFacultyLocationsAsync();
+                var facultyIds=await _context.Faculties.Where(f=>isAdmin||scope.Contains(f.DeptId)).Select(f=>f.FacultyId).ToListAsync();
+                ViewBag.LiveFaculty = (await _facultyService.GetLiveFacultyLocationsAsync()).Where(f=>facultyIds.Contains(f.FacultyId)).ToList();
             }
             catch (Exception) when (_env.IsDevelopment())
             {
@@ -119,6 +120,27 @@ namespace UniChristBackend.Areas.HOD.Controllers
         }
 
         [HttpGet("/hod/analytics")]
-        public IActionResult Analytics() => View();
+        public async Task<IActionResult> Analytics([FromServices] LeaveRequestService leave,CancellationToken ct)
+        {
+            var admin=User.IsInRole("ADMIN");
+            var departments=_context.Faculties.Where(f=>f.FacultyId==CurrentUserId&&f.User!.IsActive).Select(f=>f.DeptId);
+            var students=_context.Students.AsNoTracking().Where(s=>admin||departments.Contains(s.DeptId));
+            var ids=students.Select(s=>s.StudentId);
+            var attendance=await _context.AttendanceEntries.AsNoTracking().Where(x=>ids.Contains(x.StudentId))
+                .GroupBy(x=>x.Schedule!.CourseCode).Select(g=>new DepartmentAttendance(g.Key,g.Count(),g.Count(x=>x.Present))).ToListAsync(ct);
+            var scores=await _context.AssessmentScores.AsNoTracking().Where(x=>ids.Contains(x.StudentId))
+                .GroupBy(x=>new{x.CourseCode,x.Term}).Select(g=>new DepartmentScore(g.Key.CourseCode,g.Key.Term,g.Count(),g.Sum(x=>x.Score),g.Sum(x=>x.Maximum))).ToListAsync(ct);
+            var roster=await students.OrderBy(s=>s.User!.RegisterNumber).Select(s=>new DepartmentStudent(s.User!.RegisterNumber,s.User.FullName,s.Department!.DeptName,s.ClassSection,s.Semester,s.User.IsActive)).Take(300).ToListAsync(ct);
+            return View(new DepartmentAnalytics(roster,attendance,scores,await leave.ReviewQueueAsync(CurrentUserId,admin,ct)));
+        }
+
+        [HttpPost("/hod/analytics/review"),ValidateAntiForgeryToken]
+        public async Task<IActionResult> ReviewLeave(int requestId,string? decision,string? note,[FromServices] LeaveRequestService leave,CancellationToken ct)
+        {
+            if(!ModelState.IsValid)return BadRequest();
+            var result=await leave.ReviewAsync(CurrentUserId,User.IsInRole("ADMIN"),requestId,decision,note,ct);
+            TempData[result.Success?"Success":"Error"]=result.Message;
+            return RedirectToAction(nameof(Analytics));
+        }
     }
 }

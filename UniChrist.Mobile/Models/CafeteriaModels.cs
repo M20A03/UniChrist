@@ -30,6 +30,7 @@ public class CreateOrderItemDto
 
 public class OrderRequest
 {
+    public Guid RequestKey { get; set; } = Guid.NewGuid();
     public int UserId { get; set; }
     public int VendorId { get; set; }
     public string PaymentMode { get; set; } = "CAMPUS_DIGITAL_WALLET";

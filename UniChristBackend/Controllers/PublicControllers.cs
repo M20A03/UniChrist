@@ -331,7 +331,8 @@ namespace UniChristBackend.Controllers
 
             if (string.IsNullOrWhiteSpace(registerNumberOrEmail) || string.IsNullOrWhiteSpace(password) || registerNumberOrEmail.Length > 120 || password.Length > 512)
             {
-                ViewBag.Error = "Please enter both your Register Number / University Email and password.";
+                Response.StatusCode = StatusCodes.Status400BadRequest;
+                ViewBag.Error = "Please enter your project account ID or email and password.";
                 return View();
             }
 
@@ -357,6 +358,7 @@ namespace UniChristBackend.Controllers
             }
             catch (Exception)
             {
+                Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
                 ViewBag.Error = "Sign-in is temporarily unavailable. Please try again later.";
                 return View();
             }
@@ -374,7 +376,8 @@ namespace UniChristBackend.Controllers
             }
             else
             {
-                ViewBag.Error = "Invalid credentials or inactive account. Please verify your University ID and password.";
+                Response.StatusCode = StatusCodes.Status401Unauthorized;
+                ViewBag.Error = "Invalid project account ID or password.";
                 return View();
             }
 

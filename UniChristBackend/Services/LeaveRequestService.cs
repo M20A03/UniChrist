@@ -34,10 +34,18 @@ public sealed class LeaveRequestService(UniChristDbContext db)
             return (false, "Choose a date between 90 days ago and 180 days ahead.");
         if (!await db.Students.AnyAsync(s => s.StudentId == studentId && s.User!.IsActive, ct))
             return (false, "An active student profile is required.");
+        await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable,ct);
+        try{
+        if(await db.LeaveRequests.AnyAsync(x=>x.StudentId==studentId&&x.FormType==type&&x.AbsenceDate==date.Value&&x.Reason==reason&&x.Status=="PENDING",ct))
+            return(false,"An identical request is already awaiting review.");
         var row = new LeaveRequest { StudentId = studentId, FormType = type, AbsenceDate = date.Value, Reason = reason, CreatedAt = DateTime.UtcNow };
         db.LeaveRequests.Add(row);
         await db.SaveChangesAsync(ct);
+        await tx.CommitAsync(ct);
         return (true, $"Request #{row.RequestId} submitted for review.");
+        }catch(Exception ex) when(ex is DbUpdateException or MySqlConnector.MySqlException){
+            await tx.RollbackAsync(ct);db.ChangeTracker.Clear();return(false,"Request could not be saved. Refresh your history before retrying.");
+        }
     }
 
     public async Task<(bool Success, string Message)> ReviewAsync(int actor, bool admin, int requestId, string? decision, string? note, CancellationToken ct = default)

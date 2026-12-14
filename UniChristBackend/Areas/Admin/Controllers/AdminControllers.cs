@@ -60,15 +60,17 @@ namespace UniChristBackend.Areas.Admin.Controllers
         }
 
         [HttpGet("/admin/users")]
-        public async Task<IActionResult> Users()
+        public async Task<IActionResult> Users(string? search=null,string? role=null)
         {
             try
             {
                 ViewBag.Departments = await _context.Departments.AsNoTracking().OrderBy(d=>d.DeptName).ToListAsync();
-                var users = await _context.Users.AsNoTracking()
-                    .Include(u => u.Role)
-                    .OrderBy(u => u.UserId)
-                    .Take(500).ToListAsync();
+                var query=_context.Users.AsNoTracking().Include(u=>u.Role).AsQueryable();
+                search=search?.Trim();role=role?.Trim().ToUpperInvariant();
+                if(!string.IsNullOrEmpty(search)&&search.Length<=120)query=query.Where(u=>u.RegisterNumber.Contains(search)||u.FullName.Contains(search));
+                if(!string.IsNullOrEmpty(role)&&role.Length<=50)query=query.Where(u=>u.Role!.RoleName==role);
+                ViewBag.Search=search;ViewBag.RoleFilter=role;
+                var users=await query.OrderBy(u=>u.UserId).Take(500).ToListAsync();
                 return View(users);
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -84,6 +86,18 @@ namespace UniChristBackend.Areas.Admin.Controllers
             var ok=ModelState.IsValid&&await accounts.CreateAsync(identity,name,role,department,section,semester,password,ct);
             TempData[ok?"Success":"Error"]=ok?"Project account created.":"Invalid or duplicate project account; verify password, role and academic assignment.";
             return RedirectToAction(nameof(Users));
+        }
+        [HttpPost("/admin/users/update"),ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateUser(int id,string? name,string? phone,CancellationToken ct)
+        {
+            name=name?.Trim();phone=phone?.Trim();
+            if(!ModelState.IsValid||string.IsNullOrWhiteSpace(name)||name.Length>120||(!string.IsNullOrEmpty(phone)&&(phone.Length>20||!System.Text.RegularExpressions.Regex.IsMatch(phone,@"^\+?[0-9][0-9 ()-]{5,19}$"))))
+            {TempData["Error"]="Invalid account details.";return RedirectToAction(nameof(Users));}
+            var user=await _context.Users.Include(u=>u.Role).SingleOrDefaultAsync(u=>u.UserId==id,ct);
+            if(user==null||user.Role?.RoleName=="ADMIN")return NotFound();
+            user.FullName=name;user.PhoneNumber=string.IsNullOrEmpty(phone)?null:phone;
+            await _context.SaveChangesAsync(ct);
+            TempData["Success"]="Project account updated.";return RedirectToAction(nameof(Users));
         }
         [HttpPost("/admin/users/active"),ValidateAntiForgeryToken]
         public async Task<IActionResult> SetUserActive(int id,bool active,[FromServices] ProjectAccountsService accounts,CancellationToken ct)

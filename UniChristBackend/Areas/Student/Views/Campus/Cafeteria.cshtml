@@ -1,10 +1,93 @@
 @using UniChristBackend.Models
-@{Layout="_StudentLayout";ViewData["Title"]="Campus dining";var vendors=ViewBag.Vendors as List<CafeteriaVendor>??new();var orders=ViewBag.MyOrders as List<CafeteriaOrder>??new();}
-<section class="uw-intro"><div><h1>Campus dining</h1><p>Choose multiple items from one project outlet. Prices and stock are verified on the server. No online payment is processed.</p></div></section>
-@if(TempData["Success"] is string success){<p role="status">@success</p>}@if(TempData["Error"] is string error){<p role="alert">@error</p>}
-@if(vendors.Count==0){<p>No project outlets are configured.</p>}
-@foreach(var vendor in vendors){<section class="uc-card"><h2>@vendor.VendorName</h2><form action="/student/cafeteria/order" method="post">@Html.AntiForgeryToken()<input type="hidden" name="vendorId" value="@vendor.VendorId"/>
-@foreach(var item in vendor.Items.Where(x=>x.IsAvailable&&x.CurrentStockQty>0)){<div class="uc-field"><label for="qty-@item.ItemId">@item.ItemName · INR @item.Price · @item.CurrentStockQty available</label><input class="uc-input" id="qty-@item.ItemId" name="quantities[@item.ItemId]" type="number" min="0" max="@Math.Min(100,item.CurrentStockQty)" value="0" required/></div>}
-@if(vendor.Items.Any(x=>x.IsAvailable&&x.CurrentStockQty>0)){<button class="uc-btn uc-btn-primary" type="submit">Place project order</button>}else{<p>No available items.</p>}</form></section>}
-<section class="uc-card"><h2>My order history</h2>@if(orders.Count==0){<p>No orders recorded.</p>}
-@foreach(var row in orders){<article><p>Token @row.TokenNumber · @row.Vendor?.VendorName · INR @row.TotalAmount · @row.OrderStatus</p>@if(row.OrderStatus=="PLACED"){<form action="/student/cafeteria/cancel" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.OrderId"/><button class="uc-btn uc-btn-outline" type="submit">Cancel</button></form>}</article>}</section>
+@{
+    Layout="_StudentLayout";
+    ViewData["Title"]="Campus dining";
+    var vendors=ViewBag.Vendors as List<CafeteriaVendor> ?? new();
+    var orders=ViewBag.MyOrders as List<CafeteriaOrder> ?? new();
+    int? selectedId=ViewBag.SelectedVendorId is int id ? id : null;
+    var photos=ViewBag.PhotoIds as List<int> ?? new();
+    var selected=vendors.FirstOrDefault(v=>v.VendorId==selectedId);
+}
+<section class="uw-intro"><div><h1>Campus dining</h1><p>Project menu and prices, not an official campus price list. Pay at pickup only.</p></div></section>
+@if(TempData["Success"] is string success){<p role="status">@success</p>}
+@if(TempData["Error"] is string error){<p role="alert">@error</p>}
+@if(selected==null){
+    @if(vendors.Count==0){<p>No project outlets are configured.</p>}
+    @foreach(var vendor in vendors){
+        <section class="uc-card"><h2>@vendor.VendorName</h2><p>@vendor.Block?.BlockName</p>
+        <a class="uc-btn uc-btn-primary" href="/student/cafeteria?vendorId=@vendor.VendorId">View menu</a></section>
+    }
+}else{
+    <a href="/student/cafeteria">← All outlets</a>
+    <section class="uc-card"><h2>@selected.VendorName menu</h2>
+    @if(User.IsInRole("STUDENT")){
+        <form action="/student/cafeteria/order" method="post" id="menu-order">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="vendorId" value="@selected.VendorId"/>
+        <input type="hidden" name="requestKey" value="@Guid.NewGuid()"/>
+        @foreach(var category in selected.Items.OrderBy(x=>x.Category).ThenBy(x=>x.ItemName).GroupBy(x=>x.Category)){
+            <h3>@category.Key</h3>
+            @foreach(var item in category){
+                <div class="uc-field">@if(photos.Contains(item.ItemId)){<img src="/student/cafeteria/photo/@item.ItemId" alt="@item.ItemName" width="160" loading="lazy"/>}<label for="qty-@item.ItemId">@item.ItemName · INR @item.Price.ToString("F2")</label>
+                @if(item.IsAvailable && item.CurrentStockQty>0){
+                    <span>@item.CurrentStockQty available</span>
+                    <input class="uc-input" id="qty-@item.ItemId" name="quantities[@item.ItemId]" type="number" step="1" min="0" max="@Math.Min(100,item.CurrentStockQty)" value="0" required data-price="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"/>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="uc-btn uc-btn-outline" data-add="qty-@item.ItemId">Add to cart</button><button type="button" class="uc-btn uc-btn-outline" data-remove="qty-@item.ItemId" aria-label="Remove one @item.ItemName from cart">Remove one</button></div>
+                }else{<span>Out of stock</span>}
+                </div>
+            }
+        }
+        @if(selected.Items.Any(x=>x.IsAvailable&&x.CurrentStockQty>0)){
+            <p id="cart-summary" aria-live="polite">Cart: 0 items · INR 0.00</p>
+            <button class="uc-btn uc-btn-primary" type="submit" id="checkout" disabled>Place project order</button>
+            <noscript><p>Enable JavaScript to use the cart.</p></noscript>
+        }else{<p>No available items.</p>}
+        </form>
+    }else{<p>Sign in with a student project account to place an order.</p>}
+    </section>
+}
+<section class="uc-card"><h2>My order history</h2>
+@if(orders.Count==0){<p>No orders recorded.</p>}
+@foreach(var row in orders){
+    <article><h3>Order #@row.OrderId</h3><p>Pickup token: <strong>@row.TokenNumber</strong> · @row.Vendor?.VendorName · INR @row.TotalAmount.ToString("F2") · @row.OrderStatus</p>
+    <p>@row.OrderTimestamp.ToString("yyyy-MM-dd HH:mm") UTC</p>
+    @foreach(var line in row.OrderItems){<p>@line.Item?.ItemName × @line.Quantity</p>}
+    @if(row.OrderStatus=="PLACED" && User.IsInRole("STUDENT")){
+        <form action="/student/cafeteria/cancel" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.OrderId"/><button class="uc-btn uc-btn-outline" type="submit">Cancel order</button></form>
+    }
+    </article>
+}
+</section>
+@section Scripts {
+<script>
+(function(){
+    var form=document.getElementById('menu-order');
+    if(!form)return;
+    var checkout=document.getElementById('checkout'), summary=document.getElementById('cart-summary');
+    function update(){
+        var count=0,total=0;
+        form.querySelectorAll('[data-price]').forEach(function(input){
+            var qty=Math.max(0,Math.min(Number(input.max),Math.floor(Number(input.value)||0)));
+            count+=qty;total+=qty*Number(input.dataset.price);
+        });
+        if(summary)summary.textContent='Cart: '+count+' items · INR '+total.toFixed(2);
+        if(checkout)checkout.disabled=count===0;
+    }
+    form.querySelectorAll('[data-add]').forEach(function(button){
+        button.addEventListener('click',function(){
+            var input=document.getElementById(button.dataset.add);
+            input.value=Math.min(Number(input.max),(Number(input.value)||0)+1);update();
+        });
+    });
+    form.querySelectorAll('[data-remove]').forEach(function(button){
+        button.addEventListener('click',function(){
+            var input=document.getElementById(button.dataset.remove);
+            input.value=Math.max(0,(Number(input.value)||0)-1);update();
+        });
+    });
+    form.addEventListener('input',update);
+    form.addEventListener('submit',function(){if(checkout)checkout.disabled=true;});
+    update();
+})();
+</script>
+}
