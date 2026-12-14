@@ -1,0 +1,14 @@
+@model UniChristBackend.Models.CampusReservationPage
+@{ Layout="_StudentLayout"; var title=Model.Kind=="STORE"?"Bookstore reservations":Model.Kind=="EVENT"?"Event registrations":"Club applications"; ViewData["Title"]=title; }
+<section class="uw-intro"><div><h1>@title</h1><p>Only project-admin configured openings are listed. These requests do not constitute official university registration or payment.</p></div></section>
+@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
+@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
+<section class="uc-card"><h2>Available catalogue</h2>
+@if(Model.Offerings.Count==0){<p>No project openings configured.</p>}
+@foreach(var item in Model.Offerings){
+<article style="padding:14px 0;border-bottom:1px solid #dce3e8"><h3>@item.Title</h3><p>@item.Description</p><p>Remaining: @item.Remaining @if(Model.Kind=="STORE"){<span> · INR @item.UnitPrice.ToString("F2")</span>}</p>
+@if(item.Remaining>0 && !Model.Reservations.Any(r=>r.OfferingId==item.Id)){
+<form action="/student/reservations" method="post">@Html.AntiForgeryToken()<input type="hidden" name="kind" value="@Model.Kind"/><input type="hidden" name="offeringId" value="@item.Id"/><button class="uc-btn uc-btn-primary" type="submit">Submit request</button></form>
+}</article>}
+</section><section class="uc-card"><h2>My requests</h2>@if(Model.Reservations.Count==0){<p>No requests recorded.</p>}
+@foreach(var row in Model.Reservations){<p>#@row.Id · @row.Offering?.Title · @row.Status</p>}</section>

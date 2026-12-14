@@ -1,0 +1,7 @@
+@model UniChristBackend.Models.StudentAcademicRecords
+@{ Layout="_StudentLayout"; ViewData["Title"]="Attendance records"; }
+<section class="uw-intro"><div><span class="uw-kicker">UniChrist / Project workspace</span><h1>Attendance records</h1><p>Recorded sessions for your project account; no fabricated aggregate or official attendance certification.</p></div></section>
+@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
+@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
+<section class="uc-card"><h2>Recorded sessions</h2>@if(Model.Attendance.Count==0){<p>No attendance records yet.</p>}
+<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Date</th><th>Course</th><th>Period</th><th>Status</th></tr></thead><tbody>@foreach(var row in Model.Attendance){<tr><td>@row.SessionDate.ToString("dd MMM yyyy")</td><td>@row.Schedule?.CourseCode</td><td>@row.Schedule?.PeriodNumber</td><td>@(row.Present?"Present":"Absent")</td></tr>}</tbody></table></div></section>

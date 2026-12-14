@@ -103,11 +103,7 @@ namespace UniChristBackend.Areas.Faculty.Controllers
             return RedirectToAction(nameof(Location));
         }
 
-        [HttpGet("/faculty/attendance")]
-        public IActionResult Attendance() => View();
 
-        [HttpGet("/faculty/marks")]
-        public IActionResult Marks() => View();
 
         [HttpGet("/faculty/requests")]
         public async Task<IActionResult> Requests([FromServices] LeaveRequestService leave, CancellationToken ct)

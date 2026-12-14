@@ -1,0 +1,10 @@
+@model List<UniChristBackend.Models.MedicalRequest>
+@{ Layout="_StudentLayout"; ViewData["Title"]="Health room request"; }
+<section class="uw-intro"><div><span class="uw-kicker">UniChrist / Project workspace</span><h1>Health room request</h1><p>Project scheduling requests only. Do not enter health details. Not an emergency or actual clinic booking.</p></div></section>
+@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
+@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
+<section class="uc-card"><h2>Request a preferred time</h2><form action="/student/medical" method="post">@Html.AntiForgeryToken()
+<label class="uc-label" for="date">Preferred date</label><input class="uc-input" type="date" id="date" name="date" required/>
+<label class="uc-label" for="slot">Preferred window</label><select class="uc-select" name="slot" id="slot"><option value="MORNING">Morning</option><option value="AFTERNOON">Afternoon</option></select>
+<button class="uc-btn uc-btn-primary" type="submit">Request review</button></form></section>
+<section class="uc-card"><h2>My requests</h2>@if(Model.Count==0){<p>No requests.</p>}@foreach(var row in Model){<p>#@row.Id · @row.PreferredDate.ToString("dd MMM yyyy") · @row.Slot · @row.Status</p>}</section>

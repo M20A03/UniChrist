@@ -55,13 +55,6 @@ namespace UniChristBackend.Areas.Student.Controllers
         }
     }
 
-    [Area("Student")]
-    [Authorize(Roles = "STUDENT,ADMIN")]
-    public class AttendanceController : Controller
-    {
-        [HttpGet("/student/attendance")]
-        public IActionResult Index() => View();
-    }
 
     [Area("Student")]
     [Authorize(Roles = "STUDENT,ADMIN")]
@@ -142,8 +135,8 @@ namespace UniChristBackend.Areas.Student.Controllers
                 ViewBag.DbOfflinePreview = true;
                 facultyLocations = new List<FacultyLiveLocationDto>();
             }
-            ViewBag.Day = day ?? DateTime.Now.DayOfWeek.ToString().ToUpperInvariant();
-            ViewBag.Time = time ?? DateTime.Now.ToString("HH:mm");
+            ViewBag.Day = day ?? DateTime.UtcNow.AddMinutes(330).DayOfWeek.ToString().ToUpperInvariant();
+            ViewBag.Time = time ?? DateTime.UtcNow.AddMinutes(330).ToString("HH:mm");
             ViewBag.Search = search;
             return View(facultyLocations);
         }
@@ -263,17 +256,18 @@ namespace UniChristBackend.Areas.Student.Controllers
 
         [HttpGet("/student/library")]
         [HttpGet("/Student/Campus/Library")]
-        public async Task<IActionResult> Library(string? query = null)
+        public async Task<IActionResult> Library(string? query = null, [FromServices] CampusWorkflowService workflows = null!)
         {
             ViewBag.Query = query;
             try
             {
-                var booksQuery = _context.LibraryBooks.Include(b => b.Category).AsQueryable();
+                ViewBag.Loans = await workflows.LibraryMineAsync(CurrentUserId, HttpContext.RequestAborted);
+                var booksQuery = _context.LibraryBooks.AsNoTracking().Include(b => b.Category).AsQueryable();
                 if (!string.IsNullOrWhiteSpace(query))
                 {
                     booksQuery = booksQuery.Where(b => b.Title.Contains(query) || b.Author.Contains(query) || b.Isbn.Contains(query));
                 }
-                return View(await booksQuery.OrderBy(b => b.Title).ToListAsync());
+                return View(await booksQuery.OrderBy(b => b.Title).Take(200).ToListAsync());
             }
             catch (Exception) when (_env.IsDevelopment())
             {
@@ -298,8 +292,6 @@ namespace UniChristBackend.Areas.Student.Controllers
             }
         }
 
-        [HttpGet("/student/marks")]
-        public IActionResult Marks() => View();
 
         [HttpGet("/student/resources")]
         public IActionResult Resources() => View();
@@ -313,18 +305,12 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/student/printing")]
         public IActionResult Printing() => View();
 
-        [HttpGet("/student/lostfound")]
-        public IActionResult LostFound() => View();
 
         [HttpGet("/student/idcard")]
         [HttpGet("/Student/Campus/IdCard")]
         public IActionResult IdCard() => View();
 
-        [HttpGet("/student/bookstore")]
-        public IActionResult Bookstore() => View();
 
-        [HttpGet("/student/medical")]
-        public IActionResult Medical() => View();
 
         [HttpGet("/student/events")]
         public IActionResult Events() => View();

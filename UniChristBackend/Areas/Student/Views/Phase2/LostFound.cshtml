@@ -1,0 +1,14 @@
+@model UniChristBackend.Models.LostFoundPage
+@{ Layout="_StudentLayout"; ViewData["Title"]="Lost and found"; }
+<section class="uw-intro"><div><span class="uw-kicker">UniChrist / Project workspace</span><h1>Lost and found</h1><p>Report non-sensitive item descriptions. Staff must moderate a report before it appears to other users.</p></div></section>
+@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
+@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
+<section class="uc-card"><h2>New report</h2><form action="/student/lostfound/report" method="post">@Html.AntiForgeryToken()
+<label class="uc-label" for="kind">Type</label><select class="uc-select" id="kind" name="kind"><option>LOST</option><option>FOUND</option></select>
+<label class="uc-label" for="title">Item title (no personal identifiers)</label><input class="uc-input" id="title" name="title" maxlength="120" required/>
+<label class="uc-label" for="location">Campus area</label><input class="uc-input" id="location" name="location" maxlength="100" required/>
+<button class="uc-btn uc-btn-primary" type="submit">Submit report</button></form></section>
+<section class="uc-card"><h2>Open and my reports</h2>@if(Model.Reports.Count==0){<p>No reports.</p>}
+@foreach(var item in Model.Reports){<article style="padding:12px 0;border-bottom:1px solid #dce3e8"><h3>@item.Title</h3><p>@item.Kind · @item.Location · @item.Status</p>
+@if(item.Status=="OPEN"&&item.Kind=="FOUND"&&!Model.Claims.Any(c=>c.ReportId==item.Id)){<form action="/student/lostfound/claim" method="post">@Html.AntiForgeryToken()<input type="hidden" name="reportId" value="@item.Id"/><label class="uc-label" for="evidence-@item.Id">Non-sensitive identifying detail (private to reviewers)</label><input class="uc-input" name="evidence" id="evidence-@item.Id" maxlength="300" required/><button class="uc-btn uc-btn-outline" type="submit">Request claim</button></form>}</article>}</section>
+<section class="uc-card"><h2>My claims</h2>@foreach(var row in Model.Claims){<p>#@row.Id · @row.Report?.Title · @row.Status</p>}</section>
