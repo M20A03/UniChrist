@@ -1,5 +1,19 @@
-# Phase 2 — partial, improved
+# Phase 2 delivery checkpoint — 15 December 2026 IST
 
-Railway infrastructure and private DB already deployed. API and actual MVC login/leave flow, account revalidation, selected ownership, transactional order/parking and grievance persistence tested against MySQL 8/9. Static public site now links to canonical project sign-in; no real credentials collected there. Not complete: secure account lifecycle, role scopes, vendor/printing/library circulation, attendance/marks and other service models, schema migration parity and backups. No actual university data used.
+## Core implementation
+The Phase 2 project backend is implemented and verified in isolated CI at runtime revision 54b9a1482f45cc372a49ff3fd5850354a5e81dd8. Production acceptance remains separate from code completion.
 
-Code revision 49505855565c45d083ba1020d6133ced58e5e79e (baseline d832a1032f84f32883cff0edeaa0aed5c4b408de). MySQL matrix [49382271575](https://github.com/M20A03/UniChrist/actions/runs/49382271575): success, 1 integration + 30 service tests per database version, 62 executions passed as confirmed in logs. Canonical Release build passed; duplicate CSS reference guard passed. Browser workflow [49382271682](https://github.com/M20A03/UniChrist/actions/runs/49382271682): in_progress. Read-only production audit [49382271505](https://github.com/M20A03/UniChrist/actions/runs/49382271505): success. Railway deployment b6955b00-6fe5-40c2-a725-110f5bd28cb8: SUCCESS; Vercel commit status success. Public production audit from prior baseline [49371500987](https://github.com/M20A03/UniChrist/actions/runs/49371500987) passed 270 renders and six probes; it is not proof of authenticated production behavior.
+- Twelve additive workflow tables, with foreign keys and concurrency/uniqueness safeguards.
+- Database-backed bookstore, event and club requests, medical appointment requests, lost-and-found moderation and claims, library issue/return, attendance, marks, print requests and scoped academic resources.
+- Administrator project account provisioning, reference-data setup, vendor-specific orders and security parking desk.
+- Actual cafeteria multi-item order pricing, permitted status transitions and cancellation stock restoration. Payment is pay at pickup only.
+- Project-only registrations, not official university enrolment. No fabricated medical diagnosis, official event admission or payment success.
+
+## Evidence
+[MySQL and Docker CI](https://github.com/M20A03/UniChrist/actions/runs/49387541356): MySQL 8 and 9 each passed 1 integration test and 30 service tests (62 executions, zero failures). Docker image build passed. The integration test exercises isolated database migration, workflow persistence and access boundaries, and MVC forms. The previous deployment failed because Docker excluded an embedded schema resource; the fixed revision includes that resource and upgrades MySqlConnector.
+[Browser and Release build](https://github.com/M20A03/UniChrist/actions/runs/49387541293): Release build passed; browser matrix independently tracked there.
+
+## Release gate
+Railway deployment of the tested revision initiated. ApplyPhase2Additions uses CREATE TABLE IF NOT EXISTS only; InitializeEmpty stays false. No existing records were erased. Bootstrap remains disabled until the owner configures a unique project-admin password. The owner must provision accounts and reference data before testing authenticated workflows on the live service.
+No official university credentials or real personal data were seeded. No new paid services were created.
+Still outstanding: live role-by-role acceptance, backups and restore drill, comprehensive security and performance testing, advanced circulation/fines, real clinical workflows, actual printer/payment integrations and Phase 3 notifications. Print uploads are project sample PDFs only; basic file screening is not malware scanning or full PDF parsing. Expired file access is denied, with deletion on upload cleanup/manual cleanup or completion/cancel. No automatic scheduled purge is asserted.
