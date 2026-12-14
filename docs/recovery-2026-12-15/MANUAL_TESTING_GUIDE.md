@@ -1,0 +1,3 @@
+# Manual retest guide
+Frontend https://unichrist.vercel.app/ ; Railway https://railway.com/project/7710e135-56ea-4570-80d2-1aee9c77a06a ; draft https://github.com/M20A03/UniChrist/pull/1 .
+Candidate not deployed. After successful build, use isolated staging and provisioned project accounts (not university passwords). Test four roles, invalid login, API 401/403, cross-role and cross-record denial. Edit own phone, refresh and relogin. Open outlet, add/remove food, check totals, submit demo order, verify token/history/cancel/stock. Parking reservations not implemented; retest after feature added including concurrent booking. Execute all 84 cases from FINAL_TEST_REPORT.md. No real payments or student records. Do not merge until critical cases pass.
