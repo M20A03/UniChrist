@@ -9,6 +9,22 @@ namespace UniChristBackend.Data
         {
         }
 
+        public DbSet<ProjectNotification> ProjectNotifications => Set<ProjectNotification>();
+        // Capture notifications for all application write paths, including synchronous development fixtures.
+        public override int SaveChanges(bool acceptAllChangesOnSuccess)
+        {
+            var events=Phase3Events.Capture(this);
+            ProjectNotifications.AddRange(events);
+            try{return base.SaveChanges(acceptAllChangesOnSuccess);}
+            catch{foreach(var row in events)Entry(row).State=EntityState.Detached;throw;}
+        }
+        public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess,CancellationToken cancellationToken=default)
+        {
+            var events=Phase3Events.Capture(this);
+            ProjectNotifications.AddRange(events);
+            try{return await base.SaveChangesAsync(acceptAllChangesOnSuccess,cancellationToken);}
+            catch{foreach(var row in events)Entry(row).State=EntityState.Detached;throw;}
+        }
         public DbSet<VendorAssignment> VendorAssignments => Set<VendorAssignment>();
         public DbSet<PrintJob> PrintJobs => Set<PrintJob>();
         public DbSet<PrintDocument> PrintDocuments => Set<PrintDocument>();
@@ -46,6 +62,12 @@ namespace UniChristBackend.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<ProjectNotification>(e=>{
+                e.HasOne(x=>x.User).WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x=>new{x.UserId,x.ReadAt,x.Id});
+                e.HasIndex(x=>new{x.UserId,x.Id});
+                e.HasIndex(x=>new{x.UserId,x.DedupKey}).IsUnique();
+            });
 
             modelBuilder.Entity<LeaveRequest>(entity =>
             {

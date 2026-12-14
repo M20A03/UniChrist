@@ -5,14 +5,17 @@ public static class Phase2Schema
     public static async Task ApplyAsync(UniChristDbContext db, CancellationToken ct = default)
     {
         // Trusted embedded, versioned DDL; only CREATE TABLE IF NOT EXISTS, no existing-data changes.
-        using var resource = typeof(Phase2Schema).Assembly.GetManifestResourceStream("UniChrist.Phase2Additions.sql")
+        foreach(var name in new[]{"UniChrist.Phase2Additions.sql","UniChrist.Phase3Additions.sql"})
+        {
+        using var resource = typeof(Phase2Schema).Assembly.GetManifestResourceStream(name)
             ?? throw new InvalidOperationException("Missing phase 2 schema resource.");
         using var reader = new StreamReader(resource);
         foreach (var sql in (await reader.ReadToEndAsync(ct)).Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
         {
-            if (!sql.StartsWith("CREATE TABLE IF NOT EXISTS phase2_", StringComparison.Ordinal))
+            if (!sql.StartsWith("CREATE TABLE IF NOT EXISTS phase2_", StringComparison.Ordinal) && !sql.StartsWith("CREATE TABLE IF NOT EXISTS phase3_", StringComparison.Ordinal))
                 throw new InvalidOperationException("Unexpected schema operation.");
             await db.Database.ExecuteSqlRawAsync(sql, ct);
+        }
         }
     }
     public static async Task CheckAsync(UniChristDbContext db, CancellationToken ct = default)
@@ -29,5 +32,6 @@ public static class Phase2Schema
         await db.PrintDocuments.AsNoTracking().Select(x=>new{x.JobId,x.ByteCount}).Take(1).ToListAsync(ct);
         await db.AcademicResources.AsNoTracking().Take(1).ToListAsync(ct);
         await db.VendorAssignments.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.ProjectNotifications.AsNoTracking().Take(1).ToListAsync(ct);
     }
 }

@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS phase3_notifications (
+    Id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    UserId INT NOT NULL,
+    Kind VARCHAR(32) NOT NULL,
+    Message VARCHAR(160) NOT NULL,
+    Path VARCHAR(120) NOT NULL,
+    DedupKey VARCHAR(120) NULL,
+    CreatedAt DATETIME(6) NOT NULL,
+    ReadAt DATETIME(6) NULL,
+    KEY ix_notification_unread (UserId,ReadAt,Id),
+    KEY ix_notification_history (UserId,Id),
+    UNIQUE KEY uq_notification_dedup (UserId,DedupKey),
+    FOREIGN KEY (UserId) REFERENCES users(user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

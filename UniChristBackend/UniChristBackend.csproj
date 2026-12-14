@@ -25,6 +25,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Database/phase2/002_campus_workflows.sql" LogicalName="UniChrist.Phase2Additions.sql" />
+    <EmbeddedResource Include="Database/phase2/003_notifications.sql" LogicalName="UniChrist.Phase3Additions.sql" />
   </ItemGroup>
 </Project>
 
