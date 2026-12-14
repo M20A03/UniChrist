@@ -1,0 +1,13 @@
+@model List<UniChristBackend.Models.PrintJob>
+@{ Layout="_StudentLayout"; ViewData["Title"]="Project print requests"; }
+<section class="uw-intro"><div><h1>Project print requests</h1><p>Sample documents only; never upload confidential or official university records. No automatic printing or payment. Staff verifies pages and quotes before your acceptance.</p></div></section>
+@if(TempData["Success"] is string success){<p class="uc-alert" role="status">@success</p>}@if(TempData["Error"] is string error){<p class="uc-alert" role="alert">@error</p>}
+<section class="uc-card"><h2>Submit a sample PDF</h2>@if(ViewBag.Enabled==true){<form action="/student/printing" method="post" enctype="multipart/form-data">@Html.AntiForgeryToken()
+<label class="uc-label" for="file">PDF (max 2 MB)</label><input class="uc-input" id="file" name="file" type="file" accept=".pdf,application/pdf" required/>
+<label class="uc-label" for="pages">Declared pages (staff verifies)</label><input class="uc-input" id="pages" name="pages" type="number" min="1" max="200" required/>
+<label class="uc-label" for="copies">Copies</label><input class="uc-input" id="copies" name="copies" type="number" min="1" max="10" value="1" required/>
+<label class="uc-label" for="mode">Mode</label><select class="uc-select" id="mode" name="mode"><option>BW_SINGLE</option><option>BW_DOUBLE</option><option>COLOUR</option></select>
+<label class="uc-label" for="binding">Binding</label><select class="uc-select" id="binding" name="binding"><option>NONE</option><option>STAPLE</option><option>SPIRAL</option></select>
+<button class="uc-btn uc-btn-primary" type="submit">Submit project request</button></form>}else{<p>File uploads are disabled until a project operator enables private storage.</p>}</section>
+<section class="uc-card"><h2>My requests</h2>@foreach(var row in Model){<article style="padding:12px 0;border-bottom:1px solid #dce3e8"><p>#@row.Id · @row.Status · @row.Copies copies · @row.RequestedPages declared pages</p>@if(row.Quote.HasValue){<p>Project quote INR @row.Quote · verified pages @row.VerifiedPages</p>}
+@if(row.Status is "PENDING" or "QUOTED" or "APPROVED"){<a href="/printing/document/@row.Id">Download sample PDF</a><form method="post" action="/printing/student-action">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.Id"/>@if(row.Status=="QUOTED"){<button class="uc-btn uc-btn-primary" name="action" value="ACCEPT">Accept quote</button>}<button class="uc-btn uc-btn-outline" name="action" value="CANCEL">Cancel and delete file</button></form>}</article>}</section>

@@ -298,7 +298,7 @@ namespace UniChristBackend.Areas.Student.Controllers
 
 
         [HttpGet("/student/resources")]
-        public IActionResult Resources() => View();
+        public async Task<IActionResult> Resources([FromServices] ProjectDocumentService docs,CancellationToken ct)=>View(await docs.ResourcesAsync(CurrentUserId,ct));
 
         [HttpGet("/student/examinations")]
         public IActionResult Examinations() => View();
@@ -306,8 +306,6 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/student/transit")]
         public IActionResult Transit() => View();
 
-        [HttpGet("/student/printing")]
-        public IActionResult Printing() => View();
 
 
         [HttpGet("/student/idcard")]

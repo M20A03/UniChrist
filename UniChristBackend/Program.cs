@@ -45,6 +45,7 @@ builder.Services.AddScoped<LeaveRequestService>();
 builder.Services.AddScoped<CampusWorkflowService>();
 builder.Services.AddScoped<AcademicRecordsService>();
 builder.Services.AddScoped<ProjectAccountsService>();
+builder.Services.AddScoped<ProjectDocumentService>();
 builder.Services.AddScoped<IFacultyLocationService, FacultyLocationService>();
 builder.Services.AddScoped<ICafeteriaService, CafeteriaService>();
 builder.Services.AddScoped<IGrievanceService, GrievanceService>();

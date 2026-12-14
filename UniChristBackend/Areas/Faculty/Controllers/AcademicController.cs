@@ -8,6 +8,16 @@ namespace UniChristBackend.Areas.Faculty.Controllers;
 public sealed class AcademicController(AcademicRecordsService records):Controller
 {
     private int Actor=>int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier),out var id)?id:0;
+    [HttpGet("/faculty/resources")]
+    public async Task<IActionResult> Resources([FromServices] ProjectDocumentService docs,CancellationToken ct)=>View(await docs.FacultyResourcesAsync(Actor,ct));
+    [HttpPost("/faculty/resources"),ValidateAntiForgeryToken]
+    public async Task<IActionResult> Publish(int scheduleId,string title,string kind,string url,[FromServices] ProjectDocumentService docs,CancellationToken ct)
+    {
+        var ok=ModelState.IsValid&&await docs.PublishAsync(Actor,scheduleId,title,kind,url,ct);TempData[ok?"Success":"Error"]=ok?"Resource published.":"Invalid resource or assignment.";return RedirectToAction(nameof(Resources));
+    }
+    [HttpPost("/faculty/resources/withdraw"),ValidateAntiForgeryToken]
+    public async Task<IActionResult> Withdraw(int id,[FromServices] ProjectDocumentService docs,CancellationToken ct)
+    {var ok=await docs.WithdrawAsync(Actor,id,ct);TempData[ok?"Success":"Error"]=ok?"Resource withdrawn.":"Resource not found.";return RedirectToAction(nameof(Resources));}
     [HttpGet("/faculty/attendance")]
     public async Task<IActionResult> Attendance(int? scheduleId,CancellationToken ct){ViewBag.IsMarks=false;return View("Records",await records.WorkspaceAsync(Actor,scheduleId,ct));}
     [HttpGet("/faculty/marks")]

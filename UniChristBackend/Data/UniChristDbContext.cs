@@ -9,6 +9,9 @@ namespace UniChristBackend.Data
         {
         }
 
+        public DbSet<PrintJob> PrintJobs => Set<PrintJob>();
+        public DbSet<PrintDocument> PrintDocuments => Set<PrintDocument>();
+        public DbSet<AcademicResourceLink> AcademicResources => Set<AcademicResourceLink>();
         public DbSet<CampusOffering> CampusOfferings => Set<CampusOffering>();
         public DbSet<CampusReservation> CampusReservations => Set<CampusReservation>();
         public DbSet<MedicalRequest> MedicalRequests => Set<MedicalRequest>();
@@ -57,8 +60,11 @@ namespace UniChristBackend.Data
             modelBuilder.Entity<LibraryRequest>().HasIndex(x => new { x.StudentId, x.BookId });
             modelBuilder.Entity<AttendanceEntry>().HasIndex(x => new { x.ScheduleId, x.StudentId, x.SessionDate }).IsUnique();
             modelBuilder.Entity<AssessmentScore>().HasIndex(x => new { x.FacultyId, x.StudentId, x.CourseCode, x.Term, x.Assessment }).IsUnique();
+            modelBuilder.Entity<PrintDocument>().HasOne(x=>x.Job).WithOne().HasForeignKey<PrintDocument>(x=>x.JobId).OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<PrintJob>().HasIndex(x=>new{x.StudentId,x.CreatedAt});
+            modelBuilder.Entity<AcademicResourceLink>().HasIndex(x=>new{x.ScheduleId,x.IsPublished});
             // Retain academic and transactional history when users or catalogue entries are removed.
-            foreach (var type in new[] { typeof(CampusReservation), typeof(MedicalRequest), typeof(LostFoundReport), typeof(LostFoundClaim), typeof(LibraryRequest), typeof(AttendanceEntry), typeof(AssessmentScore) })
+            foreach (var type in new[] { typeof(CampusReservation), typeof(MedicalRequest), typeof(LostFoundReport), typeof(LostFoundClaim), typeof(LibraryRequest), typeof(AttendanceEntry), typeof(AssessmentScore), typeof(PrintJob), typeof(AcademicResourceLink) })
                 foreach (var fk in modelBuilder.Entity(type).Metadata.GetForeignKeys())
                     fk.DeleteBehavior = DeleteBehavior.Restrict;
 

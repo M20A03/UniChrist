@@ -6,7 +6,7 @@ namespace UniChristBackend.Services;
 
 public sealed class ProjectAccountsService(UniChristDbContext db,IPasswordService passwords)
 {
-    public static readonly string[] ManagedRoles=["STUDENT","FACULTY","HOD","MEDICAL_STAFF","SECURITY_STAFF","VENDOR"];
+    public static readonly string[] ManagedRoles=["STUDENT","FACULTY","HOD","MEDICAL_STAFF","SECURITY_STAFF","VENDOR","PRINT_STAFF"];
     private static bool ValidPassword(string? password)=>password is {Length:>=16 and <=128};
     private static bool ValidIdentity(string? id)=>id is {Length:>=3 and <=50}&&id.All(c=>char.IsAsciiLetterOrDigit(c)||c=='-'||c=='_');
     private async Task<Role> RoleAsync(string name,CancellationToken ct)
