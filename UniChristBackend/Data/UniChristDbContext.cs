@@ -50,6 +50,7 @@ namespace UniChristBackend.Data
         public DbSet<FacultyStatusOverride> FacultyStatusOverrides => Set<FacultyStatusOverride>();
         public DbSet<CafeteriaVendor> CafeteriaVendors => Set<CafeteriaVendor>();
         public DbSet<CafeteriaItem> CafeteriaItems => Set<CafeteriaItem>();
+        public DbSet<CafeteriaPhoto> CafeteriaPhotos => Set<CafeteriaPhoto>();
         public DbSet<CafeteriaCheckout> CafeteriaCheckouts => Set<CafeteriaCheckout>();
         public DbSet<CafeteriaOrder> CafeteriaOrders => Set<CafeteriaOrder>();
         public DbSet<CafeteriaOrderItem> CafeteriaOrderItems => Set<CafeteriaOrderItem>();
@@ -126,6 +127,7 @@ namespace UniChristBackend.Data
                 .HasIndex(r => new { r.BlockId, r.RoomNumber })
                 .IsUnique();
 
+            modelBuilder.Entity<CafeteriaPhoto>().HasOne(x=>x.Item).WithOne().HasForeignKey<CafeteriaPhoto>(x=>x.ItemId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<CafeteriaCheckout>(e=>{
                 e.HasIndex(x=>new{x.UserId,x.RequestKey}).IsUnique();
                 e.HasOne(x=>x.User).WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Restrict);

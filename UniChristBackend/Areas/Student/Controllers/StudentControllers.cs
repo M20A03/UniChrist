@@ -155,6 +155,7 @@ namespace UniChristBackend.Areas.Student.Controllers
                 if (vendorId.HasValue && !vendors.Any(v => v.VendorId == vendorId.Value)) return NotFound();
                 ViewBag.Vendors = vendors;
                 ViewBag.SelectedVendorId = vendorId;
+                if(vendorId.HasValue)ViewBag.PhotoIds=await _context.CafeteriaPhotos.AsNoTracking().Where(p=>p.Item!.VendorId==vendorId.Value).Select(p=>p.ItemId).ToListAsync();
                 ViewBag.MyOrders = await _cafeteriaService.GetUserOrdersAsync(CurrentUserId);
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -164,6 +165,15 @@ namespace UniChristBackend.Areas.Student.Controllers
                 ViewBag.MyOrders = new List<CafeteriaOrder>();
             }
             return View();
+        }
+
+        [HttpGet("/student/cafeteria/photo/{id:int}"),ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
+        public async Task<IActionResult> CafeteriaPhoto(int id,CancellationToken ct)
+        {
+            var photo=await _context.CafeteriaPhotos.AsNoTracking().SingleOrDefaultAsync(x=>x.ItemId==id,ct);
+            if(photo==null||photo.MimeType is not ("image/jpeg" or "image/png"))return NotFound();
+            Response.Headers["X-Content-Type-Options"]="nosniff";
+            return File(photo.Bytes,photo.MimeType);
         }
 
         [HttpPost("/student/cafeteria/order"),Authorize(Roles="STUDENT"),ValidateAntiForgeryToken]

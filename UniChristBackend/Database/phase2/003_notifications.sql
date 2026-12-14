@@ -38,3 +38,10 @@ CREATE TABLE IF NOT EXISTS phase3_cafeteria_checkouts (
  FOREIGN KEY (UserId) REFERENCES users(user_id),
  FOREIGN KEY (OrderId) REFERENCES cafeteria_orders(order_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS phase3_cafeteria_photos (
+ ItemId INT NOT NULL PRIMARY KEY,
+ MimeType VARCHAR(32) NOT NULL,
+ Bytes MEDIUMBLOB NOT NULL,
+ FOREIGN KEY (ItemId) REFERENCES cafeteria_items(item_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

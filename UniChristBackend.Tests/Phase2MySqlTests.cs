@@ -37,7 +37,7 @@ public sealed class Phase2MySqlTests
             await db.Database.EnsureCreatedAsync();
             // Exercise the additive DDL on an explicitly named disposable CI database, never Railway.
             Assert.Equal("unichrist_phase2_ci", db.Database.GetDbConnection().Database);
-            foreach(var table in new[]{"phase3_cafeteria_checkouts","phase3_parking_reservations","phase3_notifications","phase2_vendor_assignments","phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
+            foreach(var table in new[]{"phase3_cafeteria_photos","phase3_cafeteria_checkouts","phase3_parking_reservations","phase3_notifications","phase2_vendor_assignments","phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
                 await db.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS "+table);
             await Phase2Schema.ApplyAsync(db);
             await Phase2Schema.ApplyAsync(db);
@@ -390,6 +390,8 @@ public sealed class Phase2MySqlTests
         Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/users")).StatusCode);
         Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/setup")).StatusCode);
         Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/database-health")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/menu")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/admin/menu")).StatusCode);
         Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/parking/reservations")).StatusCode);
         Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/student/parking/reservations")).StatusCode);
         Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/admin/database-health")).StatusCode);

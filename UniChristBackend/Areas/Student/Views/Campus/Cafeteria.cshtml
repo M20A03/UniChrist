@@ -5,6 +5,7 @@
     var vendors=ViewBag.Vendors as List<CafeteriaVendor> ?? new();
     var orders=ViewBag.MyOrders as List<CafeteriaOrder> ?? new();
     int? selectedId=ViewBag.SelectedVendorId is int id ? id : null;
+    var photos=ViewBag.PhotoIds as List<int> ?? new();
     var selected=vendors.FirstOrDefault(v=>v.VendorId==selectedId);
 }
 <section class="uw-intro"><div><h1>Campus dining</h1><p>Project menu and prices, not an official campus price list. Pay at pickup only.</p></div></section>
@@ -27,7 +28,7 @@
         @foreach(var category in selected.Items.OrderBy(x=>x.Category).ThenBy(x=>x.ItemName).GroupBy(x=>x.Category)){
             <h3>@category.Key</h3>
             @foreach(var item in category){
-                <div class="uc-field"><label for="qty-@item.ItemId">@item.ItemName · INR @item.Price.ToString("F2")</label>
+                <div class="uc-field">@if(photos.Contains(item.ItemId)){<img src="/student/cafeteria/photo/@item.ItemId" alt="@item.ItemName" width="160" loading="lazy"/>}<label for="qty-@item.ItemId">@item.ItemName · INR @item.Price.ToString("F2")</label>
                 @if(item.IsAvailable && item.CurrentStockQty>0){
                     <span>@item.CurrentStockQty available</span>
                     <input class="uc-input" id="qty-@item.ItemId" name="quantities[@item.ItemId]" type="number" min="0" max="@Math.Min(100,item.CurrentStockQty)" value="0" required data-price="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"/>
