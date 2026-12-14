@@ -68,10 +68,21 @@ namespace UniChristBackend.Areas.Student.Controllers
     public class FormsController(LeaveRequestService leave) : Controller
     {
         [HttpGet("/student/forms")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> Index(CancellationToken ct)
         {
             if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0) return Unauthorized();
             return View(await leave.MineAsync(id, ct));
+        }
+
+        [Authorize(Roles = "STUDENT")]
+        [HttpGet("/student/forms/status")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> Status(CancellationToken ct)
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0) return Unauthorized();
+            var rows = await leave.MineAsync(id, ct);
+            return Json(rows.Select(x => new { x.RequestId, x.Status, x.ReviewNote }));
         }
 
         [Authorize(Roles = "STUDENT")]

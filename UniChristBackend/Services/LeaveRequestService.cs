@@ -7,7 +7,7 @@ namespace UniChristBackend.Services;
 public sealed class LeaveRequestService(UniChristDbContext db)
 {
     public Task<List<LeaveRequestRow>> MineAsync(int studentId, CancellationToken ct = default) =>
-        Rows(db.LeaveRequests.AsNoTracking().Where(x => x.StudentId == studentId), ct);
+        Rows(db.LeaveRequests.AsNoTracking().Where(x => x.StudentId == studentId && x.Student!.User!.IsActive), ct);
 
     private IQueryable<LeaveRequest> ReviewScope(int actor, bool admin)
     {
