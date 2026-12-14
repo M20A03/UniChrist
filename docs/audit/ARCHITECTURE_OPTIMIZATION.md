@@ -1,0 +1,3 @@
+# Architecture optimization
+
+Canonical authenticated application remains ASP.NET Core MVC/Razor and EF Core. Vercel static preview is credential-free; project sign-in opens Railway directly (same-origin cookie auth in actual server, no cross-origin password submission). Single EF path for parking and grievance writes, faculty schedule reads. Common CurrentAccountValidator used by cookie and bearer boundaries. Academic SQL procedures/triggers remain separate artifacts for curriculum demonstration; review before installing into production schema. Static exporter refuses to export live sign-in. Not a full unification of mirrored CSS/catalogue or all demo business logic; preserve working pages until real workflows replace them.

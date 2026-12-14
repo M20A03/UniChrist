@@ -97,3 +97,21 @@ Prioritize open high-severity items before production. Source findings are not e
 - Reproduction / evidence: Direct public HTTP requests from audit runner fail DNS resolution; deployment metadata is not external browser proof.
 - Expected / remediation: Run read-only public smoke test from CI and verify deployed hash.
 - Result: OPEN; Railway readiness passed for earlier deployment, latest fixes not yet deployed at audit snapshot.
+
+
+## 15 December repair update (supersedes earlier OPEN labels where stated)
+
+- UC-09: application-generated new token uniqueness tested on MySQL 8/9; existing history and DB constraint not migrated.
+- UC-10: canonical project-only sign-in linked; synthetic MVC login/leave HTTP flow passes; full role/browser/production acceptance remains OPEN.
+- UC-11: application parking transactional concurrency/idempotence test passes; legacy reconciliation and standalone SQL routine remain OPEN.
+- UC-12: ambiguous grievance/parking procedure fallback removed from application; independent SQL routines and triggers must still be reviewed.
+- UC-13: campus IST and honest schedule labels added; MySQL-specific date-boundary verification still pending.
+- UC-14: active/role revalidation tests pass; per-session bearer revocation and password-change invalidation remain OPEN.
+- UC-15: backup and restore not verified; no new paid resource.
+- UC-16: prior production audit passed, new exact-revision post-deploy smoke remains pending unless explicitly confirmed.
+- UC-17: cafeteria payment method/status transitions and cancellation/restock not validated; no actual payment provider.
+- UC-18: HOD broader faculty listing and totals, complete role matrix, cookie logout CSRF, raw entity exposure need independent security review.
+- UC-19: unfinished academic/campus workflows listed in MODULE_COMPLETION_MATRIX.md. Secure storage and institutional policies not supplied.
+- UC-20: original SQL schema, triggers and stored procedures may diverge from EF-generated schema; no risky SQL applied.
+
+Code revision 49505855565c45d083ba1020d6133ced58e5e79e (baseline d832a1032f84f32883cff0edeaa0aed5c4b408de). MySQL matrix [49382271575](https://github.com/M20A03/UniChrist/actions/runs/49382271575): success, 1 integration + 30 service tests per database version, 62 executions passed as confirmed in logs. Canonical Release build passed; duplicate CSS reference guard passed. Browser workflow [49382271682](https://github.com/M20A03/UniChrist/actions/runs/49382271682): in_progress. Read-only production audit [49382271505](https://github.com/M20A03/UniChrist/actions/runs/49382271505): success. Railway deployment b6955b00-6fe5-40c2-a725-110f5bd28cb8: SUCCESS; Vercel commit status success. Public production audit from prior baseline [49371500987](https://github.com/M20A03/UniChrist/actions/runs/49371500987) passed 270 renders and six probes; it is not proof of authenticated production behavior.

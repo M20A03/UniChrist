@@ -1,0 +1,9 @@
+# Security remediation
+
+- Offline hardcoded development fixture fallback removed; only database-provisioned accounts accepted.
+- Active account and current role checked before authorizing protected operations; cookie principal rejected on stale identity; bearer authorization challenge on deactivated account. Fail closed when lookup unavailable.
+- Authentication cache control, bounded credentials, status handling; static page has no password input and clear project-only account guidance.
+- Isolated integration exercises deactivated bearer, revoked student cookie, changed faculty role cookie, missing antiforgery POST, role and owner denials. Existing cross-department grievance and parking denials retained.
+- Caveats: no server-side per-session bearer revocation after logout/password reset, full role matrix not covered, cookie logout GET and HOD broader faculty/count scope require review, not a comprehensive dependency/CSP/XSS/security assessment.
+
+Code revision 49505855565c45d083ba1020d6133ced58e5e79e (baseline d832a1032f84f32883cff0edeaa0aed5c4b408de). MySQL matrix [49382271575](https://github.com/M20A03/UniChrist/actions/runs/49382271575): success, 1 integration + 30 service tests per database version, 62 executions passed as confirmed in logs. Canonical Release build passed; duplicate CSS reference guard passed. Browser workflow [49382271682](https://github.com/M20A03/UniChrist/actions/runs/49382271682): in_progress. Read-only production audit [49382271505](https://github.com/M20A03/UniChrist/actions/runs/49382271505): success. Railway deployment b6955b00-6fe5-40c2-a725-110f5bd28cb8: SUCCESS; Vercel commit status success. Public production audit from prior baseline [49371500987](https://github.com/M20A03/UniChrist/actions/runs/49371500987) passed 270 renders and six probes; it is not proof of authenticated production behavior.
