@@ -1,0 +1,13 @@
+# Security audit (controlled, partial)
+
+No exploit scanning of production; source review and isolated role/ownership tests. Evidence baseline: browser reports [49368371918](https://github.com/M20A03/UniChrist/actions/runs/49368371918), 135 routes, 1,350 renders, 123 workflow checks, all passed. Local assets only; external network blocked. The latest pre-security cafeteria commit c33fb60 passed both [MySQL matrix](https://github.com/M20A03/UniChrist/actions/runs/49370182689) (31 tests per version) and [browser/build](https://github.com/M20A03/UniChrist/actions/runs/49370182733). Security commit 388d23f: MySQL matrix passed ([run](https://github.com/M20A03/UniChrist/actions/runs/49370746747)), browser/build passed ([run](https://github.com/M20A03/UniChrist/actions/runs/49370746590)).
+
+- **UC-04 High:** Authenticated student could change or release arbitrary parking slots; MVC controls were unrestricted by role. 388d23f; student API denial assertion passed. MVC end-to-end pending.
+- **UC-05 High:** Student parking page read gate logs and showed vehicle registration numbers from all slots. 388d23f; source patched; authenticated browser verification pending.
+- **UC-06 High:** Staff MVC queries and mutations were not department-scoped. Isolated different-department reviewer must see no ticket and cannot edit. 388d23f; isolated scope assertions passed; real permission mapping and browser tests pending.
+- **UC-07 High:** HOD could trigger global ticket escalation across departments. 388d23f; direct MVC authorization test pending.
+- **UC-08 Medium:** Raw exception messages could be shown to clients on failed order/ticket creation. c33fb60 and 388d23f; exceptional path tests pending.
+- **UC-10 High:** Vercel preview is not the authenticated ERP; actual login, account lifecycle and all-role browser workflows not validated. OPEN; no real accounts or credentials provisioned.
+- **UC-14 High:** Cookie/bearer sessions may retain stale role/active status for routes without fresh validation. OPEN; login and selected API permissions tested.
+
+Role matrix (observed source policy; not full test coverage): student: own leave and cafeteria orders, own grievances, parking availability; faculty/HOD: department leave and scoped MVC grievance queue; admin: broader reviews and escalation; security staff/admin: parking mutations/logs; vendor: status updates currently admin-only pending vendor assignment. Student denied reviewer queue, other user orders, parking logs and (new test) parking toggle. CSRF, XSS, SQL injection, dependency CVE scan, session revocation, rate limiting behind proxy, complete cache and header review remain outstanding. Do not present this as OWASP certification.

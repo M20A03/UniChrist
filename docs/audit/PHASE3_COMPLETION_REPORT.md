@@ -1,0 +1,3 @@
+# Phase 3 completion assessment
+
+NOT complete. Leave service persists and API tests exercise student submission and staff review; browser refresh script polls every 20 seconds but separate student/faculty real browser sessions, session expiry and network recovery still not fully tested. Cafeteria has server single-order controls and local cart preview, not verified payment or vendor settlement. Parking read-only for students after audit fix; staff transaction correctness outstanding. Grievance scoped review added. Printing, attendance, marks, medical, lost-and-found, bookstore, club membership, event registration, notifications and full HOD/admin workflows require separate implementation/verification. Static prototype pages must not claim actual transactions.

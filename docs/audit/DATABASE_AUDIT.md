@@ -1,0 +1,3 @@
+# Database audit
+
+Railway database MySQL 9.7.4, image mysql:9, 500 MB mounted /var/lib/mysql. Observed ~174.02 MB usage, ~0.372 GB memory at snapshot, private network, no public TCP proxy observed. 15 table names returned in limited stats view, not complete schema inventory. Production database left intact. CI isolated MySQL 8.0 and 9: 1 integration + 30 service tests each pass for c33fb60. Stock concurrency and leave persistence tested; leave status has concurrency guard. Original SQL procedures/triggers, EXPLAIN, constraints/index inventory, migrations for pre-existing schemas and disaster recovery still need independent validation. No live writes performed by audit. See UC-09, UC-11, UC-12, UC-15.
