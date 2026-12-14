@@ -364,6 +364,8 @@ public sealed class Phase2MySqlTests
             Assert.False(await docs.SubmitAsync(studentId,new FormFile(invalid,0,invalid.Length,"file","sample.pdf"),1,1,"BW_SINGLE","NONE",default));
             using var stream=new MemoryStream(System.Text.Encoding.ASCII.GetBytes("%PDF-1.4\n% synthetic test bytes only\n%%EOF"));
             Assert.True(await docs.SubmitAsync(studentId,new FormFile(stream,0,stream.Length,"file","sample.pdf"),1,1,"BW_SINGLE","NONE",default));
+            using var repeatStream=new MemoryStream(stream.ToArray());
+            Assert.False(await docs.SubmitAsync(studentId,new FormFile(repeatStream,0,repeatStream.Length,"file","sample.pdf"),1,1,"BW_SINGLE","NONE",default));
             documentId=Assert.Single(await docs.MineAsync(studentId,default)).Id;
             Assert.Null(await docs.DownloadAsync(otherId,false,documentId,default));
             Assert.NotNull(await docs.DownloadAsync(studentId,false,documentId,default));
@@ -475,6 +477,11 @@ public sealed class Phase2MySqlTests
             Assert.Equal(4,(await db.CafeteriaItems.FindAsync(cartA))!.CurrentStockQty);
             Assert.Equal(4,(await db.CafeteriaItems.FindAsync(cartB))!.CurrentStockQty);
         }
+        async Task<bool> RepeatLeave(){
+            using var scope=factory.Services.CreateScope();
+            return (await scope.ServiceProvider.GetRequiredService<LeaveRequestService>().SubmitAsync(studentId,"BLUE",date,"Synthetic duplicate leave test")).Success;
+        }
+        Assert.Single((await Task.WhenAll(RepeatLeave(),RepeatLeave())).Where(ok=>ok));
         using var vendorBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
         await SignIn(vendorBrowser,"VENDOR-"+suffix,"/vendor/orders");
         Assert.Equal(HttpStatusCode.OK,(await vendorBrowser.GetAsync("/vendor/orders")).StatusCode);
