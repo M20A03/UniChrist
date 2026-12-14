@@ -147,11 +147,14 @@ namespace UniChristBackend.Areas.Student.Controllers
 
         [HttpGet("/student/cafeteria")]
         [HttpGet("/Student/Campus/Cafeteria")]
-        public async Task<IActionResult> Cafeteria()
+        public async Task<IActionResult> Cafeteria(int? vendorId = null)
         {
             try
             {
-                ViewBag.Vendors = await _cafeteriaService.GetMenuAsync();
+                var vendors = await _cafeteriaService.GetMenuAsync();
+                if (vendorId.HasValue && !vendors.Any(v => v.VendorId == vendorId.Value)) return NotFound();
+                ViewBag.Vendors = vendors;
+                ViewBag.SelectedVendorId = vendorId;
                 ViewBag.MyOrders = await _cafeteriaService.GetUserOrdersAsync(CurrentUserId);
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -310,6 +313,25 @@ namespace UniChristBackend.Areas.Student.Controllers
         [HttpGet("/student/clubs")]
         public IActionResult Clubs() => View();
 
+        [HttpPost("/student/profile"), Authorize(Roles = "STUDENT"), ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateProfile(string? phoneNumber, CancellationToken ct)
+        {
+            var phone = phoneNumber?.Trim();
+            if (!ModelState.IsValid || (!string.IsNullOrEmpty(phone) &&
+                (phone.Length > 20 || !System.Text.RegularExpressions.Regex.IsMatch(phone, @"^\+?[0-9][0-9 ()-]{5,19}$"))))
+            {
+                TempData["Error"] = "Enter a valid phone number, or leave it blank.";
+                return RedirectToAction(nameof(Profile));
+            }
+            var account = await _context.Users.SingleOrDefaultAsync(u => u.UserId == CurrentUserId && u.IsActive && u.StudentProfile != null, ct);
+            if (account == null) return NotFound();
+            account.PhoneNumber = string.IsNullOrEmpty(phone) ? null : phone;
+            await _context.SaveChangesAsync(ct);
+            TempData["Success"] = "Contact details updated.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        [Authorize(Roles = "STUDENT")]
         [HttpGet("/student/profile")]
         public async Task<IActionResult> Profile()
         {
