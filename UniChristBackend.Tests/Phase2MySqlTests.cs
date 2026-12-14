@@ -538,26 +538,30 @@ public sealed class Phase2MySqlTests
         Assert.Equal(HttpStatusCode.OK,(await securityBrowser.GetAsync("/security/parking")).StatusCode);
         Assert.Equal(HttpStatusCode.Redirect,(await securityBrowser.GetAsync("/vendor/orders")).StatusCode);
 
-        using var medicalBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        // Independent host preserves the actual production rate limit while testing a new session.
+        await using var sessionFactory=new WebApplicationFactory<Program>().WithWebHostBuilder(builder=>builder.UseEnvironment("Testing"));
+        using var sessionBrowser=sessionFactory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        await SignIn(sessionBrowser,"STU"+suffix,"/student/profile");
+        using var medicalBrowser=sessionFactory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
         await SignIn(medicalBrowser,"MEDICAL-"+suffix,"/medical/requests");
         Assert.Equal(HttpStatusCode.OK,(await medicalBrowser.GetAsync("/medical/requests")).StatusCode);
         Assert.Equal(HttpStatusCode.Redirect,(await medicalBrowser.GetAsync("/admin/users")).StatusCode);
-        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/medical/requests")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await sessionBrowser.GetAsync("/medical/requests")).StatusCode);
         // A GET must not end a session; a POST without an antiforgery token must be rejected.
-        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/Account/Logout")).StatusCode);
-        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/student/profile")).StatusCode);
-        Assert.Equal(HttpStatusCode.BadRequest,(await studentBrowser.PostAsync("/Account/LogoutPost",new FormUrlEncodedContent(new Dictionary<string,string>()))).StatusCode);
-        var logoutToken=await Csrf(studentBrowser,"/Account/Logout");
-        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.PostAsync("/Account/LogoutPost",new FormUrlEncodedContent(new Dictionary<string,string>{["__RequestVerificationToken"]=logoutToken}))).StatusCode);
-        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/student/profile")).StatusCode);
-        var loginToken=await Csrf(studentBrowser,"/Account/Login");
-        var wrongWeb=await studentBrowser.PostAsync("/Account/Login",new FormUrlEncodedContent(new Dictionary<string,string>{
+        Assert.Equal(HttpStatusCode.OK,(await sessionBrowser.GetAsync("/Account/Logout")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await sessionBrowser.GetAsync("/student/profile")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest,(await sessionBrowser.PostAsync("/Account/LogoutPost",new FormUrlEncodedContent(new Dictionary<string,string>()))).StatusCode);
+        var logoutToken=await Csrf(sessionBrowser,"/Account/Logout");
+        Assert.Equal(HttpStatusCode.Redirect,(await sessionBrowser.PostAsync("/Account/LogoutPost",new FormUrlEncodedContent(new Dictionary<string,string>{["__RequestVerificationToken"]=logoutToken}))).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await sessionBrowser.GetAsync("/student/profile")).StatusCode);
+        var loginToken=await Csrf(sessionBrowser,"/Account/Login");
+        var wrongWeb=await sessionBrowser.PostAsync("/Account/Login",new FormUrlEncodedContent(new Dictionary<string,string>{
             ["__RequestVerificationToken"]=loginToken,["registerNumberOrEmail"]="STU"+suffix,["password"]="wrong-synthetic-password"
         }));
         Assert.Equal(HttpStatusCode.Unauthorized,wrongWeb.StatusCode);
         Assert.Contains("Invalid project account ID or password.",await wrongWeb.Content.ReadAsStringAsync());
-        await SignIn(studentBrowser,"STU"+suffix,"/student/profile");
-        Assert.Contains("1234567890",await studentBrowser.GetStringAsync("/student/profile"));
+        await SignIn(sessionBrowser,"STU"+suffix,"/student/profile");
+        Assert.Contains("1234567890",await sessionBrowser.GetStringAsync("/student/profile"));
         // Phase 3: transactional inbox, read ownership, due reminders and role-scoped live queues.
         long ownNotice, otherNotice;
         using(var scope=factory.Services.CreateScope())
@@ -602,7 +606,12 @@ public sealed class Phase2MySqlTests
             var unauthorizedVendor=await live.ReadAsync(securityUserId,"VENDOR",0,default);
             Assert.All(unauthorizedVendor.Metrics,m=>Assert.Equal(0,m.Count));
             var outsideLive=await live.ReadAsync(outsideId,"FACULTY",0,default);
-            Assert.All(outsideLive.Metrics,m=>Assert.Equal(0,m.Count));
+            // The new separate-student concurrency fixture belongs to the outside department.
+            // Verify it can see exactly its own pending request, never the primary student's 14.
+            Assert.Equal(1,Assert.Single(outsideLive.Metrics.Where(m=>m.Label=="Leave requests awaiting review")).Count);
+            Assert.All(outsideLive.Metrics.Where(m=>m.Label!="Leave requests awaiting review"),m=>Assert.Equal(0,m.Count));
+            var outsideQueue=await scope.ServiceProvider.GetRequiredService<LeaveRequestService>().ReviewQueueAsync(outsideId,false);
+            Assert.Equal(sharedReason,Assert.Single(outsideQueue).Reason);
         }
         Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/notifications")).StatusCode);
         Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/notifications/feed")).StatusCode);
