@@ -49,3 +49,10 @@ jobs:
           name: backend-phase2-test-results-mysql-${{ matrix.mysql }}
           path: UniChristBackend.Tests/TestResults
           if-no-files-found: warn
+  container-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify deployable Docker image and embedded additive schema
+        run: docker build --tag unichrist-phase2-ci ./UniChristBackend

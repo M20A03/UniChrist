@@ -3,6 +3,8 @@ obj/
 .git/
 .vs/
 .vscode/
-Database/
+Database/UniChrist_MySQL_Schema.sql
+Database/UniChrist_Procedures_Triggers_Views.sql
+Database/phase2/001_leave_requests.sql
 test_endpoints.sh
 
