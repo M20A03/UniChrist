@@ -227,6 +227,7 @@ namespace UniChristBackend.Models
         [Column("total_copies")]
         public int TotalCopies { get; set; } = 1;
 
+        [ConcurrencyCheck]
         [Column("available_copies")]
         public int AvailableCopies { get; set; } = 1;
 

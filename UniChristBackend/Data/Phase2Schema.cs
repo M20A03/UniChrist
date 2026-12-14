@@ -1,0 +1,29 @@
+using Microsoft.EntityFrameworkCore;
+namespace UniChristBackend.Data;
+public static class Phase2Schema
+{
+    public static async Task ApplyAsync(UniChristDbContext db, CancellationToken ct = default)
+    {
+        // Trusted embedded, versioned DDL; only CREATE TABLE IF NOT EXISTS, no existing-data changes.
+        using var resource = typeof(Phase2Schema).Assembly.GetManifestResourceStream("UniChrist.Phase2Additions.sql")
+            ?? throw new InvalidOperationException("Missing phase 2 schema resource.");
+        using var reader = new StreamReader(resource);
+        foreach (var sql in (await reader.ReadToEndAsync(ct)).Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (!sql.StartsWith("CREATE TABLE IF NOT EXISTS phase2_", StringComparison.Ordinal))
+                throw new InvalidOperationException("Unexpected schema operation.");
+            await db.Database.ExecuteSqlRawAsync(sql, ct);
+        }
+    }
+    public static async Task CheckAsync(UniChristDbContext db, CancellationToken ct = default)
+    {
+        await db.CampusOfferings.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.CampusReservations.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.MedicalRequests.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.LostFoundReports.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.LostFoundClaims.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.LibraryRequests.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.AttendanceEntries.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.AssessmentScores.AsNoTracking().Take(1).ToListAsync(ct);
+    }
+}

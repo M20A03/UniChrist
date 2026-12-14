@@ -23,5 +23,8 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Database/phase2/002_campus_workflows.sql" LogicalName="UniChrist.Phase2Additions.sql" />
+  </ItemGroup>
 </Project>
 

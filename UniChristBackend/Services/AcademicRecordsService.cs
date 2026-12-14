@@ -1,0 +1,52 @@
+using Microsoft.EntityFrameworkCore;
+using UniChristBackend.Data;
+using UniChristBackend.Models;
+namespace UniChristBackend.Services;
+
+public sealed class AcademicRecordsService(UniChristDbContext db)
+{
+    private static DateOnly Today => DateOnly.FromDateTime(DateTime.UtcNow.AddMinutes(330));
+    private IQueryable<FacultyTimetable> Assigned(int actor) => db.FacultyTimetables.Where(x => x.FacultyId == actor && x.Faculty!.User!.IsActive);
+    private IQueryable<Student> Roster(FacultyTimetable slot) => db.Students.Where(s => s.User!.IsActive && s.ClassSection == slot.ClassSection &&
+        db.Faculties.Any(f => f.FacultyId == slot.FacultyId && f.DeptId == s.DeptId));
+    public async Task<AcademicWorkspace> WorkspaceAsync(int actor, int? scheduleId, CancellationToken ct)
+    {
+        var schedules = await Assigned(actor).AsNoTracking().OrderBy(x => x.CourseCode).ThenBy(x => x.DayOfWeek).ThenBy(x => x.PeriodNumber).ToListAsync(ct);
+        var selected = schedules.FirstOrDefault(x => x.ScheduleId == scheduleId);
+        if (selected == null) return new(schedules, [], [], [], null);
+        var students = await Roster(selected).AsNoTracking().OrderBy(x => x.User!.RegisterNumber).Select(x => new AcademicStudent(x.StudentId,x.User!.FullName,x.User.RegisterNumber)).Take(200).ToListAsync(ct);
+        var ids = students.Select(x => x.Id).ToArray();
+        var attendance = await db.AttendanceEntries.AsNoTracking().Where(x => x.ScheduleId == selected.ScheduleId && ids.Contains(x.StudentId)).OrderByDescending(x=>x.SessionDate).Take(500).ToListAsync(ct);
+        var scores = await db.AssessmentScores.AsNoTracking().Where(x => x.FacultyId == actor && x.CourseCode == selected.CourseCode && ids.Contains(x.StudentId)).OrderByDescending(x=>x.UpdatedAt).Take(500).ToListAsync(ct);
+        return new(schedules,students,attendance,scores,selected.ScheduleId);
+    }
+    public async Task<StudentAcademicRecords> MineAsync(int student, CancellationToken ct)
+    {
+        return new(await db.AttendanceEntries.AsNoTracking().Include(x=>x.Schedule).Where(x=>x.StudentId==student).OrderByDescending(x=>x.SessionDate).Take(500).ToListAsync(ct),
+            await db.AssessmentScores.AsNoTracking().Where(x=>x.StudentId==student).OrderByDescending(x=>x.UpdatedAt).Take(200).ToListAsync(ct));
+    }
+    public async Task<bool> AttendanceAsync(int actor,int scheduleId,int student,DateOnly date,bool present,CancellationToken ct)
+    {
+        var slot = await Assigned(actor).SingleOrDefaultAsync(x=>x.ScheduleId==scheduleId,ct);
+        if (slot==null || date>Today || date<Today.AddDays(-180) || !string.Equals(slot.DayOfWeek,date.DayOfWeek.ToString(),StringComparison.OrdinalIgnoreCase) || !await Roster(slot).AnyAsync(x=>x.StudentId==student,ct)) return false;
+        var row = await db.AttendanceEntries.SingleOrDefaultAsync(x=>x.ScheduleId==scheduleId && x.StudentId==student && x.SessionDate==date,ct);
+        if(row==null){row=new AttendanceEntry{ScheduleId=scheduleId,StudentId=student,SessionDate=date};db.AttendanceEntries.Add(row);}
+        row.Present=present;row.UpdatedAt=DateTime.UtcNow;
+        return await Save(ct);
+    }
+    public async Task<bool> ScoreAsync(int actor,int scheduleId,int student,string? term,string? assessment,decimal score,decimal maximum,CancellationToken ct)
+    {
+        term=term?.Trim().ToUpperInvariant();assessment=assessment?.Trim().ToUpperInvariant();
+        var slot=await Assigned(actor).SingleOrDefaultAsync(x=>x.ScheduleId==scheduleId,ct);
+        if(slot==null||string.IsNullOrWhiteSpace(term)||term.Length>20||string.IsNullOrWhiteSpace(assessment)||assessment.Length>30||maximum<=0||maximum>1000||score<0||score>maximum||decimal.Round(score,2)!=score||decimal.Round(maximum,2)!=maximum||!await Roster(slot).AnyAsync(x=>x.StudentId==student,ct))return false;
+        var row=await db.AssessmentScores.SingleOrDefaultAsync(x=>x.FacultyId==actor&&x.StudentId==student&&x.CourseCode==slot.CourseCode&&x.Term==term&&x.Assessment==assessment,ct);
+        if(row==null){row=new AssessmentScore{FacultyId=actor,StudentId=student,CourseCode=slot.CourseCode,Term=term,Assessment=assessment};db.AssessmentScores.Add(row);}
+        row.Score=score;row.Maximum=maximum;row.UpdatedAt=DateTime.UtcNow;
+        return await Save(ct);
+    }
+    private async Task<bool> Save(CancellationToken ct)
+    {
+        try {await db.SaveChangesAsync(ct);return true;}
+        catch(DbUpdateException){db.ChangeTracker.Clear();return false;}
+    }
+}

@@ -42,6 +42,8 @@ builder.Services.AddScoped<IPasswordService, PasswordService>();
 builder.Services.AddScoped<CurrentAccountValidator>();
 builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, CurrentAccountAuthorizationHandler>();
 builder.Services.AddScoped<LeaveRequestService>();
+builder.Services.AddScoped<CampusWorkflowService>();
+builder.Services.AddScoped<AcademicRecordsService>();
 builder.Services.AddScoped<IFacultyLocationService, FacultyLocationService>();
 builder.Services.AddScoped<ICafeteriaService, CafeteriaService>();
 builder.Services.AddScoped<IGrievanceService, GrievanceService>();
@@ -134,6 +136,14 @@ if (app.Configuration.GetValue<bool>("Database:InitializeEmpty"))
     app.Logger.LogInformation("Schema initialization checked; existing schemas are not migrated automatically.");
 }
 
+// Explicit additive schema rollout: creates only eight new tables, never drops or modifies old tables.
+if (app.Configuration.GetValue<bool>("Database:ApplyPhase2Additions"))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+    await Phase2Schema.ApplyAsync(db);
+    await Phase2Schema.CheckAsync(db);
+}
 // Health checks deliberately avoid public exposure of database configuration and error details.
 app.MapGet("/health/live", () => Results.Ok(new { status = "healthy" }));
 app.MapGet("/health/ready", async (UniChristDbContext db, ILogger<Program> logger, CancellationToken ct) =>
@@ -142,6 +152,7 @@ app.MapGet("/health/ready", async (UniChristDbContext db, ILogger<Program> logge
     {
         await db.Users.AsNoTracking().AnyAsync(ct);
         await db.LeaveRequests.AsNoTracking().AnyAsync(ct);
+        if (app.Configuration.GetValue<bool>("Database:ApplyPhase2Additions")) await Phase2Schema.CheckAsync(db, ct);
         return Results.Ok(new { status = "ready" });
     }
     catch (Exception ex) when (!ct.IsCancellationRequested)

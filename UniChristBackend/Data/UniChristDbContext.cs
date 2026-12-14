@@ -9,6 +9,14 @@ namespace UniChristBackend.Data
         {
         }
 
+        public DbSet<CampusOffering> CampusOfferings => Set<CampusOffering>();
+        public DbSet<CampusReservation> CampusReservations => Set<CampusReservation>();
+        public DbSet<MedicalRequest> MedicalRequests => Set<MedicalRequest>();
+        public DbSet<LostFoundReport> LostFoundReports => Set<LostFoundReport>();
+        public DbSet<LostFoundClaim> LostFoundClaims => Set<LostFoundClaim>();
+        public DbSet<LibraryRequest> LibraryRequests => Set<LibraryRequest>();
+        public DbSet<AttendanceEntry> AttendanceEntries => Set<AttendanceEntry>();
+        public DbSet<AssessmentScore> AssessmentScores => Set<AssessmentScore>();
         public DbSet<LeaveRequest> LeaveRequests => Set<LeaveRequest>();
         public DbSet<Role> Roles => Set<Role>();
         public DbSet<User> Users => Set<User>();
@@ -42,6 +50,17 @@ namespace UniChristBackend.Data
                 entity.HasIndex(x => new { x.StudentId, x.CreatedAt });
                 entity.HasIndex(x => new { x.Status, x.CreatedAt });
             });
+
+            modelBuilder.Entity<CampusReservation>().HasIndex(x => new { x.OfferingId, x.StudentId }).IsUnique();
+            modelBuilder.Entity<MedicalRequest>().HasIndex(x => new { x.StudentId, x.PreferredDate, x.Slot }).IsUnique();
+            modelBuilder.Entity<LostFoundClaim>().HasIndex(x => new { x.ReportId, x.StudentId }).IsUnique();
+            modelBuilder.Entity<LibraryRequest>().HasIndex(x => new { x.StudentId, x.BookId }).IsUnique();
+            modelBuilder.Entity<AttendanceEntry>().HasIndex(x => new { x.ScheduleId, x.StudentId, x.SessionDate }).IsUnique();
+            modelBuilder.Entity<AssessmentScore>().HasIndex(x => new { x.FacultyId, x.StudentId, x.CourseCode, x.Term, x.Assessment }).IsUnique();
+            // Retain academic and transactional history when users or catalogue entries are removed.
+            foreach (var type in new[] { typeof(CampusReservation), typeof(MedicalRequest), typeof(LostFoundReport), typeof(LostFoundClaim), typeof(LibraryRequest), typeof(AttendanceEntry), typeof(AssessmentScore) })
+                foreach (var fk in modelBuilder.Entity(type).Metadata.GetForeignKeys())
+                    fk.DeleteBehavior = DeleteBehavior.Restrict;
 
             // Users & Roles
             modelBuilder.Entity<Role>(entity =>
