@@ -9,6 +9,7 @@ namespace UniChristBackend.Data
         {
         }
 
+        public DbSet<VendorAssignment> VendorAssignments => Set<VendorAssignment>();
         public DbSet<PrintJob> PrintJobs => Set<PrintJob>();
         public DbSet<PrintDocument> PrintDocuments => Set<PrintDocument>();
         public DbSet<AcademicResourceLink> AcademicResources => Set<AcademicResourceLink>();
@@ -63,6 +64,8 @@ namespace UniChristBackend.Data
             modelBuilder.Entity<PrintDocument>().HasOne(x=>x.Job).WithOne().HasForeignKey<PrintDocument>(x=>x.JobId).OnDelete(DeleteBehavior.Cascade);
             modelBuilder.Entity<PrintJob>().HasIndex(x=>new{x.StudentId,x.CreatedAt});
             modelBuilder.Entity<AcademicResourceLink>().HasIndex(x=>new{x.ScheduleId,x.IsPublished});
+            modelBuilder.Entity<VendorAssignment>().HasOne(x=>x.User).WithOne().HasForeignKey<VendorAssignment>(x=>x.UserId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<VendorAssignment>().HasOne(x=>x.Vendor).WithMany().HasForeignKey(x=>x.VendorId).OnDelete(DeleteBehavior.Restrict);
             // Retain academic and transactional history when users or catalogue entries are removed.
             foreach (var type in new[] { typeof(CampusReservation), typeof(MedicalRequest), typeof(LostFoundReport), typeof(LostFoundClaim), typeof(LibraryRequest), typeof(AttendanceEntry), typeof(AssessmentScore), typeof(PrintJob), typeof(AcademicResourceLink) })
                 foreach (var fk in modelBuilder.Entity(type).Metadata.GetForeignKeys())

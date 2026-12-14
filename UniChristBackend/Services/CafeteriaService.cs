@@ -10,7 +10,7 @@ namespace UniChristBackend.Services
         Task<(bool Success, string? Error, OrderResponseDto? Order)> PlaceOrderAsync(CreateOrderRequestDto request);
         Task<List<CafeteriaOrder>> GetUserOrdersAsync(int userId);
         Task<List<CafeteriaOrder>> GetAllActiveOrdersAsync();
-        Task<bool> UpdateOrderStatusAsync(int orderId, string newStatus);
+        Task<bool> UpdateOrderStatusAsync(int orderId, string newStatus, int? vendorActor = null, int? studentActor = null);
     }
 
     public class CafeteriaService : ICafeteriaService
@@ -87,7 +87,7 @@ namespace UniChristBackend.Services
                     OrderTimestamp = DateTime.UtcNow,
                     TokenNumber = 0, // Temporary, not committed or returned to clients.
                     TotalAmount = grandTotal,
-                    PaymentMode = string.IsNullOrWhiteSpace(request.PaymentMode) ? "CAMPUS_DIGITAL_WALLET" : request.PaymentMode,
+                    PaymentMode = "PAY_AT_PICKUP", // This project does not process online payments.
                     OrderStatus = "PLACED",
                     OrderItems = orderItems
                 };
@@ -154,14 +154,26 @@ namespace UniChristBackend.Services
                 .ToListAsync();
         }
 
-        public async Task<bool> UpdateOrderStatusAsync(int orderId, string newStatus)
+        public async Task<bool> UpdateOrderStatusAsync(int orderId, string newStatus, int? vendorActor = null, int? studentActor = null)
         {
-            var order = await _context.CafeteriaOrders.FindAsync(orderId);
-            if (order == null) return false;
-
-            order.OrderStatus = newStatus.ToUpperInvariant();
-            await _context.SaveChangesAsync();
-            return true;
+            var target=newStatus?.Trim().ToUpperInvariant();
+            if(target=="READY")target="READY_FOR_PICKUP";
+            await using var tx=await _context.Database.BeginTransactionAsync();
+            try
+            {
+                var order=await _context.CafeteriaOrders.Include(o=>o.OrderItems).ThenInclude(i=>i.Item).SingleOrDefaultAsync(o=>o.OrderId==orderId);
+                if(order==null||(vendorActor.HasValue&&!await _context.VendorAssignments.AnyAsync(x=>x.UserId==vendorActor&&x.VendorId==order.VendorId))||(studentActor.HasValue&&(order.UserId!=studentActor||target!="CANCELLED")))return false;
+                if(order.OrderStatus==target)return true;
+                var allowed=order.OrderStatus switch {"PLACED"=>target is "PREPARING" or "READY_FOR_PICKUP" or "CANCELLED","PREPARING"=>target=="READY_FOR_PICKUP","READY_FOR_PICKUP" or "READY"=>target=="COMPLETED",_=>false};
+                if(!allowed)return false;
+                if(target=="CANCELLED")
+                    foreach(var line in order.OrderItems){line.Item!.CurrentStockQty=checked(line.Item.CurrentStockQty+line.Quantity);line.Item.IsAvailable=true;}
+                order.OrderStatus=target!;
+                if(target=="READY_FOR_PICKUP")order.PickupReadyTime=DateTime.UtcNow;
+                await _context.SaveChangesAsync();await tx.CommitAsync();return true;
+            }
+            catch(Exception ex) when(ex is DbUpdateException or MySqlConnector.MySqlException or OverflowException)
+            {await tx.RollbackAsync();_context.ChangeTracker.Clear();return false;}
         }
     }
 }

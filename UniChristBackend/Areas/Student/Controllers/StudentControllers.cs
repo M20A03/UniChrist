@@ -163,28 +163,18 @@ namespace UniChristBackend.Areas.Student.Controllers
             return View();
         }
 
-        [HttpPost("/student/cafeteria/order")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> PlaceCafeteriaOrder(int vendorId, int itemId, int quantity, string paymentMode = "CAMPUS_DIGITAL_WALLET")
+        [HttpPost("/student/cafeteria/order"),Authorize(Roles="STUDENT"),ValidateAntiForgeryToken]
+        public async Task<IActionResult> PlaceCafeteriaOrder(int vendorId,Dictionary<int,int> quantities)
         {
-            var (success, error, order) = await _cafeteriaService.PlaceOrderAsync(new CreateOrderRequestDto
-            {
-                UserId = CurrentUserId,
-                VendorId = vendorId,
-                PaymentMode = paymentMode,
-                Items = new List<CreateOrderItemDto> { new() { ItemId = itemId, Quantity = quantity } }
-            });
-
-            if (!success)
-            {
-                TempData["Error"] = error;
-            }
-            else
-            {
-                TempData["Success"] = $"Order #{order!.OrderId} placed! Token: #{order.TokenNumber} | Total: INR {order.TotalAmount:F2}";
-            }
-
+            if(!ModelState.IsValid||quantities==null||quantities.Count>100||quantities.Values.Any(x=>x<0||x>100)){TempData["Error"]="Invalid quantities.";return RedirectToAction(nameof(Cafeteria));}
+            var (ok,error,order)=await _cafeteriaService.PlaceOrderAsync(new CreateOrderRequestDto{UserId=CurrentUserId,VendorId=vendorId,Items=quantities.Where(x=>x.Value>0).Select(x=>new CreateOrderItemDto{ItemId=x.Key,Quantity=x.Value}).ToList()});
+            TempData[ok?"Success":"Error"]=ok?$"Project order #{order!.OrderId}, pickup token {order.TokenNumber}. Pay at pickup only.":error;
             return RedirectToAction(nameof(Cafeteria));
+        }
+        [HttpPost("/student/cafeteria/cancel"),Authorize(Roles="STUDENT"),ValidateAntiForgeryToken]
+        public async Task<IActionResult> CancelOrder(int id)
+        {
+            var ok=await _cafeteriaService.UpdateOrderStatusAsync(id,"CANCELLED",studentActor:CurrentUserId);TempData[ok?"Success":"Error"]=ok?"Order cancelled.":"Cancellation unavailable.";return RedirectToAction(nameof(Cafeteria));
         }
 
         [HttpGet("/student/grievance")]

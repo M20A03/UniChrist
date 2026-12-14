@@ -49,13 +49,14 @@ namespace UniChristBackend.Controllers.Api
             return Ok(orders);
         }
 
-        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme, Roles = "ADMIN")]
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme, Roles = "ADMIN,VENDOR")]
         [HttpPost("orders/{orderId}/status")]
         public async Task<IActionResult> UpdateOrderStatus(int orderId, [FromBody] string newStatus)
         {
-            var updated = await _cafeteriaService.UpdateOrderStatusAsync(orderId, newStatus);
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var actor)) return Unauthorized();
+            var updated = await _cafeteriaService.UpdateOrderStatusAsync(orderId, newStatus, vendorActor: User.IsInRole("VENDOR") ? actor : null);
             if (!updated) return NotFound(new { message = "Order not found." });
-            return Ok(new { success = true, orderId, status = newStatus });
+            return Ok(new { success = true, orderId });
         }
     }
 }

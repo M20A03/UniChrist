@@ -437,6 +437,8 @@ namespace UniChristBackend.Controllers
             "FACULTY" => RedirectToAction("Index", "Dashboard", new { area = "Faculty" }),
             "MEDICAL_STAFF" => LocalRedirect("/medical/requests"),
             "PRINT_STAFF" => LocalRedirect("/printing/desk"),
+            "VENDOR" => LocalRedirect("/vendor/orders"),
+            "SECURITY_STAFF" => LocalRedirect("/security/parking"),
             _ => RedirectToAction("Index", "Dashboard", new { area = "Student" })
         };
     }

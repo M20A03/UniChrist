@@ -100,6 +100,7 @@ namespace UniChristBackend.Models
         public string PaymentMode { get; set; } = "CAMPUS_DIGITAL_WALLET";
 
         [MaxLength(30)]
+        [ConcurrencyCheck]
         [Column("order_status")]
         public string OrderStatus { get; set; } = "PLACED"; // PLACED, PREPARING, READY_FOR_PICKUP, COMPLETED, CANCELLED
 

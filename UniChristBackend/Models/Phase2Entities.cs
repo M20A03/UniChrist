@@ -118,3 +118,13 @@ public sealed record StudentAcademicRecords(IReadOnlyList<AttendanceEntry> Atten
 public sealed record CampusReservationPage(string Kind, IReadOnlyList<CampusOffering> Offerings, IReadOnlyList<CampusReservation> Reservations);
 public sealed record LostFoundPage(IReadOnlyList<LostFoundReport> Reports, IReadOnlyList<LostFoundClaim> Claims);
 public sealed record CampusAdminPage(IReadOnlyList<CampusOffering> Offerings, IReadOnlyList<CampusReservation> Reservations, IReadOnlyList<LostFoundReport> Reports, IReadOnlyList<LostFoundClaim> Claims, IReadOnlyList<LibraryRequest> Loans);
+
+[Table("phase2_vendor_assignments")]
+public sealed class VendorAssignment
+{
+    [Key] public int UserId {get;set;}
+    public User? User {get;set;}
+    public int VendorId {get;set;}
+    public CafeteriaVendor? Vendor {get;set;}
+}
+public sealed record ProjectSetupPage(IReadOnlyList<Department> Departments,IReadOnlyList<CampusBlock> Blocks,IReadOnlyList<CampusRoom> Rooms,IReadOnlyList<Faculty> Faculty,IReadOnlyList<CafeteriaVendor> Vendors,IReadOnlyList<User> VendorUsers,IReadOnlyList<VendorAssignment> Assignments);

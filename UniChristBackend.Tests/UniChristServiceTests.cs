@@ -270,7 +270,8 @@ namespace UniChristBackend.Tests
             var updated = await svc.UpdateOrderStatusAsync(order!.OrderId, "READY");
             Assert.True(updated);
             var dbOrder = await ctx.CafeteriaOrders.FindAsync(order.OrderId);
-            Assert.Equal("READY", dbOrder!.OrderStatus);
+            Assert.Equal("READY_FOR_PICKUP", dbOrder!.OrderStatus);
+            Assert.False(await svc.UpdateOrderStatusAsync(order.OrderId,"PLACED"));
         }
 
         // --- MODULE 3: GRIEVANCE MANAGEMENT TESTS (TC-21 to TC-26) ---

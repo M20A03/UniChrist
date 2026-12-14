@@ -1,0 +1,15 @@
+@model List<UniChristBackend.Models.CafeteriaOrder>
+@{Layout="_PublicLayout";ViewData["Title"]="Outlet orders";}
+<section class="uc-card"><h1>Assigned outlet orders</h1><p>Pay at pickup only; project status changes do not process payment.</p>@if(TempData["Success"] is string success){<p role="status">@success</p>}@if(TempData["Error"] is string error){<p role="alert">@error</p>}
+@if(Model.Count==0){<p>No assigned outlet orders.</p>}
+@foreach(var row in Model)
+{
+    <article style="padding:12px 0;border-bottom:1px solid #dce3e8"><h2>Token @row.TokenNumber · @row.Vendor?.VendorName</h2><p>@row.OrderStatus · INR @row.TotalAmount</p>
+    @foreach(var item in row.OrderItems){<p>@item.Item?.ItemName × @item.Quantity</p>}
+    <form method="post" action="/vendor/orders">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.OrderId"/>
+    @if(row.OrderStatus=="PLACED"){<button name="status" value="PREPARING">Prepare</button><button name="status" value="CANCELLED">Cancel and restore stock</button>}
+    @if(row.OrderStatus=="PREPARING"){<button name="status" value="READY_FOR_PICKUP">Mark ready</button>}
+    @if(row.OrderStatus is "READY_FOR_PICKUP" or "READY"){<button name="status" value="COMPLETED">Complete pickup</button>}
+    </form></article>
+}
+<form action="/Account/LogoutPost" method="post">@Html.AntiForgeryToken()<button class="uc-btn uc-btn-outline" type="submit">Sign out</button></form></section>
