@@ -8,9 +8,9 @@ namespace UniChristBackend.Services
 {
     public interface IGrievanceService
     {
-        Task<List<Grievance>> GetGrievancesAsync(string? status = null, int? studentId = null);
+        Task<List<Grievance>> GetGrievancesAsync(string? status = null, int? studentId = null, int? reviewerId = null);
         Task<(bool Success, int TicketId, string Message)> LodgeGrievanceAsync(CreateGrievanceDto request);
-        Task<(bool Success, string Message)> UpdateStatusAsync(int ticketId, UpdateGrievanceStatusDto request);
+        Task<(bool Success, string Message)> UpdateStatusAsync(int ticketId, UpdateGrievanceStatusDto request, int? reviewerId = null);
         Task<int> RunOverdueEscalationCursorAsync();
     }
 
@@ -23,7 +23,7 @@ namespace UniChristBackend.Services
             _context = context;
         }
 
-        public async Task<List<Grievance>> GetGrievancesAsync(string? status = null, int? studentId = null)
+        public async Task<List<Grievance>> GetGrievancesAsync(string? status = null, int? studentId = null, int? reviewerId = null)
         {
             var query = _context.Grievances
                 .Include(g => g.Student)
@@ -42,6 +42,9 @@ namespace UniChristBackend.Services
                 query = query.Where(g => g.StudentId == studentId.Value);
             }
 
+            if (reviewerId.HasValue)
+                query = query.Where(g => _context.Faculties.Any(f => f.FacultyId == reviewerId.Value && f.User!.IsActive &&
+                    _context.Students.Any(s => s.StudentId == g.StudentId && s.DeptId == f.DeptId)));
             return await query.OrderByDescending(g => g.CreatedAt).ToListAsync();
         }
 
@@ -122,11 +125,11 @@ namespace UniChristBackend.Services
             catch (Exception ex)
             {
                 await tx.RollbackAsync();
-                return (false, 0, $"Failed to register grievance: {ex.Message}");
+                return (false, 0, "Could not register grievance. Please try again.");
             }
         }
 
-        public async Task<(bool Success, string Message)> UpdateStatusAsync(int ticketId, UpdateGrievanceStatusDto request)
+        public async Task<(bool Success, string Message)> UpdateStatusAsync(int ticketId, UpdateGrievanceStatusDto request, int? reviewerId = null)
         {
             var grievance = await _context.Grievances.FindAsync(ticketId);
             if (grievance == null)
@@ -134,6 +137,9 @@ namespace UniChristBackend.Services
                 return (false, "Grievance ticket not found.");
             }
 
+            if (reviewerId.HasValue && !await _context.Faculties.AnyAsync(f => f.FacultyId == reviewerId.Value && f.User!.IsActive &&
+                _context.Students.Any(s => s.StudentId == grievance.StudentId && s.DeptId == f.DeptId)))
+                return (false, "Ticket not found or outside your department.");
             var prev = grievance.Status;
             grievance.Status = request.NewStatus.ToUpperInvariant();
 

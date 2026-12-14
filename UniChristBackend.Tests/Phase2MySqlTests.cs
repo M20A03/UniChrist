@@ -71,12 +71,22 @@ public sealed class Phase2MySqlTests
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/CafeteriaApi/orders/" + studentId)).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/CafeteriaApi/orders/" + otherId)).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/ParkingApi/logs")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.PostAsJsonAsync("/api/ParkingApi/toggle", new { slotId = 1, isOccupied = true, vehicleRegNumber = "SYNTHETIC" })).StatusCode);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "invalid-token");
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/CafeteriaApi/orders/" + studentId)).StatusCode);
 
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/leave-requests/mine")).StatusCode);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", result.Token);
         Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/leave-requests/review-queue")).StatusCode);
+        using (var scope = factory.Services.CreateScope())
+        {
+            var grievance = scope.ServiceProvider.GetRequiredService<IGrievanceService>();
+            var (ok, ticket, _) = await grievance.LodgeGrievanceAsync(new CreateGrievanceDto { StudentId = studentId, TicketSubject = "Synthetic audit", Description = "Isolated database only" });
+            Assert.True(ok);
+            Assert.Single(await grievance.GetGrievancesAsync(reviewerId: reviewerId));
+            Assert.Empty(await grievance.GetGrievancesAsync(reviewerId: outsideId));
+            Assert.False((await grievance.UpdateStatusAsync(ticket, new UpdateGrievanceStatusDto { ChangedByUserId = outsideId, NewStatus = "RESOLVED" }, outsideId)).Success);
+        }
         // A disposable fixture: two accounts compete for the final unit.
         int vendorId, itemId, otherVendorId;
         using (var scope = factory.Services.CreateScope())

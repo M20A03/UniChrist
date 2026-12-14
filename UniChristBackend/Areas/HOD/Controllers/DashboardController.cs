@@ -38,7 +38,7 @@ namespace UniChristBackend.Areas.HOD.Controllers
             {
                 ViewBag.FacultyCount = await _context.Faculties.CountAsync();
                 ViewBag.StudentCount = await _context.Students.CountAsync();
-                ViewBag.PendingGrievances = await _context.Grievances.CountAsync(g => g.Status == "PENDING" || g.Status == "IN_PROGRESS");
+                ViewBag.PendingGrievances = (await _grievanceService.GetGrievancesAsync(reviewerId: User.IsInRole("ADMIN") ? null : CurrentUserId)).Count(g => g.Status == "PENDING" || g.Status == "IN_PROGRESS");
                 ViewBag.LiveFaculty = await _facultyService.GetLiveFacultyLocationsAsync();
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -77,7 +77,7 @@ namespace UniChristBackend.Areas.HOD.Controllers
         {
             try
             {
-                var grievances = await _grievanceService.GetGrievancesAsync();
+                var grievances = await _grievanceService.GetGrievancesAsync(reviewerId: User.IsInRole("ADMIN") ? null : CurrentUserId);
                 return View(grievances);
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -88,6 +88,7 @@ namespace UniChristBackend.Areas.HOD.Controllers
         }
 
         [HttpPost("/hod/approvals/escalate")]
+        [Authorize(Roles = "ADMIN")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RunEscalationCursor()
         {
@@ -106,7 +107,7 @@ namespace UniChristBackend.Areas.HOD.Controllers
                 ChangedByUserId = CurrentUserId,
                 ResolutionNotes = resolutionNotes,
                 ActionComment = $"HOD Action by {User.Identity?.Name}"
-            });
+            }, reviewerId: User.IsInRole("ADMIN") ? null : CurrentUserId);
 
             TempData[success ? "Success" : "Error"] = message;
             return RedirectToAction(nameof(Approvals));

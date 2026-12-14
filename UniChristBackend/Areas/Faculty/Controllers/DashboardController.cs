@@ -38,7 +38,7 @@ namespace UniChristBackend.Areas.Faculty.Controllers
             {
                 ViewBag.Timetable = await _facultyService.GetFacultyTimetableAsync(CurrentUserId);
                 ViewBag.LiveLocations = await _facultyService.GetLiveFacultyLocationsAsync();
-                ViewBag.OpenGrievances = await _grievanceService.GetGrievancesAsync(status: "IN_PROGRESS");
+                ViewBag.OpenGrievances = await _grievanceService.GetGrievancesAsync(status: "IN_PROGRESS", reviewerId: User.IsInRole("ADMIN") ? null : CurrentUserId);
             }
             catch (Exception) when (_env.IsDevelopment())
             {
@@ -127,7 +127,7 @@ namespace UniChristBackend.Areas.Faculty.Controllers
         {
             try
             {
-                var list = await _grievanceService.GetGrievancesAsync();
+                var list = await _grievanceService.GetGrievancesAsync(reviewerId: User.IsInRole("ADMIN") ? null : CurrentUserId);
                 return View(list);
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -147,7 +147,7 @@ namespace UniChristBackend.Areas.Faculty.Controllers
                 ChangedByUserId = CurrentUserId,
                 ResolutionNotes = resolutionNotes,
                 ActionComment = $"Updated by Faculty ({User.Identity?.Name})"
-            });
+            }, reviewerId: User.IsInRole("ADMIN") ? null : CurrentUserId);
 
             TempData[success ? "Success" : "Error"] = message;
             return RedirectToAction(nameof(Grievances));

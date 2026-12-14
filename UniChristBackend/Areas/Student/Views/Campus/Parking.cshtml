@@ -3,12 +3,13 @@
 @{
     Layout = "_StudentLayout";
     ViewData["Title"] = "Smart Parking Slots";
+    var canManage = User.IsInRole("ADMIN");
     var logs = ViewBag.Logs as List<ParkingLog> ?? new List<ParkingLog>();
     var total = Model.Count;
     var occupied = Model.Count(s => s.IsOccupied);
     var available = total - occupied;
 }
-<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Campus parking</h1><p>Inspect server-returned parking records and existing authorized service controls.</p><a class="uc-btn uc-btn-gold" href="/student/map">Campus map →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-square-parking"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review slot status</span></div><div><b>02</b><span>Choose a permitted action</span></div><div><b>03</b><span>Review gate log</span></div></div>
+<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Campus parking</h1><p>View current slot availability. Gate allocation and release are staff-managed.</p><a class="uc-btn uc-btn-gold" href="/student/map">Campus map →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-square-parking"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review slot status</span></div><div><b>02</b><span>Choose a permitted action</span></div><div><b>03</b><span>Review gate log</span></div></div>
 
 @if (TempData["Success"] != null)
 {
@@ -66,11 +67,12 @@
             <div style="font-size:12px; color:#475569; margin-bottom:12px;">
                 @(slot.Block?.BlockName ?? "Campus Block")<br />
                 Type: @slot.VehicleType @(slot.IsEvCharging ? "• EV Charging" : "")<br />
-                @if (slot.IsOccupied && !string.IsNullOrEmpty(slot.AssignedVehicleReg))
+                @if (canManage && slot.IsOccupied && !string.IsNullOrEmpty(slot.AssignedVehicleReg))
                 {
                     <span>Vehicle: <strong>@slot.AssignedVehicleReg</strong></span>
                 }
             </div>
+            @if (canManage) {
             <form method="post" action="/student/parking/toggle" style="display:flex; gap:8px;">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="slotId" value="@slot.SlotId" />
@@ -86,10 +88,12 @@
                     <button type="submit" style="width:100%; background:#F1F5F9; color:#182230; border:1px solid #CBD5E1; border-radius:4px; padding:6px 12px; font-size:12px; font-weight:600; cursor:pointer;">Release Slot</button>
                 }
             </form>
+            } else { <p>Managed by campus security.</p> }
         </div>
     }
 </div>
 
+@if (canManage) {
 <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; overflow-x:auto;">
     <div style="padding:14px 20px; border-bottom:1px solid #E2E8F0;">
         <h3 style="font-family:'Source Serif 4', serif; font-size:17px; color:#0B2343; margin:0;">Recent Gate Entry &amp; Exit Logs</h3>
@@ -123,6 +127,7 @@
         </tbody>
     </table>
 </div>
+}
 
 @section Scripts {
 <script>

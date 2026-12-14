@@ -233,7 +233,7 @@ namespace UniChristBackend.Areas.Student.Controllers
             try
             {
                 var slots = await _parkingService.GetSlotsAsync();
-                ViewBag.Logs = await _parkingService.GetRecentLogsAsync(15);
+                ViewBag.Logs = User.IsInRole("ADMIN") ? await _parkingService.GetRecentLogsAsync(15) : new List<ParkingLog>();
                 return View(slots);
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -245,6 +245,7 @@ namespace UniChristBackend.Areas.Student.Controllers
         }
 
         [HttpPost("/student/parking/toggle")]
+        [Authorize(Roles = "ADMIN")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleParking(int slotId, bool isOccupied, string? vehicleRegNumber)
         {

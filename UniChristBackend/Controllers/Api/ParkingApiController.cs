@@ -43,7 +43,7 @@ namespace UniChristBackend.Controllers.Api
             return Ok(logs);
         }
 
-        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme)]
+        [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme, Roles = "SECURITY_STAFF,ADMIN")]
         [HttpPost("toggle")]
         public async Task<IActionResult> ToggleSlot([FromBody] ToggleParkingSlotDto request)
         {
