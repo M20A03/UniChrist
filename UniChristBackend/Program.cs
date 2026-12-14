@@ -176,7 +176,8 @@ else
 if (!app.Configuration.GetValue<bool>("Hosting:EdgeTerminatesTls"))
     app.UseWhen(context => !context.Request.Path.StartsWithSegments("/health"), branch => branch.UseHttpsRedirection());
 app.UseStaticFiles();
-app.UseStatusCodePagesWithReExecute("/Home/NotFoundPage");
+// Preserve API authentication/authorization and health status codes. Only render HTML error pages for browser routes.
+app.UseWhen(context => !context.Request.Path.StartsWithSegments("/api") && !context.Request.Path.StartsWithSegments("/health"), branch => branch.UseStatusCodePagesWithReExecute("/Home/NotFoundPage"));
 
 app.UseRouting();
 app.UseCors("UniChristCors");
