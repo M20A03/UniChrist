@@ -11,6 +11,7 @@
 <p>Academic information is managed by the project administrator.</p>
 <button type="submit" class="uc-btn uc-btn-primary">Save contact details</button>
 </form></section>
+<section class="uc-card"><h2>Notifications</h2><a href="/notifications">View notification history and unread updates</a></section>
 <section class="uc-card"><h2>Recent leave requests</h2>@if(leave.Count==0){<p>No requests.</p>}@foreach(var row in leave){<p>#@row.RequestId · @row.Status</p>}<a href="/student/forms">View all leave requests</a></section>
 <section class="uc-card"><h2>Recent orders</h2>@if(orders.Count==0){<p>No orders.</p>}@foreach(var row in orders){<p>Token @row.TokenNumber · @row.OrderStatus</p>}<a href="/student/cafeteria">View orders</a></section>
 <section class="uc-card"><h2>Library updates</h2>@if(loans.Count==0){<p>No library requests.</p>}@foreach(var row in loans){<p>@row.Book?.Title · @row.Status · @row.DueDate</p>}<a href="/student/library">View library</a></section>

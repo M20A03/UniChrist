@@ -33,5 +33,6 @@ public static class Phase2Schema
         await db.AcademicResources.AsNoTracking().Take(1).ToListAsync(ct);
         await db.VendorAssignments.AsNoTracking().Take(1).ToListAsync(ct);
         await db.ProjectNotifications.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.ParkingReservations.AsNoTracking().Take(1).ToListAsync(ct);
     }
 }

@@ -37,7 +37,7 @@ public sealed class Phase2MySqlTests
             await db.Database.EnsureCreatedAsync();
             // Exercise the additive DDL on an explicitly named disposable CI database, never Railway.
             Assert.Equal("unichrist_phase2_ci", db.Database.GetDbConnection().Database);
-            foreach(var table in new[]{"phase3_notifications","phase2_vendor_assignments","phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
+            foreach(var table in new[]{"phase3_parking_reservations","phase3_notifications","phase2_vendor_assignments","phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
                 await db.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS "+table);
             await Phase2Schema.ApplyAsync(db);
             await Phase2Schema.ApplyAsync(db);
@@ -150,6 +150,24 @@ public sealed class Phase2MySqlTests
         var unique = await Task.WhenAll(Buy(itemA), Buy(itemB));
         Assert.All(unique, order => Assert.Equal(order!.OrderId + 1000, order.TokenNumber));
         Assert.NotEqual(unique[0]!.TokenNumber, unique[1]!.TokenNumber);
+        var future = DateTime.UtcNow.AddMinutes(330).AddDays(1);
+        var reserveDay = DateOnly.FromDateTime(future);
+        async Task<bool> Reserve(int owner,string reg)
+        {
+            using var scope = factory.Services.CreateScope();
+            var svc = scope.ServiceProvider.GetRequiredService<ParkingReservationService>();
+            return (await svc.BookAsync(owner,parkingId,reserveDay,10,reg,"FOUR_WHEELER")).Success;
+        }
+        Assert.Single((await Task.WhenAll(Reserve(studentId,"CI-A"+suffix),Reserve(otherId,"CI-B"+suffix))).Where(ok=>ok));
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var row = await db.ParkingReservations.SingleAsync(x=>x.SlotId==parkingId&&x.Active==1);
+            var svc = scope.ServiceProvider.GetRequiredService<ParkingReservationService>();
+            Assert.False(await svc.CancelAsync(row.StudentId==studentId?otherId:studentId,row.Id));
+            Assert.True(await svc.CancelAsync(row.StudentId,row.Id));
+        }
+        Assert.True(await Reserve(studentId,"CI-C"+suffix));
         async Task<bool> Park(string reg)
         {
             using var scope = factory.Services.CreateScope();

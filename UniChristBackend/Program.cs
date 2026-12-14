@@ -54,6 +54,7 @@ builder.Services.AddScoped<IFacultyLocationService, FacultyLocationService>();
 builder.Services.AddScoped<ICafeteriaService, CafeteriaService>();
 builder.Services.AddScoped<IGrievanceService, GrievanceService>();
 builder.Services.AddScoped<IParkingService, ParkingService>();
+builder.Services.AddScoped<ParkingReservationService>();
 
 // Configure Cookie-Based Authentication & Role-Based Authorization
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

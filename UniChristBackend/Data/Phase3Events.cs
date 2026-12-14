@@ -20,6 +20,8 @@ internal static class Phase3Events
             }
             switch(entry.Entity)
             {
+                case ParkingReservation x when Changed(nameof(ParkingReservation.Active)):
+                    Add(x.StudentId,"PARKING",x.Active==null?"Project parking reservation cancelled.":"Project parking reservation confirmed.","/student/parking/reservations");break;
                 case LeaveRequest x when Changed(nameof(LeaveRequest.Status)):
                     Add(x.StudentId,"LEAVE","Leave request: "+x.Status,"/student/forms");break;
                 case CafeteriaOrder x when Changed(nameof(CafeteriaOrder.OrderStatus)):

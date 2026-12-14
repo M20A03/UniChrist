@@ -1,0 +1,30 @@
+@model UniChristBackend.Models.ParkingReservationPage
+@{
+    Layout=Model.Staff?"_AdminLayout":"_StudentLayout";
+    ViewData["Title"]="Project parking reservations";
+    var path=Model.Staff?"/admin/parking/reservations":"/student/parking/reservations";
+}
+<section class="uw-intro"><div><h1>Parking reservations</h1><p>Academic prototype: one-hour reservations in IST, up to 30 days ahead. Gate entry remains subject to staff approval.</p><a href="/student/parking">Current gate availability</a></div></section>
+@if(TempData["Success"] is string success){<p role="status">@success</p>}
+@if(TempData["Error"] is string error){<p role="alert">@error</p>}
+<section class="uc-card"><h2>Check reservation availability</h2>
+<form action="@path" method="get">
+<label class="uc-label">Date<input class="uc-input" type="date" name="day" value="@Model.Day.ToString("yyyy-MM-dd")" required/></label>
+<label class="uc-label">Start hour (IST)<select class="uc-select" name="hour">@for(int h=0;h<24;h++){if(h==Model.Hour){<option value="@h" selected>@h.ToString("00"):00</option>}else{<option value="@h">@h.ToString("00"):00</option>}}</select></label>
+<button class="uc-btn uc-btn-primary" type="submit">Check slots</button></form>
+<p>@Model.Slots.Count unreserved slots for this hour (separate from current physical occupancy).</p>
+@if(!Model.Staff && Model.Slots.Count>0){
+<form action="/student/parking/reservations" method="post">@Html.AntiForgeryToken()
+<input type="hidden" name="day" value="@Model.Day.ToString("yyyy-MM-dd")"/><input type="hidden" name="hour" value="@Model.Hour"/>
+<label class="uc-label">Slot<select class="uc-select" name="slotId" required>@foreach(var slot in Model.Slots){<option value="@slot.SlotId">@slot.SlotCode · @slot.VehicleType</option>}</select></label>
+<label class="uc-label">Vehicle type<select class="uc-select" name="vehicleType"><option>TWO_WHEELER</option><option>FOUR_WHEELER</option></select></label>
+<label class="uc-label">Registration number<input class="uc-input" name="registration" maxlength="30" required/></label>
+<button class="uc-btn uc-btn-primary" type="submit">Reserve one hour</button></form>}
+</section>
+<section class="uc-card"><h2>@(Model.Staff?"Project reservations":"My reservation history")</h2>
+@if(Model.Mine.Count==0){<p>No reservations yet.</p>}
+@foreach(var row in Model.Mine){
+<article><h3>Reservation #@row.Id · @row.Slot?.SlotCode</h3><p>@row.StartUtc.AddMinutes(330).ToString("dd MMM yyyy HH:mm") IST · one hour · @row.VehicleRegistration</p>
+<p>@(row.Active==null?"CANCELLED":row.StartUtc.AddHours(1)<=DateTime.UtcNow?"EXPIRED":"RESERVED")</p>
+@if(row.Active==1&&row.StartUtc>DateTime.UtcNow){<form method="post" action="/parking/reservations/cancel">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.Id"/><button class="uc-btn uc-btn-outline" type="submit">Cancel reservation</button></form>}</article>}
+</section>

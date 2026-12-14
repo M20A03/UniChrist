@@ -52,6 +52,7 @@ namespace UniChristBackend.Data
         public DbSet<CafeteriaItem> CafeteriaItems => Set<CafeteriaItem>();
         public DbSet<CafeteriaOrder> CafeteriaOrders => Set<CafeteriaOrder>();
         public DbSet<CafeteriaOrderItem> CafeteriaOrderItems => Set<CafeteriaOrderItem>();
+        public DbSet<ParkingReservation> ParkingReservations => Set<ParkingReservation>();
         public DbSet<ParkingSlot> ParkingSlots => Set<ParkingSlot>();
         public DbSet<ParkingLog> ParkingLogs => Set<ParkingLog>();
         public DbSet<Grievance> Grievances => Set<Grievance>();
@@ -124,6 +125,13 @@ namespace UniChristBackend.Data
                 .HasIndex(r => new { r.BlockId, r.RoomNumber })
                 .IsUnique();
 
+            modelBuilder.Entity<ParkingReservation>(e=>{
+                e.HasOne(x=>x.Student).WithMany().HasForeignKey(x=>x.StudentId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x=>x.Slot).WithMany().HasForeignKey(x=>x.SlotId).OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(x=>new{x.SlotId,x.StartUtc,x.Active}).IsUnique();
+                e.HasIndex(x=>new{x.StudentId,x.StartUtc,x.Active}).IsUnique();
+                e.HasIndex(x=>new{x.VehicleRegistration,x.StartUtc,x.Active}).IsUnique();
+            });
             // ParkingSlot slot_code unique
             modelBuilder.Entity<ParkingSlot>()
                 .HasIndex(p => p.SlotCode)
