@@ -138,7 +138,7 @@ if (app.Configuration.GetValue<bool>("Database:InitializeEmpty"))
     app.Logger.LogInformation("Schema initialization checked; existing schemas are not migrated automatically.");
 }
 
-// Explicit additive schema rollout: creates only eight new tables, never drops or modifies old tables.
+// Explicit additive schema rollout: creates only new phase2_ tables, never drops or modifies old tables.
 if (app.Configuration.GetValue<bool>("Database:ApplyPhase2Additions"))
 {
     using var scope = app.Services.CreateScope();

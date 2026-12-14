@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -35,7 +37,7 @@ public sealed class Phase2MySqlTests
             await db.Database.EnsureCreatedAsync();
             // Exercise the additive DDL on an explicitly named disposable CI database, never Railway.
             Assert.Equal("unichrist_phase2_ci", db.Database.GetDbConnection().Database);
-            foreach(var table in new[]{"phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
+            foreach(var table in new[]{"phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
                 await db.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS "+table);
             await Phase2Schema.ApplyAsync(db);
             await Phase2Schema.ApplyAsync(db);
@@ -323,6 +325,56 @@ public sealed class Phase2MySqlTests
         Assert.Equal(HttpStatusCode.OK,(await facultyBrowser.GetAsync("/faculty/attendance?scheduleId="+scheduleId)).StatusCode);
         Assert.Equal(HttpStatusCode.OK,(await facultyBrowser.GetAsync("/faculty/marks?scheduleId="+scheduleId)).StatusCode);
         Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/admin/campus-workflows")).StatusCode);
+
+        // Provision project-only staff accounts; verify private document access and academic links.
+        int adminId, printId, documentId;
+        using(var scope=factory.Services.CreateScope())
+        {
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var accounts=scope.ServiceProvider.GetRequiredService<ProjectAccountsService>();
+            Assert.True(await accounts.BootstrapAsync("PROJECT-ADMIN-"+suffix,password,default));
+            Assert.False(await accounts.BootstrapAsync("SECOND-ADMIN-"+suffix,password,default));
+            adminId=await db.Users.Where(x=>x.RegisterNumber=="PROJECT-ADMIN-"+suffix).Select(x=>x.UserId).SingleAsync();
+            Assert.False(await accounts.CreateAsync("ILLEGAL-"+suffix,"Invalid","ADMIN",null,null,1,password,default));
+            Assert.True(await accounts.CreateAsync("PRINT-"+suffix,"Synthetic print staff","PRINT_STAFF",null,null,1,password,default));
+            printId=await db.Users.Where(x=>x.RegisterNumber=="PRINT-"+suffix).Select(x=>x.UserId).SingleAsync();
+            Assert.False(await accounts.CreateAsync("PRINT-"+suffix,"Duplicate","PRINT_STAFF",null,null,1,password,default));
+            Assert.False(await accounts.SetActiveAsync(adminId,adminId,false,default));
+            var cfg=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{["Printing:Enabled"]="true"}).Build();
+            var docs=new ProjectDocumentService(db,cfg);
+            using var invalid=new MemoryStream(System.Text.Encoding.ASCII.GetBytes("not a valid document"));
+            Assert.False(await docs.SubmitAsync(studentId,new FormFile(invalid,0,invalid.Length,"file","sample.pdf"),1,1,"BW_SINGLE","NONE",default));
+            using var stream=new MemoryStream(System.Text.Encoding.ASCII.GetBytes("%PDF-1.4\n% synthetic test bytes only\n%%EOF"));
+            Assert.True(await docs.SubmitAsync(studentId,new FormFile(stream,0,stream.Length,"file","sample.pdf"),1,1,"BW_SINGLE","NONE",default));
+            documentId=Assert.Single(await docs.MineAsync(studentId,default)).Id;
+            Assert.Null(await docs.DownloadAsync(otherId,false,documentId,default));
+            Assert.NotNull(await docs.DownloadAsync(studentId,false,documentId,default));
+            Assert.NotNull(await docs.DownloadAsync(printId,true,documentId,default));
+            Assert.False(await docs.ReviewAsync(otherId,documentId,"CANCEL",null,null,false,default));
+            Assert.True(await docs.ReviewAsync(printId,documentId,"QUOTE",1,2m,true,default));
+            Assert.True(await docs.ReviewAsync(studentId,documentId,"ACCEPT",null,null,false,default));
+            Assert.True(await docs.ReviewAsync(printId,documentId,"COMPLETE",null,null,true,default));
+            Assert.Null(await docs.DownloadAsync(studentId,false,documentId,default));
+            Assert.False(await db.PrintDocuments.AnyAsync(x=>x.JobId==documentId));
+            Assert.False(await docs.PublishAsync(outsideId,scheduleId,"Invalid","NOTES","https://christuniversity.in/",default));
+            Assert.False(await docs.PublishAsync(reviewerId,scheduleId,"Unsafe","NOTES","https://christuniversity.in.evil.example/",default));
+            Assert.True(await docs.PublishAsync(reviewerId,scheduleId,"Synthetic approved resource","NOTES","https://christuniversity.in/",default));
+            Assert.Single(await docs.ResourcesAsync(studentId,default));
+            Assert.Empty(await docs.ResourcesAsync(otherId,default));
+        }
+        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/student/printing")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/student/resources")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await facultyBrowser.GetAsync("/faculty/resources")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/student/profile")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/student/dashboard")).StatusCode);
+        using var adminBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        await SignIn(adminBrowser,"PROJECT-ADMIN-"+suffix,"/admin/users");
+        Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/users")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/campus-workflows")).StatusCode);
+        using var printBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        await SignIn(printBrowser,"PRINT-"+suffix,"/printing/desk");
+        Assert.Equal(HttpStatusCode.OK,(await printBrowser.GetAsync("/printing/desk")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/printing/desk")).StatusCode);
 
         // Previously issued credentials must stop authorizing immediately after deactivation or role change.
         using (var scope = factory.Services.CreateScope())

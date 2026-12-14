@@ -6,4 +6,19 @@
 <label for="title">Title</label><input class="uc-input" id="title" name="title" maxlength="160" required/>
 <label for="kind">Type</label><select class="uc-select" id="kind" name="kind"><option>NOTES</option><option>PYQ</option><option>SYLLABUS</option><option>MANUAL</option></select>
 <label for="url">Verified source URL</label><input class="uc-input" type="url" id="url" name="url" maxlength="500" required/><button class="uc-btn uc-btn-primary" type="submit">Publish</button></form></section>
-<section class="uc-card">@foreach(var row in Model.Resources){<p>@row.Title · @(row.IsPublished?"Published":"Withdrawn")</p>@if(row.IsPublished){<form method="post" action="/faculty/resources/withdraw">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.Id"/><button class="uc-btn uc-btn-outline" type="submit">Withdraw</button></form>}</section>
+<section class="uc-card">
+@foreach(var row in Model.Resources)
+{
+    <article>
+        <p>@row.Title · @(row.IsPublished?"Published":"Withdrawn")</p>
+        @if(row.IsPublished)
+        {
+            <form method="post" action="/faculty/resources/withdraw">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@row.Id"/>
+                <button class="uc-btn uc-btn-outline" type="submit">Withdraw</button>
+            </form>
+        }
+    </article>
+}
+</section>

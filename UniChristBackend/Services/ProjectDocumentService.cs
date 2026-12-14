@@ -31,10 +31,10 @@ public sealed class ProjectDocumentService(UniChristDbContext db,IConfiguration 
         await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable,ct);
         try{
             await PurgeAsync(ct);
-            if(await db.PrintDocuments.SumAsync(x=>(long?)x.ByteCount,ct)+bytes.Length>16L*1024*1024||await db.PrintJobs.CountAsync(x=>x.StudentId==student&&(x.Status=="PENDING"||x.Status=="QUOTED"||x.Status=="APPROVED"),ct)>=2)return false;
+            if((await db.PrintDocuments.SumAsync(x=>(long?)x.ByteCount,ct)??0L)+bytes.Length>16L*1024*1024||await db.PrintJobs.CountAsync(x=>x.StudentId==student&&(x.Status=="PENDING"||x.Status=="QUOTED"||x.Status=="APPROVED"),ct)>=2)return false;
             var job=new PrintJob{StudentId=student,RequestedPages=pages,Copies=copies,Mode=mode,Binding=binding};
             db.PrintDocuments.Add(new PrintDocument{Job=job,Content=bytes,ByteCount=bytes.Length});await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return true;
-        }catch(DbUpdateException){await tx.RollbackAsync(ct);db.ChangeTracker.Clear();return false;}
+        }catch(Exception ex) when(ex is DbUpdateException or MySqlConnector.MySqlException){await tx.RollbackAsync(ct);db.ChangeTracker.Clear();return false;}
     }
     public Task<byte[]?> DownloadAsync(int actor,bool staff,int id,CancellationToken ct)=>db.PrintDocuments.AsNoTracking().Where(x=>x.JobId==id&&x.Job!.CreatedAt>=Cutoff&&(staff||x.Job.StudentId==actor)).Select(x=>x.Content).SingleOrDefaultAsync(ct);
     public async Task<bool> ReviewAsync(int actor,int id,string action,int? verifiedPages,decimal? quote,bool staff,CancellationToken ct)
