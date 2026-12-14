@@ -41,10 +41,26 @@ namespace UniChristBackend.Services
             await using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
+                if (request.Items.Count > 50 || request.Items.Any(i => i.Quantity <= 0) || request.Items.Select(i => i.ItemId).Distinct().Count() != request.Items.Count)
+                    return (false, "Use one positive quantity per item, up to 50 distinct items.", null);
+                var vendor = await _context.CafeteriaVendors.FindAsync(request.VendorId);
+                if (vendor == null || !vendor.IsOpen)
+                    return (false, "Selected outlet is unavailable.", null);
+                if (!await _context.Users.AnyAsync(u => u.UserId == request.UserId && u.IsActive))
+                    return (false, "An active account is required.", null);
                 var itemIds = request.Items.Select(i => i.ItemId).ToList();
                 var dbItems = await _context.CafeteriaItems
                     .Where(i => itemIds.Contains(i.ItemId))
                     .ToDictionaryAsync(i => i.ItemId);
+
+                // Validate the entire cart before mutating tracked inventory.
+                foreach (var requested in request.Items)
+                {
+                    if (!dbItems.TryGetValue(requested.ItemId, out var product) || product.VendorId != request.VendorId)
+                        return (false, "Every item must belong to the selected outlet.", null);
+                    if (!product.IsAvailable || product.CurrentStockQty < requested.Quantity)
+                        return (false, $"Insufficient stock for {product.ItemName}. Available: {product.CurrentStockQty}", null);
+                }
 
                 decimal grandTotal = 0;
                 var orderItems = new List<CafeteriaOrderItem>();
@@ -104,8 +120,6 @@ namespace UniChristBackend.Services
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
-                var vendor = await _context.CafeteriaVendors.FindAsync(request.VendorId);
-
                 return (true, null, new OrderResponseDto
                 {
                     OrderId = newOrder.OrderId,
@@ -117,10 +131,17 @@ namespace UniChristBackend.Services
                     ItemSummaries = orderItems.Select(oi => $"{dbItems[oi.ItemId].ItemName} x {oi.Quantity} (INR {oi.Subtotal:F2})").ToList()
                 });
             }
-            catch (Exception ex)
+            catch (DbUpdateConcurrencyException)
             {
                 await transaction.RollbackAsync();
-                return (false, $"Order processing failed: {ex.Message}", null);
+                _context.ChangeTracker.Clear();
+                return (false, "Stock changed while placing the order. Refresh the menu and try again.", null);
+            }
+            catch (Exception)
+            {
+                await transaction.RollbackAsync();
+                _context.ChangeTracker.Clear();
+                return (false, "Order could not be completed. Refresh the menu and try again.", null);
             }
         }
 

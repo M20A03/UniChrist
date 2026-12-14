@@ -62,6 +62,7 @@ namespace UniChristBackend.Models
         [Column("is_available")]
         public bool IsAvailable { get; set; } = true;
 
+        [ConcurrencyCheck]
         [Column("current_stock_qty")]
         public int CurrentStockQty { get; set; } = 50;
     }

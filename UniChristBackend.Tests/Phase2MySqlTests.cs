@@ -77,6 +77,37 @@ public sealed class Phase2MySqlTests
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/leave-requests/mine")).StatusCode);
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", result.Token);
         Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/leave-requests/review-queue")).StatusCode);
+        // A disposable fixture: two accounts compete for the final unit.
+        int vendorId, itemId, otherVendorId;
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var block = new CampusBlock { BlockCode = "CI" + suffix, BlockName = "Synthetic block" };
+            var vendor = new CafeteriaVendor { VendorName = "Synthetic outlet", Block = block };
+            var otherVendor = new CafeteriaVendor { VendorName = "Other synthetic outlet", Block = block };
+            var item = new CafeteriaItem { Vendor = vendor, ItemName = "Synthetic item", Price = 10m, CurrentStockQty = 1 };
+            db.CafeteriaVendors.Add(otherVendor);
+            db.CafeteriaItems.Add(item);
+            await db.SaveChangesAsync();
+            vendorId = vendor.VendorId; itemId = item.ItemId; otherVendorId = otherVendor.VendorId;
+        }
+        async Task<bool> Order(int userId, int outlet)
+        {
+            using var scope = factory.Services.CreateScope();
+            var svc = scope.ServiceProvider.GetRequiredService<ICafeteriaService>();
+            var (ok, _, _) = await svc.PlaceOrderAsync(new CreateOrderRequestDto { UserId = userId, VendorId = outlet, Items = new List<CreateOrderItemDto> { new() { ItemId = itemId, Quantity = 1 } } });
+            return ok;
+        }
+        Assert.False(await Order(studentId, otherVendorId));
+        var results = await Task.WhenAll(Order(studentId, vendorId), Order(otherId, vendorId));
+        Assert.Single(results.Where(ok => ok));
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            Assert.Equal(0, (await db.CafeteriaItems.FindAsync(itemId))!.CurrentStockQty);
+            Assert.Equal(1, await db.CafeteriaOrders.CountAsync(o => o.VendorId == vendorId));
+        }
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/InfrastructureApi/status")).StatusCode);
         int requestId;
         var date = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(5.5));
         using (var scope = factory.Services.CreateScope())
