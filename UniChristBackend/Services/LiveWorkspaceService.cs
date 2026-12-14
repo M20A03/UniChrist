@@ -20,12 +20,14 @@ public sealed class LiveWorkspaceService(UniChristDbContext db)
             var soon=DateOnly.FromDateTime(DateTime.UtcNow.AddMinutes(330)).AddDays(3);
             metrics.Add(new("Books due within 3 days or overdue",await db.LibraryRequests.CountAsync(x=>x.StudentId==actor&&x.Status=="ISSUED"&&x.DueDate<=soon,ct),"/student/library"));
             metrics.Add(new("Available parking slots",await db.ParkingSlots.CountAsync(x=>!x.IsOccupied,ct),"/student/parking"));
+            var now=DateTime.UtcNow;
+            metrics.Add(new("Upcoming parking reservations",await db.ParkingReservations.CountAsync(x=>x.StudentId==actor&&x.Active==1&&x.StartUtc>now,ct),"/student/parking/reservations"));
         }
         else if(role is "FACULTY" or "HOD" or "ADMIN")
         {
             var admin=role=="ADMIN";
             var students=db.Students.Where(s=>admin||db.Faculties.Any(f=>f.FacultyId==actor&&f.DeptId==s.DeptId)).Select(s=>s.StudentId);
-            metrics.Add(new("Leave requests awaiting review",await db.LeaveRequests.CountAsync(x=>students.Contains(x.StudentId)&&x.Status=="PENDING",ct),"/faculty/requests"));
+            metrics.Add(new("Leave requests awaiting review",await db.LeaveRequests.CountAsync(x=>students.Contains(x.StudentId)&&x.Status=="PENDING",ct),role=="HOD"?"/hod/analytics":"/faculty/requests"));
             metrics.Add(new("Open grievances",await db.Grievances.CountAsync(x=>students.Contains(x.StudentId)&&x.Status!="RESOLVED"&&x.Status!="CLOSED"&&x.Status!="REJECTED",ct),admin?"/admin/approvals":role=="HOD"?"/hod/approvals":"/faculty/grievances"));
             if(admin)
             {

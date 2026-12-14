@@ -389,6 +389,35 @@ public sealed class Phase2MySqlTests
         await SignIn(adminBrowser,"PROJECT-ADMIN-"+suffix,"/admin/users");
         Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/users")).StatusCode);
         Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/setup")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/database-health")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/parking/reservations")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/student/parking/reservations")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/admin/database-health")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/admin/parking/reservations")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/hod/analytics")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/faculty/requests")).StatusCode);
+        using(var scope=factory.Services.CreateScope())
+        {
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var accounts=scope.ServiceProvider.GetRequiredService<ProjectAccountsService>();
+            var dept=await db.Faculties.Where(f=>f.FacultyId==reviewerId).Select(f=>f.DeptId).SingleAsync();
+            Assert.True(await accounts.CreateAsync("HOD-"+suffix,"Synthetic HOD","HOD",dept,null,1,password,default));
+        }
+        using var hodBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        await SignIn(hodBrowser,"HOD-"+suffix,"/hod/dashboard");
+        Assert.Equal(HttpStatusCode.OK,(await hodBrowser.GetAsync("/hod/dashboard")).StatusCode);
+        var hodHtml=await hodBrowser.GetStringAsync("/hod/analytics");
+        Assert.Contains("STU"+suffix,hodHtml);
+        Assert.DoesNotContain("OTHER"+suffix,hodHtml);
+        Assert.Equal(HttpStatusCode.Redirect,(await hodBrowser.GetAsync("/admin/users")).StatusCode);
+        var profileCsrf=await Csrf(studentBrowser,"/student/profile");
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.PostAsync("/student/profile",new FormUrlEncodedContent(new Dictionary<string,string>{
+            ["__RequestVerificationToken"]=profileCsrf,["phoneNumber"]="1234567890"
+        }))).StatusCode);
+        using(var scope=factory.Services.CreateScope()){
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            Assert.Equal("1234567890",(await db.Users.FindAsync(studentId))!.PhoneNumber);
+        }
         Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/campus-workflows")).StatusCode);
         using var printBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
         await SignIn(printBrowser,"PRINT-"+suffix,"/printing/desk");
@@ -415,7 +444,7 @@ public sealed class Phase2MySqlTests
         Assert.Equal(HttpStatusCode.Redirect,(await adminBrowser.PostAsync("/admin/setup/department",new FormUrlEncodedContent(new Dictionary<string,string>{
             ["__RequestVerificationToken"]=setupCsrf,["school"]="Synthetic extra school",["department"]="Synthetic extra department"
         }))).StatusCode);
-        var diningCsrf=await Csrf(studentBrowser,"/student/cafeteria");
+        var diningCsrf=await Csrf(studentBrowser,"/student/cafeteria?vendorId="+vendorId);
         Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.PostAsync("/student/cafeteria/order",new FormUrlEncodedContent(new Dictionary<string,string>{
             ["__RequestVerificationToken"]=diningCsrf,["vendorId"]=vendorId.ToString(),[$"quantities[{cartA}]"]="2",[$"quantities[{cartB}]"]="1"
         }))).StatusCode);

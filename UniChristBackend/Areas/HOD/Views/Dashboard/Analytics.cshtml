@@ -1,88 +1,18 @@
-@{
-    Layout = "_HodLayout";
-    ViewData["Title"] = "Department Analytics & Reports";
-}
-<section class="uw-intro"><div><span class="uw-kicker">HOD workspace / UniChrist</span><h1>Academic performance</h1><p>Review the existing attendance and assessment report interface.</p><a class="uc-btn uc-btn-gold" href="/hod/faculty">Faculty roster →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-chart-column"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Select department and course</span></div><div><b>02</b><span>Inspect example performance</span></div><div><b>03</b><span>Review pending leave forms</span></div></div>
-@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
-
-<div class="uc-card" style="margin-bottom:20px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
-        <h2 style="font-size:18px; margin:0;">Course Performance Breakdown</h2>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <select id="hodDeptFilter" class="uc-select" style="max-width:220px;">
-                <option value="CS">Department of Computer Science</option>
-                <option value="COM">Department of Commerce</option>
-                <option value="BBA">School of Business &amp; Management</option>
-            </select>
-            <select id="hodCourseFilter" class="uc-select" style="max-width:240px;">
-                <option value="">All Department Courses</option>
-            </select>
-        </div>
-    </div>
-    <div id="hodAnalyticsTable"></div>
-</div>
-
-<div class="uc-card uc-card-accent-gold">
-    <h2 style="font-size:18px; margin-bottom:12px;">Yellow &amp; Blue Leave Form Final Approvals (HOD)</h2>
-    <div id="hodLeaveWrap"></div>
-</div>
-
-@section Scripts {
-<script>
-(function () {
-    var s = UniChristDemoStore.load();
-    var sel = document.getElementById('hodCourseFilter');
-    s.subjects.forEach(function (sub) {
-        var opt = document.createElement('option');
-        opt.value = sub.code;
-        opt.textContent = sub.code + ' — ' + sub.name;
-        sel.appendChild(opt);
-    });
-
-    function render() {
-        var dept = document.getElementById('hodDeptFilter').value;
-        var code = sel.value;
-        if (dept !== 'CS') {
-            document.getElementById('hodAnalyticsTable').innerHTML =
-                '<p style="color:#64748B; font-size:13px;">No courses loaded for selected department in this CS-scoped preview. Switch back to Department of Computer Science.</p>';
-        } else {
-            var rows = s.subjects.filter(function (sub) { return !code || sub.code === code; });
-            document.getElementById('hodAnalyticsTable').innerHTML =
-                '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Code</th><th>Course</th><th>Faculty</th><th>Attendance %</th><th>CIA Avg (/90)</th><th>Compliance</th></tr></thead><tbody>' +
-                rows.map(function (sub) {
-                    var pct = ((sub.attended / sub.conducted) * 100).toFixed(1);
-                    var ciaSum = sub.cia1 + sub.cia2 + sub.cia3;
-                    var ok = parseFloat(pct) >= 85;
-                    return '<tr><td><strong>' + sub.code + '</strong></td><td>' + sub.name + '</td><td>' + sub.faculty + '</td><td>' + pct + '%</td><td>' + ciaSum + ' / 90</td><td><span class="uc-status ' + (ok ? 'uc-status-success' : 'uc-status-warning') + '">' + (ok ? 'ELIGIBLE' : 'BELOW 85%') + '</span></td></tr>';
-                }).join('') + '</tbody></table></div>';
-        }
-
-        var sLatest = UniChristDemoStore.load();
-        document.getElementById('hodLeaveWrap').innerHTML =
-            '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Form ID</th><th>Student</th><th>Type &amp; Date</th><th>Reason</th><th>Status</th><th>HOD Action</th></tr></thead><tbody>' +
-            sLatest.leaveForms.map(function (f) {
-                var cls = f.status === 'APPROVED' ? 'uc-status-success' : f.status === 'REJECTED' ? 'uc-status-danger' : 'uc-status-warning';
-                return '<tr><td><strong>' + f.id + '</strong></td><td>' + f.studentName + '</td><td>' + f.type + ' &bull; ' + f.date + '</td><td>' + f.reason + '</td><td><span class="uc-status ' + cls + '">' + f.status + '</span></td>' +
-                    '<td><div style="display:flex; gap:6px;"><button type="button" class="uc-btn uc-btn-primary uc-btn-sm" data-hod-act="APPROVED" data-id="' + f.id + '">Approve</button><button type="button" class="uc-btn uc-btn-outline uc-btn-sm" data-hod-act="REJECTED" data-id="' + f.id + '">Reject</button></div></td></tr>';
-            }).join('') + '</tbody></table></div>';
-
-        document.querySelectorAll('[data-hod-act]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var st = UniChristDemoStore.load();
-                var target = st.leaveForms.find(function (x) { return x.id === btn.getAttribute('data-id'); });
-                if (target) {
-                    target.status = btn.getAttribute('data-hod-act');
-                    target.updatedBy = 'Approved/Reviewed by HOD (Demo)';
-                    UniChristDemoStore.save(st);
-                    render();
-                }
-            });
-        });
-    }
-
-    document.getElementById('hodDeptFilter').addEventListener('change', render);
-    sel.addEventListener('change', render);
-    render();
-})();
-</script>
-}
+@model UniChristBackend.Models.DepartmentAnalytics
+@{ Layout="_HodLayout"; ViewData["Title"]="Department academic reports"; }
+<section class="uw-intro"><div><h1>Department academic reports</h1><p>Database-backed records restricted to your assigned department. Scores are recorded assessment totals, not official grades.</p></div></section>
+@if(TempData["Success"] is string success){<p role="status">@success</p>}
+@if(TempData["Error"] is string error){<p role="alert">@error</p>}
+<section class="uc-card"><h2>Student roster</h2>
+@if(Model.Students.Count==0){<p>No department students.</p>}
+<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Project ID</th><th>Name</th><th>Department</th><th>Section</th><th>Semester</th><th>Active</th></tr></thead><tbody>
+@foreach(var s in Model.Students){<tr><td>@s.RegisterNumber</td><td>@s.Name</td><td>@s.Department</td><td>@s.Section</td><td>@s.Semester</td><td>@(s.Active?"Yes":"No")</td></tr>}
+</tbody></table></div></section>
+<section class="uc-card"><h2>Attendance</h2>@if(Model.Attendance.Count==0){<p>No attendance records.</p>}
+@foreach(var row in Model.Attendance){<p>@row.Course · @row.Present / @row.Total marked present · @(row.Total==0?"—":(100m*row.Present/row.Total).ToString("F1")+"%")</p>}</section>
+<section class="uc-card"><h2>Assessment summaries</h2>@if(Model.Scores.Count==0){<p>No assessment records.</p>}
+@foreach(var row in Model.Scores){<p>@row.Course · @row.Term · @row.Count records · @(row.Maximum==0?"—":(100m*row.Earned/row.Maximum).ToString("F1")+"%") weighted recorded score</p>}</section>
+<section class="uc-card"><h2>Leave review</h2>@if(Model.Leave.Count==0){<p>No requests in your department.</p>}
+@foreach(var row in Model.Leave){<article><h3>#@row.RequestId · @row.StudentName</h3><p>@row.AbsenceDate · @row.FormType · @row.Status</p><p>@row.Reason</p><p>@row.ReviewNote</p>
+@if(row.Status=="PENDING"){<form action="/hod/analytics/review" method="post">@Html.AntiForgeryToken()<input type="hidden" name="requestId" value="@row.RequestId"/><label class="uc-label">Review note<textarea class="uc-textarea" name="note" maxlength="500"></textarea></label><button class="uc-btn uc-btn-primary" name="decision" value="APPROVED">Approve</button> <button class="uc-btn uc-btn-outline" name="decision" value="REJECTED">Reject</button></form>}</article>}
+</section>
