@@ -1,0 +1,3 @@
+# Phase 2 — BLOCKED
+
+[MySQL 8/9 and Docker](https://github.com/M20A03/UniChrist/actions/runs/49419745285) succeeded at 4b6a534eebbcb7e29d5085db87a22c0ae033d2e8. Each engine ran 1 integration test and 30 regression tests; 31 distinct xUnit test cases, 62 executions. The integration test includes many assertions but is not 200 independent tests. Authentication, ownership, attendance, leave, stock, parking and printing behavior exercised with disposable data. Full stored procedure/trigger/view/cursor installation, production account credentials, live schema, backup and restore remain unverified. See matrix and database report.

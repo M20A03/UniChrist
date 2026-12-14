@@ -1,0 +1,3 @@
+# Internal certification decision — BLOCKED — EXTERNAL REQUIREMENT UNAVAILABLE
+
+Date: 2026-12-15. Observed main: d5b2fedc83e0d1d14cfc32bd5608a6b21f6895c5. Web/backend tested at 4b6a534eebbcb7e29d5085db87a22c0ae033d2e8, Android at d5b2fedc83e0d1d14cfc32bd5608a6b21f6895c5. Phase 2: BLOCKED. Phase 3: BLOCKED. Nine individual CI jobs succeeded across those revisions; full current-commit rerun is required. 28 original cases mapped to passing isolated evidence, 4 partial, 52 not re-executed; 0/84 production cases verified here. See [matrix](84_CASE_ACCEPTANCE_MATRIX.md), [limitations](REMAINING_LIMITATIONS.md), [machine-readable evidence](certification.json). This is not an unconditional release certificate or university accreditation.

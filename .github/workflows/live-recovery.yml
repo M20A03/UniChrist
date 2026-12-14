@@ -6,6 +6,7 @@ on:
       - 'UniChristBackend/**'
       - 'tests/verify_recovery_http.js'
       - '.github/workflows/live-recovery.yml'
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read

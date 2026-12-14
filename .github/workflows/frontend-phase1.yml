@@ -9,6 +9,7 @@ on:
       - 'unichrist-web/public/**'
       - 'tests/**'
       - '.github/workflows/frontend-phase1.yml'
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read

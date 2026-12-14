@@ -39,3 +39,7 @@
 - User approved Phase 2/3 and requested delivery to main using the four-part engineering loop. The earlier Phase 1-only restriction is superseded for this approved scope.
 - Recovery CI on MySQL 8/9, Docker and Chromium/Firefox/WebKit passed (runs 49416409071, 49416408854, 49416554668); historical manual report remains 50 pass, 16 fail, 18 pending until retest.
 - Added live HTTP/browser recovery workflow. Await its result before certification. Railway backup check found no backups; current plan does not support manual volume backups. Production account credentials, actual menu content, direct record verification and final visual assessment remain external verification gates. No destructive database operation permitted.
+
+
+## Certification checkpoint — 15 December 2026
+Main recovery merged; Android SDK correction passed. Web/backend post-merge CI and Android test APK are green on their respective commits. See `docs/certification/FINAL_RELEASE_CERTIFICATE.md` and original acceptance matrix. Full release remains BLOCKED: production revision, backup/restore, authorized accounts, verified campus content, and complete acceptance/security/UI/performance evidence. Final certification workflow reuses all four CI suites and fails closed on incomplete independent evidence. Do not start Phase 4 or represent a test APK as a production distribution.

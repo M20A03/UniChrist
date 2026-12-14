@@ -40,3 +40,7 @@
 3. Built-in critic: review correctness, concurrency and edge cases, authorization/ownership/secret handling, accessibility and visual craft. Record flaws, fix them and rerun affected tests; do not invent scores.
 4. Exit condition: automated tests against a running HTTP app with isolated MySQL, release regression, deployment readiness and an evidence-based critic assessment of at least 9/10 in every dimension before declaring full completion. If credentials, backup, verified source content or runtime evidence are unavailable, record the blocker; never claim completion.
 Game-specific A2A/tile rules do not apply to UniChrist. Do not redesign a functioning university architecture into a game protocol.
+
+
+## Certification checkpoint — 15 December 2026
+Main recovery merged; Android SDK correction passed. Web/backend post-merge CI and Android test APK are green on their respective commits. See `docs/certification/FINAL_RELEASE_CERTIFICATE.md` and original acceptance matrix. Full release remains BLOCKED: production revision, backup/restore, authorized accounts, verified campus content, and complete acceptance/security/UI/performance evidence. Final certification workflow reuses all four CI suites and fails closed on incomplete independent evidence. Do not start Phase 4 or represent a test APK as a production distribution.

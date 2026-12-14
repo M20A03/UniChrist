@@ -6,6 +6,7 @@ on:
       - 'UniChristBackend/**'
       - 'UniChristBackend.Tests/**'
       - '.github/workflows/backend-phase2.yml'
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read

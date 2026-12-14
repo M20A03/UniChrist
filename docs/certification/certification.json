@@ -1,0 +1,1045 @@
+{
+  "project": "UniChrist",
+  "recorded_date": "2026-12-15",
+  "phase2": "BLOCKED",
+  "phase3": "BLOCKED",
+  "decision": "BLOCKED — EXTERNAL REQUIREMENT UNAVAILABLE",
+  "approved_commit": null,
+  "observed_main": "d5b2fedc83e0d1d14cfc32bd5608a6b21f6895c5",
+  "tested_commits": {
+    "web": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8",
+    "android": "d5b2fedc83e0d1d14cfc32bd5608a6b21f6895c5"
+  },
+  "automated_runs": [
+    {
+      "scope": "mysql8/mysql9/docker",
+      "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+      "status": "PASS",
+      "xunit_distinct_tests": 31,
+      "executions": 62
+    },
+    {
+      "scope": "real HTTP chromium",
+      "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+      "status": "PASS"
+    },
+    {
+      "scope": "static cross-browser and release build",
+      "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745371",
+      "status": "PASS"
+    },
+    {
+      "scope": "Android test APK",
+      "url": "https://github.com/M20A03/UniChrist/actions/runs/49420814508",
+      "status": "PASS"
+    }
+  ],
+  "original_acceptance": {
+    "pass": 28,
+    "partial": 4,
+    "not_executed": 52,
+    "production_pass": 0,
+    "production_blocked": 84
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "module": "Homepage",
+      "expected": "Homepage loads works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T02",
+      "module": "Homepage",
+      "expected": "Smooth animations works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T03",
+      "module": "Homepage",
+      "expected": "Campus photos works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T04",
+      "module": "Homepage",
+      "expected": "Navigation works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T05",
+      "module": "Homepage",
+      "expected": "Dedicated pages works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T06",
+      "module": "Homepage",
+      "expected": "Images and sections works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T07",
+      "module": "Homepage",
+      "expected": "Return home works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T08",
+      "module": "Homepage",
+      "expected": "Professional appearance works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T09",
+      "module": "Authentication",
+      "expected": "Student login works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Synthetic student sign-in",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T10",
+      "module": "Authentication",
+      "expected": "Faculty login works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Synthetic faculty sign-in",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T11",
+      "module": "Authentication",
+      "expected": "HOD login works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Synthetic HOD sign-in",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T12",
+      "module": "Authentication",
+      "expected": "Admin login works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Synthetic administrator sign-in",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T13",
+      "module": "Authentication",
+      "expected": "Invalid credentials works",
+      "historical": "FAIL",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T14",
+      "module": "Authentication",
+      "expected": "Logout works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T15",
+      "module": "Authentication",
+      "expected": "Session refresh works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T16",
+      "module": "Authentication",
+      "expected": "Protect logged-out routes works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T17",
+      "module": "Authentication",
+      "expected": "Student role isolation works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Student denied tested privileged routes",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T18",
+      "module": "Student",
+      "expected": "Dashboard works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T19",
+      "module": "Student",
+      "expected": "Profile works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Phone update and reread",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T20",
+      "module": "Student",
+      "expected": "Attendance works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T21",
+      "module": "Student",
+      "expected": "Timetable works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T22",
+      "module": "Student",
+      "expected": "Leave submission works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Synthetic leave submission",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T23",
+      "module": "Student",
+      "expected": "Leave status works",
+      "historical": "PENDING",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Approved status visible",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T24",
+      "module": "Student",
+      "expected": "Announcements works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T25",
+      "module": "Student",
+      "expected": "Notifications works",
+      "historical": "PENDING",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Leave notification visible",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T26",
+      "module": "Student",
+      "expected": "Refresh persistence works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T27",
+      "module": "Faculty",
+      "expected": "Dashboard works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T28",
+      "module": "Faculty",
+      "expected": "Student information works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T29",
+      "module": "Faculty",
+      "expected": "Attendance works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T30",
+      "module": "Faculty",
+      "expected": "Leave processing works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "Faculty review and status persisted",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T31",
+      "module": "Faculty",
+      "expected": "Announcements works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T32",
+      "module": "Faculty",
+      "expected": "Academic information works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T33",
+      "module": "Faculty",
+      "expected": "Student portal updates works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T34",
+      "module": "HOD/Admin",
+      "expected": "HOD dashboard works",
+      "historical": "PENDING",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "HOD dashboard HTTP 200 and scoped roster",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T35",
+      "module": "HOD/Admin",
+      "expected": "Departments works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T36",
+      "module": "HOD/Admin",
+      "expected": "Leave workflow works",
+      "historical": "PENDING",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "HOD approves student leave",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T37",
+      "module": "HOD/Admin",
+      "expected": "Student management works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T38",
+      "module": "HOD/Admin",
+      "expected": "Faculty management works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T39",
+      "module": "HOD/Admin",
+      "expected": "Permissions works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T40",
+      "module": "HOD/Admin",
+      "expected": "CRUD works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T41",
+      "module": "HOD/Admin",
+      "expected": "Persistence works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T42",
+      "module": "Cafeteria",
+      "expected": "Outlets works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T43",
+      "module": "Cafeteria",
+      "expected": "Dedicated menus works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Outlet menu opened",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T44",
+      "module": "Cafeteria",
+      "expected": "Food images/prices works",
+      "historical": "FAIL",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T45",
+      "module": "Cafeteria",
+      "expected": "Add to cart works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Cart add",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T46",
+      "module": "Cafeteria",
+      "expected": "Change quantity/remove works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Remove and re-add with total",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T47",
+      "module": "Cafeteria",
+      "expected": "Place order works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Order submitted",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T48",
+      "module": "Cafeteria",
+      "expected": "Pickup token works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Pickup token rendered",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T49",
+      "module": "Cafeteria",
+      "expected": "History works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Order history visible",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T50",
+      "module": "Cafeteria",
+      "expected": "Cancel works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Cancellation reflected",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T51",
+      "module": "Cafeteria",
+      "expected": "Stock validation works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "Concurrent last-item stock check",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T52",
+      "module": "Cafeteria",
+      "expected": "Status updates works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T53",
+      "module": "Printing",
+      "expected": "Page works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "Printing page HTTP 200",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T54",
+      "module": "Printing",
+      "expected": "PDF upload works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "Synthetic PDF submitted and invalid file rejected",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T55",
+      "module": "Printing",
+      "expected": "Preferences works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T56",
+      "module": "Printing",
+      "expected": "Pricing works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T57",
+      "module": "Printing",
+      "expected": "Submit works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "Print submission and workflow",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T58",
+      "module": "Printing",
+      "expected": "History/status works",
+      "historical": "PASS",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "Quote, accept, complete and document deletion checked",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T59",
+      "module": "Parking",
+      "expected": "Availability works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T60",
+      "module": "Parking",
+      "expected": "Booking works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Reservation created",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T61",
+      "module": "Parking",
+      "expected": "Vehicle details works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Vehicle registration shown",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T62",
+      "module": "Parking",
+      "expected": "Conflict prevention works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "Concurrent slot booking; ownership cancellation",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T63",
+      "module": "Parking",
+      "expected": "History/cancellation works",
+      "historical": "FAIL",
+      "isolated_status": "PASS",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Booking history and cancellation",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T64",
+      "module": "Clubs/events",
+      "expected": "Events page works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T65",
+      "module": "Clubs/events",
+      "expected": "Campus clubs works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T66",
+      "module": "Clubs/events",
+      "expected": "CUYBC details works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T67",
+      "module": "Clubs/events",
+      "expected": "Event detail works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T68",
+      "module": "Clubs/events",
+      "expected": "Registration works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T69",
+      "module": "Clubs/events",
+      "expected": "Past/upcoming works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T70",
+      "module": "Mobile",
+      "expected": "iPhone 15 works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T71",
+      "module": "Mobile",
+      "expected": "Navigation works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T72",
+      "module": "Mobile",
+      "expected": "No horizontal overflow works",
+      "historical": "PASS",
+      "isolated_status": "PARTIAL",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Five student routes checked at five widths; partial coverage only",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T73",
+      "module": "Mobile",
+      "expected": "Text/images fit works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T74",
+      "module": "Mobile",
+      "expected": "Touch targets works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T75",
+      "module": "Mobile",
+      "expected": "Dashboard works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T76",
+      "module": "Mobile",
+      "expected": "Forms works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T77",
+      "module": "Mobile",
+      "expected": "Animation performance works",
+      "historical": "PASS",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T78",
+      "module": "Integration",
+      "expected": "Refresh persistence works",
+      "historical": "PENDING",
+      "isolated_status": "PARTIAL",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "Profile refreshed; partial coverage only",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T79",
+      "module": "Integration",
+      "expected": "Relogin persistence works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T80",
+      "module": "Integration",
+      "expected": "Cross-portal updates works",
+      "historical": "PENDING",
+      "isolated_status": "PARTIAL",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745286",
+        "actual": "HOD to student leave update; partial coverage only",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T81",
+      "module": "Integration",
+      "expected": "No unexpected errors works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T82",
+      "module": "Integration",
+      "expected": "Loading states works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T83",
+      "module": "Integration",
+      "expected": "Network failure handling works",
+      "historical": "PENDING",
+      "isolated_status": "NOT_EXECUTED",
+      "isolated_evidence": null,
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    },
+    {
+      "id": "T84",
+      "module": "Integration",
+      "expected": "No duplicate submissions works",
+      "historical": "PENDING",
+      "isolated_status": "PARTIAL",
+      "isolated_evidence": {
+        "url": "https://github.com/M20A03/UniChrist/actions/runs/49419745285",
+        "actual": "Duplicate checkout, leave and print guards; partial coverage only",
+        "tested_commit": "4b6a534eebbcb7e29d5085db87a22c0ae033d2e8"
+      },
+      "production_status": "BLOCKED",
+      "production_evidence": null
+    }
+  ],
+  "expanded_qa": {
+    "target": 200,
+    "verified_independent_count": null
+  },
+  "security_findings": {
+    "status": "PARTIAL",
+    "open_release_blockers": [],
+    "full_review_complete": false
+  },
+  "database": {
+    "isolated": "PASS for exercised EF paths",
+    "production": "BLOCKED",
+    "backup_verified": false
+  },
+  "deployment": {
+    "railway": "7e72b833d0e3534ab4ab13d0798dc98cca577170",
+    "vercel": null
+  },
+  "external_gates": [
+    "production backup and restore",
+    "production deployment revision and readiness",
+    "authorized production accounts",
+    "verified cafeteria content",
+    "all original acceptance cases",
+    "full security, accessibility and performance audit",
+    "physical device and UI evidence"
+  ],
+  "manual_review": {
+    "status": "BLOCKED",
+    "evidence": []
+  }
+}

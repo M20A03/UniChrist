@@ -1,0 +1,3 @@
+# Expanded QA — partial
+
+31 distinct xUnit tests across two engines (62 executions), eight logged HTTP milestones, three static browser jobs and Android build. [Backend](https://github.com/M20A03/UniChrist/actions/runs/49419745285), [HTTP](https://github.com/M20A03/UniChrist/actions/runs/49419745286), [browser](https://github.com/M20A03/UniChrist/actions/runs/49419745371), [Android](https://github.com/M20A03/UniChrist/actions/runs/49420814508). No claim of 200 independently executable tests. Count assertions separately from test cases. Original matrix: {"pass":28,"partial":4,"not_executed":52,"production_pass":0,"production_blocked":84}.

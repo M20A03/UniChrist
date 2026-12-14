@@ -1,0 +1,58 @@
+name: UniChrist final certification
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_evidence_ref:
+        description: Optional immutable Git commit containing independently reviewed certification evidence
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - 'UniChristBackend/**'
+      - 'UniChristBackend.Tests/**'
+      - 'UniChrist.Mobile/**'
+      - 'unichrist-web/**'
+      - 'tests/**'
+      - 'docs/certification/**'
+      - '.github/workflows/**'
+permissions:
+  contents: read
+jobs:
+  backend:
+    uses: ./.github/workflows/backend-phase2.yml
+  frontend:
+    uses: ./.github/workflows/frontend-phase1.yml
+  http:
+    uses: ./.github/workflows/live-recovery.yml
+  android:
+    uses: ./.github/workflows/build-android-apk.yml
+  gate:
+    if: always()
+    needs: [backend, frontend, http, android]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check independent evidence and current run
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+          REVIEWED_REF: ${{ inputs.reviewed_evidence_ref }}
+          TESTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          evidence=docs/certification/certification.json
+          if [ -n "$REVIEWED_REF" ]; then
+            [[ "$REVIEWED_REF" =~ ^[0-9a-f]{40}$ ]]
+            git fetch --no-tags origin "$REVIEWED_REF"
+            git show "$REVIEWED_REF:docs/certification/certification.json" > "$RUNNER_TEMP/reviewed-certification.json"
+            evidence="$RUNNER_TEMP/reviewed-certification.json"
+          fi
+          python3 tests/check_final_certification.py "$evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-certification-gate
+          path: artifacts/certification/
+          if-no-files-found: warn
