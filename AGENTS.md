@@ -10,7 +10,7 @@
 ## 2. Canonical Architecture & Current Phase
 - **Canonical Frontend**: ASP.NET Core 8.0 MVC Razor Views (`UniChristBackend/Views/`, `UniChristBackend/Areas/*/Views/`), shared layouts (`_PublicLayout`, `_StudentLayout`, `_FacultyLayout`, `_HodLayout`, `_AdminLayout`), and `wwwroot/css/unichrist-ui.css`.
 - **Backend & Database**: C# ASP.NET Core + EF Core 8 (`Pomelo.EntityFrameworkCore.MySql`) + MySQL 8.0+ (`unichrist_db`) with stored procedures, triggers, views, and cursors.
-- **Current Approved Phase**: **FRONTEND ONLY** (Phase 1). Do not redesign the MySQL schema, create migrations, rewrite backend services, or alter production authentication without explicit user approval.
+- **Current Approved Phase**: Phase 2 and Phase 3 recovery, explicitly authorized by the user. Preserve existing data; additive schema changes only unless separately approved. Never use real university credentials for testing.
 
 ## 3. Approved Design & Feature Preservation
 - **Design System**: Navy `#0B2343`, Academic Blue `#164B82`, Heritage Gold `#C5A059`, Warm Ivory `#F6F5F1`, White `#FFFFFF`, Text `#182230` / `#475569`, Borders `#E2E8F0`.
@@ -32,3 +32,11 @@
 - Zero `href="#"` dead links; every button must perform a real action.
 - Label demo/mock data clearly (`DEMONSTRATION DATA` / `SAMPLE — NOT VALID`).
 - Never fabricate build, database, or test results. Update `memory/PROGRESS.md`, `memory/KNOWN_ISSUES.md`, and `memory/SESSION_HANDOFF.md` at the end of every task.
+
+
+## 6. Mandatory four-part engineering loop
+1. Context: read this file, the memory files and requirements; inspect runtime, branch, schema, deployment and current tests before modifying anything.
+2. Execution: small, single-purpose modules; reuse existing services; preserve canonical MVC design and real server-side persistence.
+3. Built-in critic: review correctness, concurrency and edge cases, authorization/ownership/secret handling, accessibility and visual craft. Record flaws, fix them and rerun affected tests; do not invent scores.
+4. Exit condition: automated tests against a running HTTP app with isolated MySQL, release regression, deployment readiness and an evidence-based critic assessment of at least 9/10 in every dimension before declaring full completion. If credentials, backup, verified source content or runtime evidence are unavailable, record the blocker; never claim completion.
+Game-specific A2A/tile rules do not apply to UniChrist. Do not redesign a functioning university architecture into a game protocol.
