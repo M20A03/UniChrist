@@ -152,13 +152,13 @@ public sealed class Phase2MySqlTests
         Assert.NotEqual(unique[0]!.TokenNumber, unique[1]!.TokenNumber);
         var future = DateTime.UtcNow.AddMinutes(330).AddDays(1);
         var reserveDay = DateOnly.FromDateTime(future);
-        async Task<bool> Reserve(int owner,string reg)
+        async Task<bool> ReserveParking(int owner,string reg)
         {
             using var scope = factory.Services.CreateScope();
             var svc = scope.ServiceProvider.GetRequiredService<ParkingReservationService>();
             return (await svc.BookAsync(owner,parkingId,reserveDay,10,reg,"FOUR_WHEELER")).Success;
         }
-        Assert.Single((await Task.WhenAll(Reserve(studentId,"CI-A"+suffix),Reserve(otherId,"CI-B"+suffix))).Where(ok=>ok));
+        Assert.Single((await Task.WhenAll(ReserveParking(studentId,"CI-A"+suffix),ReserveParking(otherId,"CI-B"+suffix))).Where(ok=>ok));
         using (var scope = factory.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
@@ -167,7 +167,7 @@ public sealed class Phase2MySqlTests
             Assert.False(await svc.CancelAsync(row.StudentId==studentId?otherId:studentId,row.Id));
             Assert.True(await svc.CancelAsync(row.StudentId,row.Id));
         }
-        Assert.True(await Reserve(studentId,"CI-C"+suffix));
+        Assert.True(await ReserveParking(studentId,"CI-C"+suffix));
         async Task<bool> Park(string reg)
         {
             using var scope = factory.Services.CreateScope();
