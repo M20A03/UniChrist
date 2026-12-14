@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization.Policy;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.RateLimiting;
@@ -36,6 +38,8 @@ builder.Services.AddControllersWithViews()
 
 // Register Application & DBMS Services
 builder.Services.AddScoped<IPasswordService, PasswordService>();
+builder.Services.AddScoped<CurrentAccountValidator>();
+builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, CurrentAccountAuthorizationHandler>();
 builder.Services.AddScoped<LeaveRequestService>();
 builder.Services.AddScoped<IFacultyLocationService, FacultyLocationService>();
 builder.Services.AddScoped<ICafeteriaService, CafeteriaService>();
@@ -55,6 +59,15 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
+        options.Events.OnValidatePrincipal = async context =>
+        {
+            var validator = context.HttpContext.RequestServices.GetRequiredService<CurrentAccountValidator>();
+            if (context.Principal == null || !await validator.IsCurrentAsync(context.Principal, context.HttpContext.RequestAborted))
+            {
+                context.RejectPrincipal();
+                await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            }
+        };
     })
     .AddBearerToken(BearerTokenDefaults.AuthenticationScheme, options => options.BearerTokenExpiration = TimeSpan.FromHours(1));
 
@@ -177,7 +190,7 @@ if (!app.Configuration.GetValue<bool>("Hosting:EdgeTerminatesTls"))
     app.UseWhen(context => !context.Request.Path.StartsWithSegments("/health"), branch => branch.UseHttpsRedirection());
 app.UseStaticFiles();
 // Preserve API authentication/authorization and health status codes. Only render HTML error pages for browser routes.
-app.UseWhen(context => !context.Request.Path.StartsWithSegments("/api") && !context.Request.Path.StartsWithSegments("/health"), branch => branch.UseStatusCodePagesWithReExecute("/Home/NotFoundPage"));
+app.UseWhen(context => HttpMethods.IsGet(context.Request.Method) && !context.Request.Path.StartsWithSegments("/api") && !context.Request.Path.StartsWithSegments("/health"), branch => branch.UseStatusCodePagesWithReExecute("/Home/NotFoundPage", "?statusCode={0}"));
 
 app.UseRouting();
 app.UseCors("UniChristCors");

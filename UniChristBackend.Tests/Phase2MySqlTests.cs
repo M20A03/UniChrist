@@ -201,5 +201,63 @@ public sealed class Phase2MySqlTests
             Assert.Equal(reviewerId, persisted.ReviewedByUserId);
             Assert.NotNull(persisted.ReviewedAt);
         }
+
+        // Exercise the actual MVC cookie/antiforgery forms with separate browser-like sessions.
+        using var studentBrowser = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false, HandleCookies = true });
+        using var facultyBrowser = factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), AllowAutoRedirect = false, HandleCookies = true });
+        async Task<string> Csrf(HttpClient browser, string url)
+        {
+            var html = await browser.GetStringAsync(url);
+            var match = System.Text.RegularExpressions.Regex.Match(html, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"");
+            Assert.True(match.Success, "Missing antiforgery input on " + url);
+            return System.Net.WebUtility.HtmlDecode(match.Groups[1].Value);
+        }
+        async Task SignIn(HttpClient browser, string identity, string target)
+        {
+            var csrf = await Csrf(browser, "/Account/Login");
+            var response = await browser.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string,string> {
+                ["__RequestVerificationToken"] = csrf, ["registerNumberOrEmail"] = identity, ["password"] = password, ["returnUrl"] = target
+            }));
+            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+            Assert.Equal(target, response.Headers.Location?.OriginalString);
+        }
+        await SignIn(studentBrowser, "STU" + suffix, "/student/forms");
+        await SignIn(facultyBrowser, "FAC" + suffix, "/faculty/requests");
+        var studentCsrf = await Csrf(studentBrowser, "/student/forms");
+        Assert.Equal(HttpStatusCode.BadRequest, (await studentBrowser.PostAsync("/student/forms", new FormUrlEncodedContent(new Dictionary<string,string> {
+            ["formType"] = "BLUE", ["absenceDate"] = date.ToString("yyyy-MM-dd"), ["reason"] = "Missing CSRF"
+        }))).StatusCode);
+        var submission = await studentBrowser.PostAsync("/student/forms", new FormUrlEncodedContent(new Dictionary<string,string> {
+            ["__RequestVerificationToken"] = studentCsrf, ["formType"] = "BLUE", ["absenceDate"] = date.ToString("yyyy-MM-dd"), ["reason"] = "Synthetic MVC request"
+        }));
+        Assert.Equal(HttpStatusCode.Redirect, submission.StatusCode);
+        int mvcId;
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            mvcId = await db.LeaveRequests.Where(r => r.StudentId == studentId && r.Reason == "Synthetic MVC request").Select(r => r.RequestId).SingleAsync();
+        }
+        var facultyCsrf = await Csrf(facultyBrowser, "/faculty/requests");
+        var reviewed = await facultyBrowser.PostAsync("/faculty/requests/review", new FormUrlEncodedContent(new Dictionary<string,string> {
+            ["__RequestVerificationToken"] = facultyCsrf, ["requestId"] = mvcId.ToString(), ["decision"] = "APPROVED", ["note"] = "Synthetic MVC approval"
+        }));
+        Assert.Equal(HttpStatusCode.Redirect, reviewed.StatusCode);
+        var status = await studentBrowser.GetStringAsync("/student/forms/status");
+        Assert.Contains("Synthetic MVC approval", status);
+        Assert.Contains("APPROVED", status);
+
+        // Previously issued credentials must stop authorizing immediately after deactivation or role change.
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var student = await db.Users.FindAsync(studentId);
+            student!.IsActive = false;
+            var reviewer = await db.Users.FindAsync(reviewerId);
+            reviewer!.RoleId = await db.Roles.Where(r => r.RoleName == "STUDENT").Select(r => r.RoleId).SingleAsync();
+            await db.SaveChangesAsync();
+        }
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/CafeteriaApi/orders/" + studentId)).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, (await studentBrowser.GetAsync("/student/forms")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect, (await facultyBrowser.GetAsync("/faculty/requests")).StatusCode);
     }
 }

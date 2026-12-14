@@ -13,6 +13,7 @@ using UniChristBackend.Services;
 namespace UniChristBackend.Controllers.Api
 {
     [ApiController]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     [Route("api/[controller]")]
     public class AuthApiController : ControllerBase
     {

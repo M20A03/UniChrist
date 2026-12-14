@@ -45,8 +45,10 @@ namespace UniChristBackend.Controllers
         }
 
         [HttpGet("/Home/NotFoundPage")]
-        public IActionResult NotFoundPage()
+        public IActionResult NotFoundPage(int statusCode = 404)
         {
+            if (statusCode >= 400 && statusCode <= 599 && statusCode != 404)
+                return StatusCode(statusCode, "The request could not be completed.");
             Response.StatusCode = 404;
             return View();
         }
@@ -294,19 +296,16 @@ namespace UniChristBackend.Controllers
         public IActionResult Enquiry() => View();
     }
 
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public class AccountController : Controller
     {
         private readonly UniChristDbContext _context;
         private readonly IPasswordService _passwordService;
-        private readonly IWebHostEnvironment _env;
-        private readonly IConfiguration _config;
 
-        public AccountController(UniChristDbContext context, IPasswordService passwordService, IWebHostEnvironment env, IConfiguration config)
+        public AccountController(UniChristDbContext context, IPasswordService passwordService)
         {
             _context = context;
             _passwordService = passwordService;
-            _env = env;
-            _config = config;
         }
 
         [HttpGet]
@@ -330,14 +329,13 @@ namespace UniChristBackend.Controllers
         {
             ViewData["ReturnUrl"] = returnUrl;
 
-            if (string.IsNullOrWhiteSpace(registerNumberOrEmail) || string.IsNullOrWhiteSpace(password))
+            if (string.IsNullOrWhiteSpace(registerNumberOrEmail) || string.IsNullOrWhiteSpace(password) || registerNumberOrEmail.Length > 120 || password.Length > 512)
             {
                 ViewBag.Error = "Please enter both your Register Number / University Email and password.";
                 return View();
             }
 
             User? user = null;
-            bool dbUnavailable = false;
             string roleName = "STUDENT";
             string department = "CHRIST (Deemed to be University) BYC";
             string fullName = string.Empty;
@@ -357,31 +355,22 @@ namespace UniChristBackend.Controllers
                         (u.RegisterNumber == regNo || u.Email == regNo)
                         && u.IsActive);
             }
-            catch (Exception) when (_env.IsDevelopment())
+            catch (Exception)
             {
-                dbUnavailable = true;
-                user = null;
+                ViewBag.Error = "Sign-in is temporarily unavailable. Please try again later.";
+                return View();
             }
 
-            if (user != null && _passwordService.VerifyPassword(user, password))
+            if (user?.Role != null && _passwordService.VerifyPassword(user, password))
             {
                 userId = user.UserId;
                 fullName = user.FullName;
                 email = user.Email;
                 regNo = user.RegisterNumber;
-                roleName = (user.Role?.RoleName ?? "STUDENT").ToUpperInvariant();
+                roleName = user.Role.RoleName.ToUpperInvariant();
                 department = user.StudentProfile?.Department?.DeptName
                     ?? user.FacultyProfile?.Department?.DeptName
                     ?? department;
-            }
-            else if (_env.IsDevelopment() && _config.GetValue<bool>("DemoAuth:AllowOfflineFixture") && dbUnavailable && TryMatchDevelopmentFixture(regNo, password, out var devUser))
-            {
-                userId = devUser.UserId;
-                fullName = devUser.FullName;
-                email = devUser.Email;
-                regNo = devUser.RegisterNumber;
-                roleName = devUser.Role;
-                department = devUser.Department;
             }
             else
             {
@@ -439,31 +428,6 @@ namespace UniChristBackend.Controllers
         public IActionResult AccessDenied()
         {
             return View();
-        }
-
-        private bool TryMatchDevelopmentFixture(string idOrEmail, string password, out (int UserId, string RegisterNumber, string FullName, string Email, string Role, string Department) match)
-        {
-            var devSecret = _config["DemoAuth:Password"] ?? Environment.GetEnvironmentVariable("UNICHRIST_DEMO_PASS") ?? "DemoOnly@2026!";
-            var fixtures = new[]
-            {
-                (1, "DEMO-STU-001", "Demo Scholar (BYC)", "demo.student@unichrist.example", "STUDENT", "Department of Computer Science"),
-                (2, "DEMO-FAC-001", "Demo Faculty (BYC)", "demo.faculty@unichrist.example", "FACULTY", "Department of Computer Science"),
-                (3, "DEMO-HOD-001", "Demo Department Head (BYC)", "demo.hod@unichrist.example", "HOD", "Department of Computer Science"),
-                (4, "DEMO-ADM-001", "Demo System Administrator", "demo.admin@unichrist.example", "ADMIN", "CHRIST (Deemed to be University) BYC")
-            };
-
-            foreach (var f in fixtures)
-            {
-                if ((idOrEmail.Equals(f.Item2, StringComparison.OrdinalIgnoreCase) || idOrEmail.Equals(f.Item4, StringComparison.OrdinalIgnoreCase))
-                    && password == devSecret)
-                {
-                    match = f;
-                    return true;
-                }
-            }
-
-            match = default;
-            return false;
         }
 
         private IActionResult RedirectByRole(string role) => role.ToUpperInvariant() switch
