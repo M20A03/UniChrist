@@ -12,8 +12,11 @@ on:
 
 jobs:
   build-apk:
-    name: Compile & Sign Android APK
+    name: Compile & Sign Test Android APK
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: UniChrist.Mobile
 
     steps:
       - name: Checkout Source Code
@@ -32,53 +35,56 @@ jobs:
 
       - name: Verify .NET SDK Version
         run: |
-          dotnet --version
+          dotnet --version | grep '^9\.'
           dotnet --list-sdks
 
       - name: Install .NET MAUI Android Workload
         run: |
           dotnet workload install maui-android --skip-manifest-update --source https://api.nuget.org/v3/index.json
 
-      - name: Generate Build Keystore
+      - name: Generate Ephemeral Test Keystore
         run: |
+          pass="$(openssl rand -hex 24)"
+          echo "::add-mask::$pass"
+          echo "CI_APK_PASSWORD=$pass" >> "$GITHUB_ENV"
           keytool -genkeypair -v \
             -keystore unichrist_ci.keystore \
             -alias unichrist \
             -keyalg RSA \
             -keysize 2048 \
             -validity 10000 \
-            -storepass "UniChristPass2026!" \
-            -keypass "UniChristPass2026!" \
-            -dname "CN=UniChrist Portal, OU=Computer Science, O=CHRIST University, L=Bangalore, ST=Karnataka, C=IN"
+            -storepass "$pass" \
+            -keypass "$pass" \
+            -dname "CN=UniChrist CI test only"
 
       - name: Restore NuGet Dependencies
         run: |
-          dotnet restore UniChrist.Mobile/UniChrist.Mobile.csproj -p:CheckEolWorkloads=false -p:CheckEolTargetFramework=false
+          dotnet restore UniChrist.Mobile.csproj -p:CheckEolWorkloads=false -p:CheckEolTargetFramework=false
 
       - name: Publish Android APK (Release)
         run: |
-          dotnet publish UniChrist.Mobile/UniChrist.Mobile.csproj \
+          dotnet publish UniChrist.Mobile.csproj \
             -f net9.0-android \
             -c Release \
             -p:CheckEolWorkloads=false \
             -p:CheckEolTargetFramework=false \
             -p:AndroidKeyStore=true \
-            -p:AndroidSigningKeyStore=../unichrist_ci.keystore \
+            -p:AndroidSigningKeyStore="$PWD/unichrist_ci.keystore" \
             -p:AndroidSigningKeyAlias=unichrist \
-            -p:AndroidSigningKeyPass="UniChristPass2026!" \
-            -p:AndroidSigningStorePass="UniChristPass2026!"
+            -p:AndroidSigningKeyPass="$CI_APK_PASSWORD" \
+            -p:AndroidSigningStorePass="$CI_APK_PASSWORD"
 
       - name: Locate and Prepare Output APK
         run: |
-          mkdir -p output_apk
-          find UniChrist.Mobile/bin/Release/net9.0-android/ -name "*.apk" -exec cp {} output_apk/UniChrist-Portal-Signed.apk \;
+          mkdir -p ../output_apk
+          find bin/Release/net9.0-android/ -name '*-Signed.apk' -exec cp {} ../output_apk/UniChrist-Portal-Signed.apk \;
           echo "Output files in output_apk:"
-          ls -la output_apk/
+          ls -la ../output_apk/
 
       - name: Upload Signed APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: UniChrist-Android-APK
+          name: UniChrist-Android-Test-APK
           path: output_apk/UniChrist-Portal-Signed.apk
           if-no-files-found: error
           retention-days: 14
