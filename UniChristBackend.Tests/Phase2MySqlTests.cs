@@ -37,7 +37,7 @@ public sealed class Phase2MySqlTests
             await db.Database.EnsureCreatedAsync();
             // Exercise the additive DDL on an explicitly named disposable CI database, never Railway.
             Assert.Equal("unichrist_phase2_ci", db.Database.GetDbConnection().Database);
-            foreach(var table in new[]{"phase3_parking_reservations","phase3_notifications","phase2_vendor_assignments","phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
+            foreach(var table in new[]{"phase3_cafeteria_checkouts","phase3_parking_reservations","phase3_notifications","phase2_vendor_assignments","phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
                 await db.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS "+table);
             await Phase2Schema.ApplyAsync(db);
             await Phase2Schema.ApplyAsync(db);
@@ -445,8 +445,12 @@ public sealed class Phase2MySqlTests
             ["__RequestVerificationToken"]=setupCsrf,["school"]="Synthetic extra school",["department"]="Synthetic extra department"
         }))).StatusCode);
         var diningCsrf=await Csrf(studentBrowser,"/student/cafeteria?vendorId="+vendorId);
+        var checkoutKey=Guid.NewGuid().ToString();
         Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.PostAsync("/student/cafeteria/order",new FormUrlEncodedContent(new Dictionary<string,string>{
-            ["__RequestVerificationToken"]=diningCsrf,["vendorId"]=vendorId.ToString(),[$"quantities[{cartA}]"]="2",[$"quantities[{cartB}]"]="1"
+            ["__RequestVerificationToken"]=diningCsrf,["requestKey"]=checkoutKey,["vendorId"]=vendorId.ToString(),[$"quantities[{cartA}]"]="2",[$"quantities[{cartB}]"]="1"
+        }))).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.PostAsync("/student/cafeteria/order",new FormUrlEncodedContent(new Dictionary<string,string>{
+            ["__RequestVerificationToken"]=diningCsrf,["requestKey"]=checkoutKey,["vendorId"]=vendorId.ToString(),[$"quantities[{cartA}]"]="2",[$"quantities[{cartB}]"]="1"
         }))).StatusCode);
         int cartOrderId;
         using(var scope=factory.Services.CreateScope())

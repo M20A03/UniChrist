@@ -167,10 +167,10 @@ namespace UniChristBackend.Areas.Student.Controllers
         }
 
         [HttpPost("/student/cafeteria/order"),Authorize(Roles="STUDENT"),ValidateAntiForgeryToken]
-        public async Task<IActionResult> PlaceCafeteriaOrder(int vendorId,Dictionary<int,int> quantities)
+        public async Task<IActionResult> PlaceCafeteriaOrder(int vendorId,Dictionary<int,int> quantities,Guid? requestKey)
         {
-            if(!ModelState.IsValid||quantities==null||quantities.Count>100||quantities.Values.Any(x=>x<0||x>100)){TempData["Error"]="Invalid quantities.";return RedirectToAction(nameof(Cafeteria));}
-            var (ok,error,order)=await _cafeteriaService.PlaceOrderAsync(new CreateOrderRequestDto{UserId=CurrentUserId,VendorId=vendorId,Items=quantities.Where(x=>x.Value>0).Select(x=>new CreateOrderItemDto{ItemId=x.Key,Quantity=x.Value}).ToList()});
+            if(!ModelState.IsValid||!requestKey.HasValue||requestKey==Guid.Empty||quantities==null||quantities.Count>100||quantities.Values.Any(x=>x<0||x>100)){TempData["Error"]="Invalid quantities.";return RedirectToAction(nameof(Cafeteria));}
+            var (ok,error,order)=await _cafeteriaService.PlaceOrderAsync(new CreateOrderRequestDto{UserId=CurrentUserId,VendorId=vendorId,RequestKey=requestKey,Items=quantities.Where(x=>x.Value>0).Select(x=>new CreateOrderItemDto{ItemId=x.Key,Quantity=x.Value}).ToList()});
             TempData[ok?"Success":"Error"]=ok?$"Project order #{order!.OrderId}, pickup token {order.TokenNumber}. Pay at pickup only.":error;
             return RedirectToAction(nameof(Cafeteria));
         }

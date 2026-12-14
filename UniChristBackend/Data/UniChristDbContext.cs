@@ -50,6 +50,7 @@ namespace UniChristBackend.Data
         public DbSet<FacultyStatusOverride> FacultyStatusOverrides => Set<FacultyStatusOverride>();
         public DbSet<CafeteriaVendor> CafeteriaVendors => Set<CafeteriaVendor>();
         public DbSet<CafeteriaItem> CafeteriaItems => Set<CafeteriaItem>();
+        public DbSet<CafeteriaCheckout> CafeteriaCheckouts => Set<CafeteriaCheckout>();
         public DbSet<CafeteriaOrder> CafeteriaOrders => Set<CafeteriaOrder>();
         public DbSet<CafeteriaOrderItem> CafeteriaOrderItems => Set<CafeteriaOrderItem>();
         public DbSet<ParkingReservation> ParkingReservations => Set<ParkingReservation>();
@@ -125,6 +126,11 @@ namespace UniChristBackend.Data
                 .HasIndex(r => new { r.BlockId, r.RoomNumber })
                 .IsUnique();
 
+            modelBuilder.Entity<CafeteriaCheckout>(e=>{
+                e.HasIndex(x=>new{x.UserId,x.RequestKey}).IsUnique();
+                e.HasOne(x=>x.User).WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(x=>x.Order).WithMany().HasForeignKey(x=>x.OrderId).OnDelete(DeleteBehavior.Restrict);
+            });
             modelBuilder.Entity<ParkingReservation>(e=>{
                 e.HasOne(x=>x.Student).WithMany().HasForeignKey(x=>x.StudentId).OnDelete(DeleteBehavior.Restrict);
                 e.HasOne(x=>x.Slot).WithMany().HasForeignKey(x=>x.SlotId).OnDelete(DeleteBehavior.Restrict);

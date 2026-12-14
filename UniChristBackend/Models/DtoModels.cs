@@ -58,6 +58,7 @@ namespace UniChristBackend.Models
 
     public class CreateOrderRequestDto
     {
+        public Guid? RequestKey { get; set; }
         public int UserId { get; set; }
         public int VendorId { get; set; }
         public string PaymentMode { get; set; } = "CAMPUS_DIGITAL_WALLET";

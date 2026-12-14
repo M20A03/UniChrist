@@ -23,6 +23,7 @@
         <form action="/student/cafeteria/order" method="post" id="menu-order">
         @Html.AntiForgeryToken()
         <input type="hidden" name="vendorId" value="@selected.VendorId"/>
+        <input type="hidden" name="requestKey" value="@Guid.NewGuid()"/>
         @foreach(var category in selected.Items.OrderBy(x=>x.Category).ThenBy(x=>x.ItemName).GroupBy(x=>x.Category)){
             <h3>@category.Key</h3>
             @foreach(var item in category){
