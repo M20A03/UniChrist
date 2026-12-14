@@ -1,5 +1,26 @@
-# Phase 3 — partial, improved
+# Phase 3 — real-time project activity delivery (15 December 2026 IST)
 
-Leave request submission/review/status persisted in isolated MySQL, including server-rendered MVC forms and status endpoint. Polling every 20s exists, but full browser timing/recovery not independently verified. Cafeteria tokens and parking concurrency repaired; grievance and faculty logic simplified. Real-time notifications, secure PDF workflow, complete attendance/marks, event registrations, medical/bookstore/lost-and-found and HOD/admin operations pending. Do not equate static demos with live transactions.
+Runtime revision: 7e72b833d0e3534ab4ab13d0798dc98cca577170.
 
-Code revision 49505855565c45d083ba1020d6133ced58e5e79e (baseline d832a1032f84f32883cff0edeaa0aed5c4b408de). MySQL matrix [49382271575](https://github.com/M20A03/UniChrist/actions/runs/49382271575): success, 1 integration + 30 service tests per database version, 62 executions passed as confirmed in logs. Canonical Release build passed; duplicate CSS reference guard passed. Browser workflow [49382271682](https://github.com/M20A03/UniChrist/actions/runs/49382271682): in_progress. Read-only production audit [49382271505](https://github.com/M20A03/UniChrist/actions/runs/49382271505): success. Railway deployment b6955b00-6fe5-40c2-a725-110f5bd28cb8: SUCCESS; Vercel commit status success. Public production audit from prior baseline [49371500987](https://github.com/M20A03/UniChrist/actions/runs/49371500987) passed 270 renders and six probes; it is not proof of authenticated production behavior.
+## Delivered
+- Persistent account-scoped notifications, atomic with tracked application writes. Leave, dining, grievances, reservations, private medical requests, lost/found, library, print and academic updates. No copied free-text medical notes or scores in alerts.
+- Private server-rendered inbox, individual and bulk read controls, paging; authenticated JSON endpoints for browser and bearer clients.
+- Live workspace status on student, faculty, HOD, admin, vendor, security, medical and print desks. Visible-tab polling every 15 seconds, manual refresh, bounded retry, session expiry, safe text rendering, new-activity notice. Does not replace or reload active forms; detailed record pages may need reload.
+- Deduplicated library due and overdue alerts, periodic bounded maintenance and expired sample PDF cleanup. Maintenance runs only while the backend is active, every 15 minutes; no delivery guarantee while hosting sleeps.
+- Additive phase3_notifications table, no destructive live schema operation. Existing Phase 2 database preserved.
+
+## Verified evidence
+[MySQL and container checks](https://github.com/M20A03/UniChrist/actions/runs/49390728656): 31 tests per MySQL version (8/9), all passed, Docker build passed. Expanded integration covers rollback, cross-account denial, mark-as-read, reminder deduplication, queue scopes and MVC and bearer endpoints.
+[Browser and Release checks](https://github.com/M20A03/UniChrist/actions/runs/49390728620): static-browser (firefox): success; static-browser (chromium): in_progress; static-browser (webkit): success; canonical-build: success. The browser-specific Phase 3 client test uses mocked HTTP responses; MySQL integration separately exercises the real endpoints. Not a full authenticated production browser acceptance test.
+Railway deployment eb7a7a22-507a-4c47-8fe1-54239d5f8eb5: SUCCESS at reporting time.
+
+## Personal acceptance sequence
+1. If no project administrator exists, follow docs/backend/PHASE2_ROLLOUT.md to provision one securely. Do not use official university credentials or real personal records.
+2. Create sample departments, timetable assignments, project students and staff in admin/setup and admin/users.
+3. In separate browser profiles sign in as student and reviewer. Submit a leave request; approve it, check the notification and count on student screen, mark read, reload and confirm persistence.
+4. Configure a sample outlet and vendor assignment. Order and advance preparation to ready; check student activity. Repeat using print quote, claim, library and academic workflows.
+5. Disconnect/reconnect while editing a form and verify last-loaded state and draft retention. Sign out and verify old access is refused.
+6. Test different student and department accounts for isolation. Verify live queue counts match their permitted records.
+
+## Boundaries
+Near-real-time polling, not WebSocket push or external email/SMS/push notifications. No native mobile client UI integration in this pass (bearer endpoint available). No backfill of historical events. No real payment, printer, official university accounts or clinical integration. Automatic reminders run with the application, not a separate paid service. Production account provisioning, live multi-role personal acceptance, verified backups/restore, complete security and performance assessment remain release gates.
