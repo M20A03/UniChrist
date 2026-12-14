@@ -3,6 +3,8 @@ builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
 
 [deploy]
+healthcheckPath = "/health/ready"
+healthcheckTimeout = 180
 startCommand = "dotnet UniChristBackend.dll"
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 5

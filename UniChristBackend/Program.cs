@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Authentication.BearerToken;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
@@ -15,6 +16,14 @@ var port = Environment.GetEnvironmentVariable("PORT");
 if (!string.IsNullOrEmpty(port))
 {
     builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
+// Persist cookie and bearer-token encryption keys across cloud deployments when configured.
+var keyPath = builder.Configuration["DataProtection:KeyPath"];
+if (!string.IsNullOrWhiteSpace(keyPath))
+{
+    Directory.CreateDirectory(keyPath);
+    builder.Services.AddDataProtection().SetApplicationName("UniChrist").PersistKeysToFileSystem(new DirectoryInfo(keyPath));
 }
 
 // Add services to the container.
@@ -102,6 +111,32 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
+// Explicit staging bootstrap only. EnsureCreated never drops existing data and does not migrate existing tables.
+if (app.Configuration.GetValue<bool>("Database:InitializeEmpty"))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+    await db.Database.EnsureCreatedAsync();
+    app.Logger.LogInformation("Schema initialization checked; existing schemas are not migrated automatically.");
+}
+
+// Health checks deliberately avoid public exposure of database configuration and error details.
+app.MapGet("/health/live", () => Results.Ok(new { status = "healthy" }));
+app.MapGet("/health/ready", async (UniChristDbContext db, ILogger<Program> logger, CancellationToken ct) =>
+{
+    try
+    {
+        await db.Users.AsNoTracking().AnyAsync(ct);
+        await db.LeaveRequests.AsNoTracking().AnyAsync(ct);
+        return Results.Ok(new { status = "ready" });
+    }
+    catch (Exception ex) when (!ct.IsCancellationRequested)
+    {
+        logger.LogWarning("Readiness probe failed: {ErrorType}", ex.GetType().Name);
+        return Results.Json(new { status = "not_ready" }, statusCode: 503);
+    }
+});
+
 // Seed Database automatically on startup (Development only)
 if (app.Environment.IsDevelopment())
 {
@@ -137,7 +172,9 @@ else
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Railway terminates TLS at its public edge. Do not redirect internal health probes.
+if (!app.Configuration.GetValue<bool>("Hosting:EdgeTerminatesTls"))
+    app.UseWhen(context => !context.Request.Path.StartsWithSegments("/health"), branch => branch.UseHttpsRedirection());
 app.UseStaticFiles();
 app.UseStatusCodePagesWithReExecute("/Home/NotFoundPage");
 
@@ -177,7 +214,7 @@ static string BuildConnectionString(IConfiguration config)
     if (!string.IsNullOrEmpty(mysqlHost) && !string.IsNullOrEmpty(mysqlUser))
     {
         Console.WriteLine($"[Config] Detected Railway MySQL Service: {mysqlHost}:{mysqlPort} (DB: {mysqlDb})");
-        return new MySqlConnectionStringBuilder { Server = mysqlHost, Port = uint.Parse(mysqlPort), Database = mysqlDb, UserID = mysqlUser, Password = mysqlPass ?? "", CharacterSet = "utf8mb4" }.ConnectionString;
+        return new MySqlConnectionStringBuilder { Server = mysqlHost, Port = uint.Parse(mysqlPort), Database = mysqlDb, UserID = mysqlUser, Password = mysqlPass ?? "", CharacterSet = "utf8mb4", SslMode = MySqlSslMode.Required }.ConnectionString;
     }
 
     // 2. Check for MYSQL_URL or DATABASE_URL (URI format: mysql://user:pass@host:port/db)
@@ -193,11 +230,11 @@ static string BuildConnectionString(IConfiguration config)
             var db = uri.AbsolutePath.TrimStart('/');
             var p = uri.Port > 0 ? uri.Port : 3306;
             Console.WriteLine($"[Config] Detected Railway MYSQL_URL: {uri.Host}:{p}");
-            return new MySqlConnectionStringBuilder { Server = uri.Host, Port = (uint)p, Database = Uri.UnescapeDataString(db), UserID = user, Password = pass, CharacterSet = "utf8mb4" }.ConnectionString;
+            return new MySqlConnectionStringBuilder { Server = uri.Host, Port = (uint)p, Database = Uri.UnescapeDataString(db), UserID = user, Password = pass, CharacterSet = "utf8mb4", SslMode = MySqlSslMode.Required }.ConnectionString;
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[Config] Notice: Error parsing MYSQL_URL ({ex.Message}). Falling back to DefaultConnection.");
+            throw new InvalidOperationException("Invalid MYSQL_URL configuration.", ex);
         }
     }
 

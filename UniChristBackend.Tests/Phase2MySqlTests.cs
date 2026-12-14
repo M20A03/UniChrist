@@ -54,6 +54,9 @@ public sealed class Phase2MySqlTests
             studentId = student.UserId; otherId = other.UserId; reviewerId = reviewer.UserId; outsideId = outside.UserId;
         }
 
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/health/live")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/health/ready")).StatusCode);
+
         var unauthenticated = await client.GetAsync("/api/CafeteriaApi/orders/" + studentId);
         Assert.Equal(HttpStatusCode.Unauthorized, unauthenticated.StatusCode);
         var wrong = await client.PostAsJsonAsync("/api/AuthApi/login", new LoginRequestDto { RegisterNumberOrEmail = "STU" + suffix, Password = "incorrect" });

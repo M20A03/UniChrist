@@ -29,7 +29,7 @@ jobs:
           --health-timeout=5s
           --health-retries=12
     env:
-      UNICHRIST_CONNECTION_STRING: Server=127.0.0.1;Port=3306;Database=unichrist_phase2_ci;User=unichrist_ci;Password=isolated-ci-password;SslMode=Disabled
+      UNICHRIST_CONNECTION_STRING: Server=127.0.0.1;Port=3306;Database=unichrist_phase2_ci;User=unichrist_ci;Password=isolated-ci-password;SslMode=Required
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
