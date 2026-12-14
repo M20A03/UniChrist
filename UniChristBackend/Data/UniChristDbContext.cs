@@ -54,7 +54,7 @@ namespace UniChristBackend.Data
             modelBuilder.Entity<CampusReservation>().HasIndex(x => new { x.OfferingId, x.StudentId }).IsUnique();
             modelBuilder.Entity<MedicalRequest>().HasIndex(x => new { x.StudentId, x.PreferredDate, x.Slot }).IsUnique();
             modelBuilder.Entity<LostFoundClaim>().HasIndex(x => new { x.ReportId, x.StudentId }).IsUnique();
-            modelBuilder.Entity<LibraryRequest>().HasIndex(x => new { x.StudentId, x.BookId }).IsUnique();
+            modelBuilder.Entity<LibraryRequest>().HasIndex(x => new { x.StudentId, x.BookId });
             modelBuilder.Entity<AttendanceEntry>().HasIndex(x => new { x.ScheduleId, x.StudentId, x.SessionDate }).IsUnique();
             modelBuilder.Entity<AssessmentScore>().HasIndex(x => new { x.FacultyId, x.StudentId, x.CourseCode, x.Term, x.Assessment }).IsUnique();
             // Retain academic and transactional history when users or catalogue entries are removed.

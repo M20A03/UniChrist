@@ -33,6 +33,13 @@ public sealed class Phase2MySqlTests
         {
             var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
             await db.Database.EnsureCreatedAsync();
+            // Exercise the additive DDL on an explicitly named disposable CI database, never Railway.
+            Assert.Equal("unichrist_phase2_ci", db.Database.GetDbConnection().Database);
+            foreach(var table in new[]{"phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
+                await db.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS "+table);
+            await Phase2Schema.ApplyAsync(db);
+            await Phase2Schema.ApplyAsync(db);
+            await Phase2Schema.CheckAsync(db);
             var passwords = scope.ServiceProvider.GetRequiredService<IPasswordService>();
             var studentRole = await db.Roles.FirstOrDefaultAsync(x => x.RoleName == "STUDENT") ?? new Role { RoleName = "STUDENT" };
             var facultyRole = await db.Roles.FirstOrDefaultAsync(x => x.RoleName == "FACULTY") ?? new Role { RoleName = "FACULTY" };
@@ -245,6 +252,77 @@ public sealed class Phase2MySqlTests
         var status = await studentBrowser.GetStringAsync("/student/forms/status");
         Assert.Contains("Synthetic MVC approval", status);
         Assert.Contains("APPROVED", status);
+
+        // New Phase 2 workflows: real MySQL, actual MVC reads and authorization boundaries.
+        int offeringId, bookId, scheduleId, reportId;
+        using(var scope=factory.Services.CreateScope())
+        {
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var svc=scope.ServiceProvider.GetRequiredService<CampusWorkflowService>();
+            Assert.True(await svc.AddOfferingAsync("STORE","Synthetic notebook","CI only",15m,1,default));
+            offeringId=await db.CampusOfferings.Where(x=>x.Title=="Synthetic notebook").Select(x=>x.Id).SingleAsync();
+            var category=new BookCategory{CategoryName="Synthetic books"};var book=new LibraryBook{Title="Synthetic DBMS",Author="Synthetic author",Isbn="CI-BOOK-"+studentId,Category=category,TotalCopies=1,AvailableCopies=1};
+            var room=new CampusRoom{BlockId=await db.CafeteriaVendors.Where(x=>x.VendorId==vendorId).Select(x=>x.BlockId).SingleAsync(),RoomNumber="CI-ROOM"};
+            var student=await db.Students.FindAsync(studentId);
+            var schedule=new FacultyTimetable{FacultyId=reviewerId,Room=room,ClassSection=student!.ClassSection,CourseCode="CI101",CourseName="Synthetic course",DayOfWeek=date.DayOfWeek.ToString().ToUpperInvariant(),PeriodNumber=1,StartTime=TimeSpan.FromHours(9),EndTime=TimeSpan.FromHours(10)};
+            db.AddRange(book,schedule);await db.SaveChangesAsync();bookId=book.BookId;scheduleId=schedule.ScheduleId;
+            Assert.True(await svc.ReportAsync(studentId,"FOUND","Synthetic umbrella","CI room",default));
+            reportId=await db.LostFoundReports.Where(x=>x.StudentId==studentId).Select(x=>x.Id).SingleAsync();
+            Assert.Empty((await svc.LostAsync(otherId,default)).Reports);
+            Assert.True(await svc.ModerateReportAsync(reportId,true,default));
+            Assert.False(await svc.ClaimAsync(studentId,reportId,"Own item",default));
+            Assert.True(await svc.ClaimAsync(otherId,reportId,"Synthetic handle",default));
+            var claim=await db.LostFoundClaims.SingleAsync(x=>x.ReportId==reportId);
+            Assert.True(await svc.ReviewClaimAsync(reviewerId,claim.Id,true,default));
+            Assert.False(await svc.ClaimAsync(otherId,reportId,"Duplicate",default));
+            Assert.True(await svc.MedicalAsync(studentId,date,"MORNING",default));
+            Assert.False(await svc.MedicalAsync(studentId,date,"MORNING",default));
+            Assert.Empty(await svc.MedicalMineAsync(otherId,default));
+            var medical=Assert.Single(await svc.MedicalMineAsync(studentId,default));
+            Assert.True(await svc.ReviewMedicalAsync(reviewerId,medical.Id,true,default));
+        }
+        async Task<bool> Reserve(int id)
+        {
+            using var scope=factory.Services.CreateScope();
+            return await scope.ServiceProvider.GetRequiredService<CampusWorkflowService>().ReserveAsync(id,"STORE",offeringId,default);
+        }
+        Assert.Single((await Task.WhenAll(Reserve(studentId),Reserve(otherId))).Where(x=>x));
+        using(var scope=factory.Services.CreateScope())
+        {
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var svc=scope.ServiceProvider.GetRequiredService<CampusWorkflowService>();
+            Assert.Equal(0,(await db.CampusOfferings.FindAsync(offeringId))!.Remaining);
+            var reservation=await db.CampusReservations.SingleAsync(x=>x.OfferingId==offeringId);
+            Assert.Empty((await svc.CatalogueAsync(reservation.StudentId==studentId?otherId:studentId,"STORE",default)).Reservations);
+            Assert.True(await svc.ReviewReservationAsync(reviewerId,reservation.Id,false,default));
+            Assert.Equal(1,(await db.CampusOfferings.FindAsync(offeringId))!.Remaining);
+            Assert.False(await svc.ReviewReservationAsync(reviewerId,reservation.Id,true,default));
+            Assert.True(await svc.LibraryAsync(studentId,bookId,default));
+            Assert.False(await svc.LibraryAsync(otherId,bookId,default));
+            var loan=Assert.Single(await svc.LibraryMineAsync(studentId,default));
+            Assert.True(await svc.ReviewLibraryAsync(reviewerId,loan.Id,"ISSUE",date.AddDays(7),default));
+            Assert.True(await svc.ReviewLibraryAsync(reviewerId,loan.Id,"RETURN",null,default));
+            Assert.False(await svc.ReviewLibraryAsync(reviewerId,loan.Id,"RETURN",null,default));
+            Assert.True(await svc.LibraryAsync(studentId,bookId,default));
+            Assert.Equal(2,(await svc.LibraryMineAsync(studentId,default)).Count);
+            var acad=scope.ServiceProvider.GetRequiredService<AcademicRecordsService>();
+            Assert.False(await acad.AttendanceAsync(outsideId,scheduleId,studentId,date,true,default));
+            Assert.False(await acad.AttendanceAsync(reviewerId,scheduleId,otherId,date,true,default));
+            Assert.True(await acad.AttendanceAsync(reviewerId,scheduleId,studentId,date,true,default));
+            Assert.True(await acad.AttendanceAsync(reviewerId,scheduleId,studentId,date,false,default));
+            Assert.False(await acad.ScoreAsync(reviewerId,scheduleId,otherId,"CI-TERM","CIA1",9,10,default));
+            Assert.False(await acad.ScoreAsync(reviewerId,scheduleId,studentId,"CI-TERM","CIA1",11,10,default));
+            Assert.True(await acad.ScoreAsync(reviewerId,scheduleId,studentId,"CI-TERM","CIA1",9,10,default));
+            Assert.False(Assert.Single((await acad.MineAsync(studentId,default)).Attendance).Present);
+            Assert.Equal(9,Assert.Single((await acad.MineAsync(studentId,default)).Scores).Score);
+            Assert.Empty((await acad.MineAsync(otherId,default)).Scores);
+        }
+        foreach(var path in new[]{"/student/bookstore","/student/medical","/student/lostfound","/student/library","/student/attendance","/student/marks","/student/registrations/event","/student/registrations/club"})
+            Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync(path)).StatusCode);
+        Assert.Contains("CI101",await studentBrowser.GetStringAsync("/student/marks"));
+        Assert.Equal(HttpStatusCode.OK,(await facultyBrowser.GetAsync("/faculty/attendance?scheduleId="+scheduleId)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await facultyBrowser.GetAsync("/faculty/marks?scheduleId="+scheduleId)).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/admin/campus-workflows")).StatusCode);
 
         // Previously issued credentials must stop authorizing immediately after deactivation or role change.
         using (var scope = factory.Services.CreateScope())

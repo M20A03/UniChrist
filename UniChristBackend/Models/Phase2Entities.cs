@@ -54,6 +54,7 @@ public sealed class LostFoundReport
     [MaxLength(120)] public string Title { get; set; } = "";
     [MaxLength(100)] public string Location { get; set; } = "";
     [ConcurrencyCheck, MaxLength(16)] public string Status { get; set; } = "PENDING";
+    [ConcurrencyCheck] public int Revision { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
 [Table("phase2_lost_claims")]

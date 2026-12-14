@@ -74,14 +74,17 @@ public sealed class CampusWorkflowService(UniChristDbContext db)
     public async Task<bool> ClaimAsync(int student,int report,string? evidence,CancellationToken ct)
     {
         evidence=evidence?.Trim();
-        if(string.IsNullOrWhiteSpace(evidence)||evidence.Length>300||!await ActiveStudent(student,ct)||!await db.LostFoundReports.AnyAsync(x=>x.Id==report&&x.Status=="OPEN"&&x.Kind=="FOUND"&&x.StudentId!=student,ct)||await db.LostFoundClaims.AnyAsync(x=>x.ReportId==report&&x.StudentId==student,ct))return false;
+        if(string.IsNullOrWhiteSpace(evidence)||evidence.Length>300||!await ActiveStudent(student,ct))return false;
+        var item=await db.LostFoundReports.SingleOrDefaultAsync(x=>x.Id==report&&x.Status=="OPEN"&&x.Kind=="FOUND"&&x.StudentId!=student,ct);
+        if(item==null||await db.LostFoundClaims.AnyAsync(x=>x.ReportId==report&&x.StudentId==student,ct))return false;
+        item.Revision++;
         db.LostFoundClaims.Add(new LostFoundClaim{StudentId=student,ReportId=report,Evidence=evidence});return await Save(ct);
     }
     public async Task<bool> ReviewClaimAsync(int actor,int id,bool approve,CancellationToken ct)
     {
         var row=await db.LostFoundClaims.Include(x=>x.Report).SingleOrDefaultAsync(x=>x.Id==id&&x.Status=="PENDING",ct);if(row==null||row.Report!.Status!="OPEN")return false;
         row.Status=approve?"APPROVED":"REJECTED";row.ReviewedById=actor;
-        if(approve){row.Report.Status="CLOSED";var others=await db.LostFoundClaims.Where(x=>x.ReportId==row.ReportId&&x.Id!=id&&x.Status=="PENDING").ToListAsync(ct);foreach(var other in others){other.Status="REJECTED";other.ReviewedById=actor;}}
+        if(approve){row.Report.Status="CLOSED";row.Report.Revision++;var others=await db.LostFoundClaims.Where(x=>x.ReportId==row.ReportId&&x.Id!=id&&x.Status=="PENDING").ToListAsync(ct);foreach(var other in others){other.Status="REJECTED";other.ReviewedById=actor;}}
         return await Save(ct);
     }
     public Task<List<LibraryRequest>> LibraryMineAsync(int student,CancellationToken ct)=>db.LibraryRequests.AsNoTracking().Include(x=>x.Book).Where(x=>x.StudentId==student).OrderByDescending(x=>x.CreatedAt).Take(100).ToListAsync(ct);
@@ -89,11 +92,9 @@ public sealed class CampusWorkflowService(UniChristDbContext db)
     {
         if(!await ActiveStudent(student,ct))return false;
         var book=await db.LibraryBooks.FindAsync(new object[]{bookId},ct);if(book==null||book.AvailableCopies<=0)return false;
-        var row=await db.LibraryRequests.SingleOrDefaultAsync(x=>x.StudentId==student&&x.BookId==bookId,ct);
-        if(row!=null&&row.Status is not ("RETURNED" or "REJECTED"))return false;
+        if(await db.LibraryRequests.AnyAsync(x=>x.StudentId==student&&x.BookId==bookId&&(x.Status=="PENDING"||x.Status=="ISSUED"),ct))return false;
         book.AvailableCopies--;
-        if(row==null)db.LibraryRequests.Add(new LibraryRequest{StudentId=student,BookId=bookId});
-        else{row.Status="PENDING";row.CreatedAt=DateTime.UtcNow;row.DueDate=null;row.ReviewedById=null;}
+        db.LibraryRequests.Add(new LibraryRequest{StudentId=student,BookId=bookId});
         return await Save(ct);
     }
     public async Task<bool> ReviewLibraryAsync(int actor,int id,string action,DateOnly? due,CancellationToken ct)
