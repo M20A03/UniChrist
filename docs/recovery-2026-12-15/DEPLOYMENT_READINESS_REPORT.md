@@ -1,0 +1,2 @@
+# Deployment readiness — HOLD
+Railway backend last SUCCESS on main 7e72b833d0e3534ab4ab13d0798dc98cca577170; main head at audit ebdb1047024f105f1acf998cd1f560f4ce290ad6. MySQL SUCCESS with volume. Candidate phase3-recovery-audit, draft PR #1, code head d66c90fadd5faff209e0c64c493658c379567322 before reports. No deployment. Builds, health probes, migrations, and live regression unverified. Keep production unchanged. Review and test on isolated MySQL before merge. Retain current successful deployment and verify backup before rollout; no candidate schema changes.
