@@ -163,12 +163,17 @@ def main() -> None:
     for route, rel_out in ROUTES:
         # Keep the intentionally credential-free static entry instead of exporting
         # the authenticated server's sign-in form onto a static host.
-        if route == "/Account/Login" and (PUBLIC_OUT / rel_out).exists():
-            existing = (PUBLIC_OUT / rel_out).read_text(encoding="utf-8")
-            if "/preview/student/dashboard" in existing and 'id="loginForm"' not in existing:
-                continue
+        if route == "/Account/Login":
+            login_preview = PUBLIC_OUT / rel_out
+            if not login_preview.exists():
+                raise SystemExit("Credential-free workspace selector is missing; refusing to export a live login form.")
+            existing = login_preview.read_text(encoding="utf-8")
+            if "/preview/student/dashboard" not in existing or 'id="loginForm"' in existing:
+                raise SystemExit("Unsafe workspace selector; refusing to export a live login form.")
+            continue
         html = fetch_html(args.base_url, route)
         if route == "/":
+            html = re.sub(r'<script[^>]*src="/js/unichrist-store\.js"[^>]*></script>\s*', "", html)
             html = html.replace("</head>", '<script src="/js/legacy-navigation.js"></script>\n</head>', 1)
             html = html.replace('class="byc-actions">', 'class="byc-actions"><a class="byc-secondary" href="/preview/student/dashboard">Student workspace →</a>', 1)
         html = re.sub(r'<input[^>]*name="__RequestVerificationToken"[^>]*>', '', html, flags=re.IGNORECASE)

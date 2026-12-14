@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'UniChristBackend/**'
+      - 'client/**'
+      - 'scripts/export_static_preview.py'
       - 'unichrist-web/public/**'
       - 'tests/**'
       - '.github/workflows/frontend-phase1.yml'
@@ -46,4 +48,11 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - name: Verify removed duplicate paths are not referenced by active source
+        run: |
+          if git grep -n -E 'client/src/styles/(editorial|mobile-editorial)\.css' -- UniChristBackend UniChrist.Mobile unichrist-web scripts tests .github/workflows ':!.github/workflows/frontend-phase1.yml'; then
+            echo 'Removed CSS copy still referenced'; exit 1
+          fi
+          test -f unichrist-web/public/css/editorial.css
+          test -f unichrist-web/public/css/mobile-editorial.css
       - run: dotnet build UniChristBackend/UniChristBackend.csproj --configuration Release
