@@ -6,12 +6,38 @@ const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?
 const routes=walk(root).filter(x=>x.endsWith('.html')).map(x=>'/'+path.relative(root,x).replaceAll(path.sep,'/').replace(/\.html$/,'')).map(x=>x==='/index'?'/':x);
 const important=new Set(['/','/academics','/academics/programme/BCA','/academics/programme-finder','/admissions','/campus-life','/campus-life/gallery','/Account/Login','/preview/student/dashboard','/preview/student/forms','/preview/student/cafeteria','/preview/student/printing','/preview/faculty/dashboard','/preview/faculty/attendance','/search','/contact']);
 fs.mkdirSync(out,{recursive:true});
+const backend='https://unichrist-backend-production.up.railway.app';
+async function backendSmoke(){
+ const probes=[
+  {route:'/health/live',expected:200,jsonStatus:'healthy'},
+  {route:'/health/ready',expected:200,jsonStatus:'ready'},
+  {route:'/api/InfrastructureApi/status',expected:200,jsonStatus:'ready'},
+  {route:'/api/leave-requests/mine',expected:401},
+  {route:'/api/CafeteriaApi/orders/1',expected:401},
+  {route:'/api/ParkingApi/logs',expected:401}
+ ];
+ const results=[];
+ for(const probe of probes){
+  const start=performance.now();let status=null,error=null;
+  try{
+   const r=await fetch(backend+probe.route,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
+   status=r.status;
+   if(status!==probe.expected) error='Expected '+probe.expected+', got '+status;
+   else if(probe.jsonStatus && (await r.json()).status!==probe.jsonStatus)error='Unexpected readiness response';
+  }catch(e){error=e.message;}
+  results.push({route:probe.route,expected:probe.expected,status,latencyMs:Math.round(performance.now()-start),error});
+ }
+ fs.writeFileSync(path.join(out,'backend-smoke.json'),JSON.stringify({url:backend,scope:'Read-only public health and unauthenticated access probes. No credentials or write operations.',results},null,2));
+ console.log('Backend public smoke: '+JSON.stringify(results));
+ return results.every(r=>!r.error);
+}
 async function main(){
- const revisionFiles=['css/flagship-public.css','css/student-preview.css','js/student-preview.js','js/public-navigation.js','preview/student/dashboard.html'];
+ const revisionFiles=['css/flagship-public.css','css/student-preview.css','js/student-preview.js','js/public-navigation.js','preview/student/dashboard.html','events.html','campus-life/clubs.html','css/campus-events.css','js/campus-events.js'];
  const expected=revisionFiles.map(file=>[file,fs.readFileSync(path.join(root,file),'utf8').trim()]);
  let matched=false;
  for(let i=0;i<20;i++){try{const matches=await Promise.all(expected.map(async ([file,content])=>{const url=base+'/'+file.replace(/\.html$/,'')+'?qa='+Date.now();const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});return response.ok&&(await response.text()).trim()===content;}));if(matches.every(Boolean)){matched=true;break}}catch{}await new Promise(r=>setTimeout(r,6000))}
  if(!matched)throw Error('Production assets do not match checked-out revision; refusing to report stale results.');
+ const backendOk=await backendSmoke();
  const browser=await chromium.launch({headless:true}),results=[],failures=[];
  try{await Promise.all([390,1440].map(async width=>{
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference'});
@@ -31,6 +57,6 @@ async function main(){
  const record={route,width,metrics,issues:[...new Set(issues)],externalAssetIssues:[...new Set(external)]};results.push(record);if(issues.length)failures.push(record);
  }await ctx.close();
  }));}finally{await browser.close();fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({url:base,revision:process.env.GITHUB_SHA||null,scope:'Live public pages, read-only browser navigation, external assets enabled; lab timings, not field Core Web Vitals',routes:routes.length,results,failures},null,2))}
- console.log(JSON.stringify({routes:routes.length,renders:results.length,failed:failures.length,externalAssetWarnings:results.filter(x=>x.externalAssetIssues.length).length,failures:failures.map(x=>({route:x.route,width:x.width,issues:x.issues}))},null,2));if(failures.length)process.exitCode=1;
+ console.log(JSON.stringify({routes:routes.length,renders:results.length,failed:failures.length,externalAssetWarnings:results.filter(x=>x.externalAssetIssues.length).length,failures:failures.map(x=>({route:x.route,width:x.width,issues:x.issues}))},null,2));if(failures.length||!backendOk)process.exitCode=1;
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
