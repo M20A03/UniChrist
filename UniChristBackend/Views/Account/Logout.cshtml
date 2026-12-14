@@ -1,0 +1,7 @@
+@{Layout="_PublicLayout";ViewData["Title"]="Sign out";}
+<main class="uc-container">
+    <section class="uc-card"><h1>Sign out of UniChrist?</h1><p>Confirm to securely end your project session.</p>
+    <form method="post" action="/Account/LogoutPost">@Html.AntiForgeryToken()<button class="uc-btn uc-btn-primary" type="submit">Sign out</button></form>
+    <p><a href="/Account/Login">Return to your workspace</a></p>
+    </section>
+</main>
