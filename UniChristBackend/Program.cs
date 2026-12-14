@@ -44,6 +44,7 @@ builder.Services.AddSingleton<IAuthorizationMiddlewareResultHandler, CurrentAcco
 builder.Services.AddScoped<LeaveRequestService>();
 builder.Services.AddScoped<CampusWorkflowService>();
 builder.Services.AddScoped<AcademicRecordsService>();
+builder.Services.AddScoped<ProjectAccountsService>();
 builder.Services.AddScoped<IFacultyLocationService, FacultyLocationService>();
 builder.Services.AddScoped<ICafeteriaService, CafeteriaService>();
 builder.Services.AddScoped<IGrievanceService, GrievanceService>();
@@ -143,6 +144,14 @@ if (app.Configuration.GetValue<bool>("Database:ApplyPhase2Additions"))
     var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
     await Phase2Schema.ApplyAsync(db);
     await Phase2Schema.CheckAsync(db);
+}
+// Explicit one-time project administrator bootstrap, with no default password.
+if (app.Configuration.GetValue<bool>("Bootstrap:EnableProjectAdmin"))
+{
+    using var scope = app.Services.CreateScope();
+    var accounts = scope.ServiceProvider.GetRequiredService<ProjectAccountsService>();
+    var created = await accounts.BootstrapAsync(app.Configuration["Bootstrap:AdminIdentifier"], app.Configuration["Bootstrap:AdminPassword"], CancellationToken.None);
+    app.Logger.LogInformation("Project administrator bootstrap: {Created}", created ? "created" : "already exists");
 }
 // Health checks deliberately avoid public exposure of database configuration and error details.
 app.MapGet("/health/live", () => Results.Ok(new { status = "healthy" }));

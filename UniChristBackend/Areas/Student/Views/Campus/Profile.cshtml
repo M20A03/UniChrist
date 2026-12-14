@@ -1,33 +1,7 @@
-@{
-    Layout = "_StudentLayout";
-    ViewData["Title"] = "Student Profile & Notifications";
-}
-<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Your personal workspace</h1><p>Review the existing authenticated account summary and example notices.</p><a class="uc-btn uc-btn-gold" href="/student/idcard">Sample identity →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-user"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review account context</span></div><div><b>02</b><span>Inspect notices</span></div><div><b>03</b><span>Manage available preferences</span></div></div>
-<div class="uc-grid-asymmetric">
-    <div class="uc-card uc-card-accent-navy">
-        <h2 style="font-size:18px; margin-bottom:12px;">Scholar Information</h2>
-        <p style="font-size:13.5px; margin:6px 0;"><strong>Name:</strong> @(User.Identity?.Name ?? "Demo Scholar")</p>
-        <p style="font-size:13.5px; margin:6px 0;"><strong>Register Number:</strong> @(User.FindFirst("RegisterNumber")?.Value ?? "DEMO-STU-001")</p>
-        <p style="font-size:13.5px; margin:6px 0;"><strong>Department:</strong> @(User.FindFirst("Department")?.Value ?? "Department of Computer Science")</p>
-        <p style="font-size:13.5px; margin:6px 0;"><strong>Section &amp; Semester:</strong> 4BCA-B &bull; Semester IV</p>
-    </div>
-
-    <div class="uc-card">
-        <h2 style="font-size:18px; margin-bottom:12px;">Recent Notifications</h2>
-        <div id="notifList"></div>
-    </div>
-</div>
-
-@section Scripts {
-<script>
-(function () {
-    var s = UniChristDemoStore.load();
-    document.getElementById('notifList').innerHTML = s.demoNotifications.map(function (n) {
-        return '<div style="padding:10px 0; border-bottom:1px solid #F1F5F9;">' +
-            '<span class="uc-status uc-status-info">' + n.category + '</span> ' +
-            '<strong style="font-size:13.5px; color:#0B2343;">' + n.title + '</strong>' +
-            '<div style="font-size:12px; color:#64748B; margin-top:2px;">' + n.time + '</div></div>';
-    }).join('');
-})();
-</script>
-}
+@model UniChristBackend.Models.Student
+@{ Layout="_StudentLayout"; ViewData["Title"]="Project account and recent updates"; var leave=ViewBag.Leave as List<UniChristBackend.Models.LeaveRequest> ?? new(); var orders=ViewBag.Orders as List<UniChristBackend.Models.CafeteriaOrder> ?? new(); var loans=ViewBag.Loans as List<UniChristBackend.Models.LibraryRequest> ?? new(); }
+<section class="uw-intro"><div><h1>Your project account</h1><p>Account details and current database-backed statuses.</p></div></section>
+<section class="uc-card"><h2>Account details</h2><p>@Model.User?.FullName · @Model.User?.RegisterNumber</p><p>@Model.Department?.DeptName · @Model.ClassSection · Semester @Model.Semester</p></section>
+<section class="uc-card"><h2>Recent leave requests</h2>@if(leave.Count==0){<p>No requests.</p>}@foreach(var row in leave){<p>#@row.RequestId · @row.Status</p>}<a href="/student/forms">View all leave requests</a></section>
+<section class="uc-card"><h2>Recent orders</h2>@if(orders.Count==0){<p>No orders.</p>}@foreach(var row in orders){<p>Token @row.TokenNumber · @row.OrderStatus</p>}<a href="/student/cafeteria">View orders</a></section>
+<section class="uc-card"><h2>Library updates</h2>@if(loans.Count==0){<p>No library requests.</p>}@foreach(var row in loans){<p>@row.Book?.Title · @row.Status · @row.DueDate</p>}<a href="/student/library">View library</a></section>

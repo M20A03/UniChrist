@@ -7,11 +7,11 @@
 }
 <section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Your academic day</h1><p>Review academic planning and campus services in your authenticated workspace.</p><a class="uc-btn uc-btn-gold" href="/student/timetable">Teaching schedule →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-gauge-high"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review academic progress</span></div><div><b>02</b><span>Plan your schedule</span></div><div><b>03</b><span>Explore campus services</span></div></div>
 
-@await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
+
 
 <div class="uc-card" style="margin-bottom:20px; border-left:4px solid #C5A059; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
     <div>
-        <span class="uc-status uc-status-info">Illustrative semester context</span>
+        <span class="uc-status uc-status-info">Project account</span>
         <h2 style="font-size:24px; margin:8px 0 4px;">Welcome, @(User.Identity?.Name ?? "Demo Scholar")</h2>
         <p style="font-size:13.5px; color:#475569; margin:0;">Daily academic schedule, attendance compliance, active campus requests, and live service shortcuts.</p>
     </div>
@@ -24,9 +24,8 @@
 <!-- Metric Summary Strip -->
 <div class="uc-grid-4" style="margin-bottom:24px;">
     <div class="uc-card">
-        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Aggregate Attendance</span>
-        <div class="uc-kpi-value" id="stuAttPct" style="font-size:24px; font-weight:700; color:#166534; margin:4px 0;">88.4%</div>
-        <div class="uc-progress-track" style="margin-bottom:8px;"><div id="stuAttBar" class="uc-progress-fill" style="width:88.4%; background:#166534;"></div></div>
+        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Recorded attendance</span>
+        <div class="uc-kpi-value" id="stuAttPct" style="font-size:24px; font-weight:700; color:#166534; margin:4px 0;">@(ViewBag.Attendance ?? "No records")</div>
         <a href="/student/attendance" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Subject Breakdown &rarr;</a>
     </div>
 
@@ -57,15 +56,15 @@
     <div style="display:grid; gap:20px;">
         <div class="uc-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
-                <h2 style="font-size:18px; margin:0;">Today's Academic Schedule (Sample)</h2>
+                <h2 style="font-size:18px; margin:0;">Today's recorded schedule</h2>
                 <a href="/student/examinations" style="font-size:12.5px; color:#164B82; font-weight:600; text-decoration:none;">Exam Schedule &rarr;</a>
             </div>
-            <div id="stuTodayClasses" class="uc-ruled-list"></div>
+            <div class="uc-ruled-list">@foreach(var slot in ViewBag.TodayClasses as List<FacultyTimetable> ?? new List<FacultyTimetable>()){<p>@slot.CourseCode · @slot.CourseName · @slot.StartTime.ToString(@"hh\:mm") · @slot.Room?.RoomNumber</p>}@if((ViewBag.TodayClasses as List<FacultyTimetable>)?.Count is null or 0){<p>No assigned classes recorded for today.</p>}</div>
         </div>
 
         <div class="uc-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #E2E8F0; padding-bottom:10px;">
-                <h2 style="font-size:18px; margin:0;">Live Faculty Presence</h2>
+                <h2 style="font-size:18px; margin:0;">Schedule-based faculty availability</h2>
                 <a href="/student/timetable" style="font-size:12.5px; color:#164B82; text-decoration:none; font-weight:600;">Full Directory &rarr;</a>
             </div>
             <div class="uc-table-wrap">
@@ -99,7 +98,7 @@
                 <h2 style="font-size:18px; margin:0;">Recent Notifications</h2>
                 <a href="/student/profile" style="font-size:12px; color:#164B82; font-weight:600; text-decoration:none;">All &rarr;</a>
             </div>
-            <div id="stuNotifs" class="uc-ruled-list"></div>
+            <p>View your latest recorded request and order statuses in <a href="/student/profile">your account</a>.</p>
         </div>
 
         <div class="uc-card">
@@ -114,37 +113,3 @@
     </div>
 </div>
 
-@section Scripts {
-<script>
-(function () {
-    if (!window.UniChristDemoStore) return;
-    var s = UniChristDemoStore.load();
-    var esc = UniChristDemoStore.escapeHtml;
-
-    if (s.subjects && s.subjects.length) {
-        var totC = s.subjects.reduce(function (a, b) { return a + b.conducted; }, 0);
-        var totA = s.subjects.reduce(function (a, b) { return a + b.attended; }, 0);
-        var pct = totC > 0 ? ((totA / totC) * 100) : 0;
-        document.getElementById('stuAttPct').textContent = pct.toFixed(1) + '%';
-        document.getElementById('stuAttBar').style.width = Math.min(100, pct).toFixed(1) + '%';
-    }
-
-    var classesEl = document.getElementById('stuTodayClasses');
-    classesEl.innerHTML = (s.subjects || []).slice(0, 3).map(function (sub, idx) {
-        var times = ['08:50 – 09:50 AM', '09:50 – 10:50 AM', '11:00 – 12:00 PM'];
-        var rooms = ['Block B • Room 204', 'Block B • Lab 201', 'Block A • Room 405'];
-        return '<div class="uc-ruled-row">' +
-            '<div><strong>' + esc(sub.code) + ' — ' + esc(sub.name) + '</strong><br/><span style="font-size:12px; color:#64748B;">' + esc(sub.faculty) + ' &bull; ' + rooms[idx % 3] + '</span></div>' +
-            '<span class="uc-status uc-status-neutral">' + times[idx % 3] + '</span>' +
-            '</div>';
-    }).join('');
-
-    var notifsEl = document.getElementById('stuNotifs');
-    notifsEl.innerHTML = (s.demoNotifications || []).map(function (n) {
-        return '<div class="uc-ruled-row" style="padding:10px 0;">' +
-            '<div><strong style="font-size:13px;">' + esc(n.title) + '</strong><br/><span style="font-size:11.5px; color:#64748B;">' + esc(n.category) + ' &bull; ' + esc(n.time) + '</span></div>' +
-            '</div>';
-    }).join('');
-})();
-</script>
-}

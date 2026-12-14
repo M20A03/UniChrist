@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -63,10 +64,11 @@ namespace UniChristBackend.Areas.Admin.Controllers
         {
             try
             {
-                var users = await _context.Users
+                ViewBag.Departments = await _context.Departments.AsNoTracking().OrderBy(d=>d.DeptName).ToListAsync();
+                var users = await _context.Users.AsNoTracking()
                     .Include(u => u.Role)
                     .OrderBy(u => u.UserId)
-                    .ToListAsync();
+                    .Take(500).ToListAsync();
                 return View(users);
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -74,6 +76,22 @@ namespace UniChristBackend.Areas.Admin.Controllers
                 ViewBag.DbOfflinePreview = true;
                 return View(new List<User>());
             }
+        }
+
+        [HttpPost("/admin/users/create"),ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateUser(string identity,string name,string role,int? department,string? section,int semester,string password,[FromServices] ProjectAccountsService accounts,CancellationToken ct)
+        {
+            var ok=ModelState.IsValid&&await accounts.CreateAsync(identity,name,role,department,section,semester,password,ct);
+            TempData[ok?"Success":"Error"]=ok?"Project account created.":"Invalid or duplicate project account; verify password, role and academic assignment.";
+            return RedirectToAction(nameof(Users));
+        }
+        [HttpPost("/admin/users/active"),ValidateAntiForgeryToken]
+        public async Task<IActionResult> SetUserActive(int id,bool active,[FromServices] ProjectAccountsService accounts,CancellationToken ct)
+        {
+            if(!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier),out var actor))return Unauthorized();
+            var ok=ModelState.IsValid&&await accounts.SetActiveAsync(actor,id,active,ct);
+            TempData[ok?"Success":"Error"]=ok?"Account state updated.":"Account change refused.";
+            return RedirectToAction(nameof(Users));
         }
 
         [HttpGet("/admin/approvals")]

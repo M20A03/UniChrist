@@ -29,7 +29,11 @@ namespace UniChristBackend.Areas.Student.Controllers
             var userId = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
             try
             {
-                ViewBag.FacultyCount = await _context.Faculties.CountAsync();
+                ViewBag.FacultyCount = await _context.Faculties.CountAsync(f=>f.User!.IsActive);
+                var attendance=await _context.AttendanceEntries.AsNoTracking().Where(x=>x.StudentId==userId).GroupBy(x=>x.StudentId).Select(g=>new { Total=g.Count(),Present=g.Count(x=>x.Present) }).SingleOrDefaultAsync();
+                ViewBag.Attendance=attendance==null?"No records":(100m*attendance.Present/attendance.Total).ToString("F1")+"%";
+                var today=DateTime.UtcNow.AddMinutes(330).DayOfWeek.ToString().ToUpperInvariant();
+                ViewBag.TodayClasses=await _context.FacultyTimetables.AsNoTracking().Include(t=>t.Room).Where(t=>t.DayOfWeek==today && _context.Students.Any(s=>s.StudentId==userId && s.ClassSection==t.ClassSection && s.DeptId==t.Faculty!.DeptId)).OrderBy(t=>t.StartTime).ToListAsync();
                 ViewBag.AvailableParking = await _context.ParkingSlots.CountAsync(s => !s.IsOccupied);
                 ViewBag.TotalParking = await _context.ParkingSlots.CountAsync();
                 ViewBag.OpenGrievances = await _context.Grievances.CountAsync(g => g.StudentId == userId && g.Status != "RESOLVED" && g.Status != "CLOSED");
@@ -319,7 +323,15 @@ namespace UniChristBackend.Areas.Student.Controllers
         public IActionResult Clubs() => View();
 
         [HttpGet("/student/profile")]
-        public IActionResult Profile() => View();
+        public async Task<IActionResult> Profile()
+        {
+            var student=await _context.Students.AsNoTracking().Include(s=>s.User).Include(s=>s.Department).SingleOrDefaultAsync(s=>s.StudentId==CurrentUserId);
+            if(student==null)return NotFound();
+            ViewBag.Leave=await _context.LeaveRequests.AsNoTracking().Where(x=>x.StudentId==CurrentUserId).OrderByDescending(x=>x.CreatedAt).Take(10).ToListAsync();
+            ViewBag.Orders=await _cafeteriaService.GetUserOrdersAsync(CurrentUserId);
+            ViewBag.Loans=await _context.LibraryRequests.AsNoTracking().Include(x=>x.Book).Where(x=>x.StudentId==CurrentUserId).OrderByDescending(x=>x.CreatedAt).Take(10).ToListAsync();
+            return View(student);
+        }
 
         [HttpGet("/student/directory")]
         public IActionResult Directory() => View();

@@ -36,8 +36,10 @@ namespace UniChristBackend.Areas.HOD.Controllers
         {
             try
             {
-                ViewBag.FacultyCount = await _context.Faculties.CountAsync();
-                ViewBag.StudentCount = await _context.Students.CountAsync();
+                var isAdmin=User.IsInRole("ADMIN");
+                var scope = _context.Faculties.Where(f=>f.FacultyId==CurrentUserId).Select(f=>f.DeptId);
+                ViewBag.FacultyCount = await _context.Faculties.CountAsync(f=>isAdmin||scope.Contains(f.DeptId));
+                ViewBag.StudentCount = await _context.Students.CountAsync(s=>isAdmin||scope.Contains(s.DeptId));
                 ViewBag.PendingGrievances = (await _grievanceService.GetGrievancesAsync(reviewerId: User.IsInRole("ADMIN") ? null : CurrentUserId)).Count(g => g.Status == "PENDING" || g.Status == "IN_PROGRESS");
                 ViewBag.LiveFaculty = await _facultyService.GetLiveFacultyLocationsAsync();
             }
@@ -57,7 +59,10 @@ namespace UniChristBackend.Areas.HOD.Controllers
         {
             try
             {
-                var faculties = await _context.Faculties
+                var isAdmin=User.IsInRole("ADMIN");
+                var deptScope = _context.Faculties.Where(f=>f.FacultyId==CurrentUserId).Select(f=>f.DeptId);
+                var faculties = await _context.Faculties.AsNoTracking()
+                    .Where(f=>isAdmin||deptScope.Contains(f.DeptId))
                     .Include(f => f.User)
                     .Include(f => f.Department)
                     .Include(f => f.CabinRoom).ThenInclude(r => r!.Block)

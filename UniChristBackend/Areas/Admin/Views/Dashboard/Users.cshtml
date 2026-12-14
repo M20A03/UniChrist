@@ -1,93 +1,17 @@
 @model List<UniChristBackend.Models.User>
-@{
-    Layout = "_AdminLayout";
-    ViewData["Title"] = "User & Role Management";
-}
-<section class="uw-intro"><div><span class="uw-kicker">Admin workspace / UniChrist</span><h1>Users and role access</h1><p>Inspect authorized user records and the existing provisioning preview.</p><a class="uc-btn uc-btn-gold" href="/admin/dashboard">Operations centre →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-users-gear"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Filter by role or identity</span></div><div><b>02</b><span>Inspect access details</span></div><div><b>03</b><span>Preview provisioning only</span></div></div>
-<div class="uc-card" style="margin-bottom:16px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1;">
-            <label for="usrSearch" class="skip-link">Search users by name, register number, or email</label>
-            <input id="usrSearch" type="search" class="uc-input" placeholder="Search by name, register no, or email..." style="max-width:300px;" />
-            <label for="usrRole" class="skip-link">Filter users by role</label>
-            <select id="usrRole" class="uc-select" style="max-width:180px;">
-                <option value="">All Roles</option>
-                <option value="STUDENT">STUDENT</option>
-                <option value="FACULTY">FACULTY</option>
-                <option value="HOD">HOD</option>
-                <option value="ADMIN">ADMIN</option>
-            </select>
-        </div>
-        <button type="button" class="uc-btn uc-btn-primary uc-btn-sm" onclick="UniChristDemoStore.openModal('addUserModal')">+ Add User (Preview)</button>
-    </div>
-</div>
-
-<div class="uc-card">
-    <div class="uc-table-wrap">
-        <table class="uc-table" id="adminUsersTable">
-            <thead><tr><th>ID</th><th>Register No</th><th>Full Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
-            <tbody>
-                @if (Model == null || !Model.Any())
-                {
-                    <tr><td colspan="6" style="padding:16px; text-align:center; color:#64748B;">No database users loaded in offline preview. Use "+ Add User (Preview)" to test demo provisioning.</td></tr>
-                }
-                else
-                {
-                    foreach (var u in Model)
-                    {
-                        <tr data-role="@(u.Role?.RoleName ?? "STUDENT")">
-                            <td>@u.UserId</td>
-                            <td style="font-family:monospace;">@u.RegisterNumber</td>
-                            <td><strong>@u.FullName</strong></td>
-                            <td>@u.Email</td>
-                            <td><span class="uc-status uc-status-info">@(u.Role?.RoleName ?? "STUDENT")</span></td>
-                            <td><span class="uc-status @(u.IsActive ? "uc-status-success" : "uc-status-danger")">@(u.IsActive ? "Active" : "Disabled")</span></td>
-                        </tr>
-                    }
-                }
-            </tbody>
-        </table>
-    </div>
-</div>
-
-<div id="addUserModal" class="uc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addUserTitle">
-    <div class="uc-modal-dialog">
-        <div class="uc-card-header">
-            <h2 id="addUserTitle" style="font-size:18px; margin:0;">Add User Preview (Phase 2 Backend)</h2>
-            <button type="button" class="uc-btn uc-btn-outline uc-btn-sm" onclick="UniChristDemoStore.closeModal('addUserModal')">Close</button>
-        </div>
-        <form id="addUserPreviewForm">
-            <div class="uc-field"><label class="uc-label" for="newReg">Register / Employee ID</label><input id="newReg" class="uc-input" required /></div>
-            <div class="uc-field"><label class="uc-label" for="newName">Full Name</label><input id="newName" class="uc-input" required /></div>
-            <div class="uc-field"><label class="uc-label" for="newRole">Role</label>
-                <select id="newRole" class="uc-select"><option>STUDENT</option><option>FACULTY</option><option>HOD</option></select>
-            </div>
-            <div id="addUserPreviewMsg" class="uc-alert uc-alert-info" style="display:none;"></div>
-            <button type="submit" class="uc-btn uc-btn-primary">Preview Validation</button>
-        </form>
-    </div>
-</div>
-
-@section Scripts {
-<script>
-(function () {
-    function filterRows() {
-        var q = document.getElementById('usrSearch').value.trim().toLowerCase();
-        var role = document.getElementById('usrRole').value;
-        document.querySelectorAll('#adminUsersTable tbody tr').forEach(function (tr) {
-            var r = tr.getAttribute('data-role');
-            var match = (!q || tr.textContent.toLowerCase().includes(q)) && (!role || r === role);
-            tr.style.display = match ? '' : 'none';
-        });
-    }
-    document.getElementById('usrSearch').addEventListener('input', filterRows);
-    document.getElementById('usrRole').addEventListener('change', filterRows);
-    document.getElementById('addUserPreviewForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var msg = document.getElementById('addUserPreviewMsg');
-        msg.style.display = 'block';
-        msg.textContent = 'Frontend Preview Validated: ' + document.getElementById('newName').value + ' (' + document.getElementById('newRole').value + ') ready for Phase 2 backend provisioning.';
-    });
-})();
-</script>
-}
+@{ Layout="_AdminLayout"; ViewData["Title"]="Project account management"; var departments=ViewBag.Departments as List<UniChristBackend.Models.Department> ?? new(); }
+<section class="uw-intro"><div><h1>Project account management</h1><p>Create synthetic project identities only. Never reuse official university credentials. Administrator creation is restricted to the one-time server bootstrap.</p></div></section>
+@if(TempData["Success"] is string success){<p class="uc-alert" role="status">@success</p>}
+@if(TempData["Error"] is string error){<p class="uc-alert" role="alert">@error</p>}
+<section class="uc-card"><h2>Create account</h2><form action="/admin/users/create" method="post">@Html.AntiForgeryToken()
+<label class="uc-label" for="identity">Project identifier</label><input class="uc-input" id="identity" name="identity" maxlength="50" required/>
+<label class="uc-label" for="name">Project display name</label><input class="uc-input" id="name" name="name" maxlength="120" required/>
+<label class="uc-label" for="role">Role</label><select class="uc-select" id="role" name="role">@foreach(var role in UniChristBackend.Services.ProjectAccountsService.ManagedRoles){<option>@role</option>}</select>
+<label class="uc-label" for="department">Academic department (required for academic roles)</label><select class="uc-select" id="department" name="department"><option value="">None</option>@foreach(var dept in departments){<option value="@dept.DeptId">@dept.DeptName</option>}</select>
+<label class="uc-label" for="section">Class section (students)</label><input class="uc-input" id="section" name="section" maxlength="20"/>
+<label class="uc-label" for="semester">Semester (students)</label><input class="uc-input" id="semester" name="semester" type="number" min="1" max="12" value="1"/>
+<label class="uc-label" for="password">Unique project password (16–128 characters)</label><input class="uc-input" id="password" name="password" type="password" autocomplete="new-password" minlength="16" maxlength="128" required/>
+<button class="uc-btn uc-btn-primary" type="submit">Create project account</button></form></section>
+<section class="uc-card"><h2>Accounts</h2><div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>
+@foreach(var user in Model){<tr><td>@user.RegisterNumber</td><td>@user.FullName</td><td>@user.Role?.RoleName</td><td>@(user.IsActive?"Active":"Disabled")</td><td>@if(user.Role?.RoleName!="ADMIN"){<form action="/admin/users/active" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@user.UserId"/><input type="hidden" name="active" value="@(!user.IsActive?"true":"false")"/><button class="uc-btn uc-btn-outline" type="submit">@(user.IsActive?"Disable":"Enable")</button></form>}</td></tr>}
+</tbody></table></div></section>
