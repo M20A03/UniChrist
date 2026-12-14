@@ -152,8 +152,8 @@ namespace UniChristBackend.Tests
         {
             using var ctx = CreateTestContext(nameof(TC13_FacultyService_OverrideTakesPrecedenceOverTimetable));
             var svc = new FacultyLocationService(ctx);
-            var fac = await ctx.Faculties.FirstAsync();
-            await svc.AddOverrideAsync(new SimulateOverrideDto
+            var fac = await ctx.Faculties.Include(f => f.Timetables).FirstAsync(f => f.Timetables.Any());
+            var entry = await svc.AddOverrideAsync(new SimulateOverrideDto
             {
                 FacultyId = fac.FacultyId,
                 StatusType = "IN_MEETING",
@@ -161,7 +161,7 @@ namespace UniChristBackend.Tests
                 DurationMinutes = 120
             });
 
-            var list = await svc.GetLiveFacultyLocationsAsync(DateTime.Now.DayOfWeek.ToString(), DateTime.Now.ToString("HH:mm"));
+            var list = await svc.GetLiveFacultyLocationsAsync(entry.OverrideDate.DayOfWeek.ToString(), entry.StartTime.ToString("c"));
             Assert.Contains(list, f => f.FacultyId == fac.FacultyId && f.StatusBadge == "IN_MEETING");
         }
 
@@ -170,8 +170,8 @@ namespace UniChristBackend.Tests
         {
             using var ctx = CreateTestContext(nameof(TC14_FacultyService_ReturnsTimetableForFaculty));
             var svc = new FacultyLocationService(ctx);
-            var fac = await ctx.Faculties.FirstAsync();
-            var tt = await svc.GetFacultyTimetableAsync(fac.FacultyId);
+            var facultyId = await ctx.FacultyTimetables.Select(t => t.FacultyId).FirstAsync();
+            var tt = await svc.GetFacultyTimetableAsync(facultyId);
             Assert.NotEmpty(tt);
         }
 
