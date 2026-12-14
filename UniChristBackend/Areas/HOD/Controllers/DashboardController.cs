@@ -93,7 +93,7 @@ namespace UniChristBackend.Areas.HOD.Controllers
         public async Task<IActionResult> RunEscalationCursor()
         {
             var count = await _grievanceService.RunOverdueEscalationCursorAsync();
-            TempData["Success"] = $"Executed sp_EscalateOverdueGrievancesCursor: {count} overdue grievance(s) escalated to HIGH priority.";
+            TempData["Success"] = $"Escalated {count} overdue grievance(s) to HIGH priority.";
             return RedirectToAction(nameof(Approvals));
         }
 

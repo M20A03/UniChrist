@@ -86,14 +86,18 @@ namespace UniChristBackend.Areas.Faculty.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SetOverride(string statusType, int? assignedRoomId, string? notes, int durationMinutes = 60)
         {
-            await _facultyService.AddOverrideAsync(new SimulateOverrideDto
+            try
+            {
+                await _facultyService.AddOverrideAsync(new SimulateOverrideDto
             {
                 FacultyId = CurrentUserId,
                 StatusType = statusType,
                 AssignedRoomId = assignedRoomId,
                 Notes = notes,
                 DurationMinutes = durationMinutes
-            });
+                });
+            }
+            catch (ArgumentException ex) { TempData["Error"] = ex.Message; return RedirectToAction(nameof(Location)); }
 
             TempData["Success"] = $"Availability override ({statusType}) active for {durationMinutes} minutes.";
             return RedirectToAction(nameof(Location));

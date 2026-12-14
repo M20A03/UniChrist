@@ -43,7 +43,9 @@ namespace UniChristBackend.Controllers.Api
         {
             if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var actor) || actor <= 0) return Unauthorized();
             if (!User.IsInRole("ADMIN") && request.FacultyId != actor) return Forbid(BearerTokenDefaults.AuthenticationScheme);
-            var entry = await _facultyService.AddOverrideAsync(request);
+            FacultyStatusOverride entry;
+            try { entry = await _facultyService.AddOverrideAsync(request); }
+            catch (ArgumentException ex) { return BadRequest(new { message = ex.Message }); }
             return Ok(new
             {
                 success = true,

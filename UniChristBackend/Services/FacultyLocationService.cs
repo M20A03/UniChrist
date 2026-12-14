@@ -1,6 +1,4 @@
-using System.Data;
 using Microsoft.EntityFrameworkCore;
-using MySqlConnector;
 using UniChristBackend.Data;
 using UniChristBackend.Models;
 
@@ -24,7 +22,7 @@ namespace UniChristBackend.Services
 
         public async Task<List<FacultyLiveLocationDto>> GetLiveFacultyLocationsAsync(string? day = null, string? time = null, string? search = null)
         {
-            var now = DateTime.Now;
+            var now = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromMinutes(330)).DateTime;
             var currentDay = string.IsNullOrWhiteSpace(day)
                 ? now.DayOfWeek.ToString().ToUpperInvariant()
                 : day.Trim().ToUpperInvariant();
@@ -34,74 +32,31 @@ namespace UniChristBackend.Services
                 currentTime = now.TimeOfDay;
             }
 
-            // Try calling MySQL Stored Procedure sp_GetFacultyCurrentLocation via ADO.NET first
-            try
-            {
-                var conn = _context.Database.GetDbConnection();
-                if (conn.State != ConnectionState.Open)
-                {
-                    await conn.OpenAsync();
-                }
-
-                await using var cmd = conn.CreateCommand();
-                cmd.CommandText = "sp_GetFacultyCurrentLocation";
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add(new MySqlParameter("p_faculty_id", 0));
-                cmd.Parameters.Add(new MySqlParameter("p_day", currentDay));
-                cmd.Parameters.Add(new MySqlParameter("p_time", currentTime));
-
-                var spResults = new List<FacultyLiveLocationDto>();
-                await using var reader = await cmd.ExecuteReaderAsync();
-                while (await reader.ReadAsync())
-                {
-                    spResults.Add(new FacultyLiveLocationDto
-                    {
-                        FacultyId = reader.GetInt32("faculty_id"),
-                        FacultyName = reader.GetString("faculty_name"),
-                        Designation = reader.GetString("designation"),
-                        DepartmentName = reader.GetString("department_name"),
-                        StatusBadge = reader.GetString("status_badge"),
-                        CurrentLocationDescription = reader.GetString("current_location"),
-                        ActiveCourse = reader.IsDBNull("course_code") ? null : $"{reader.GetString("course_code")} - {reader.GetString("course_name")}",
-                        ActiveClassSection = reader.IsDBNull("class_section") ? null : reader.GetString("class_section"),
-                        ConsultationHours = reader.IsDBNull("consultation_hours") ? null : reader.GetString("consultation_hours"),
-                        LastUpdatedMessage = $"Live via sp_GetFacultyCurrentLocation ({currentDay} {currentTime:hh\\:mm})"
-                    });
-                }
-
-                if (!string.IsNullOrWhiteSpace(search))
-                {
-                    spResults = spResults
-                        .Where(f => f.FacultyName.Contains(search, StringComparison.OrdinalIgnoreCase)
-                                 || f.DepartmentName.Contains(search, StringComparison.OrdinalIgnoreCase)
-                                 || f.CurrentLocationDescription.Contains(search, StringComparison.OrdinalIgnoreCase))
-                        .ToList();
-                }
-
-                return spResults;
-            }
-            catch
-            {
-                // Fallback to EF Core LINQ query if stored procedure has not yet been loaded into MySQL
-            }
-
-            var faculties = await _context.Faculties
+            var faculties = await _context.Faculties.AsNoTracking()
+                .Where(f => f.User!.IsActive)
                 .Include(f => f.User)
                 .Include(f => f.Department)
                 .Include(f => f.CabinRoom).ThenInclude(r => r!.Block)
                 .Include(f => f.Timetables).ThenInclude(t => t.Room).ThenInclude(r => r!.Block)
                 .ToListAsync();
 
-            var overrides = await _context.FacultyStatusOverrides
-                .Include(o => o.AssignedRoom).ThenInclude(r => r!.Block)
-                .Where(o => o.OverrideDate == DateTime.Today && o.StartTime <= currentTime && o.EndTime >= currentTime)
-                .ToListAsync();
+            var today = now.Date;
+            var previousDay = today.AddDays(-1);
+            var previousTime = currentTime.Add(TimeSpan.FromDays(1));
+            var overrides = currentDay == today.DayOfWeek.ToString().ToUpperInvariant()
+                ? await _context.FacultyStatusOverrides.AsNoTracking()
+                    .Include(o => o.AssignedRoom).ThenInclude(r => r!.Block)
+                    .Where(o => (o.OverrideDate == today && o.StartTime <= currentTime && o.EndTime > currentTime)
+                        || (o.OverrideDate == previousDay && o.EndTime > previousTime))
+                    .OrderByDescending(o => o.OverrideDate).ThenByDescending(o => o.StartTime).ThenByDescending(o => o.OverrideId)
+                    .ToListAsync()
+                : new List<FacultyStatusOverride>();
 
             var results = new List<FacultyLiveLocationDto>();
             foreach (var faculty in faculties)
             {
                 var facultyName = faculty.User?.FullName ?? "Unknown Faculty";
-                var deptName = faculty.Department?.DeptName ?? "Department of Computer Science";
+                var deptName = faculty.Department?.DeptName ?? "Department not assigned";
                 if (!string.IsNullOrWhiteSpace(search) &&
                     !facultyName.Contains(search, StringComparison.OrdinalIgnoreCase) &&
                     !deptName.Contains(search, StringComparison.OrdinalIgnoreCase))
@@ -111,7 +66,7 @@ namespace UniChristBackend.Services
 
                 var cabinDesc = faculty.CabinRoom != null
                     ? $"{faculty.CabinRoom.RoomNumber} ({faculty.CabinRoom.Block?.BlockCode ?? "BLK-A"})"
-                    : "Staff Room 304 (BLK-A)";
+                    : "Cabin not assigned";
 
                 var activeOverride = overrides.FirstOrDefault(o => o.FacultyId == faculty.FacultyId);
                 if (activeOverride != null)
@@ -125,10 +80,10 @@ namespace UniChristBackend.Services
                         StatusBadge = activeOverride.StatusType,
                         CurrentLocationDescription = activeOverride.AssignedRoom != null
                             ? $"{activeOverride.AssignedRoom.RoomNumber} ({activeOverride.AssignedRoom.Block?.BlockCode ?? "Campus"})"
-                            : activeOverride.Notes ?? "Active Duty / Meeting",
+                            : "Location not shared",
                         CabinRoomNumber = cabinDesc,
                         ConsultationHours = faculty.ConsultationHours,
-                        LastUpdatedMessage = $"Override: {activeOverride.Notes ?? activeOverride.StatusType}"
+                        LastUpdatedMessage = "Faculty-reported availability override"
                     });
                     continue;
                 }
@@ -136,7 +91,7 @@ namespace UniChristBackend.Services
                 var activeLecture = faculty.Timetables.FirstOrDefault(t =>
                     t.DayOfWeek.Equals(currentDay, StringComparison.OrdinalIgnoreCase) &&
                     t.StartTime <= currentTime &&
-                    t.EndTime >= currentTime);
+                    t.EndTime > currentTime);
 
                 if (activeLecture != null)
                 {
@@ -171,7 +126,7 @@ namespace UniChristBackend.Services
                         CurrentLocationDescription = cabinDesc,
                         CabinRoomNumber = cabinDesc,
                         ConsultationHours = faculty.ConsultationHours,
-                        LastUpdatedMessage = "Available in Cabin"
+                        LastUpdatedMessage = "No class scheduled; physical presence is not verified"
                     });
                 }
             }
@@ -181,7 +136,7 @@ namespace UniChristBackend.Services
 
         public async Task<List<FacultyTimetable>> GetFacultyTimetableAsync(int facultyId)
         {
-            return await _context.FacultyTimetables
+            return await _context.FacultyTimetables.AsNoTracking()
                 .Include(t => t.Room).ThenInclude(r => r!.Block)
                 .Where(t => t.FacultyId == facultyId)
                 .OrderBy(t => t.DayOfWeek)
@@ -191,16 +146,25 @@ namespace UniChristBackend.Services
 
         public async Task<FacultyStatusOverride> AddOverrideAsync(SimulateOverrideDto request)
         {
-            var startTime = DateTime.Now.TimeOfDay;
-            var endTime = startTime.Add(TimeSpan.FromMinutes(Math.Max(15, request.DurationMinutes)));
+            var status = request.StatusType?.Trim().ToUpperInvariant();
+            if (status is not ("IN_MEETING" or "ON_LEAVE" or "EXAM_DUTY" or "SPECIAL_DUTY" or "AVAILABLE")
+                || request.DurationMinutes < 15 || request.DurationMinutes > 480 || request.Notes?.Length > 255)
+                throw new ArgumentException("Choose a valid status, duration (15–480 minutes), and note of at most 255 characters.");
+            if (!await _context.Faculties.AnyAsync(f => f.FacultyId == request.FacultyId && f.User!.IsActive))
+                throw new ArgumentException("Active faculty profile required.");
+            if (request.AssignedRoomId.HasValue && !await _context.CampusRooms.AnyAsync(r => r.RoomId == request.AssignedRoomId.Value))
+                throw new ArgumentException("Selected room does not exist.");
+            var now = DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromMinutes(330)).DateTime;
+            var startTime = now.TimeOfDay;
+            var endTime = startTime.Add(TimeSpan.FromMinutes(request.DurationMinutes));
 
             var entry = new FacultyStatusOverride
             {
                 FacultyId = request.FacultyId,
-                OverrideDate = DateTime.Today,
+                OverrideDate = now.Date,
                 StartTime = startTime,
                 EndTime = endTime,
-                StatusType = request.StatusType,
+                StatusType = status,
                 AssignedRoomId = request.AssignedRoomId,
                 Notes = request.Notes ?? "Faculty availability override"
             };

@@ -163,6 +163,9 @@ namespace UniChristBackend.Tests
 
             var list = await svc.GetLiveFacultyLocationsAsync(entry.OverrideDate.DayOfWeek.ToString(), entry.StartTime.ToString("c"));
             Assert.Contains(list, f => f.FacultyId == fac.FacultyId && f.StatusBadge == "IN_MEETING");
+            var differentDay = entry.OverrideDate.AddDays(1).DayOfWeek.ToString();
+            var historical = await svc.GetLiveFacultyLocationsAsync(differentDay, entry.StartTime.ToString("c"));
+            Assert.DoesNotContain(historical, f => f.FacultyId == fac.FacultyId && f.StatusBadge == "IN_MEETING");
         }
 
         [Fact]
@@ -366,6 +369,7 @@ namespace UniChristBackend.Tests
 
             var count = await svc.RunOverdueEscalationCursorAsync();
             Assert.Equal(1, count);
+            Assert.Equal(0, await svc.RunOverdueEscalationCursorAsync());
         }
 
         // --- MODULE 4: SMART PARKING TESTS (TC-27 to TC-30) ---
