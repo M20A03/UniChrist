@@ -37,7 +37,7 @@ public sealed class Phase2MySqlTests
             await db.Database.EnsureCreatedAsync();
             // Exercise the additive DDL on an explicitly named disposable CI database, never Railway.
             Assert.Equal("unichrist_phase2_ci", db.Database.GetDbConnection().Database);
-            foreach(var table in new[]{"phase2_vendor_assignments","phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
+            foreach(var table in new[]{"phase3_notifications","phase2_vendor_assignments","phase2_print_documents","phase2_print_jobs","phase2_resources","phase2_lost_claims","phase2_reservations","phase2_scores","phase2_attendance","phase2_library_requests","phase2_medical_requests","phase2_lost_found","phase2_offerings"})
                 await db.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS "+table);
             await Phase2Schema.ApplyAsync(db);
             await Phase2Schema.ApplyAsync(db);
@@ -425,6 +425,65 @@ public sealed class Phase2MySqlTests
         await SignIn(securityBrowser,"SECURITY-"+suffix,"/security/parking");
         Assert.Equal(HttpStatusCode.OK,(await securityBrowser.GetAsync("/security/parking")).StatusCode);
         Assert.Equal(HttpStatusCode.Redirect,(await securityBrowser.GetAsync("/vendor/orders")).StatusCode);
+
+        // Phase 3: transactional inbox, read ownership, due reminders and role-scoped live queues.
+        long ownNotice, otherNotice;
+        using(var scope=factory.Services.CreateScope())
+        {
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var live=scope.ServiceProvider.GetRequiredService<LiveWorkspaceService>();
+            var mine=await live.ReadAsync(studentId,"STUDENT",0,default);
+            Assert.True(mine.Unread>0);
+            Assert.Contains(mine.Notifications,n=>n.Kind=="LEAVE"&&n.Message.Contains("APPROVED"));
+            Assert.Contains(mine.Notifications,n=>n.Kind=="DINING"&&n.Message.Contains("CANCELLED"));
+            Assert.Contains(mine.Notifications,n=>n.Kind=="PRINTING"&&n.Message.Contains("COMPLETED"));
+            Assert.Contains(mine.Notifications,n=>n.Kind=="ACADEMIC");
+            ownNotice=mine.Notifications[0].Id;
+            var other=await live.ReadAsync(otherId,"STUDENT",0,default);
+            otherNotice=Assert.Single(other.Notifications.Where(n=>n.Kind=="LOST_FOUND"&&n.Message.Contains("APPROVED"))).Id;
+            Assert.DoesNotContain(mine.Notifications,n=>n.Id==otherNotice);
+            Assert.False(await live.MarkReadAsync(studentId,otherNotice,default));
+            Assert.True(await live.MarkReadAsync(studentId,ownNotice,default));
+            Assert.Equal(mine.Unread-1,(await live.ReadAsync(studentId,"STUDENT",0,default)).Unread);
+            var originalCount=await db.ProjectNotifications.CountAsync();
+            await using(var tx=await db.Database.BeginTransactionAsync())
+            {
+                var row=await db.CafeteriaOrders.FindAsync(cartOrderId);
+                row!.OrderStatus="PREPARING";await db.SaveChangesAsync();
+                Assert.Equal(originalCount+1,await db.ProjectNotifications.CountAsync());
+                await tx.RollbackAsync();
+            }
+            db.ChangeTracker.Clear();
+            Assert.Equal(originalCount,await db.ProjectNotifications.CountAsync());
+            Assert.Equal("CANCELLED",(await db.CafeteriaOrders.FindAsync(cartOrderId))!.OrderStatus);
+            var loan=await db.LibraryRequests.Where(x=>x.StudentId==studentId&&x.Status=="PENDING").FirstAsync();
+            loan.Status="ISSUED";loan.DueDate=date.AddDays(2);await db.SaveChangesAsync();
+            var reminders=scope.ServiceProvider.GetRequiredService<Phase3Maintenance>();
+            await reminders.CreateDueRemindersAsync(date,default);
+            await reminders.CreateDueRemindersAsync(date,default);
+            Assert.Single(await db.ProjectNotifications.Where(x=>x.UserId==studentId&&x.Kind=="LIBRARY_DUE").ToListAsync());
+            await reminders.CreateDueRemindersAsync(date.AddDays(3),default);
+            Assert.Equal(2,await db.ProjectNotifications.CountAsync(x=>x.UserId==studentId&&x.Kind=="LIBRARY_DUE"));
+            var vendorLive=await live.ReadAsync(vendorUserId,"VENDOR",0,default);
+            Assert.Contains(vendorLive.Metrics,m=>m.Label=="Orders awaiting preparation");
+            Assert.DoesNotContain(vendorLive.Metrics,m=>m.Path.StartsWith("/student/"));
+            var unauthorizedVendor=await live.ReadAsync(securityUserId,"VENDOR",0,default);
+            Assert.All(unauthorizedVendor.Metrics,m=>Assert.Equal(0,m.Count));
+            var outsideLive=await live.ReadAsync(outsideId,"FACULTY",0,default);
+            Assert.All(outsideLive.Metrics,m=>Assert.Equal(0,m.Count));
+        }
+        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/notifications")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/notifications/feed")).StatusCode);
+        var feed=await studentBrowser.GetFromJsonAsync<LiveWorkspace>("/notifications/feed");
+        Assert.NotNull(feed);Assert.DoesNotContain(feed!.Notifications,n=>n.Id==otherNotice);
+        Assert.Equal(HttpStatusCode.BadRequest,(await studentBrowser.PostAsync("/notifications/read",new FormUrlEncodedContent(new Dictionary<string,string>{["id"]=ownNotice.ToString()}))).StatusCode);
+        var notifyCsrf=await Csrf(studentBrowser,"/notifications");
+        Assert.Equal(HttpStatusCode.NotFound,(await studentBrowser.PostAsync("/notifications/read",new FormUrlEncodedContent(new Dictionary<string,string>{["id"]=otherNotice.ToString(),["__RequestVerificationToken"]=notifyCsrf}))).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.PostAsync("/notifications/read-through",new FormUrlEncodedContent(new Dictionary<string,string>{["through"]=feed.Notifications.Max(n=>n.Id).ToString(),["__RequestVerificationToken"]=notifyCsrf}))).StatusCode);
+        Assert.Equal(0,(await studentBrowser.GetFromJsonAsync<LiveWorkspace>("/notifications/feed"))!.Unread);
+        Assert.Equal(HttpStatusCode.OK,(await vendorBrowser.GetAsync("/notifications")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await client.GetAsync("/api/notifications")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound,(await client.PostAsync("/api/notifications/"+otherNotice+"/read",null)).StatusCode);
 
         // Previously issued credentials must stop authorizing immediately after deactivation or role change.
         using (var scope = factory.Services.CreateScope())

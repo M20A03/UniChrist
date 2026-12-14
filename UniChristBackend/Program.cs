@@ -47,6 +47,9 @@ builder.Services.AddScoped<AcademicRecordsService>();
 builder.Services.AddScoped<ProjectAccountsService>();
 builder.Services.AddScoped<ProjectDocumentService>();
 builder.Services.AddScoped<LiveWorkspaceService>();
+builder.Services.AddScoped<Phase3Maintenance>();
+if (builder.Configuration.GetValue<bool>("Database:ApplyPhase2Additions") && builder.Configuration.GetValue("LiveUpdates:MaintenanceEnabled", true))
+    builder.Services.AddHostedService<Phase3MaintenanceWorker>();
 builder.Services.AddScoped<IFacultyLocationService, FacultyLocationService>();
 builder.Services.AddScoped<ICafeteriaService, CafeteriaService>();
 builder.Services.AddScoped<IGrievanceService, GrievanceService>();
