@@ -477,11 +477,57 @@ public sealed class Phase2MySqlTests
             Assert.Equal(4,(await db.CafeteriaItems.FindAsync(cartA))!.CurrentStockQty);
             Assert.Equal(4,(await db.CafeteriaItems.FindAsync(cartB))!.CurrentStockQty);
         }
-        async Task<bool> RepeatLeave(){
+        async Task<bool> RepeatLeave(int owner,string reason,Task start){
             using var scope=factory.Services.CreateScope();
-            return (await scope.ServiceProvider.GetRequiredService<LeaveRequestService>().SubmitAsync(studentId,"BLUE",date,"Synthetic duplicate leave test")).Success;
+            await start;
+            return (await scope.ServiceProvider.GetRequiredService<LeaveRequestService>().SubmitAsync(owner,"BLUE",date,reason)).Success;
         }
-        Assert.Single((await Task.WhenAll(RepeatLeave(),RepeatLeave())).Where(ok=>ok));
+        async Task<int> CountLeaveNotices(int owner){
+            using var scope=factory.Services.CreateScope();
+            return await scope.ServiceProvider.GetRequiredService<UniChristDbContext>().ProjectNotifications.CountAsync(x=>x.UserId==owner&&x.Kind=="LEAVE"&&x.Message=="Leave request: PENDING");
+        }
+        async Task<bool[]> RaceLeave(int owner,string[] reasons){
+            var start=new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var tasks=reasons.Select(reason=>RepeatLeave(owner,reason,start.Task)).ToArray();
+            start.SetResult(true);
+            return await Task.WhenAll(tasks);
+        }
+        var beforeNotices=await CountLeaveNotices(studentId);
+        foreach(var count in new[]{2,5,10,20})
+        {
+            for(int round=0;round<2;round++){
+                var reason=$"Synthetic duplicate leave {suffix} {count} {round}";
+                Assert.Single((await RaceLeave(studentId,Enumerable.Repeat(reason,count).ToArray())).Where(ok=>ok));
+                Assert.False(await RepeatLeave(studentId,reason,Task.CompletedTask));
+                using var scope=factory.Services.CreateScope();
+                var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+                Assert.Equal(1,await db.LeaveRequests.CountAsync(x=>x.StudentId==studentId&&x.Reason==reason));
+            }
+        }
+        var distinct=Enumerable.Range(0,5).Select(i=>$"Synthetic distinct leave {suffix} {i}").ToArray();
+        Assert.All(await RaceLeave(studentId,distinct),ok=>Assert.True(ok));
+        Assert.Equal(beforeNotices+13,await CountLeaveNotices(studentId));
+        var sharedReason="Synthetic separate student leave "+suffix;
+        var both=await Task.WhenAll(RepeatLeave(studentId,sharedReason,Task.CompletedTask),RepeatLeave(otherId,sharedReason,Task.CompletedTask));
+        Assert.All(both,ok=>Assert.True(ok));
+        // Concurrent duplicate print submissions must not create duplicate documents or notices.
+        async Task<bool> PrintAgain(Task start){
+            using var scope=factory.Services.CreateScope();
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var cfg=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{["Printing:Enabled"]="true"}).Build();
+            var docs=new ProjectDocumentService(db,cfg);
+            using var stream=new MemoryStream(System.Text.Encoding.ASCII.GetBytes("%PDF-1.4\n% concurrent synthetic document\n%%EOF"));
+            await start;
+            return await docs.SubmitAsync(studentId,new FormFile(stream,0,stream.Length,"file","race.pdf"),1,1,"BW_SINGLE","NONE",default);
+        }
+        var printStart=new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var printTasks=Enumerable.Range(0,5).Select(_=>PrintAgain(printStart.Task)).ToArray();
+        printStart.SetResult(true);
+        Assert.Single((await Task.WhenAll(printTasks)).Where(ok=>ok));
+        using(var scope=factory.Services.CreateScope()){
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            Assert.Equal(1,await db.PrintDocuments.CountAsync(x=>x.Job!.StudentId==studentId));
+        }
         using var vendorBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
         await SignIn(vendorBrowser,"VENDOR-"+suffix,"/vendor/orders");
         Assert.Equal(HttpStatusCode.OK,(await vendorBrowser.GetAsync("/vendor/orders")).StatusCode);

@@ -1,7 +1,7 @@
 name: UniChrist Phase 2 MySQL integration
 on:
   push:
-    branches: [main, phase3-recovery-audit]
+    branches: [main, phase3-recovery-audit, phase3-concurrency-fix]
     paths:
       - 'UniChristBackend/**'
       - 'UniChristBackend.Tests/**'

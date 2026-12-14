@@ -28,15 +28,15 @@ public sealed class ProjectDocumentService(UniChristDbContext db,IConfiguration 
         var bytes=buffer.ToArray();
         // Basic format screening only. Do not parse, execute or automatically print uploaded content.
         if(!bytes.AsSpan().StartsWith("%PDF-"u8)||!System.Text.Encoding.ASCII.GetString(bytes,Math.Max(0,bytes.Length-1024),Math.Min(bytes.Length,1024)).Contains("%%EOF",StringComparison.Ordinal))return false;
-        await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable,ct);
-        try{
+        return await MySqlWriteConflict.RetryAsync(db,async ()=>{
+            await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable,ct);
             await PurgeAsync(ct);
             if((await db.PrintDocuments.SumAsync(x=>(long?)x.ByteCount,ct)??0L)+bytes.Length>16L*1024*1024||await db.PrintJobs.CountAsync(x=>x.StudentId==student&&(x.Status=="PENDING"||x.Status=="QUOTED"||x.Status=="APPROVED"),ct)>=2)return false;
             var existing=await db.PrintDocuments.AsNoTracking().Where(x=>x.Job!.StudentId==student&&x.Job.RequestedPages==pages&&x.Job.Copies==copies&&x.Job.Mode==mode&&x.Job.Binding==binding&&(x.Job.Status=="PENDING"||x.Job.Status=="QUOTED"||x.Job.Status=="APPROVED")).Select(x=>x.Content).ToListAsync(ct);
             if(existing.Any(x=>x.AsSpan().SequenceEqual(bytes)))return false;
             var job=new PrintJob{StudentId=student,RequestedPages=pages,Copies=copies,Mode=mode,Binding=binding};
             db.PrintDocuments.Add(new PrintDocument{Job=job,Content=bytes,ByteCount=bytes.Length});await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return true;
-        }catch(Exception ex) when(ex is DbUpdateException or MySqlConnector.MySqlException){await tx.RollbackAsync(ct);db.ChangeTracker.Clear();return false;}
+        },false,ct);
     }
     public Task<byte[]?> DownloadAsync(int actor,bool staff,int id,CancellationToken ct)=>db.PrintDocuments.AsNoTracking().Where(x=>x.JobId==id&&x.Job!.CreatedAt>=Cutoff&&(staff||x.Job.StudentId==actor)).Select(x=>x.Content).SingleOrDefaultAsync(ct);
     public async Task<bool> ReviewAsync(int actor,int id,string action,int? verifiedPages,decimal? quote,bool staff,CancellationToken ct)
