@@ -1,7 +1,7 @@
 name: UniChrist browser and build verification
 on:
   push:
-    branches: [main]
+    branches: [main, phase3-recovery-audit]
     paths:
       - 'UniChristBackend/**'
       - 'client/**'
