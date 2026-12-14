@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="~/css/unichrist-ui.css" />
     <link rel="stylesheet" href="~/css/responsive-portal.css" />
     @await RenderSectionAsync("Styles", required: false)
+    @if(User.Identity?.IsAuthenticated==true){<link rel="stylesheet" href="~/css/phase3-live.css" />}
 </head>
 <body data-workspace="public">
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -297,7 +298,8 @@
     </nav>
 
     <main id="main-content" class="public-editorial-main">
-        @RenderBody()
+        @if(User.Identity?.IsAuthenticated==true && (Context.Request.Path.StartsWithSegments("/vendor") || Context.Request.Path.StartsWithSegments("/medical") || Context.Request.Path.StartsWithSegments("/printing") || Context.Request.Path.StartsWithSegments("/security") || Context.Request.Path.StartsWithSegments("/notifications"))){@await Html.PartialAsync("~/Views/Shared/Partials/_LiveWorkspace.cshtml")}
+                @RenderBody()
     </main>
 
     <!-- Institutional Footer -->
@@ -342,5 +344,6 @@
     <script src="~/js/unichrist-store.js"></script>
     <script src="~/js/public-navigation.js" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
+@if(User.Identity?.IsAuthenticated==true){<script src="~/js/phase3-live.js" defer></script>}
 </body>
 </html>

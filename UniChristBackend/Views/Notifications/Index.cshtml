@@ -1,0 +1,30 @@
+@model UniChristBackend.Models.LiveWorkspace
+@{
+    Layout=User.IsInRole("STUDENT")?"_StudentLayout":User.IsInRole("FACULTY")?"_FacultyLayout":User.IsInRole("HOD")?"_HodLayout":User.IsInRole("ADMIN")?"_AdminLayout":"_PublicLayout";
+    ViewData["Title"]="Activity inbox";
+    long before=ViewBag.Before is long b?b:0;
+}
+<section class="uw-intro"><div><h1>Activity inbox</h1><p>Private updates from your project account. Open a service for the full record.</p></div></section>
+<section class="uc-card live-inbox" data-inbox-page>
+    <div class="live-workspace-header"><div><h2>Recent notifications</h2><p>@Model.Unread unread · up to 50 per page</p></div>
+    <div class="live-actions"><a href="/notifications">Latest</a>
+    @if(before==0&&Model.Notifications.Count>0)
+    {
+        <form action="/notifications/read-through" method="post">@Html.AntiForgeryToken()<input type="hidden" name="through" value="@Model.Notifications[0].Id"/><button type="submit">Mark all through latest as read</button></form>
+    }
+    </div></div>
+    @if(Model.Notifications.Count==0){<p>No notifications on this page.</p>}
+    @foreach(var row in Model.Notifications)
+    {
+        <article class="live-inbox-row @(row.ReadAt==null?"is-unread":"")">
+            <div><small>@row.Kind · @row.CreatedAt.AddMinutes(330).ToString("dd MMM yyyy, HH:mm") IST</small><p>@row.Message</p><a href="@row.Path">Open workspace</a></div>
+            @if(row.ReadAt==null)
+            {
+                <form action="/notifications/read" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.Id"/><button type="submit">Mark read</button></form>
+            }
+            else{<small>Read</small>}
+        </article>
+    }
+    @if(Model.Notifications.Count==50){<p><a href="/notifications?before=@Model.Notifications[^1].Id">Older notifications →</a></p>}
+</section>
+<section class="uc-card"><h2>Current queue</h2><div class="live-metrics">@foreach(var metric in Model.Metrics){<a class="live-metric" href="@metric.Path"><strong>@metric.Count</strong><span>@metric.Label</span></a>}</div></section>

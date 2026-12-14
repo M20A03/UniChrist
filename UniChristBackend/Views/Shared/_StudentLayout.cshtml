@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="~/css/responsive-portal.css" />
     @await RenderSectionAsync("Styles", required: false)
 <link rel="stylesheet" href="~/css/authenticated-flagship.css" />
+    <link rel="stylesheet" href="~/css/phase3-live.css" />
 </head>
 <body data-workspace="student">
     <div id="ucDrawerBackdrop" class="uc-drawer-backdrop" aria-hidden="true"></div>
@@ -95,6 +96,7 @@
             </header>
 
             <main id="main-content" class="erp-main-canvas" style="padding:24px; flex:1;">
+                @await Html.PartialAsync("~/Views/Shared/Partials/_LiveWorkspace.cshtml")
                 @RenderBody()
             </main>
         </div>
@@ -116,5 +118,6 @@
     </script>
     @await RenderSectionAsync("Scripts", required: false)
 <script src="~/js/authenticated-flagship.js"></script>
+<script src="~/js/phase3-live.js" defer></script>
 </body>
 </html>
