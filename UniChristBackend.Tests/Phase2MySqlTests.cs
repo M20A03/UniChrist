@@ -74,6 +74,9 @@ public sealed class Phase2MySqlTests
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "invalid-token");
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/CafeteriaApi/orders/" + studentId)).StatusCode);
 
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/leave-requests/mine")).StatusCode);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", result.Token);
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/api/leave-requests/review-queue")).StatusCode);
         int requestId;
         var date = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(5.5));
         using (var scope = factory.Services.CreateScope())
@@ -81,8 +84,11 @@ public sealed class Phase2MySqlTests
             var service = scope.ServiceProvider.GetRequiredService<LeaveRequestService>();
             Assert.False((await service.SubmitAsync(studentId, "INVALID", date, "test")).Success);
             Assert.False((await service.SubmitAsync(studentId, "BLUE", date, new string('x',501))).Success);
-            Assert.True((await service.SubmitAsync(studentId, "BLUE", date, "Synthetic event duty")).Success);
+            var submit = await client.PostAsJsonAsync("/api/leave-requests", new { formType = "BLUE", absenceDate = date, reason = "Synthetic event duty" });
+            Assert.Equal(HttpStatusCode.OK, submit.StatusCode);
         }
+        var own = Assert.Single((await client.GetFromJsonAsync<List<LeaveRequestRow>>("/api/leave-requests/mine"))!);
+        Assert.Equal("PENDING", own.Status);
         using (var scope = factory.Services.CreateScope())
         {
             var service = scope.ServiceProvider.GetRequiredService<LeaveRequestService>();
@@ -93,7 +99,14 @@ public sealed class Phase2MySqlTests
             Assert.Empty(await service.ReviewQueueAsync(outsideId, false));
             Assert.False((await service.ReviewAsync(outsideId,false,requestId,"APPROVED",null)).Success);
             Assert.Single(await service.ReviewQueueAsync(reviewerId,false));
-            Assert.True((await service.ReviewAsync(reviewerId,false,requestId,"APPROVED","Synthetic approved")).Success);
+            var facultyLogin = await client.PostAsJsonAsync("/api/AuthApi/login", new LoginRequestDto { RegisterNumberOrEmail = "FAC" + suffix, Password = password });
+            Assert.Equal(HttpStatusCode.OK, facultyLogin.StatusCode);
+            var facultyToken = await facultyLogin.Content.ReadFromJsonAsync<LoginResponseDto>();
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", facultyToken!.Token);
+            Assert.Single((await client.GetFromJsonAsync<List<LeaveRequestRow>>("/api/leave-requests/review-queue"))!);
+            Assert.Equal(HttpStatusCode.OK, (await client.PostAsJsonAsync($"/api/leave-requests/{requestId}/review", new { decision = "APPROVED", note = "Synthetic approved" })).StatusCode);
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", result.Token);
+            Assert.Equal("APPROVED", Assert.Single((await client.GetFromJsonAsync<List<LeaveRequestRow>>("/api/leave-requests/mine"))!).Status);
         }
         using (var scope = factory.Services.CreateScope())
         {

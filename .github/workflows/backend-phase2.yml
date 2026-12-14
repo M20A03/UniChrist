@@ -13,9 +13,13 @@ jobs:
   mysql-integration:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mysql: ['8.0', '9']
     services:
       mysql:
-        image: mysql:8.0
+        image: mysql:${{ matrix.mysql }}
         env:
           MYSQL_ROOT_PASSWORD: isolated-ci-root
           MYSQL_DATABASE: unichrist_phase2_ci
@@ -42,6 +46,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: backend-phase2-test-results
+          name: backend-phase2-test-results-mysql-${{ matrix.mysql }}
           path: UniChristBackend.Tests/TestResults
           if-no-files-found: warn
