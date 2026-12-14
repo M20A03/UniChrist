@@ -205,7 +205,7 @@ namespace UniChristBackend.Tests
             Assert.True(ok, err);
             Assert.NotNull(order);
             Assert.Equal(item.Price * 2, order!.TotalAmount);
-            Assert.InRange(order.TokenNumber, 101, 999);
+            Assert.Equal(order.OrderId + 1000, order.TokenNumber);
 
             var updated = await ctx.CafeteriaItems.FindAsync(item.ItemId);
             Assert.Equal(initialStock - 2, updated!.CurrentStockQty);
@@ -397,6 +397,9 @@ namespace UniChristBackend.Tests
             Assert.True(slot!.IsOccupied);
             Assert.Equal("KA04AB1234", slot.AssignedVehicleReg);
             Assert.Contains(ctx.ParkingLogs, l => l.SlotId == freeSlot.SlotId && l.ExitTimestamp == null);
+            Assert.True((await svc.ToggleSlotAsync(new ToggleParkingSlotDto { SlotId = freeSlot.SlotId, IsOccupied = true, VehicleRegNumber = "KA04AB1234", UserId = 1 })).Success);
+            Assert.Single(ctx.ParkingLogs.Where(l => l.SlotId == freeSlot.SlotId && l.ExitTimestamp == null));
+            Assert.False((await svc.ToggleSlotAsync(new ToggleParkingSlotDto { SlotId = freeSlot.SlotId, IsOccupied = true, VehicleRegNumber = "ANOTHER", UserId = 1 })).Success);
         }
 
         [Fact]

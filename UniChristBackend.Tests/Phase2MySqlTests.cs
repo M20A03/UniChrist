@@ -117,6 +117,48 @@ public sealed class Phase2MySqlTests
             Assert.Equal(0, (await db.CafeteriaItems.FindAsync(itemId))!.CurrentStockQty);
             Assert.Equal(1, await db.CafeteriaOrders.CountAsync(o => o.VendorId == vendorId));
         }
+        // Distinct products ordered concurrently must not reuse pickup tokens.
+        int itemA, itemB, parkingId;
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var a = new CafeteriaItem { VendorId = vendorId, ItemName = "CI A", Price = 5m, CurrentStockQty = 1 };
+            var b = new CafeteriaItem { VendorId = vendorId, ItemName = "CI B", Price = 6m, CurrentStockQty = 1 };
+            var blockId = await db.CafeteriaVendors.Where(v => v.VendorId == vendorId).Select(v => v.BlockId).SingleAsync();
+            var slot = new ParkingSlot { BlockId = blockId, SlotCode = "CI-" + suffix };
+            db.AddRange(a, b, slot);
+            await db.SaveChangesAsync();
+            itemA = a.ItemId; itemB = b.ItemId; parkingId = slot.SlotId;
+        }
+        async Task<OrderResponseDto?> Buy(int id)
+        {
+            using var scope = factory.Services.CreateScope();
+            var svc = scope.ServiceProvider.GetRequiredService<ICafeteriaService>();
+            var result = await svc.PlaceOrderAsync(new CreateOrderRequestDto { UserId = studentId, VendorId = vendorId, Items = new List<CreateOrderItemDto> { new() { ItemId = id, Quantity = 1 } } });
+            Assert.True(result.Success, result.Error);
+            return result.Order;
+        }
+        var unique = await Task.WhenAll(Buy(itemA), Buy(itemB));
+        Assert.All(unique, order => Assert.Equal(order!.OrderId + 1000, order.TokenNumber));
+        Assert.NotEqual(unique[0]!.TokenNumber, unique[1]!.TokenNumber);
+        async Task<bool> Park(string reg)
+        {
+            using var scope = factory.Services.CreateScope();
+            var svc = scope.ServiceProvider.GetRequiredService<IParkingService>();
+            return (await svc.ToggleSlotAsync(new ToggleParkingSlotDto { SlotId = parkingId, IsOccupied = true, VehicleRegNumber = reg, UserId = studentId })).Success;
+        }
+        Assert.Single((await Task.WhenAll(Park("SYNTH-A"), Park("SYNTH-B"))).Where(ok => ok));
+        using (var scope = factory.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var slot = await db.ParkingSlots.FindAsync(parkingId);
+            var log = Assert.Single(await db.ParkingLogs.Where(x => x.SlotId == parkingId && x.ExitTimestamp == null).ToListAsync());
+            Assert.Equal(slot!.AssignedVehicleReg, log.VehicleRegNumber);
+            var svc = scope.ServiceProvider.GetRequiredService<IParkingService>();
+            Assert.True((await svc.ToggleSlotAsync(new ToggleParkingSlotDto { SlotId = parkingId, IsOccupied = false })).Success);
+            Assert.True((await svc.ToggleSlotAsync(new ToggleParkingSlotDto { SlotId = parkingId, IsOccupied = false })).Success);
+            Assert.False(await db.ParkingLogs.AnyAsync(x => x.SlotId == parkingId && x.ExitTimestamp == null));
+        }
         Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/InfrastructureApi/status")).StatusCode);
         int requestId;
         var date = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(5.5));

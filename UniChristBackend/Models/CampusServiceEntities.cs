@@ -33,10 +33,12 @@ namespace UniChristBackend.Models
         [Column("is_ev_charging")]
         public bool IsEvCharging { get; set; } = false;
 
+        [ConcurrencyCheck]
         [Column("is_occupied")]
         public bool IsOccupied { get; set; } = false;
 
         [MaxLength(30)]
+        [ConcurrencyCheck]
         [Column("assigned_vehicle_reg")]
         public string? AssignedVehicleReg { get; set; }
     }

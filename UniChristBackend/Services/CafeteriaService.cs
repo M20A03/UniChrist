@@ -24,7 +24,7 @@ namespace UniChristBackend.Services
 
         public async Task<List<CafeteriaVendor>> GetMenuAsync()
         {
-            return await _context.CafeteriaVendors
+            return await _context.CafeteriaVendors.AsNoTracking()
                 .Include(v => v.Block)
                 .Include(v => v.Items)
                 .Where(v => v.IsOpen)
@@ -67,27 +67,7 @@ namespace UniChristBackend.Services
 
                 foreach (var reqItem in request.Items)
                 {
-                    if (reqItem.Quantity <= 0)
-                    {
-                        return (false, "Item quantity must be at least 1.", null);
-                    }
-
-                    if (!dbItems.TryGetValue(reqItem.ItemId, out var item))
-                    {
-                        return (false, $"Item ID {reqItem.ItemId} does not exist.", null);
-                    }
-
-                    if (!item.IsAvailable || item.CurrentStockQty < reqItem.Quantity)
-                    {
-                        return (false, $"Insufficient stock for {item.ItemName}. Available: {item.CurrentStockQty}", null);
-                    }
-
-                    item.CurrentStockQty -= reqItem.Quantity;
-                    if (item.CurrentStockQty == 0)
-                    {
-                        item.IsAvailable = false;
-                    }
-
+                    var item = dbItems[reqItem.ItemId];
                     var subtotal = item.Price * reqItem.Quantity;
                     grandTotal += subtotal;
 
@@ -100,16 +80,12 @@ namespace UniChristBackend.Services
                     });
                 }
 
-                var todayOrdersCount = await _context.CafeteriaOrders
-                    .CountAsync(o => o.OrderTimestamp.Date == DateTime.UtcNow.Date);
-                var tokenNumber = 100 + (todayOrdersCount % 900) + 1;
-
                 var newOrder = new CafeteriaOrder
                 {
                     UserId = request.UserId,
                     VendorId = request.VendorId,
                     OrderTimestamp = DateTime.UtcNow,
-                    TokenNumber = tokenNumber,
+                    TokenNumber = 0, // Temporary, not committed or returned to clients.
                     TotalAmount = grandTotal,
                     PaymentMode = string.IsNullOrWhiteSpace(request.PaymentMode) ? "CAMPUS_DIGITAL_WALLET" : request.PaymentMode,
                     OrderStatus = "PLACED",
@@ -117,6 +93,17 @@ namespace UniChristBackend.Services
                 };
 
                 _context.CafeteriaOrders.Add(newOrder);
+                // Persist order details before decrementing stock, so the academic stock-validation
+                // trigger (if installed) sees the original available quantity.
+                await _context.SaveChangesAsync();
+                // New tokens derive from the globally unique order PK, above the legacy 101–1000 range.
+                newOrder.TokenNumber = checked(newOrder.OrderId + 1000);
+                foreach (var requested in request.Items)
+                {
+                    var item = dbItems[requested.ItemId];
+                    item.CurrentStockQty -= requested.Quantity;
+                    if (item.CurrentStockQty == 0) item.IsAvailable = false;
+                }
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
@@ -147,7 +134,7 @@ namespace UniChristBackend.Services
 
         public async Task<List<CafeteriaOrder>> GetUserOrdersAsync(int userId)
         {
-            return await _context.CafeteriaOrders
+            return await _context.CafeteriaOrders.AsNoTracking()
                 .Include(o => o.Vendor)
                 .Include(o => o.OrderItems).ThenInclude(oi => oi.Item)
                 .Where(o => o.UserId == userId)
@@ -158,7 +145,7 @@ namespace UniChristBackend.Services
 
         public async Task<List<CafeteriaOrder>> GetAllActiveOrdersAsync()
         {
-            return await _context.CafeteriaOrders
+            return await _context.CafeteriaOrders.AsNoTracking()
                 .Include(o => o.Vendor)
                 .Include(o => o.User)
                 .Include(o => o.OrderItems).ThenInclude(oi => oi.Item)

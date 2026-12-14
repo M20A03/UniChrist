@@ -1,6 +1,4 @@
-using System.Data;
 using Microsoft.EntityFrameworkCore;
-using MySqlConnector;
 using UniChristBackend.Data;
 using UniChristBackend.Models;
 
@@ -24,7 +22,7 @@ namespace UniChristBackend.Services
 
         public async Task<List<ParkingSlot>> GetSlotsAsync()
         {
-            return await _context.ParkingSlots
+            return await _context.ParkingSlots.AsNoTracking()
                 .Include(s => s.Block)
                 .OrderBy(s => s.SlotCode)
                 .ToListAsync();
@@ -32,94 +30,68 @@ namespace UniChristBackend.Services
 
         public async Task<List<ParkingLog>> GetRecentLogsAsync(int take = 25)
         {
-            return await _context.ParkingLogs
+            return await _context.ParkingLogs.AsNoTracking()
                 .Include(l => l.Slot).ThenInclude(s => s!.Block)
                 .OrderByDescending(l => l.EntryTimestamp)
                 .Take(take)
                 .ToListAsync();
         }
 
+        // One transactional write path. Do not retry a possibly committed stored procedure.
         public async Task<(bool Success, string Message, ParkingSlot? Slot)> ToggleSlotAsync(ToggleParkingSlotDto request)
         {
-            var slot = await _context.ParkingSlots.FindAsync(request.SlotId);
-            if (slot == null)
-            {
-                return (false, "Parking slot not found.", null);
-            }
-
-            var vehicleReg = request.IsOccupied
-                ? (string.IsNullOrWhiteSpace(request.VehicleRegNumber) ? "KA-04-XX-0000" : request.VehicleRegNumber.Trim().ToUpperInvariant())
-                : null;
-
-            // Try calling sp_UpdateParkingOccupancy stored procedure first
-            try
-            {
-                var conn = _context.Database.GetDbConnection();
-                if (conn.State != ConnectionState.Open)
-                {
-                    await conn.OpenAsync();
-                }
-
-                await using var cmd = conn.CreateCommand();
-                cmd.CommandText = "sp_UpdateParkingOccupancy";
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.Add(new MySqlParameter("p_slot_id", request.SlotId));
-                cmd.Parameters.Add(new MySqlParameter("p_is_occupied", request.IsOccupied));
-                cmd.Parameters.Add(new MySqlParameter("p_vehicle_reg", (object?)vehicleReg ?? DBNull.Value));
-                cmd.Parameters.Add(new MySqlParameter("p_user_id", (object?)request.UserId ?? DBNull.Value));
-
-                await cmd.ExecuteNonQueryAsync();
-                await _context.Entry(slot).ReloadAsync();
-
-                return (true,
-                    slot.IsOccupied ? $"Slot {slot.SlotCode} allocated to {slot.AssignedVehicleReg}" : $"Slot {slot.SlotCode} released to AVAILABLE",
-                    slot);
-            }
-            catch
-            {
-                // Fallback to EF Core transaction
-            }
+            var registration = request.VehicleRegNumber?.Trim().ToUpperInvariant();
+            if (request.IsOccupied && (string.IsNullOrWhiteSpace(registration) || registration.Length > 30))
+                return (false, "Enter a vehicle registration of at most 30 characters.", null);
 
             await using var tx = await _context.Database.BeginTransactionAsync();
             try
             {
-                slot.IsOccupied = request.IsOccupied;
-                slot.AssignedVehicleReg = vehicleReg;
+                var slot = await _context.ParkingSlots.FindAsync(request.SlotId);
+                if (slot == null) return (false, "Parking slot not found.", null);
+                var activeLogs = await _context.ParkingLogs
+                    .Where(l => l.SlotId == slot.SlotId && l.ExitTimestamp == null)
+                    .Take(2).ToListAsync();
+                if (activeLogs.Count > 1 || (!slot.IsOccupied && activeLogs.Count != 0))
+                    return (false, "Slot and gate log disagree. Ask an administrator to reconcile the records.", null);
 
+                if (slot.IsOccupied == request.IsOccupied)
+                {
+                    if (!request.IsOccupied) return (true, "Slot is already available.", slot);
+                    if (slot.AssignedVehicleReg == registration && activeLogs.Count == 1 &&
+                        activeLogs[0].VehicleRegNumber == registration)
+                        return (true, "Vehicle is already parked in this slot.", slot);
+                    return (false, "This slot is already occupied.", null);
+                }
+
+                slot.IsOccupied = request.IsOccupied;
+                slot.AssignedVehicleReg = request.IsOccupied ? registration : null;
                 if (request.IsOccupied)
                 {
                     _context.ParkingLogs.Add(new ParkingLog
                     {
-                        SlotId = slot.SlotId,
-                        UserId = request.UserId,
-                        VehicleRegNumber = vehicleReg ?? "KA-04-XX-0000",
-                        EntryTimestamp = DateTime.UtcNow
+                        SlotId = slot.SlotId, UserId = request.UserId,
+                        VehicleRegNumber = registration!, EntryTimestamp = DateTime.UtcNow
                     });
                 }
-                else
-                {
-                    var activeLog = await _context.ParkingLogs
-                        .Where(l => l.SlotId == slot.SlotId && l.ExitTimestamp == null)
-                        .OrderByDescending(l => l.EntryTimestamp)
-                        .FirstOrDefaultAsync();
-
-                    if (activeLog != null)
-                    {
-                        activeLog.ExitTimestamp = DateTime.UtcNow;
-                    }
-                }
+                else if (activeLogs.Count == 1)
+                    activeLogs[0].ExitTimestamp = DateTime.UtcNow;
 
                 await _context.SaveChangesAsync();
                 await tx.CommitAsync();
-
-                return (true,
-                    slot.IsOccupied ? $"Slot {slot.SlotCode} marked OCCUPIED" : $"Slot {slot.SlotCode} released to AVAILABLE",
-                    slot);
+                return (true, request.IsOccupied ? $"Slot {slot.SlotCode} marked OCCUPIED" : $"Slot {slot.SlotCode} released to AVAILABLE", slot);
             }
-            catch (Exception ex)
+            catch (DbUpdateConcurrencyException)
             {
                 await tx.RollbackAsync();
-                return (false, $"Parking update failed: {ex.Message}", null);
+                _context.ChangeTracker.Clear();
+                return (false, "Slot changed concurrently. Refresh and retry.", null);
+            }
+            catch (Exception)
+            {
+                await tx.RollbackAsync();
+                _context.ChangeTracker.Clear();
+                return (false, "Parking update could not be completed. Refresh before retrying.", null);
             }
         }
     }
