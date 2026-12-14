@@ -440,6 +440,7 @@ public sealed class Phase2MySqlTests
             var accounts=scope.ServiceProvider.GetRequiredService<ProjectAccountsService>();
             Assert.True(await accounts.CreateAsync("VENDOR-"+suffix,"Synthetic vendor","VENDOR",null,null,1,password,default));
             Assert.True(await accounts.CreateAsync("SECURITY-"+suffix,"Synthetic security","SECURITY_STAFF",null,null,1,password,default));
+            Assert.True(await accounts.CreateAsync("MEDICAL-"+suffix,"Synthetic medical staff","MEDICAL_STAFF",null,null,1,password,default));
             vendorUserId=await db.Users.Where(x=>x.RegisterNumber=="VENDOR-"+suffix).Select(x=>x.UserId).SingleAsync();
             securityUserId=await db.Users.Where(x=>x.RegisterNumber=="SECURITY-"+suffix).Select(x=>x.UserId).SingleAsync();
             var a=new CafeteriaItem{VendorId=vendorId,ItemName="Synthetic cart A",Price=7m,CurrentStockQty=4};
@@ -477,11 +478,57 @@ public sealed class Phase2MySqlTests
             Assert.Equal(4,(await db.CafeteriaItems.FindAsync(cartA))!.CurrentStockQty);
             Assert.Equal(4,(await db.CafeteriaItems.FindAsync(cartB))!.CurrentStockQty);
         }
-        async Task<bool> RepeatLeave(){
+        async Task<bool> RepeatLeave(int owner,string reason,Task start){
             using var scope=factory.Services.CreateScope();
-            return (await scope.ServiceProvider.GetRequiredService<LeaveRequestService>().SubmitAsync(studentId,"BLUE",date,"Synthetic duplicate leave test")).Success;
+            await start;
+            return (await scope.ServiceProvider.GetRequiredService<LeaveRequestService>().SubmitAsync(owner,"BLUE",date,reason)).Success;
         }
-        Assert.Single((await Task.WhenAll(RepeatLeave(),RepeatLeave())).Where(ok=>ok));
+        async Task<int> CountLeaveNotices(int owner){
+            using var scope=factory.Services.CreateScope();
+            return await scope.ServiceProvider.GetRequiredService<UniChristDbContext>().ProjectNotifications.CountAsync(x=>x.UserId==owner&&x.Kind=="LEAVE"&&x.Message=="Leave request: PENDING");
+        }
+        async Task<bool[]> RaceLeave(int owner,string[] reasons){
+            var start=new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var tasks=reasons.Select(reason=>RepeatLeave(owner,reason,start.Task)).ToArray();
+            start.SetResult(true);
+            return await Task.WhenAll(tasks);
+        }
+        var beforeNotices=await CountLeaveNotices(studentId);
+        foreach(var count in new[]{2,5,10,20})
+        {
+            for(int round=0;round<2;round++){
+                var reason=$"Synthetic duplicate leave {suffix} {count} {round}";
+                Assert.Single((await RaceLeave(studentId,Enumerable.Repeat(reason,count).ToArray())).Where(ok=>ok));
+                Assert.False(await RepeatLeave(studentId,reason,Task.CompletedTask));
+                using var scope=factory.Services.CreateScope();
+                var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+                Assert.Equal(1,await db.LeaveRequests.CountAsync(x=>x.StudentId==studentId&&x.Reason==reason));
+            }
+        }
+        var distinct=Enumerable.Range(0,5).Select(i=>$"Synthetic distinct leave {suffix} {i}").ToArray();
+        Assert.All(await RaceLeave(studentId,distinct),ok=>Assert.True(ok));
+        Assert.Equal(beforeNotices+13,await CountLeaveNotices(studentId));
+        var sharedReason="Synthetic separate student leave "+suffix;
+        var both=await Task.WhenAll(RepeatLeave(studentId,sharedReason,Task.CompletedTask),RepeatLeave(otherId,sharedReason,Task.CompletedTask));
+        Assert.All(both,ok=>Assert.True(ok));
+        // Concurrent duplicate print submissions must not create duplicate documents or notices.
+        async Task<bool> PrintAgain(Task start){
+            using var scope=factory.Services.CreateScope();
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var cfg=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{["Printing:Enabled"]="true"}).Build();
+            var docs=new ProjectDocumentService(db,cfg);
+            using var stream=new MemoryStream(System.Text.Encoding.ASCII.GetBytes("%PDF-1.4\n% concurrent synthetic document\n%%EOF"));
+            await start;
+            return await docs.SubmitAsync(studentId,new FormFile(stream,0,stream.Length,"file","race.pdf"),1,1,"BW_SINGLE","NONE",default);
+        }
+        var printStart=new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var printTasks=Enumerable.Range(0,5).Select(_=>PrintAgain(printStart.Task)).ToArray();
+        printStart.SetResult(true);
+        Assert.Single((await Task.WhenAll(printTasks)).Where(ok=>ok));
+        using(var scope=factory.Services.CreateScope()){
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            Assert.Equal(1,await db.PrintDocuments.CountAsync(x=>x.Job!.StudentId==studentId));
+        }
         using var vendorBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
         await SignIn(vendorBrowser,"VENDOR-"+suffix,"/vendor/orders");
         Assert.Equal(HttpStatusCode.OK,(await vendorBrowser.GetAsync("/vendor/orders")).StatusCode);
@@ -491,6 +538,30 @@ public sealed class Phase2MySqlTests
         Assert.Equal(HttpStatusCode.OK,(await securityBrowser.GetAsync("/security/parking")).StatusCode);
         Assert.Equal(HttpStatusCode.Redirect,(await securityBrowser.GetAsync("/vendor/orders")).StatusCode);
 
+        // Independent host preserves the actual production rate limit while testing a new session.
+        await using var sessionFactory=new WebApplicationFactory<Program>().WithWebHostBuilder(builder=>builder.UseEnvironment("Testing"));
+        using var sessionBrowser=sessionFactory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        await SignIn(sessionBrowser,"STU"+suffix,"/student/profile");
+        using var medicalBrowser=sessionFactory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        await SignIn(medicalBrowser,"MEDICAL-"+suffix,"/medical/requests");
+        Assert.Equal(HttpStatusCode.OK,(await medicalBrowser.GetAsync("/medical/requests")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await medicalBrowser.GetAsync("/admin/users")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await sessionBrowser.GetAsync("/medical/requests")).StatusCode);
+        // A GET must not end a session; a POST without an antiforgery token must be rejected.
+        Assert.Equal(HttpStatusCode.OK,(await sessionBrowser.GetAsync("/Account/Logout")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK,(await sessionBrowser.GetAsync("/student/profile")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest,(await sessionBrowser.PostAsync("/Account/LogoutPost",new FormUrlEncodedContent(new Dictionary<string,string>()))).StatusCode);
+        var logoutToken=await Csrf(sessionBrowser,"/Account/Logout");
+        Assert.Equal(HttpStatusCode.Redirect,(await sessionBrowser.PostAsync("/Account/LogoutPost",new FormUrlEncodedContent(new Dictionary<string,string>{["__RequestVerificationToken"]=logoutToken}))).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await sessionBrowser.GetAsync("/student/profile")).StatusCode);
+        var loginToken=await Csrf(sessionBrowser,"/Account/Login");
+        var wrongWeb=await sessionBrowser.PostAsync("/Account/Login",new FormUrlEncodedContent(new Dictionary<string,string>{
+            ["__RequestVerificationToken"]=loginToken,["registerNumberOrEmail"]="STU"+suffix,["password"]="wrong-synthetic-password"
+        }));
+        Assert.Equal(HttpStatusCode.Unauthorized,wrongWeb.StatusCode);
+        Assert.Contains("Invalid project account ID or password.",await wrongWeb.Content.ReadAsStringAsync());
+        await SignIn(sessionBrowser,"STU"+suffix,"/student/profile");
+        Assert.Contains("1234567890",await sessionBrowser.GetStringAsync("/student/profile"));
         // Phase 3: transactional inbox, read ownership, due reminders and role-scoped live queues.
         long ownNotice, otherNotice;
         using(var scope=factory.Services.CreateScope())
@@ -535,7 +606,12 @@ public sealed class Phase2MySqlTests
             var unauthorizedVendor=await live.ReadAsync(securityUserId,"VENDOR",0,default);
             Assert.All(unauthorizedVendor.Metrics,m=>Assert.Equal(0,m.Count));
             var outsideLive=await live.ReadAsync(outsideId,"FACULTY",0,default);
-            Assert.All(outsideLive.Metrics,m=>Assert.Equal(0,m.Count));
+            // The new separate-student concurrency fixture belongs to the outside department.
+            // Verify it can see exactly its own pending request, never the primary student's 14.
+            Assert.Equal(1,Assert.Single(outsideLive.Metrics.Where(m=>m.Label=="Leave requests awaiting review")).Count);
+            Assert.All(outsideLive.Metrics.Where(m=>m.Label!="Leave requests awaiting review"),m=>Assert.Equal(0,m.Count));
+            var outsideQueue=await scope.ServiceProvider.GetRequiredService<LeaveRequestService>().ReviewQueueAsync(outsideId,false);
+            Assert.Equal(sharedReason,Assert.Single(outsideQueue).Reason);
         }
         Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/notifications")).StatusCode);
         Assert.Equal(HttpStatusCode.OK,(await studentBrowser.GetAsync("/notifications/feed")).StatusCode);

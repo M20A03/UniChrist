@@ -1,7 +1,7 @@
 name: UniChrist real HTTP recovery journeys
 on:
   push:
-    branches: [main, phase3-recovery-audit]
+    branches: [main, phase3-recovery-audit, phase3-concurrency-fix]
     paths:
       - 'UniChristBackend/**'
       - 'tests/verify_recovery_http.js'

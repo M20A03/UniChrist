@@ -91,7 +91,7 @@
                         @(User.Identity?.Name ?? "Demo Scholar") <span class="desktop-only-sub">(@(User.FindFirst("RegisterNumber")?.Value ?? "DEMO-STU-001"))</span>
                     </a>
                     <a href="/" class="erp-home-link" aria-label="Back to main homepage">← Home</a>
-                    <a href="/Account/Logout" style="color:#991B1B; text-decoration:none; font-weight:600; white-space:nowrap;">Sign Out</a>
+                    <form action="/Account/LogoutPost" method="post" style="margin:0;display:inline-flex">@Html.AntiForgeryToken()<button type="submit" style="color:#991B1B;background:none;border:0;padding:8px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;">Sign Out</button></form>
                 </div>
             </header>
 

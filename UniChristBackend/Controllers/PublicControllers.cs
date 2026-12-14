@@ -412,13 +412,12 @@ namespace UniChristBackend.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Logout()
-        {
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction("Index", "Home");
-        }
+        [Authorize]
+        [ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
+        public IActionResult Logout() => View();
 
         [HttpPost]
+        [Authorize]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> LogoutPost()
         {
