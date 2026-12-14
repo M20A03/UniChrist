@@ -412,13 +412,18 @@ public sealed class Phase2MySqlTests
         Assert.Contains("STU"+suffix,hodHtml);
         Assert.DoesNotContain("OTHER"+suffix,hodHtml);
         Assert.Equal(HttpStatusCode.Redirect,(await hodBrowser.GetAsync("/admin/users")).StatusCode);
+        var adminCsrf=await Csrf(adminBrowser,"/admin/users");
+        Assert.Equal(HttpStatusCode.Redirect,(await adminBrowser.PostAsync("/admin/users/update",new FormUrlEncodedContent(new Dictionary<string,string>{
+            ["__RequestVerificationToken"]=adminCsrf,["id"]=studentId.ToString(),["name"]="Synthetic STU updated"
+        }))).StatusCode);
         var profileCsrf=await Csrf(studentBrowser,"/student/profile");
         Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.PostAsync("/student/profile",new FormUrlEncodedContent(new Dictionary<string,string>{
             ["__RequestVerificationToken"]=profileCsrf,["phoneNumber"]="1234567890"
         }))).StatusCode);
         using(var scope=factory.Services.CreateScope()){
             var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
-            Assert.Equal("1234567890",(await db.Users.FindAsync(studentId))!.PhoneNumber);
+            var account=await db.Users.FindAsync(studentId);
+            Assert.Equal("1234567890",account!.PhoneNumber);Assert.Equal("Synthetic STU updated",account.FullName);
         }
         Assert.Equal(HttpStatusCode.OK,(await adminBrowser.GetAsync("/admin/campus-workflows")).StatusCode);
         using var printBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});

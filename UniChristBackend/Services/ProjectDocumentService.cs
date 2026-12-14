@@ -32,6 +32,8 @@ public sealed class ProjectDocumentService(UniChristDbContext db,IConfiguration 
         try{
             await PurgeAsync(ct);
             if((await db.PrintDocuments.SumAsync(x=>(long?)x.ByteCount,ct)??0L)+bytes.Length>16L*1024*1024||await db.PrintJobs.CountAsync(x=>x.StudentId==student&&(x.Status=="PENDING"||x.Status=="QUOTED"||x.Status=="APPROVED"),ct)>=2)return false;
+            var existing=await db.PrintDocuments.AsNoTracking().Where(x=>x.Job!.StudentId==student&&x.Job.RequestedPages==pages&&x.Job.Copies==copies&&x.Job.Mode==mode&&x.Job.Binding==binding&&(x.Job.Status=="PENDING"||x.Job.Status=="QUOTED"||x.Job.Status=="APPROVED")).Select(x=>x.Content).ToListAsync(ct);
+            if(existing.Any(x=>x.AsSpan().SequenceEqual(bytes)))return false;
             var job=new PrintJob{StudentId=student,RequestedPages=pages,Copies=copies,Mode=mode,Binding=binding};
             db.PrintDocuments.Add(new PrintDocument{Job=job,Content=bytes,ByteCount=bytes.Length});await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);return true;
         }catch(Exception ex) when(ex is DbUpdateException or MySqlConnector.MySqlException){await tx.RollbackAsync(ct);db.ChangeTracker.Clear();return false;}

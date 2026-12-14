@@ -1,6 +1,6 @@
 @model List<UniChristBackend.Models.ParkingSlot>
 @{Layout="_PublicLayout";ViewData["Title"]="Parking gate desk";var logs=ViewBag.Logs as List<UniChristBackend.Models.ParkingLog>??new();}
-<section class="uc-card"><h1>Parking gate desk</h1>@if(TempData["Success"] is string success){<p role="status">@success</p>}@if(TempData["Error"] is string error){<p role="alert">@error</p>}
+<section class="uc-card"><h1>Parking gate desk</h1><p><a href="/admin/parking/reservations">Review project reservations</a></p>@if(TempData["Success"] is string success){<p role="status">@success</p>}@if(TempData["Error"] is string error){<p role="alert">@error</p>}
 @foreach(var slot in Model){<article style="padding:10px 0;border-bottom:1px solid #dce3e8"><p>@slot.SlotCode · @(slot.IsOccupied?"Occupied":"Available") · @slot.AssignedVehicleReg</p><form action="/security/parking" method="post">@Html.AntiForgeryToken()<input type="hidden" name="slotId" value="@slot.SlotId"/>
 @if(slot.IsOccupied){<button name="occupied" value="false">Release</button>}else{<label for="reg-@slot.SlotId">Project registration</label><input id="reg-@slot.SlotId" name="registration" maxlength="30" required/><button name="occupied" value="true">Allocate</button>}</form></article>}
 <h2>Recent gate logs</h2>@foreach(var log in logs){<p>@log.Slot?.SlotCode · @log.VehicleRegNumber · @log.EntryTimestamp.ToString("u") · @log.ExitTimestamp</p>}

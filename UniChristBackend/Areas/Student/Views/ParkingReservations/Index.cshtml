@@ -1,10 +1,10 @@
 @model UniChristBackend.Models.ParkingReservationPage
 @{
-    Layout=Model.Staff?"_AdminLayout":"_StudentLayout";
+    Layout=Model.Staff?(User.IsInRole("ADMIN")?"_AdminLayout":"_PublicLayout"):"_StudentLayout";
     ViewData["Title"]="Project parking reservations";
     var path=Model.Staff?"/admin/parking/reservations":"/student/parking/reservations";
 }
-<section class="uw-intro"><div><h1>Parking reservations</h1><p>Academic prototype: one-hour reservations in IST, up to 30 days ahead. Gate entry remains subject to staff approval.</p><a href="/student/parking">Current gate availability</a></div></section>
+<section class="uw-intro"><div><h1>Parking reservations</h1><p>Academic prototype: one-hour reservations in IST, up to 30 days ahead. Gate entry remains subject to staff approval.</p><a href="@(Model.Staff?"/security/parking":"/student/parking")">Current gate availability</a></div></section>
 @if(TempData["Success"] is string success){<p role="status">@success</p>}
 @if(TempData["Error"] is string error){<p role="alert">@error</p>}
 <section class="uc-card"><h2>Check reservation availability</h2>
