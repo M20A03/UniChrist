@@ -377,6 +377,55 @@ public sealed class Phase2MySqlTests
         Assert.Equal(HttpStatusCode.OK,(await printBrowser.GetAsync("/printing/desk")).StatusCode);
         Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.GetAsync("/printing/desk")).StatusCode);
 
+        int vendorUserId, securityUserId, cartA, cartB;
+        using(var scope=factory.Services.CreateScope())
+        {
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            var accounts=scope.ServiceProvider.GetRequiredService<ProjectAccountsService>();
+            Assert.True(await accounts.CreateAsync("VENDOR-"+suffix,"Synthetic vendor","VENDOR",null,null,1,password,default));
+            Assert.True(await accounts.CreateAsync("SECURITY-"+suffix,"Synthetic security","SECURITY_STAFF",null,null,1,password,default));
+            vendorUserId=await db.Users.Where(x=>x.RegisterNumber=="VENDOR-"+suffix).Select(x=>x.UserId).SingleAsync();
+            securityUserId=await db.Users.Where(x=>x.RegisterNumber=="SECURITY-"+suffix).Select(x=>x.UserId).SingleAsync();
+            var a=new CafeteriaItem{VendorId=vendorId,ItemName="Synthetic cart A",Price=7m,CurrentStockQty=4};
+            var b=new CafeteriaItem{VendorId=vendorId,ItemName="Synthetic cart B",Price=8m,CurrentStockQty=4};
+            db.AddRange(a,b);await db.SaveChangesAsync();cartA=a.ItemId;cartB=b.ItemId;
+        }
+        var setupCsrf=await Csrf(adminBrowser,"/admin/setup");
+        Assert.Equal(HttpStatusCode.Redirect,(await adminBrowser.PostAsync("/admin/setup/assign-vendor",new FormUrlEncodedContent(new Dictionary<string,string>{
+            ["__RequestVerificationToken"]=setupCsrf,["userId"]=vendorUserId.ToString(),["vendorId"]=vendorId.ToString()
+        }))).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await adminBrowser.PostAsync("/admin/setup/department",new FormUrlEncodedContent(new Dictionary<string,string>{
+            ["__RequestVerificationToken"]=setupCsrf,["school"]="Synthetic extra school",["department"]="Synthetic extra department"
+        }))).StatusCode);
+        var diningCsrf=await Csrf(studentBrowser,"/student/cafeteria");
+        Assert.Equal(HttpStatusCode.Redirect,(await studentBrowser.PostAsync("/student/cafeteria/order",new FormUrlEncodedContent(new Dictionary<string,string>{
+            ["__RequestVerificationToken"]=diningCsrf,["vendorId"]=vendorId.ToString(),[$"quantities[{cartA}]"]="2",[$"quantities[{cartB}]"]="1"
+        }))).StatusCode);
+        int cartOrderId;
+        using(var scope=factory.Services.CreateScope())
+        {
+            var db=scope.ServiceProvider.GetRequiredService<UniChristDbContext>();
+            Assert.True(await db.Departments.AnyAsync(x=>x.DeptName=="Synthetic extra department"));
+            Assert.True(await db.VendorAssignments.AnyAsync(x=>x.UserId==vendorUserId&&x.VendorId==vendorId));
+            var order=await db.CafeteriaOrders.Include(x=>x.OrderItems).SingleAsync(x=>x.UserId==studentId&&x.OrderItems.Any(i=>i.ItemId==cartA));
+            Assert.Equal(22m,order.TotalAmount);Assert.Equal("PAY_AT_PICKUP",order.PaymentMode);Assert.Equal(2,order.OrderItems.Count);cartOrderId=order.OrderId;
+            var cafeteria=scope.ServiceProvider.GetRequiredService<ICafeteriaService>();
+            Assert.False(await cafeteria.UpdateOrderStatusAsync(cartOrderId,"CANCELLED",vendorActor:securityUserId));
+            Assert.False(await cafeteria.UpdateOrderStatusAsync(cartOrderId,"CANCELLED",studentActor:otherId));
+            Assert.True(await cafeteria.UpdateOrderStatusAsync(cartOrderId,"CANCELLED",vendorActor:vendorUserId));
+            Assert.True(await cafeteria.UpdateOrderStatusAsync(cartOrderId,"CANCELLED",vendorActor:vendorUserId));
+            Assert.Equal(4,(await db.CafeteriaItems.FindAsync(cartA))!.CurrentStockQty);
+            Assert.Equal(4,(await db.CafeteriaItems.FindAsync(cartB))!.CurrentStockQty);
+        }
+        using var vendorBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        await SignIn(vendorBrowser,"VENDOR-"+suffix,"/vendor/orders");
+        Assert.Equal(HttpStatusCode.OK,(await vendorBrowser.GetAsync("/vendor/orders")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await vendorBrowser.GetAsync("/security/parking")).StatusCode);
+        using var securityBrowser=factory.CreateClient(new WebApplicationFactoryClientOptions{BaseAddress=new Uri("https://localhost"),AllowAutoRedirect=false,HandleCookies=true});
+        await SignIn(securityBrowser,"SECURITY-"+suffix,"/security/parking");
+        Assert.Equal(HttpStatusCode.OK,(await securityBrowser.GetAsync("/security/parking")).StatusCode);
+        Assert.Equal(HttpStatusCode.Redirect,(await securityBrowser.GetAsync("/vendor/orders")).StatusCode);
+
         // Previously issued credentials must stop authorizing immediately after deactivation or role change.
         using (var scope = factory.Services.CreateScope())
         {
