@@ -12,7 +12,7 @@ public sealed class ParkingReservationService(UniChristDbContext db)
     public async Task<ParkingReservationPage> PageAsync(int actor,DateOnly day,int hour,bool staff,CancellationToken ct)
     {
         var start=Start(day,hour);
-        var slots=await db.ParkingSlots.AsNoTracking().Include(x=>x.Block)
+        var slots=!Valid(day,hour,DateTime.UtcNow)?new List<ParkingSlot>():await db.ParkingSlots.AsNoTracking().Include(x=>x.Block)
             .Where(x=>!db.ParkingReservations.Any(r=>r.SlotId==x.SlotId&&r.StartUtc==start&&r.Active==1))
             .OrderBy(x=>x.SlotCode).Take(300).ToListAsync(ct);
         var history=db.ParkingReservations.AsNoTracking().Include(x=>x.Slot).AsQueryable();

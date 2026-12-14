@@ -54,12 +54,21 @@ async function main(){
   await Promise.all([student.waitForNavigation({waitUntil:'domcontentloaded'}),student.getByRole('link',{name:'View menu'}).first().click()]);
   const food=student.locator('#menu-order');await food.getByRole('button',{name:'Add to cart'}).first().click();
   assert.match(await student.locator('#cart-summary').innerText(),/12\.50/);
-  assert.ok(await food.locator('img').first().evaluate(i=>i.complete&&i.naturalWidth>0));
+  await food.locator('img').first().scrollIntoViewIfNeeded();
+  await student.waitForFunction(()=>{const i=document.querySelector('#menu-order img');return i&&i.complete&&i.naturalWidth>0;});
+  await food.getByRole('button',{name:'Remove one CI Food from cart'}).click();
+  assert.match(await student.locator('#cart-summary').innerText(),/0 items/);
+  assert.ok(await student.locator('#checkout').isDisabled());
+  await food.getByRole('button',{name:'Add to cart'}).first().click();
   await submit(student,food);await feedback(student,'pickup token');
   const order=student.locator('article').filter({hasText:'CI Food'}).first();
   assert.match(await order.innerText(),/Pickup token: [1-9]/);
   await submit(student,order.locator('form[action="/student/cafeteria/cancel"]'));await feedback(student,'CANCELLED');
   completed.push('Cafeteria menu photo, cart, token, history and cancellation');
+  const pastDay=new Date(Date.now()-86400000+330*60000).toISOString().slice(0,10);
+  await go(student,'/student/parking/reservations?day='+pastDay+'&hour=0');
+  await feedback(student,'This interval is not bookable.');
+  assert.equal(await student.locator('form[action="/student/parking/reservations"][method=post]').count(),0);
   await go(student,'/student/parking/reservations');
   const parking=student.locator('form[action="/student/parking/reservations"][method=post]');
   await selectLabel(parking,'slotId','CI-SLOT · FOUR_WHEELER');await fill(parking,{vehicleType:'FOUR_WHEELER',registration:'CITEST1234'});await submit(student,parking);await feedback(student,'confirmed.');
@@ -75,8 +84,15 @@ async function main(){
   await go(student,'/notifications');await feedback(student,'Leave request: APPROVED');
   completed.push('HOD leave approval and student notification');
   const faculty=await newPage();await login(faculty,'CI-FACULTY','/faculty/requests');completed.push('Faculty sign-in');
+  for(const width of [320,390,768,1440,1920]){
+   await student.setViewportSize({width,height:900});
+   for(const route of ['/student/profile','/student/cafeteria','/student/parking/reservations','/student/forms','/notifications']){
+    await go(student,route);
+    assert.ok(await student.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),route+' horizontal overflow at '+width);
+   }
+  }
+  await student.setViewportSize({width:390,height:844});
   await go(student,'/student/profile');
-  assert.ok(await student.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),'mobile horizontal overflow');
   await student.screenshot({path:evidence+'/student-profile.png',fullPage:true});
   await admin.screenshot({path:evidence+'/admin-menu.png',fullPage:true});
   console.log('PASS: '+completed.join(' | '));

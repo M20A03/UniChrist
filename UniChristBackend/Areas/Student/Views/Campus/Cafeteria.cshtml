@@ -31,8 +31,8 @@
                 <div class="uc-field">@if(photos.Contains(item.ItemId)){<img src="/student/cafeteria/photo/@item.ItemId" alt="@item.ItemName" width="160" loading="lazy"/>}<label for="qty-@item.ItemId">@item.ItemName · INR @item.Price.ToString("F2")</label>
                 @if(item.IsAvailable && item.CurrentStockQty>0){
                     <span>@item.CurrentStockQty available</span>
-                    <input class="uc-input" id="qty-@item.ItemId" name="quantities[@item.ItemId]" type="number" min="0" max="@Math.Min(100,item.CurrentStockQty)" value="0" required data-price="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"/>
-                    <button type="button" class="uc-btn uc-btn-outline" data-add="qty-@item.ItemId">Add to cart</button>
+                    <input class="uc-input" id="qty-@item.ItemId" name="quantities[@item.ItemId]" type="number" step="1" min="0" max="@Math.Min(100,item.CurrentStockQty)" value="0" required data-price="@item.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"/>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="uc-btn uc-btn-outline" data-add="qty-@item.ItemId">Add to cart</button><button type="button" class="uc-btn uc-btn-outline" data-remove="qty-@item.ItemId" aria-label="Remove one @item.ItemName from cart">Remove one</button></div>
                 }else{<span>Out of stock</span>}
                 </div>
             }
@@ -67,7 +67,7 @@
     function update(){
         var count=0,total=0;
         form.querySelectorAll('[data-price]').forEach(function(input){
-            var qty=Math.max(0,Math.min(Number(input.max),Number(input.value)||0));
+            var qty=Math.max(0,Math.min(Number(input.max),Math.floor(Number(input.value)||0)));
             count+=qty;total+=qty*Number(input.dataset.price);
         });
         if(summary)summary.textContent='Cart: '+count+' items · INR '+total.toFixed(2);
@@ -77,6 +77,12 @@
         button.addEventListener('click',function(){
             var input=document.getElementById(button.dataset.add);
             input.value=Math.min(Number(input.max),(Number(input.value)||0)+1);update();
+        });
+    });
+    form.querySelectorAll('[data-remove]').forEach(function(button){
+        button.addEventListener('click',function(){
+            var input=document.getElementById(button.dataset.remove);
+            input.value=Math.max(0,(Number(input.value)||0)-1);update();
         });
     });
     form.addEventListener('input',update);
