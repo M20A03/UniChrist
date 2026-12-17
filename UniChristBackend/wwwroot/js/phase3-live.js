@@ -4,7 +4,7 @@
     if (!root) return;
     const status=root.querySelector("[data-live-status]"), unread=root.querySelector("[data-live-unread]"),
         refresh=root.querySelector("[data-live-refresh]"), metrics=root.querySelector("[data-live-metrics]"), latest=root.querySelector("[data-live-latest]");
-    let running=false, expired=false, timer, failures=0, lastId=null, lastSignature="", lastUnread=null;
+    let running=false, expired=false, timer, failures=0, lastId=null, lastSignature="", lastUnread=null, connected=false;
     const changed=root.querySelector("[data-live-changed]");
     const safePath=value=>typeof value==="string"&&/^\/(student|faculty|hod|admin|vendor|security|medical|printing)\/[a-z0-9/-]+$/.test(value);
     const refreshInterval = document.querySelector("[data-academic-live]") ? 4000 : 15000;
@@ -36,7 +36,7 @@
             if(lastId!==null&&first.id!==lastId&&document.querySelector("[data-inbox-page]"))latest.textContent+=" · New activity available. Open Inbox to see it.";
             lastId=first.id;
         }else{latest.hidden=true;latest.textContent="";lastId=null;}
-        status.textContent="Updated "+new Intl.DateTimeFormat("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Asia/Kolkata"}).format(new Date())+" IST · refreshes every "+(refreshInterval/1000)+" seconds";
+        if(!connected){status.textContent="Live updates connected · refreshes every "+(refreshInterval/1000)+" seconds";connected=true;}
     }
     function schedule(){clearTimeout(timer);if(!expired&&!document.hidden)timer=setTimeout(sync, Math.min(120000,refreshInterval*2**failures));}
     async function sync(){
@@ -48,7 +48,7 @@
             if(response.redirected||response.status===401||response.status===403){expired=true;status.textContent="Session ended. Sign in again for live updates.";return;}
             if(!response.ok||!response.headers.get("content-type")?.includes("application/json"))throw Error("Feed unavailable");
             render(await response.json());failures=0;
-        }catch{failures=Math.min(3,failures+1);status.textContent="Connection unavailable · showing last loaded data. Retrying automatically.";}
+        }catch{failures=Math.min(3,failures+1);connected=false;status.textContent="Connection unavailable · showing last loaded data. Retrying automatically.";}
         finally{clearTimeout(timeout);running=false;refresh.disabled=expired;schedule();}
     }
     refresh.addEventListener("click",sync);
