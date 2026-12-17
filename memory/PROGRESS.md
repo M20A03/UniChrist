@@ -1,7 +1,7 @@
 # Project Progress Tracker
 
 - **Current Development Phase**: **Phase 1/2 integration + Phase 3 live verification in progress; release remains blocked**.
-- **Current isolated branch**: `chatgpt/unichrist-completion-loop-20261218-v3` at `7ce5f7d0fe7297df6b21d6080b6160e216411c20` (latest source/test commit `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`). Latest completed frontend CI passed on `479fe01`; Phase 2 MySQL 8.0/9 integration passed on `a397c1f`. The latest live-recovery run is pending.
+- **Current isolated branch**: `chatgpt/unichrist-completion-loop-20261218-v3` latest source/test commit `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`; documentation-only commits follow on the same branch. Latest completed frontend CI passed on `479fe01`; Phase 2 MySQL 8.0/9 integration passed on `a397c1f`. The latest live-recovery run is pending.
 - **Build Status**: **PASSED** (`dotnet build UniChristBackend/UniChristBackend.csproj` — `0` errors).
 - **Test Status (latest evidence)**:
   - Static Preview Export (`scripts/export_static_preview.py`): **PASSED** (**93** canonical MVC public pages + `wwwroot/{css,js,images}`, `0` `href="#"`, `0` `__RequestVerificationToken`).
