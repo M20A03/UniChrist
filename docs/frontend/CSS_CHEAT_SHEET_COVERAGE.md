@@ -16,6 +16,10 @@ The five-page CSS reference was reviewed and mapped to the current Razor/CSS imp
 - **Zoom parallax:** seven campus-photo layers with depth values, scroll-progress transforms on desktop, static responsive grid on mobile and no wheel/touch hijacking.
 - **3D card carousel:** event records replace the reference's banking/video content. The active event panel exposes title, date, source-confirmed venue or an explicit unconfirmed label, organiser/campus context and a real event link. Search and schedule filters operate on the same source list; keyboard navigation is scoped to the carousel; mobile uses native horizontal snapping.
 
+## Asset fidelity
+
+The repository currently uses the seven optimized 120×160 WebP derivatives for the helix and gallery story. The full-resolution originals are not yet committed to the repository; do not describe the thumbnails as full-resolution campus photography. The event wheel uses source-linked typographic cards because verified event poster artwork is not available. Only event venues present in source metadata are shown as confirmed.
+
 ## Deliberate exclusions
 
 - No deprecated `marquee`, legacy flexbox alignment properties, old proprietary rotation properties or obsolete browser-only layout hacks.
