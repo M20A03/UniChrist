@@ -1,18 +1,19 @@
 name: UniChrist real HTTP recovery journeys
 on:
   push:
-    branches: [main, phase3-recovery-audit, phase3-concurrency-fix]
+    branches: [main, phase3-recovery-audit, phase3-concurrency-fix, chatgpt/unichrist-completion-loop-20261218-v3]
     paths:
       - 'UniChristBackend/**'
       - 'UniChristBackend.Tests/**'
       - 'tests/verify_recovery_http.js'
       - 'tests/verify_homepage_ribbon.js'
+      - 'tests/verify_campus_experiences.js'
       - 'scripts/export_static_preview.py'
       - '.github/workflows/live-recovery.yml'
   workflow_call:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: unichrist-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -87,20 +88,9 @@ jobs:
             exit 1
           fi
           python3 scripts/export_static_preview.py
+          node tests/verify_campus_experiences.js
           node tests/verify_homepage_ribbon.js
           node tests/verify_recovery_http.js
-      - name: Publish verified static preview snapshot to main
-        if: success() && github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add unichrist-web/public
-          if git diff --cached --quiet; then
-            echo "Static preview is already synchronized."
-          else
-            git commit -m "Sync verified canonical MVC preview"
-            git push origin HEAD:main
-          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
