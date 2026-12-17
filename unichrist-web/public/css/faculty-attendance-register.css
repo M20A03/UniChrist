@@ -1,0 +1,33 @@
+.faculty-register-filter{display:grid;grid-template-columns:minmax(240px,1.3fr) minmax(190px,.8fr) auto;align-items:end;gap:14px}
+.faculty-register-filter>div{min-width:0}
+.faculty-attendance-panel{padding:clamp(16px,2.4vw,28px)}
+.faculty-register-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.faculty-register-heading h2{margin:0 0 6px;color:#0B2343;font:600 22px/1.2 "Source Serif 4",Georgia,serif}
+.faculty-register-heading p,.faculty-register-hint{margin:0;color:#475569;font-size:13px;line-height:1.6}
+.faculty-register-scope{flex:0 0 auto;color:#475569;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #C5A059;padding:4px 0}
+.faculty-register-table-wrap{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;padding-bottom:12px}
+.faculty-register-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;background:#fff}
+.faculty-register-table caption{text-align:left;padding:0 0 10px;color:#475569;font-size:12px}
+.faculty-register-table th{position:sticky;top:0;z-index:1;background:#F6F5F1;color:#334155;font-size:11px;font-weight:700;letter-spacing:.06em;text-align:left;text-transform:uppercase}
+.faculty-register-table th,.faculty-register-table td{padding:12px 14px;border-bottom:1px solid #E2E8F0;vertical-align:middle}
+.faculty-register-table tbody tr{transition:background-color .16s ease}
+.faculty-register-table tbody tr.is-dirty{background:#FFF9EC;box-shadow:inset 3px 0 #C5A059}
+.faculty-register-student{color:#182230;font-size:14px;font-weight:600}
+.faculty-register-id{color:#64748B;font-size:12px;font-variant-numeric:tabular-nums}
+.faculty-register-status{min-width:160px;max-width:240px;min-height:44px}
+.faculty-register-summary{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:13px 0 4px;background:#fff;border-top:1px solid #DCE3E8}
+.faculty-register-counts{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#475569;font-size:12px}
+.faculty-register-counts strong{color:#0B2343;font-size:15px;font-variant-numeric:tabular-nums}
+.faculty-register-dirty{padding-left:14px;border-left:1px solid #DCE3E8;color:#8A5A10}
+.faculty-register-feedback{flex:1 1 100%;min-height:18px;margin:0;color:#475569;font-size:12px}
+.faculty-register-hint{margin-top:12px}
+.faculty-register-state{display:inline-block;padding:4px 8px;border:1px solid #DCE3E8;color:#334155;font-size:11px;font-weight:600}
+.faculty-register-state.is-present{border-color:#9BB7A7;color:#24543A}
+.faculty-register-state.is-absent{border-color:#D6B0AA;color:#8B3028}
+.faculty-assessment-row{padding:16px 0;border-bottom:1px solid #E2E8F0}
+.faculty-assessment-row h3{margin:0 0 12px;color:#0B2343;font-size:15px}
+.faculty-assessment-row form{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr)) auto;align-items:end;gap:10px}
+.faculty-assessment-row .uc-input{min-width:0}
+.faculty-register-table select:focus-visible,.faculty-register-filter :focus-visible,.faculty-register-summary button:focus-visible{outline:3px solid #C5A059;outline-offset:3px}
+@media(max-width:760px){.faculty-register-filter{grid-template-columns:1fr}.faculty-register-heading{display:block}.faculty-register-scope{display:inline-block;margin-top:10px}.faculty-register-summary{align-items:flex-start}.faculty-register-counts{gap:10px 14px}.faculty-register-dirty{padding-left:0;border-left:0}.faculty-assessment-row form{grid-template-columns:repeat(2,minmax(0,1fr))}.faculty-assessment-row form button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.faculty-register-table tbody tr{transition:none}}

@@ -8,3 +8,15 @@
 @media(prefers-reduced-motion:reduce){.byc-photo-content,.byc-scroll,.media-figure img,.media-open img{animation:none!important;transition:none!important}}
 
 .byc-photo-content .byc-secondary:hover{background:#fff;color:#102A43}.byc-photo-caption{font-size:12px}.media-figure figcaption{font-size:12px}.byc-media-grid p,.media-life-list p{font-size:16px}.media-gallery-item h2{font-weight:400}.byc-photo-content h1 em{font-style:normal}.byc-hero-disclosure{font-size:12px;line-height:1.5}
+
+/* University editorial polish: architecture-first photography and readable, generous hierarchy. */
+.byc-photo-hero{min-height:clamp(510px,78svh,840px);background-position:center 45%}
+.byc-photo-hero:before{background:linear-gradient(90deg,#061628e8 0%,#061628a8 48%,#06162820 100%),linear-gradient(0deg,#061628b0,transparent 30%)}
+.byc-photo-content h1{font-size:clamp(46px,6.8vw,98px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.byc-photo-content .byc-kicker{letter-spacing:.16em;margin-bottom:20px}
+.byc-photo-content p{max-width:50ch;line-height:1.75}
+.byc-photo-content .byc-primary,.byc-photo-content .byc-secondary{border-radius:2px}
+.byc-media-grid{gap:clamp(24px,5vw,72px)}
+.byc-media-grid h3{font-weight:400;line-height:1.12}
+.media-figure figcaption{border-bottom:1px solid #d9dedc}
+@media(max-width:640px){.byc-photo-hero{min-height:clamp(490px,75svh,640px)}.byc-photo-hero:before{background:linear-gradient(90deg,#061628d9,#0616288f),linear-gradient(0deg,#061628b0,transparent 30%)}.byc-photo-content h1{font-size:clamp(40px,10vw,60px)}}

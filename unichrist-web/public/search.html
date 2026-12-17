@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>University Search - CHRIST (Deemed to be University) | Bangalore Yeshwanthpur</title>
+    <title>University Search - UniChrist | Independent Campus Prototype</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +14,12 @@
     <link rel="stylesheet" href="/css/byc-portal.css" />
     <link rel="stylesheet" href="/css/unichrist-ui.css" />
     <link rel="stylesheet" href="/css/responsive-portal.css" />
-    
-<link rel="stylesheet" href="/css/flagship-public.css">
+     <link rel="stylesheet" href="/css/flagship-public.css" /> 
 </head>
 <body data-workspace="public" data-static-preview="true">
 <div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
+    <aside aria-label="Project disclosure" style="padding:8px 16px;text-align:center;font-size:13px;line-height:1.5;background:#f1f5f9;color:#0f172a;border-bottom:1px solid #cbd5e1;">Independent student project &bull; Not an official university website. Do not submit real university credentials or personal admission information.</aside>
 
     <!-- 1. Top Institutional Utility Strip (No public role switchers) -->
     <div class="top-utility-strip">
@@ -31,12 +31,12 @@
                     <span class="mobile-only-sub">BYC &bull; Bengaluru</span>
                 </span>
                 <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
-                <a href="/admissions" class="utility-link utility-hide-mobile">Admissions 2026</a>
+                <a href="/admissions" class="utility-link utility-hide-mobile">Admissions</a>
                 <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
                 <a href="/about" class="utility-link utility-hide-mobile">NAAC A+ Accredited</a>
             </div>
             <div class="utility-right">
-                <a href="/contact" class="utility-link utility-hide-mobile">Campus Directory</a>
+                <a href="/contact/directory" class="utility-link utility-hide-mobile">Campus Directory</a>
                 <span class="utility-sep utility-hide-mobile" aria-hidden="true">|</span>
                 <a href="/Account/Login" class="utility-link" style="font-weight:600; color:#DFBF7A;">
                     <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Portal Sign In
@@ -293,10 +293,10 @@
         </div>
     </nav>
 
-    <main id="main-content" class="public-editorial-main"><div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / UniChrist</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic prototype</span><h1>Find the information you need.</h1><p>Search the academic prototype by keyword and category.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-magnifying-glass"></i></span></div></div></section><aside class="fx-source fx-frame" role="note">Search results include example programmes, news and events, not a live official university index.</aside>
-        
+    <main id="main-content" class="public-editorial-main">
+                
 
-<section class="uc-container" style="padding:48px 24px;">
+<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / UniChrist</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic prototype</span><h1>Find the information you need.</h1><p>Search the academic prototype by keyword and category.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-magnifying-glass"></i></span></div></div></section><aside class="fx-source fx-frame" role="note">Search results include example programmes, news and events, not a live official university index.</aside><section class="uc-container" style="padding:48px 24px;">
     <h2 style="font-size:24px; margin-bottom:12px;">Explore results</h2>
     <form action="/search" method="get" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
         <label for="globalSearchBox" class="skip-link">Search public university content</label>
@@ -416,20 +416,85 @@
                 <h2 style="font-size:17px; margin:8px 0 4px;">Admissions Cycle 2026&#x2013;2027 Guidelines Published for BYC Programmes</h2>
                 <p style="font-size:13px; color:#475569; margin:0;">November 2026 &#x2022; Prospective applicants can review UG and PG eligibility criteria, selection rounds, and official application pathways.</p>
             </a>
+            <a href="/events/details/finovate-capital-markets-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">Capital Markets for Everyone</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">6 November 2026 &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/elevare-fireside-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">Fireside Chat on Student Engagement</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">29 October 2026 &#x2022; Seminar Hall 1</p>
+            </a>
+            <a href="/events/details/stratix-leadership-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">Team Building &amp; Cross-Functional Leadership for Data Analysts</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">9 September 2026 &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/people-orientation-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">PEOPLE Club Orientation</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">7 July 2026 &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/cubyc-fest-2027" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">CUBYC FEST 2027</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">January 2027 &#xB7; exact dates unconfirmed &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/lumina-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">LUMINA &#x2014; Illuminating Life with Joy</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">10 December 2026 &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/rotaract-installation-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">Rotaract Club Installation</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">4 November 2026 &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/aarambh-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">AARAMBH 2026 (SRISHTI)</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">18 September 2026 &#x2022; Activity Hub, Central Block</p>
+            </a>
+            <a href="/events/details/cubyc-spo-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">CUBYC-SPO 2026&#x2013;27</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">15 September 2026 &#xB7; inauguration &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/samagra-valedictory-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">SAMAGRA Association Valedictory</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">25 February 2026 &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/fractal-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">FRACTAL 2026</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">19 February 2026 &#x2022; BYC</p>
+            </a>
+            <a href="/events/details/vizerion-drive-2025" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">Vizerion Gaming Club Promotion Drive</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">22 August 2025 &#x2022; A Block T-Junction</p>
+            </a>
+            <a href="/events/details/swo-orientation-2024" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
+                <span class="uc-status uc-status-info">Event</span>
+                <h2 style="font-size:17px; margin:8px 0 4px;">SWO Orientation</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">6 July 2024 &#x2022; C511</p>
+            </a>
             <a href="/events/details/byc-tech-symposium-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
                 <span class="uc-status uc-status-info">Event</span>
-                <h2 style="font-size:17px; margin:8px 0 4px;">CHRIST BYC Tech Symposium 2026</h2>
-                <p style="font-size:13px; color:#475569; margin:0;">December 18, 2026 &#x2022; Main Auditorium, Block A</p>
+                <h2 style="font-size:17px; margin:8px 0 4px;">Retired sample: Technology symposium</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">No confirmed date &#x2022; Not applicable</p>
             </a>
             <a href="/events/details/dbms-hackathon-2026" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
                 <span class="uc-status uc-status-info">Event</span>
-                <h2 style="font-size:17px; margin:8px 0 4px;">Inter-Departmental Coding &amp; DBMS Challenge</h2>
-                <p style="font-size:13px; color:#475569; margin:0;">December 22, 2026 &#x2022; Lab 201, Block B</p>
+                <h2 style="font-size:17px; margin:8px 0 4px;">Retired sample: Coding and database challenge</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">No confirmed date &#x2022; Not applicable</p>
             </a>
             <a href="/events/details/darpan-cultural-evening" class="uc-card sr-card" data-cat="Event" style="text-decoration:none; color:inherit;">
                 <span class="uc-status uc-status-info">Event</span>
-                <h2 style="font-size:17px; margin:8px 0 4px;">Annual Cultural Evening &#x2014; Darpan</h2>
-                <p style="font-size:13px; color:#475569; margin:0;">January 9, 2027 &#x2022; Central Lawn, BYC</p>
+                <h2 style="font-size:17px; margin:8px 0 4px;">Retired sample: Cultural evening</h2>
+                <p style="font-size:13px; color:#475569; margin:0;">No confirmed date &#x2022; Not applicable</p>
             </a>
             <a href="/admissions" class="uc-card sr-card" data-cat="Admissions" style="text-decoration:none; color:inherit;">
                 <span class="uc-status uc-status-info">Admissions</span>
@@ -470,8 +535,9 @@
     </div>
 </section>
 
+</div>
 
-    </div></main>
+    </main>
 
     <!-- Institutional Footer -->
     <footer class="institutional-footer" style="background:#07172C; color:#CBD5E1; padding:48px 0 24px; border-top:3px solid var(--christ-gold);">
@@ -495,7 +561,7 @@
                 <ul style="list-style:none; padding:0; margin:0; font-size:13px; line-height:2;">
                     <li><a href="/about/history" style="color:#CBD5E1; text-decoration:none;">History &amp; Heritage</a></li>
                     <li><a href="/about/leadership" style="color:#CBD5E1; text-decoration:none;">University Leadership</a></li>
-                    <li><a href="/Account/Login" style="color:#CBD5E1; text-decoration:none;">University ERP Sign In</a></li>
+                    <li><a href="/Account/Login" style="color:#CBD5E1; text-decoration:none;">Demo ERP Sign In</a></li>
                     <li><a href="/Home/Privacy" style="color:#CBD5E1; text-decoration:none;">Privacy &amp; Prototype Disclosure</a></li>
                 </ul>
             </div>

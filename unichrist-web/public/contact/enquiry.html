@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Send the right enquiry - UniChrist Academic Prototype</title>
+    <title>Send the right enquiry - UniChrist | Independent Campus Prototype</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +14,12 @@
     <link rel="stylesheet" href="/css/byc-portal.css" />
     <link rel="stylesheet" href="/css/unichrist-ui.css" />
     <link rel="stylesheet" href="/css/responsive-portal.css" />
-    
-<link rel="stylesheet" href="/css/byc-flagship.css" />
+     <link rel="stylesheet" href="/css/byc-flagship.css" /> 
 </head>
 <body data-workspace="public" data-static-preview="true">
 <div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;"><strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the canonical ASP.NET Core 8.0 MVC application (UniChristBackend). Live MySQL authentication and ERP transactions require the .NET + MySQL server.</div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
+    <aside aria-label="Project disclosure" style="padding:8px 16px;text-align:center;font-size:13px;line-height:1.5;background:#f1f5f9;color:#0f172a;border-bottom:1px solid #cbd5e1;">Independent student project &bull; Not an official university website. Do not submit real university credentials or personal admission information.</aside>
 
     <!-- 1. Top Institutional Utility Strip (No public role switchers) -->
     <div class="top-utility-strip">
@@ -294,8 +294,10 @@
     </nav>
 
     <main id="main-content" class="public-editorial-main">
+                
 <div class="byc-contact"><section class="byc-contact-hero"><div class="byc-frame"><nav class="uc-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/contact">Contact</a> / Send the right enquiry</nav><span class="byc-kicker">Bangalore Yeshwanthpur Campus</span><h1>Send the right enquiry</h1><p class="byc-copy">Contact the official campus office. This prototype offers a local drafting tool without collecting or sending personal information.</p><nav class="byc-contact-nav" aria-label="Contact sections"><a href="/contact">Overview</a><a href="/contact/directory">Campus directory</a><a href="/contact/departments">Academic contacts</a><a href="/contact/directions">Directions</a><a href="/contact/visit-campus">Plan a visit</a><a href="/contact/enquiry" aria-current="page">Enquiry</a></nav></div></section><section class="byc-band"><div class="byc-frame byc-split"><div><div class="byc-contact-card"><h2>Prepare a message</h2><p>Choose a topic and write a non-sensitive question. Nothing is submitted or stored. Copy your draft or open your own email app to send it yourself.</p><form id="contactPreviewForm"><label class="uc-label" for="cpTopic">Topic</label><select id="cpTopic" class="uc-select"><option>General campus enquiry</option><option>Admissions information</option><option>Campus visit</option><option>Academic department</option></select><label class="uc-label" for="cpMsg" style="margin-top:12px">Question</label><textarea id="cpMsg" class="uc-textarea" rows="5" required maxlength="1200" placeholder="Write your question without private identifiers"></textarea><button type="submit" class="uc-btn uc-btn-primary" style="margin-top:12px">Prepare draft</button></form><div id="cpStatus" hidden><p role="status">Draft prepared locally. Review before sending.</p><textarea id="cpDraft" class="uc-textarea" rows="6" readonly aria-label="Prepared draft"></textarea><div class="byc-actions" style="margin-top:12px"><button type="button" id="cpCopy" class="uc-btn uc-btn-outline">Copy draft</button><a id="cpMail" class="uc-btn uc-btn-primary" href="mailto:mail.yeshwanthpur@christuniversity.in">Open email app</a></div><p id="cpCopyStatus" role="status"></p></div></div></div><aside class="byc-contact-card"><h2>Campus contact</h2><address>CHRIST (Deemed to be University)<br>Bangalore Yeshwanthpur Campus<br>Nagasandra, Near Tumkur Road<br>Bengaluru, Karnataka 560073</address><p><a href="tel:+918069896666">+91 80 6989 6666</a><br><a href="tel:+918069896667">+91 80 6989 6667</a><br><a href="mailto:mail.yeshwanthpur@christuniversity.in">mail.yeshwanthpur@christuniversity.in</a></p><a href="https://byc.christuniversity.in/bangalore-yeshwanthpur-campus" target="_blank" rel="noopener noreferrer">Official campus profile <span aria-hidden="true">↗</span></a></aside></div></section></div>
-</main>
+
+    </main>
 
     <!-- Institutional Footer -->
     <footer class="institutional-footer" style="background:#07172C; color:#CBD5E1; padding:48px 0 24px; border-top:3px solid var(--christ-gold);">
@@ -319,7 +321,7 @@
                 <ul style="list-style:none; padding:0; margin:0; font-size:13px; line-height:2;">
                     <li><a href="/about/history" style="color:#CBD5E1; text-decoration:none;">History &amp; Heritage</a></li>
                     <li><a href="/about/leadership" style="color:#CBD5E1; text-decoration:none;">University Leadership</a></li>
-                    <li><a href="/Account/Login" style="color:#CBD5E1; text-decoration:none;">University ERP Sign In</a></li>
+                    <li><a href="/Account/Login" style="color:#CBD5E1; text-decoration:none;">Demo ERP Sign In</a></li>
                     <li><a href="/Home/Privacy" style="color:#CBD5E1; text-decoration:none;">Privacy &amp; Prototype Disclosure</a></li>
                 </ul>
             </div>
@@ -338,9 +340,6 @@
 
     <script src="/js/unichrist-store.js"></script>
     <script src="/js/public-navigation.js" defer></script>
-    
-
-
-<script src="/js/byc-contact.js"></script>
+     <script src="/js/byc-contact.js"></script> 
 </body>
 </html>
