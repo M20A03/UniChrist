@@ -18,6 +18,9 @@ on:
       - '.github/workflows/**'
 permissions:
   contents: read
+concurrency:
+  group: unichrist-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   backend:
     uses: ./.github/workflows/backend-phase2.yml
