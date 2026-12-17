@@ -1,7 +1,7 @@
 # Session Handoff
 
 - **Most Recent Task**: Eliminated generic `TopicDetail.cshtml` and implemented 19 dedicated Research, Placements, and Campus Life Razor views + searchable Contact directory, expanded the public Mega Menu to 6 accessible panels, upgraded Student Dashboard & Attendance (progress bars + 85% margin calculator), added `UniChristDemoStore.escapeHtml` XSS hardening, exported 93 static preview pages (`0` `href="#"`, `0` `__RequestVerificationToken`), passed Playwright E2E (`62` public routes, `6` Mega Menus + `Escape`, `8` viewports, `0` console errors, `20` full-page catalogue screenshots), synchronized all `docs/frontend/` registers, and obtained Independent Critic verdict (`PASS WITH NOTED LIMITATIONS`).
-- **Exact Next Action**: Present the concise Phase 1 completion report with clickable links to `VISUAL_QA_CATALOGUE.md`, `FRONTEND_TEST_REPORT.md`, and screenshots for user's explicit Phase 1 approval before pushing to GitHub or starting Phase 2 (MySQL).
+- **Exact Next Action**: Wait for the latest `UniChrist real HTTP recovery journeys` run on branch head `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`; fix any browser/HTTP failures, then update the 84-case matrix and handoff. Do not merge to `main`, deploy Vercel/Railway, or claim final certification until user approval and all release gates are satisfied.
 
 
 ## ChatGPT flagship branch — batch 01
@@ -74,3 +74,12 @@ Main recovery merged; Android SDK correction passed. Web/backend post-merge CI a
 5. Implement the remaining public pages, the full ZoomParallax gallery using suitable high-resolution assets, and the Events/Clubs 3D carousel with verified event data.
 6. Integrate full-resolution campus photos into large surfaces; the committed 120×160 variants are thumbnail-only.
 7. Re-run the 84-case matrix, full browser/device/responsive checks, and certification gates. No production deployment or release certification is claimed.
+
+
+## Current branch status — 18 December 2026
+
+- Branch: `chatgpt/unichrist-completion-loop-20261218-v3`; latest head `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`.
+- Frontend CI passed Chromium/Firefox/WebKit on `479fe01`; Phase 2 MySQL 8.0/9 integration passed on `a397c1f`. The latest reduced-motion assertion and the live-recovery journey on `8c4c467` are pending.
+- The live-recovery test now runs campus experience checks in Chromium, Firefox and WebKit, then a real Kestrel + disposable MySQL journey for two students and one faculty account. The test captures screenshots/results and exports a static preview artifact only; it does not push to main.
+- Next after CI: review the artifact/screenshots, update only evidence-supported acceptance rows, continue remaining HOD/Admin/campus-service journeys and page-specific visual QA, then verify production deployment only after authorization.
+- Limitations: 84-case matrix incomplete; full-resolution originals not committed (only 120×160 derivatives); no verified event posters for all events; no physical-device or production verification.
