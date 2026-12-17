@@ -1,0 +1,90 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '../unichrist-web/public');
+const out = path.resolve('artifacts/recovery-http');
+fs.mkdirSync(out, { recursive: true });
+const types = { '.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'application/javascript', '.webp':'image/webp', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.woff2':'font/woff2' };
+function resolve(raw) {
+  const pathname = decodeURIComponent(new URL(raw, 'http://localhost').pathname);
+  const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+  if (file !== root && !file.startsWith(root + path.sep)) return null;
+  for (const candidate of [file, file + '.html', path.join(file, 'index.html')]) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+  }
+  return null;
+}
+const server = http.createServer((req, res) => {
+  const file = resolve(req.url || '/');
+  if (!file) { res.writeHead(404); res.end('Not found'); return; }
+  res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+async function runCase(browser, width, reducedMotion) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion });
+  await context.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => { if (response.url().startsWith(base + '/') && response.status() >= 400) errors.push('HTTP ' + response.status() + ' ' + response.url()); });
+  const response = await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  assert.equal(response && response.status(), 200, 'Homepage must render from the canonical export');
+  const helix = page.locator('[data-helix-story]');
+  assert.equal(await helix.count(), 1, 'Homepage must contain exactly one seven-scene ribbon');
+  await helix.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('[data-helix-story]')?.classList.contains('is-visible'), { timeout: 5000 });
+  const cards = page.locator('[data-helix-story] .byc-helix-card');
+  assert.equal(await cards.count(), 7, 'All seven supplied campus scenes must be present');
+  const data = await cards.evaluateAll(nodes => nodes.map(node => {
+    const image = node.querySelector('img');
+    return { href: node.getAttribute('href'), src: image?.getAttribute('src'), alt: image?.getAttribute('alt'), width: image?.naturalWidth, height: image?.naturalHeight, focusable: node.tabIndex >= 0 };
+  }));
+  for (const card of data) {
+    assert.ok(card.href && card.href.startsWith('/'), 'Every scene must link to a local destination');
+    assert.ok(resolve(card.href), 'Scene destination must exist in the exported route set: ' + card.href);
+    assert.ok(card.src && card.src.startsWith('/images/campus-redesign/'), 'Every scene must use a supplied campus photo variant');
+    assert.ok(card.alt && card.alt.trim(), 'Every campus photo needs descriptive alternative text');
+    assert.equal(card.width, 120, 'Ribbon images must retain their optimized intrinsic width');
+    assert.equal(card.height, 160, 'Ribbon images must retain their optimized intrinsic height');
+    assert.ok(card.focusable, 'Every scene link must be keyboard focusable');
+  }
+  if (width <= 560) {
+    const layout = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth, stage: document.querySelector('.byc-helix-stage')?.scrollWidth, client: document.querySelector('.byc-helix-stage')?.clientWidth }));
+    assert.ok(layout.page <= layout.viewport + 4, 'Mobile page must not overflow horizontally');
+    assert.ok(layout.stage > layout.client, 'Mobile ribbon should use its own horizontal scroll region');
+  } else {
+    const transforms = await cards.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).transform));
+    assert.ok(transforms.every(value => value !== 'none'), 'Desktop cards should use the 3D ribbon composition');
+  }
+  if (reducedMotion === 'reduce') {
+    const motion = await cards.first().evaluate(node => ({ opacity: getComputedStyle(node).opacity, transform: getComputedStyle(node).transform, transition: getComputedStyle(node).transitionDuration }));
+    assert.equal(motion.opacity, '1', 'Reduced-motion users must see all content immediately');
+    assert.equal(motion.transform, 'none', 'Reduced-motion users must not receive 3D transforms');
+  }
+  await cards.first().focus();
+  assert.equal(await cards.first().evaluate(node => document.activeElement === node), true, 'Ribbon links must accept keyboard focus');
+  if (width === 1440) await page.screenshot({ path: path.join(out, 'homepage-ribbon-desktop.png'), fullPage: true, animations: 'disabled' });
+  if (width === 390) await page.screenshot({ path: path.join(out, reducedMotion === 'reduce' ? 'homepage-ribbon-mobile-reduced.png' : 'homepage-ribbon-mobile.png'), fullPage: true, animations: 'disabled' });
+  assert.deepEqual(errors, [], 'Homepage ribbon must not generate browser errors or failed local requests');
+  await context.close();
+}
+let base;
+async function main() {
+  await new Promise(resolveListen => server.listen(0, '127.0.0.1', resolveListen));
+  base = 'http://127.0.0.1:' + server.address().port;
+  const browser = await chromium.launch({ headless: true });
+  try {
+    await runCase(browser, 1440, 'no-preference');
+    await runCase(browser, 390, 'no-preference');
+    await runCase(browser, 390, 'reduce');
+    console.log('Homepage ribbon export verification passed: desktop, mobile, reduced motion, 7 images and 7 local destinations.');
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+main().catch(error => { console.error(error); process.exitCode = 1; server.close(); });
