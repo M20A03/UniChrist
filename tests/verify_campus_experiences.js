@@ -96,6 +96,12 @@ async function main(){
   await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-helix-story]').offsetTop+200));
   await page.waitForTimeout(80);
   assert.equal(await page.locator('[data-helix-story] .byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')),'-360px','reduced motion must keep the helix static');
+  await page.goto(base+'/events',{waitUntil:'load'});
+  const reducedStage=await page.locator('.ce-wheel-stage').boundingBox();
+  const reducedWheel=await page.locator('[data-ce-wheel]').evaluate(el=>el.style.transform);
+  await reduced.mouse.move(reducedStage.x+12,reducedStage.y+12);
+  await reduced.mouse.move(reducedStage.x+reducedStage.width-12,reducedStage.y+reducedStage.height-12);
+  assert.equal(await page.locator('[data-ce-wheel]').evaluate(el=>el.style.transform),reducedWheel,'reduced motion must disable decorative pointer tilt');
   await page.goto(base+'/campus-life/gallery',{waitUntil:'load'});
   await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-campus-zoom]').offsetTop+200));
   await page.waitForTimeout(80);
