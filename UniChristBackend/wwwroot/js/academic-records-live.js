@@ -8,7 +8,7 @@
     const empty = root.querySelector("[data-academic-empty]");
     const body = view === "attendance" ? root.querySelector("#studentAttendanceRows")
         : view === "marks" ? root.querySelector("#studentScoreRows") : null;
-    let running = false, stopped = false, controller = null, lastSignature = "", pendingSync = false, pendingEvent = null;
+    let running = false, stopped = false, controller = null, lastSignature = "", pendingSync = false, pendingEvent = null, retryTimer = null, failures = 0;
 
     function values(record) {
         if (view === "attendance") return [record.date, record.course, record.period ?? "—", record.present ? "Present" : "Absent"];
@@ -34,7 +34,7 @@
                 if (cell.textContent !== next) { if (wasPresent) changed = true; cell.textContent = next; }
             });
             while (row.children.length > cells.length) row.lastElementChild.remove();
-            if (changed) row.classList.add("academic-record-updated");
+            if (changed) { row.classList.add("academic-record-updated"); window.setTimeout(() => row.classList.remove("academic-record-updated"), 950); }
             fragment.append(row);
         }
         body.replaceChildren(fragment);
@@ -67,6 +67,8 @@
             }
             if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) throw new Error("Academic snapshot unavailable");
             const data = await response.json();
+            clearTimeout(retryTimer);
+            failures = 0;
             if (!Array.isArray(data.attendance) || !Array.isArray(data.scores) || !data.summary ||
                 !Number.isInteger(data.summary.total) || !Number.isInteger(data.summary.present)) throw new Error("Invalid academic snapshot");
             const signature = JSON.stringify(data);
@@ -87,18 +89,24 @@
                 if (notice) notice.hidden = true;
             }
         } catch (error) {
-            if (error.name !== "AbortError" && status) status.textContent = "We couldn’t refresh academic records. Showing the last saved data.";
+            if (error.name !== "AbortError") {
+                failures = Math.min(4, failures + 1);
+                if (status) status.textContent = "We couldn’t refresh academic records. Showing the last saved data; retrying automatically.";
+                clearTimeout(retryTimer);
+                retryTimer = window.setTimeout(() => sync(), Math.min(60000, 4000 * (2 ** failures)));
+            }
         } finally {
             running = false;
             controller = null;
-            if (pendingSync && !document.hidden && !stopped) { const next = pendingEvent; pendingSync = false; pendingEvent = null; sync(next); }
+            if (pendingSync && !document.hidden && !stopped && failures === 0) { const next = pendingEvent; pendingSync = false; pendingEvent = null; sync(next); }
+            else if (failures > 0) { pendingSync = false; pendingEvent = null; }
         }
     }
     document.addEventListener("unichrist:academic-records-changed", event => sync(event));
     document.addEventListener("visibilitychange", () => {
-        if (document.hidden) controller?.abort();
+        if (document.hidden) { clearTimeout(retryTimer); controller?.abort(); }
         else sync();
     });
-    window.addEventListener("online", () => sync());
+    window.addEventListener("online", () => { clearTimeout(retryTimer); failures = 0; sync(); });
     sync();
 })();
