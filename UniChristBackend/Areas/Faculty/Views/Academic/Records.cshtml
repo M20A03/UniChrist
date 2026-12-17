@@ -1,31 +1,196 @@
-@model UniChristBackend.Models.AcademicWorkspace
-@{ Layout="_FacultyLayout"; bool marks=ViewBag.IsMarks==true; string url=marks?"/faculty/marks":"/faculty/attendance"; ViewData["Title"]=marks?"Assessment register":"Attendance register"; }
-<section class="uw-intro"><div><h1>@ViewData["Title"]</h1><p>Only your assigned timetable slots and active students in the matching department and section can be edited.</p></div></section>
+@using UniChristBackend.Models
+@model AcademicWorkspace
+@{
+    Layout = "_FacultyLayout";
+    bool marks = ViewBag.IsMarks == true;
+    string url = marks ? "/faculty/marks" : "/faculty/attendance";
+    string sessionText = ViewBag.AttendanceSessionDate as string ?? "";
+    DateOnly? sessionDate = DateOnly.TryParse(sessionText, out var parsedDate) ? parsedDate : null;
+    var submittedEntries = ViewBag.SubmittedAttendanceEntries as List<AttendanceBatchEntryInput>;
+    var submittedByStudent = submittedEntries?.GroupBy(x => x.StudentId).ToDictionary(g => g.Key, g => g.Last().Status)
+        ?? new Dictionary<int, string>();
+    ViewData["Title"] = marks ? "Assessment register" : "Attendance register";
+}
+@section Styles {
+    @if (!marks) { <link rel="stylesheet" href="~/css/faculty-attendance-register.css" asp-append-version="true" /> }
+}
+<section class="uw-intro">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>Only your assigned timetable slots and active students in the matching department and section can be edited.</p>
+    </div>
+</section>
 @if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
 @if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
-<section class="uc-card"><form method="get" action="@url"><label class="uc-label" for="scheduleId">Assigned timetable slot</label><select class="uc-select" id="scheduleId" name="scheduleId" required><option value="">Choose a slot</option>
-@foreach(var slot in Model.Schedules){<option value="@slot.ScheduleId" selected="@(slot.ScheduleId==Model.SelectedSchedule)">@slot.CourseCode · @slot.ClassSection · @slot.DayOfWeek · Period @slot.PeriodNumber</option>}</select><button class="uc-btn uc-btn-primary" type="submit">Load register</button></form></section>
-@if(Model.SelectedSchedule.HasValue){<section class="uc-card"><h2>Student register</h2>@if(Model.Students.Count==0){<p>No students in this assignment.</p>}
-@if(!marks && Model.Students.Count>0){
-<form action="/faculty/attendance/batch" method="post" class="uc-card" style="margin:16px 0;padding:18px;background:#f7f9fc">
-@Html.AntiForgeryToken()
-<input type="hidden" name="scheduleId" value="@Model.SelectedSchedule"/>
-<h3>Take attendance for the whole class</h3>
-<p>All students start as present. Uncheck anyone who is absent. Saving updates the complete register together.</p>
-<label class="uc-label" for="batch-date">Session date (must match the timetable day)</label>
-<input class="uc-input" id="batch-date" type="date" name="date" min="@DateTime.UtcNow.AddMinutes(330).AddDays(-180).ToString("yyyy-MM-dd")" max="@DateTime.UtcNow.AddMinutes(330).ToString("yyyy-MM-dd")" required/>
-<fieldset style="border:1px solid #dce3e8;border-radius:12px;padding:14px;margin:14px 0">
-<legend>Students present</legend>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
-@foreach(var student in Model.Students){<label style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #e2e8f0;border-radius:8px"><input type="checkbox" name="presentStudentIds" value="@student.Id" checked/><span>@student.Name <small>@student.RegisterNumber</small></span></label>}
-</div>
-</fieldset>
-<button class="uc-btn uc-btn-primary" type="submit">Save class attendance</button>
-</form>
+@if (ViewBag.AttendanceError is string attendanceError) { <p class="uc-alert" role="alert">@attendanceError</p> }
+
+<section class="uc-card">
+    <form method="get" action="@url" class="faculty-register-filter">
+        <div>
+            <label class="uc-label" for="scheduleId">Assigned timetable slot</label>
+            <select class="uc-select" id="scheduleId" name="scheduleId" required>
+                <option value="">Choose a slot</option>
+                @foreach (var slot in Model.Schedules)
+                {
+                    <option value="@slot.ScheduleId" selected="@(slot.ScheduleId == Model.SelectedSchedule)">@slot.CourseCode · @slot.ClassSection · @slot.DayOfWeek · Period @slot.PeriodNumber</option>
+                }
+            </select>
+        </div>
+        @if (!marks)
+        {
+            <div>
+                <label class="uc-label" for="attendance-session-date">Session date</label>
+                <input class="uc-input" id="attendance-session-date" type="date" name="date" value="@sessionText"
+                       min="@DateTime.UtcNow.AddMinutes(330).AddDays(-180).ToString("yyyy-MM-dd")"
+                       max="@DateTime.UtcNow.AddMinutes(330).ToString("yyyy-MM-dd")" required />
+            </div>
+        }
+        <button class="uc-btn uc-btn-primary" type="submit">Load register</button>
+    </form>
+</section>
+
+@if (Model.SelectedSchedule.HasValue)
+{
+    @if (!marks)
+    {
+        <section class="uc-card faculty-attendance-panel">
+            <div class="faculty-register-heading">
+                <div>
+                    <h2>Class attendance</h2>
+                    @if (sessionDate.HasValue)
+                    {
+                        <p>@Model.Students.Count student(s) · @sessionDate.Value.ToString("dd MMM yyyy") · one class session</p>
+                    }
+                    else
+                    {
+                        <p>Choose a session date above to load the saved statuses for that class.</p>
+                    }
+                </div>
+                <span class="faculty-register-scope">Assigned class only</span>
+            </div>
+            @if (Model.Students.Count == 0)
+            {
+                <p>No active students are assigned to this course and section.</p>
+            }
+            else if (!sessionDate.HasValue)
+            {
+                <p class="faculty-register-hint">Select a date matching the timetable day, then choose Load register. No attendance is marked until you explicitly save it.</p>
+            }
+            else
+            {
+                <form action="/faculty/attendance/batch" method="post" data-attendance-register>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="scheduleId" value="@Model.SelectedSchedule" />
+                    <input type="hidden" name="date" value="@sessionDate.Value.ToString("yyyy-MM-dd")" />
+                    <div class="faculty-register-table-wrap">
+                        <table class="faculty-register-table">
+                            <caption>Attendance statuses for @sessionDate.Value.ToString("dd MMMM yyyy")</caption>
+                            <thead>
+                                <tr><th scope="col">Student</th><th scope="col">Register number</th><th scope="col">Attendance status</th></tr>
+                            </thead>
+                            <tbody>
+                                @for (var index = 0; index < Model.Students.Count; index++)
+                                {
+                                    var student = Model.Students[index];
+                                    var saved = Model.Attendance.FirstOrDefault(x => x.StudentId == student.Id && x.SessionDate == sessionDate.Value);
+                                    var initialStatus = saved == null ? "unmarked" : saved.Present ? "present" : "absent";
+                                    var status = submittedByStudent.TryGetValue(student.Id, out var submittedStatus) ? submittedStatus : initialStatus;
+                                    <tr data-attendance-row data-student-id="@student.Id">
+                                        <td><span class="faculty-register-student">@student.Name</span></td>
+                                        <td class="faculty-register-id">@student.RegisterNumber</td>
+                                        <td>
+                                            <input type="hidden" name="entries[@index].StudentId" value="@student.Id" />
+                                            <select class="uc-select faculty-register-status" name="entries[@index].Status"
+                                                    data-attendance-status data-initial="@initialStatus"
+                                                    aria-label="Attendance status for @student.Name">
+                                                <option value="unmarked" selected="@(status == "unmarked")">Unmarked</option>
+                                                <option value="present" selected="@(status == "present")">Present</option>
+                                                <option value="absent" selected="@(status == "absent")">Absent</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="faculty-register-summary" data-attendance-summary>
+                        <div class="faculty-register-counts" aria-live="off">
+                            <span><strong data-count-present>0</strong> present</span>
+                            <span><strong data-count-absent>0</strong> absent</span>
+                            <span><strong data-count-unmarked>0</strong> unmarked</span>
+                            <span class="faculty-register-dirty" data-dirty-count>0 unsaved changes</span>
+                        </div>
+                        <button class="uc-btn uc-btn-primary" type="submit" data-attendance-save disabled>Save attendance</button>
+                        <p class="faculty-register-feedback" data-register-feedback role="status"></p>
+                    </div>
+                </form>
+                <p class="faculty-register-hint">Unmarked means no saved attendance entry. Choosing Unmarked clears an existing entry; Present and Absent are saved only for this selected session. Your changes are validated and saved together.</p>
+            }
+        </section>
+        @if (sessionDate.HasValue)
+        {
+            <section class="uc-card">
+                <h2>Saved session records</h2>
+                @if (Model.Attendance.Count == 0)
+                {
+                    <p>No attendance has been recorded for this class session yet.</p>
+                }
+                else
+                {
+                    <div class="faculty-register-table-wrap">
+                        <table class="faculty-register-table">
+                            <thead><tr><th scope="col">Student</th><th scope="col">Register number</th><th scope="col">Saved status</th><th scope="col">Last updated</th></tr></thead>
+                            <tbody>
+                                @foreach (var record in Model.Attendance.OrderBy(x => x.StudentId))
+                                {
+                                    var student = Model.Students.FirstOrDefault(x => x.Id == record.StudentId);
+                                    <tr>
+                                        <td>@(student?.Name ?? "Student record")</td>
+                                        <td>@(student?.RegisterNumber ?? "—")</td>
+                                        <td><span class="faculty-register-state @(record.Present ? "is-present" : "is-absent")">@(record.Present ? "Present" : "Absent")</span></td>
+                                        <td>@record.UpdatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+        }
+    }
+    else
+    {
+        <section class="uc-card">
+            <h2>Student assessment register</h2>
+            @if (Model.Students.Count == 0) { <p>No active students are assigned to this course and section.</p> }
+            @foreach (var student in Model.Students)
+            {
+                <article class="faculty-assessment-row">
+                    <h3>@student.Name · @student.RegisterNumber</h3>
+                    <form action="/faculty/marks" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="scheduleId" value="@Model.SelectedSchedule" />
+                        <input type="hidden" name="studentId" value="@student.Id" />
+                        <label class="uc-label" for="term-@student.Id">Term</label>
+                        <input class="uc-input" id="term-@student.Id" name="term" maxlength="20" required />
+                        <label class="uc-label" for="assess-@student.Id">Assessment</label>
+                        <input class="uc-input" id="assess-@student.Id" name="assessment" maxlength="30" required />
+                        <label class="uc-label" for="score-@student.Id">Score</label>
+                        <input class="uc-input" id="score-@student.Id" type="number" step=".01" min="0" name="score" required />
+                        <label class="uc-label" for="max-@student.Id">Maximum</label>
+                        <input class="uc-input" id="max-@student.Id" type="number" step=".01" min=".01" max="1000" name="maximum" required />
+                        <button class="uc-btn uc-btn-primary" type="submit">Save assessment</button>
+                    </form>
+                </article>
+            }
+        </section>
+        <section class="uc-card">
+            <h2>Saved assessment records</h2>
+            @if (Model.Scores.Count == 0) { <p>No assessment scores have been recorded for this course yet.</p> }
+            @foreach (var record in Model.Scores) { <p>Student #@record.StudentId · @record.Term · @record.Assessment · @record.Score / @record.Maximum</p> }
+        </section>
+    }
 }
-@foreach(var s in Model.Students){<article style="border-bottom:1px solid #dce3e8;padding:14px 0"><h3>@s.Name · @s.RegisterNumber</h3><form action="@url" method="post">@Html.AntiForgeryToken()<input type="hidden" name="scheduleId" value="@Model.SelectedSchedule"/><input type="hidden" name="studentId" value="@s.Id"/>
-@if(marks){<label class="uc-label" for="term-@s.Id">Term</label><input class="uc-input" id="term-@s.Id" name="term" maxlength="20" required/><label class="uc-label" for="assess-@s.Id">Assessment</label><input class="uc-input" id="assess-@s.Id" name="assessment" maxlength="30" required/><label class="uc-label" for="score-@s.Id">Score</label><input class="uc-input" id="score-@s.Id" type="number" step=".01" min="0" name="score" required/><label class="uc-label" for="max-@s.Id">Maximum</label><input class="uc-input" id="max-@s.Id" type="number" step=".01" min=".01" max="1000" name="maximum" required/>}
-else{<label class="uc-label" for="date-@s.Id">Session date</label><input class="uc-input" id="date-@s.Id" type="date" name="date" required/><label class="uc-label" for="present-@s.Id">Attendance</label><select class="uc-select" id="present-@s.Id" name="present"><option value="true">Present</option><option value="false">Absent</option></select>}
-<button class="uc-btn uc-btn-primary" type="submit">Save record</button></form></article>}</section>
-<section class="uc-card"><h2>Saved records</h2>@if(marks){@foreach(var r in Model.Scores){<p>Student #@r.StudentId · @r.Term · @r.Assessment · @r.Score / @r.Maximum</p>}}
-else{@foreach(var r in Model.Attendance){<p>Student #@r.StudentId · @r.SessionDate · @(r.Present?"Present":"Absent")</p>}}</section>}
+@section Scripts {
+    @if (!marks) { <script src="~/js/faculty-attendance-register.js" asp-append-version="true" defer></script> }
+}
