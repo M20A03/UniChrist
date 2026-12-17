@@ -6,7 +6,7 @@ for(const catalogue of document.querySelectorAll('[data-ce-catalogue]')){
  const title=carousel?.querySelector('[data-ce-active-title]'),date=carousel?.querySelector('[data-ce-active-date]'),meta=carousel?.querySelector('[data-ce-active-meta]'),venue=carousel?.querySelector('[data-ce-active-venue]'),description=carousel?.querySelector('[data-ce-active-description]'),link=carousel?.querySelector('[data-ce-active-link]'),position=carousel?.querySelector('[data-ce-position]'),announcement=carousel?.querySelector('[data-ce-announcement]');
  const previous=carousel?.querySelector('[data-ce-previous]'),next=carousel?.querySelector('[data-ce-next]');
  let visible=[],active=0,dragStart=null,scrollFrame=0,tiltX=0,tiltY=0;
- const mobile=window.matchMedia('(max-width: 660px)');
+ const mobile=window.matchMedia('(max-width: 760px)');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function record(card){
