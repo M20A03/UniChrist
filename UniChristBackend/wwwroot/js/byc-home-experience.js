@@ -32,12 +32,13 @@ if(!story)return;
 const stage=story.querySelector('.byc-helix-stage'),cards=[...story.querySelectorAll('.byc-helix-card')];
 const lines=[...story.querySelectorAll('.byc-helix-heading h2 span,.byc-helix-heading h2 em')];
 if(!stage||!cards.length)return;
+const basePositions=cards.map(card=>Object.fromEntries(['--x','--y','--z','--ry','--rz'].map(name=>[name,card.style.getPropertyValue(name)])));
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobile=window.matchMedia('(max-width: 740px)');
 let visible=false,active=false,frame=0,observer=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function reset(){
- cards.forEach(card=>{for(const name of ['--x','--y','--z','--ry','--rz'])card.style.removeProperty(name);});
+ cards.forEach((card,index)=>{for(const name of ['--x','--y','--z','--ry','--rz']){const value=basePositions[index][name];if(value)card.style.setProperty(name,value);else card.style.removeProperty(name);}});
  lines.forEach(line=>line.style.removeProperty('transform'));
 }
 function render(){
