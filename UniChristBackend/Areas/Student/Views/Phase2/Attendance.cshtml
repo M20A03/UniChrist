@@ -1,7 +1,13 @@
 @model UniChristBackend.Models.StudentAcademicRecords
 @{ Layout="_StudentLayout"; ViewData["Title"]="Attendance records"; }
-<section class="uw-intro"><div><span class="uw-kicker">UniChrist / Project workspace</span><h1>Attendance records</h1><p>Recorded sessions for your project account; no fabricated aggregate or official attendance certification.</p></div></section>
+<section class="uw-intro"><div><span class="uw-kicker">UniChrist / Project workspace</span><h1>Attendance records</h1><p>Your recorded class sessions, refreshed when an assigned faculty member saves a correction.</p></div></section>
 @if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
 @if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
-<section class="uc-card"><h2>Recorded sessions</h2>@if(Model.Attendance.Count==0){<p>No attendance records yet.</p>}
-<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Date</th><th>Course</th><th>Period</th><th>Status</th></tr></thead><tbody>@foreach(var row in Model.Attendance){<tr><td>@row.SessionDate.ToString("dd MMM yyyy")</td><td>@row.Schedule?.CourseCode</td><td>@row.Schedule?.PeriodNumber</td><td>@(row.Present?"Present":"Absent")</td></tr>}</tbody></table></div></section>
+<section class="uc-card" data-academic-live data-academic-view="attendance">
+    <div class="uc-card-header"><h2>Recorded sessions</h2><p id="studentAttendanceSummary" data-academic-summary>@(Model.Attendance.Count == 0 ? "No attendance has been recorded yet." : $"{Model.Attendance.Count} recent session record(s)")</p></div>
+    <p data-academic-status role="status" class="academic-live-status">Showing the latest saved records.</p>
+    <p data-academic-empty @(Model.Attendance.Count == 0 ? "" : "hidden")>No attendance has been recorded for this student yet.</p>
+    <div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Date</th><th>Course</th><th>Period</th><th>Status</th></tr></thead><tbody id="studentAttendanceRows">
+    @foreach(var row in Model.Attendance){<tr data-record-id="@row.Id"><td>@row.SessionDate.ToString("dd MMM yyyy")</td><td>@row.Schedule?.CourseCode</td><td>@row.Schedule?.PeriodNumber</td><td>@(row.Present?"Present":"Absent")</td></tr>}
+    </tbody></table></div>
+</section>
