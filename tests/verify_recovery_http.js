@@ -162,7 +162,7 @@ async function main(){
   await fill(scoreForm,{term:'CIA-1',assessment:'CIA-1',score:'0',maximum:'20'});
   await submit(faculty,scoreForm);
   await feedback(faculty,'Assessment saved.');
-  await studentOther.waitForFunction(()=>document.querySelector('#studentScoreSummary')?.textContent.includes('1 recent assessment record'),null,{timeout:7000});
+  await studentOther.waitForFunction(()=>document.querySelector('[data-academic-summary]')?.textContent.includes('1 recent assessment record'),null,{timeout:7000});
   await studentOther.waitForFunction(()=>document.querySelector('#studentScoreRows tr')?.textContent.includes('0 / 20'),null,{timeout:5000});
   assert.equal(await studentOther.locator('#studentScoreRows tr').count(),1,'A zero score must be retained as a real score, not treated as blank');
   assert.equal(await student.locator('#studentScoreRows tr').count(),0,'A different student must not see the assessment');
@@ -175,7 +175,7 @@ async function main(){
   await submit(faculty,scoreForm);
   await studentOther.waitForFunction(()=>document.querySelector('#studentScoreRows tr')?.textContent.includes('14.5 / 20'),null,{timeout:7000});
   assert.equal(await studentOther.locator('#studentScoreRows tr').count(),1,'Correcting a score must update the existing record rather than create a duplicate');
-  assert.equal(await studentOther.locator('#studentScoreSummary').innerText().then(text=>text.includes('1 recent assessment record')),true);
+  assert.equal(await studentOther.locator('[data-academic-summary]').innerText().then(text=>text.includes('1 recent assessment record')),true);
   assert.equal(await student.locator('#studentScoreRows tr').count(),0);
   scoreControlSnapshot=await student.evaluate(async()=>{const response=await fetch('/student/academic/records',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Control-student score snapshot failed');return response.json();});
   assert.equal(scoreControlSnapshot.scores.length,0);
