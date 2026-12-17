@@ -82,3 +82,12 @@
  .byc-helix-heading h2 span,.byc-helix-heading h2 em{transform:none!important;transition:none!important}
  .byc-helix-card{will-change:auto}
 }
+
+
+/* Four independently moving image slices per campus photograph, with the original img retained for semantics. */
+.byc-helix-slices{position:absolute;z-index:2;left:7px;top:7px;width:120px;height:160px;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.byc-helix-slices i{display:block;min-height:0;background-image:var(--helix-image);background-repeat:no-repeat;background-size:100% 400%;background-position:center calc(var(--slice-index)*33.333%);border-bottom:1px solid rgba(255,255,255,.26);box-shadow:0 1px 0 rgba(11,35,67,.12);transform:translate3d(var(--slice-x,0px),var(--slice-y,0px),var(--slice-z,0px)) rotateY(var(--slice-ry,0deg));backface-visibility:hidden}
+.byc-helix-story.is-visible .byc-helix-slices{opacity:1}
+.byc-helix-story.is-visible .byc-helix-card img{opacity:.14}
+@media(max-width:740px){.byc-helix-slices{display:none!important}.byc-helix-story .byc-helix-card img{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.byc-helix-slices{display:none!important}.byc-helix-story .byc-helix-card img{opacity:1!important}}
