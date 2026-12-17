@@ -12,7 +12,7 @@
 
     function values(record) {
         if (view === "attendance") return [record.date, record.course, record.period ?? "—", record.present ? "Present" : "Absent"];
-        return [record.course, record.term, record.assessment, Number(record.score).toFixed(2).replace(/\.00$/, "") + " / " + Number(record.maximum).toFixed(2).replace(/\.00$/, "")];
+        return [record.course, record.term, record.assessment, Number(record.score).toFixed(2).replace(/\.?0+$/, "") + " / " + Number(record.maximum).toFixed(2).replace(/\.?0+$/, "")];
     }
     function reconcile(records) {
         if (!body) return;
