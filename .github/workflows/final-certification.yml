@@ -28,6 +28,8 @@ jobs:
     uses: ./.github/workflows/frontend-phase1.yml
   http:
     uses: ./.github/workflows/live-recovery.yml
+    permissions:
+      contents: write
   android:
     uses: ./.github/workflows/build-android-apk.yml
   gate:
