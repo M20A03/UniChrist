@@ -115,6 +115,7 @@ public sealed class AssessmentScore
 public sealed record AcademicStudent(int Id, string Name, string RegisterNumber);
 public sealed record AcademicWorkspace(IReadOnlyList<FacultyTimetable> Schedules, IReadOnlyList<AcademicStudent> Students, IReadOnlyList<AttendanceEntry> Attendance, IReadOnlyList<AssessmentScore> Scores, int? SelectedSchedule);
 public sealed record StudentAcademicRecords(IReadOnlyList<AttendanceEntry> Attendance, IReadOnlyList<AssessmentScore> Scores);
+public sealed record StudentAcademicSnapshot(IReadOnlyList<AttendanceEntry> Attendance, IReadOnlyList<AssessmentScore> Scores, int AttendanceTotal, int AttendancePresent);
 public sealed record CampusReservationPage(string Kind, IReadOnlyList<CampusOffering> Offerings, IReadOnlyList<CampusReservation> Reservations);
 public sealed record LostFoundPage(IReadOnlyList<LostFoundReport> Reports, IReadOnlyList<LostFoundClaim> Claims);
 public sealed record CampusAdminPage(IReadOnlyList<CampusOffering> Offerings, IReadOnlyList<CampusReservation> Reservations, IReadOnlyList<LostFoundReport> Reports, IReadOnlyList<LostFoundClaim> Claims, IReadOnlyList<LibraryRequest> Loans);
