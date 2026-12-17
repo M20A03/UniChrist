@@ -59,6 +59,9 @@ async function main(){
    await carousel.focus();await page.keyboard.press('ArrowLeft');
    assert.equal(await title.innerText(),first,'scoped ArrowLeft should restore previous event');
    await page.locator('.ce-all-events summary').click();
+   assert.ok((await carousel.locator('[data-ce-active-venue]').innerText()).length>0,'event panel must always disclose venue status');
+   await page.locator('[data-ce-search]').fill('AARAMBH');
+   assert.equal(await carousel.locator('[data-ce-active-venue]').innerText(),'Activity Hub, Central Block','verified event venue should be shown from source metadata');
    await page.locator('[data-ce-search]').fill('CUBYC');
    assert.equal(await page.locator('[data-ce-item]:visible').count(),2,'search should filter the full event list');
    assert.equal(await page.locator('[data-ce-wheel] .ce-wheel-card').count(),2,'carousel should use the same filtered source records');
