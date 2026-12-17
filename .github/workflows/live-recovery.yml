@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: unichrist-${{ github.workflow }}-${{ github.ref }}
+  group: unichrist-http-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   browser-mysql:
