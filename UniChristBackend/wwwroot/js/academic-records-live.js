@@ -8,7 +8,7 @@
     const empty = root.querySelector("[data-academic-empty]");
     const body = view === "attendance" ? root.querySelector("#studentAttendanceRows")
         : view === "marks" ? root.querySelector("#studentScoreRows") : null;
-    let running = false, stopped = false, controller = null, lastSignature = "";
+    let running = false, stopped = false, controller = null, lastSignature = "", pendingSync = false, pendingEvent = null;
 
     function values(record) {
         if (view === "attendance") return [record.date, record.course, record.period ?? "—", record.present ? "Present" : "Absent"];
@@ -51,7 +51,8 @@
         }
     }
     async function sync(event) {
-        if (running || stopped || document.hidden) return;
+        if (stopped || document.hidden) return;
+        if (running) { pendingSync = true; if (event) pendingEvent = event; return; }
         running = true;
         controller = new AbortController();
         try {
@@ -90,6 +91,7 @@
         } finally {
             running = false;
             controller = null;
+            if (pendingSync && !document.hidden && !stopped) { const next = pendingEvent; pendingSync = false; pendingEvent = null; sync(next); }
         }
     }
     document.addEventListener("unichrist:academic-records-changed", event => sync(event));
