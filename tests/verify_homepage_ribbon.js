@@ -59,7 +59,7 @@ async function runCase(browser, width, reducedMotion) {
     assert.ok(card.focusable, 'Every scene link must be keyboard focusable');
   }
   assert.equal(await page.locator('.byc-route-index a').count(), 6, 'The campus story must resolve into six useful public destinations');
-  if (width <= 700) {
+  if (width <= 740) {
     const layout = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth, stage: document.querySelector('.byc-helix-stage')?.scrollWidth, client: document.querySelector('.byc-helix-stage')?.clientWidth }));
     assert.ok(layout.page <= layout.viewport + 4, 'Mobile page must not overflow horizontally');
     assert.ok(layout.stage > layout.client, 'Mobile ribbon should use its own horizontal scroll region');
