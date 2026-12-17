@@ -25,6 +25,16 @@ public sealed class AcademicRecordsService(UniChristDbContext db)
         return new(await db.AttendanceEntries.AsNoTracking().Include(x=>x.Schedule).Where(x=>x.StudentId==student).OrderByDescending(x=>x.SessionDate).Take(500).ToListAsync(ct),
             await db.AssessmentScores.AsNoTracking().Where(x=>x.StudentId==student).OrderByDescending(x=>x.UpdatedAt).Take(200).ToListAsync(ct));
     }
+    public async Task<StudentAcademicSnapshot> SnapshotAsync(int student, CancellationToken ct)
+    {
+        var records = await MineAsync(student, ct);
+        var summary = await db.AttendanceEntries.AsNoTracking()
+            .Where(x => x.StudentId == student)
+            .GroupBy(x => x.StudentId)
+            .Select(g => new { Total = g.Count(), Present = g.Count(x => x.Present) })
+            .SingleOrDefaultAsync(ct);
+        return new(records.Attendance, records.Scores, summary?.Total ?? 0, summary?.Present ?? 0);
+    }
     public async Task<bool> AttendanceAsync(int actor,int scheduleId,int student,DateOnly date,bool present,CancellationToken ct)
     {
         var slot = await Assigned(actor).SingleOrDefaultAsync(x=>x.ScheduleId==scheduleId,ct);
