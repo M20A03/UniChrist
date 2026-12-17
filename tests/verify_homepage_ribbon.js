@@ -36,9 +36,15 @@ async function runCase(browser, width, reducedMotion) {
   const helix = page.locator('[data-helix-story]');
   assert.equal(await helix.count(), 1, 'Homepage must contain exactly one seven-scene ribbon');
   await helix.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('[data-helix-story]')?.classList.contains('is-visible'), { timeout: 5000 });
+  await page.waitForFunction(() => document.querySelector('[data-helix-story]')?.classList.contains('is-visible'), undefined, { timeout: 5000 });
   const cards = page.locator('[data-helix-story] .byc-helix-card');
   assert.equal(await cards.count(), 7, 'All seven supplied campus scenes must be present');
+  for (let index = 0; index < 7; index++) {
+    const image = cards.nth(index).locator('img');
+    await cards.nth(index).scrollIntoViewIfNeeded();
+    await page.waitForFunction(i => { const img = document.querySelectorAll('[data-helix-story] .byc-helix-card img')[i]; return img && img.complete && img.naturalWidth === 120; }, index, { timeout: 5000 });
+  }
+  await page.locator('.byc-helix-stage').evaluate(element => { element.scrollLeft = 0; });
   const data = await cards.evaluateAll(nodes => nodes.map(node => {
     const image = node.querySelector('img');
     return { href: node.getAttribute('href'), src: image?.getAttribute('src'), alt: image?.getAttribute('alt'), width: image?.naturalWidth, height: image?.naturalHeight, focusable: node.tabIndex >= 0 };
@@ -52,6 +58,7 @@ async function runCase(browser, width, reducedMotion) {
     assert.equal(card.height, 160, 'Ribbon images must retain their optimized intrinsic height');
     assert.ok(card.focusable, 'Every scene link must be keyboard focusable');
   }
+  assert.equal(await page.locator('.byc-route-index a').count(), 6, 'The campus story must resolve into six useful public destinations');
   if (width <= 560) {
     const layout = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth, stage: document.querySelector('.byc-helix-stage')?.scrollWidth, client: document.querySelector('.byc-helix-stage')?.clientWidth }));
     assert.ok(layout.page <= layout.viewport + 4, 'Mobile page must not overflow horizontally');
