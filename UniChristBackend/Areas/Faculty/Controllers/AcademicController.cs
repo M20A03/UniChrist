@@ -26,7 +26,7 @@ public sealed class AcademicController(AcademicRecordsService records):Controlle
     public async Task<IActionResult> AttendanceBatch(int scheduleId,DateOnly date,int[]? presentStudentIds,CancellationToken ct)
     {
         var ok=ModelState.IsValid&&await records.AttendanceBatchAsync(Actor,scheduleId,date,presentStudentIds??Array.Empty<int>(),ct);
-        TempData[ok?"Success":"Error"]=ok?"Class attendance saved in one transaction.":"Invalid date, class roster, schedule or concurrent change.";
+        TempData[ok?"Success":"Error"]=ok?"Class attendance saved in one transaction.":"No changes saved. Check the date and assigned class; use individual forms to correct a session that already has records." ;
         return LocalRedirect("/faculty/attendance?scheduleId="+scheduleId);
     }
     [HttpPost("/faculty/attendance"),ValidateAntiForgeryToken]
