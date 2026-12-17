@@ -97,6 +97,7 @@ async function main(){
   await page.waitForTimeout(80);
   assert.equal(await page.locator('[data-helix-story] .byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')),'-360px','reduced motion must keep the helix static');
   await page.goto(base+'/events',{waitUntil:'load'});
+  await page.locator('.ce-wheel-stage').scrollIntoViewIfNeeded();
   const reducedStage=await page.locator('.ce-wheel-stage').boundingBox();
   const reducedWheel=await page.locator('[data-ce-wheel]').evaluate(el=>el.style.transform);
   await reduced.mouse.move(reducedStage.x+12,reducedStage.y+12);
