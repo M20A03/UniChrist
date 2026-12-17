@@ -10,7 +10,7 @@ internal static class Phase3Events
     internal static List<ProjectNotification> Capture(UniChristDbContext db)
     {
         var result = new List<ProjectNotification>();
-        foreach(var entry in db.ChangeTracker.Entries().Where(e=>e.State is EntityState.Added or EntityState.Modified).ToList())
+        foreach(var entry in db.ChangeTracker.Entries().Where(e=>e.State is EntityState.Added or EntityState.Modified or EntityState.Deleted).ToList())
         {
             bool Added()=>entry.State==EntityState.Added;
             bool Changed(string field)=>Added()||entry.Property(field).IsModified;
@@ -40,8 +40,8 @@ internal static class Phase3Events
                     Add(x.StudentId,"LIBRARY","Library request: "+x.Status,"/student/library");break;
                 case PrintJob x when Changed(nameof(PrintJob.Status)):
                     Add(x.StudentId,"PRINTING","Print request: "+x.Status,"/student/printing");break;
-                case AttendanceEntry x when Changed(nameof(AttendanceEntry.Present)):
-                    Add(x.StudentId,"ACADEMIC","An attendance record was saved.","/student/attendance");break;
+                case AttendanceEntry x when Changed(nameof(AttendanceEntry.Present)) || entry.State == EntityState.Deleted:
+                    Add(x.StudentId,"ACADEMIC",entry.State == EntityState.Deleted ? "An attendance record was cleared." : "An attendance record was saved.","/student/attendance");break;
                 case AssessmentScore x when Changed(nameof(AssessmentScore.Score))||Changed(nameof(AssessmentScore.Maximum)):
                     Add(x.StudentId,"ACADEMIC","An assessment record was saved.","/student/marks");break;
             }
