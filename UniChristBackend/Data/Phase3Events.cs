@@ -13,7 +13,7 @@ internal static class Phase3Events
         foreach(var entry in db.ChangeTracker.Entries().Where(e=>e.State is EntityState.Added or EntityState.Modified or EntityState.Deleted).ToList())
         {
             bool Added()=>entry.State==EntityState.Added;
-            bool Changed(string field)=>Added()||entry.Property(field).IsModified;
+            bool Changed(string field)=>Added()||(entry.State==EntityState.Modified&&entry.Property(field).IsModified);
             void Add(int user,string kind,string message,string path)
             {
                 if(user>0)result.Add(new ProjectNotification{UserId=user,Kind=kind,Message=message,Path=path});
