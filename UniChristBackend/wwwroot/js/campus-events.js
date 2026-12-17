@@ -38,7 +38,7 @@ for(const catalogue of document.querySelectorAll('[data-ce-catalogue]')){
   title.textContent=data.title;date.textContent=data.date;meta.textContent=data.meta;description.textContent=data.description;link.href=data.href;
   link.textContent='View event details →';
   position.textContent=(active+1)+' / '+visible.length;
-  wheel.style.transform='rotateX('+(-active*360/visible.length)+'deg)';
+  wheel.style.transform='translate(-50%,-50%) rotateX('+(-active*360/visible.length)+'deg)';
   [...wheel.children].forEach((node,i)=>node.toggleAttribute('data-active',i===active));
   if(announce&&announcement)announcement.textContent='Event '+(active+1)+' of '+visible.length+': '+data.title;
   if(window.matchMedia('(max-width: 660px)').matches){
