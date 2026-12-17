@@ -43,3 +43,10 @@
 
 ## Certification checkpoint — 15 December 2026
 Main recovery merged; Android SDK correction passed. Web/backend post-merge CI and Android test APK are green on their respective commits. See `docs/certification/FINAL_RELEASE_CERTIFICATE.md` and original acceptance matrix. Full release remains BLOCKED: production revision, backup/restore, authorized accounts, verified campus content, and complete acceptance/security/UI/performance evidence. Final certification workflow reuses all four CI suites and fails closed on incomplete independent evidence. Do not start Phase 4 or represent a test APK as a production distribution.
+
+
+## Master prompt implementation — 18 December 2026
+- Direct-main execution began with the M20A03 owner connection after confirming `push: true`. Batch 01 replaces the public homepage opening with a campus-first editorial hero, three local scene previews, a six-destination index, responsive styles and reduced-motion support. Existing audience shortcuts and programme finder are retained.
+- Commits: `b9a699d` (homepage), `7cf1253` (styles), `3953f27` (scene interaction). Detailed record: `docs/frontend/CHATGPT_MASTER_PROMPT_BATCH_01.md`.
+- GitHub push workflows for browser/build, Phase 2 MySQL, live HTTP recovery and final certification were queued/in progress at checkpoint; no local build, MySQL, Playwright or screenshot review was performed in this session. Recheck workflow outcomes before asserting test success.
+- The seven named 18 December redesign-kit photographs were not found in the repository image tree during this pass; temporary scene selector uses existing repository images. Seven-photo requirement remains open. Remaining master-prompt scope includes helix, gallery parallax, event carousel, public route audit, live teacher/student synchronization and full acceptance testing. No release gate was relaxed; no production data/configuration changed.
