@@ -5,6 +5,7 @@ const image=root.querySelector('#bycSceneImage'),caption=root.querySelector('#by
 if(!image||!caption||!buttons.length)return;
 let committed=0,activeRequest=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+reduced.addEventListener?.('change',event=>{if(event.matches){image.style.opacity='1';paint(committed,true);}});
 const read=i=>({src:buttons[i].dataset.image,alt:buttons[i].dataset.alt||'Campus photograph',title:buttons[i].dataset.title||buttons[i].textContent.trim(),detail:buttons[i].dataset.caption||''});
 function paint(i,commit){
  const scene=read(i),request=++activeRequest;
