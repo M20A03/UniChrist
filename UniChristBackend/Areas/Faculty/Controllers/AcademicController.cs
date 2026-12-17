@@ -22,6 +22,13 @@ public sealed class AcademicController(AcademicRecordsService records):Controlle
     public async Task<IActionResult> Attendance(int? scheduleId,CancellationToken ct){ViewBag.IsMarks=false;return View("Records",await records.WorkspaceAsync(Actor,scheduleId,ct));}
     [HttpGet("/faculty/marks")]
     public async Task<IActionResult> Marks(int? scheduleId,CancellationToken ct){ViewBag.IsMarks=true;return View("Records",await records.WorkspaceAsync(Actor,scheduleId,ct));}
+    [HttpPost("/faculty/attendance/batch"),ValidateAntiForgeryToken]
+    public async Task<IActionResult> AttendanceBatch(int scheduleId,DateOnly date,int[]? presentStudentIds,CancellationToken ct)
+    {
+        var ok=ModelState.IsValid&&await records.AttendanceBatchAsync(Actor,scheduleId,date,presentStudentIds??Array.Empty<int>(),ct);
+        TempData[ok?"Success":"Error"]=ok?"Class attendance saved in one transaction.":"Invalid date, class roster, schedule or concurrent change.";
+        return LocalRedirect("/faculty/attendance?scheduleId="+scheduleId);
+    }
     [HttpPost("/faculty/attendance"),ValidateAntiForgeryToken]
     public async Task<IActionResult> Attendance(int scheduleId,int studentId,DateOnly date,bool present,CancellationToken ct)
     {
