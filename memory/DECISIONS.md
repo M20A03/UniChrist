@@ -12,3 +12,14 @@
 
 ## Certification checkpoint — 15 December 2026
 Main recovery merged; Android SDK correction passed. Web/backend post-merge CI and Android test APK are green on their respective commits. See `docs/certification/FINAL_RELEASE_CERTIFICATE.md` and original acceptance matrix. Full release remains BLOCKED: production revision, backup/restore, authorized accounts, verified campus content, and complete acceptance/security/UI/performance evidence. Final certification workflow reuses all four CI suites and fails closed on incomplete independent evidence. Do not start Phase 4 or represent a test APK as a production distribution.
+
+
+## Completion-loop decisions — 18 December 2026
+
+| ID | Decision | Reason | Source | Date | Impact | Validity |
+|---|---|---|---|---|---|---|
+| DEC-007 | Keep the redesign on isolated branch `chatgpt/unichrist-completion-loop-20261218-v3`; do not merge or deploy automatically | Master brief requires isolated work and no unverified production changes | Current completion-loop instruction | 2026-12-18 | CI and preview artifacts stay isolated until acceptance | Active |
+| DEC-008 | Use seven supplied campus scenes with four decorative slices per helix photo and a separate seven-layer gallery story | Maps the supplied photographs to the two visual references while retaining semantic image elements | HelixRibbonHero + ZoomParallax references | 2026-12-18 | Homepage and gallery motion; reduced-motion/mobile static fallbacks | Active |
+| DEC-009 | Adapt the 3D carousel to verified campus events, not the reference's financial/video content | Avoid fabricated posters, financial details or venue claims | 3D card carousel reference + event source records | 2026-12-18 | Unknown venues are explicitly labelled; only source-confirmed venues appear as confirmed | Active |
+| DEC-010 | Never autoplay, intercept global wheel/touch, or force page-wide smooth scrolling | Preserve browser-native navigation, accessibility and reduced-motion preferences | Master prompt and motion references | 2026-12-18 | Local carousel pointer handling and native mobile scroll-snap only | Active |
+| DEC-011 | A first empty notification feed establishes a baseline; the first later academic notification must still dispatch a snapshot refresh | Prevent quiet/new student sessions from missing their first attendance/marks update | Phase 3 live-feed regression | 2026-12-18 | `phase3-live.js` baseline fix and three-browser regression | Active |
