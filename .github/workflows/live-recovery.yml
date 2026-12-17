@@ -4,6 +4,7 @@ on:
     branches: [main, phase3-recovery-audit, phase3-concurrency-fix]
     paths:
       - 'UniChristBackend/**'
+      - 'UniChristBackend.Tests/**'
       - 'tests/verify_recovery_http.js'
       - 'tests/verify_homepage_ribbon.js'
       - 'scripts/export_static_preview.py'
@@ -58,8 +59,10 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/recovery-playwright" playwright@1.50.1
           "$RUNNER_TEMP/recovery-playwright/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Build isolated HTTP application
-        run: dotnet build UniChristBackend/UniChristBackend.csproj -c Release
+      - name: Build application and test explicit attendance states
+        run: |
+          dotnet build UniChristBackend/UniChristBackend.csproj -c Release
+          dotnet test UniChristBackend.Tests/UniChristBackend.Tests.csproj -c Release --filter FullyQualifiedName~AcademicRecordsBatchTests
       - name: Export preview and run isolated browser journeys
         env:
           NODE_PATH: ${{ runner.temp }}/recovery-playwright/node_modules
