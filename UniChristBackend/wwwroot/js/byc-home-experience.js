@@ -38,7 +38,10 @@ const mobile=window.matchMedia('(max-width: 740px)');
 let visible=false,active=false,frame=0,observer=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function reset(){
- cards.forEach((card,index)=>{for(const name of ['--x','--y','--z','--ry','--rz']){const value=basePositions[index][name];if(value)card.style.setProperty(name,value);else card.style.removeProperty(name);}});
+ cards.forEach((card,index)=>{
+  for(const name of ['--x','--y','--z','--ry','--rz']){const value=basePositions[index][name];if(value)card.style.setProperty(name,value);else card.style.removeProperty(name);}
+  card.querySelectorAll('.byc-helix-slices i').forEach(slice=>{for(const name of ['--slice-x','--slice-y','--slice-z','--slice-ry'])slice.style.removeProperty(name);});
+ });
  lines.forEach(line=>line.style.removeProperty('transform'));
 }
 function render(){
@@ -63,6 +66,16 @@ function render(){
   card.style.setProperty('--z',z.toFixed(1)+'px');
   card.style.setProperty('--ry',ry.toFixed(1)+'deg');
   card.style.setProperty('--rz',rz.toFixed(1)+'deg');
+  card.querySelectorAll('.byc-helix-slices i').forEach((slice,sliceIndex)=>{
+   const wave=Math.sin(angle+sliceIndex*.58+progress*3.2);
+   const sliceX=wave*9*(1-settle),sliceY=(sliceIndex-1.5)*progress*4;
+   const sliceZ=Math.cos(angle+sliceIndex*.72)*20*(1-settle);
+   const sliceRy=wave*5*(1-settle);
+   slice.style.setProperty('--slice-x',sliceX.toFixed(1)+'px');
+   slice.style.setProperty('--slice-y',sliceY.toFixed(1)+'px');
+   slice.style.setProperty('--slice-z',sliceZ.toFixed(1)+'px');
+   slice.style.setProperty('--slice-ry',sliceRy.toFixed(1)+'deg');
+  });
  });
  const split=clamp(progress/.44,0,1);
  if(lines[0])lines[0].style.transform='translateX('+(split*18).toFixed(2)+'vw)';
