@@ -2,9 +2,9 @@
 
 | ID | Category | Description | Severity | Status |
 |---|---|---|---|---|
-| ISS-001 | Runtime Blocker | `.NET 8.0.428` SDK (`~/.dotnet`), `Node.js v26.15.0`, `npm`, and Playwright Chromium (`1255`) are installed and verified. Only `mysql`/`mariadb` server remains uninstalled on this CachyOS host for Phase 2 DB execution. | Medium | Partially Resolved (MySQL pending Phase 2) |
+| ISS-001 | Runtime Blocker | `.NET 8.0.428` SDK (`~/.dotnet`), `Node.js v26.15.0`, `npm`, and Playwright Chromium (`1255`) are installed and verified. A local `mysql`/`mariadb` server remains unavailable on this CachyOS host; isolated GitHub Actions MySQL 8.0 and 9 integration jobs now pass. | Medium | Local-only blocker; CI MySQL 8.0/9 integration passed |
 | ISS-002 | Deployment Lag | `unichrist-web/public/` has been updated locally with 93 static preview pages (`0` tokens, `0` `href="#"`), while `https://unichrist.vercel.app/` awaits user-approved `git push`. | Low | Pending Push/Deploy |
-| ISS-003 | Partial Backend Wiring | 8 of 12 SRS modules use `UniChristDemoStore` (`localStorage`) in Phase 1; server-rendered EF Core KPIs on Faculty/HOD/Admin dashboards show `0` in offline preview without a seeded MySQL 8.0 database (Phase 2 scope). | Medium | Expected (Phase 1 Scope) |
+| ISS-003 | Partial Backend Wiring | Some preview modules still use `UniChristDemoStore`; core Phase 2 MySQL integration is tested, but full SRS-wide production persistence and every portal workflow are not yet certified. | Medium | Expected (Phase 1 Scope) |
 | ISS-004 | Visual QA | Captured 20 full-page desktop & mobile (`390px`) screenshots in `tests/screenshots/catalogue/` (`VISUAL_QA_CATALOGUE.md`), inspected key captures, and received Independent Critic `PASS WITH NOTED LIMITATIONS`. | Medium | **Resolved** |
 | ISS-005 | Schema Count Conflict | `Assessment-1_Synopsis_SRS_UniChrist.pdf` lists 18 core tables; `DBMS_CIA1_DatabaseDesign_Team12_UniChrist.pdf` lists 34 tables; `UniChristDbContext` currently has 20 `DbSet`s. Needs reconciliation in Phase 2. | Low | Documented |
 
@@ -79,3 +79,13 @@ Main recovery merged; Android SDK correction passed. Web/backend post-merge CI a
 5. Implement the remaining public pages, the full ZoomParallax gallery using suitable high-resolution assets, and the Events/Clubs 3D carousel with verified event data.
 6. Integrate full-resolution campus photos into large surfaces; the committed 120×160 variants are thumbnail-only.
 7. Re-run the 84-case matrix, full browser/device/responsive checks, and certification gates. No production deployment or release certification is claimed.
+
+
+## Completion-loop blockers — 18 December 2026
+
+| ID | Category | Description | Severity | Status |
+|---|---|---|---|---|
+| ISS-006 | CI Queue | Latest real HTTP recovery workflow is pending/queued; the older recovery job is still in progress without step output. Do not claim faculty-to-student attendance/marks E2E until the latest run completes. | High | Pending CI |
+| ISS-007 | Image Fidelity | Seven 120×160 WebP derivatives are committed and used in the helix/gallery. Full-resolution source photographs are not yet committed to GitHub. | Medium | Partial |
+| ISS-008 | Event Artwork | No verified event poster/club artwork was available in the kit. The 3D carousel uses source-linked typographic cards; venue is shown only when present in source data. | Low | Documented limitation |
+| ISS-009 | Acceptance | The full 84-case matrix, physical iPhone/Android checks, production security/performance review and deployment evidence remain incomplete. | High | Open |
