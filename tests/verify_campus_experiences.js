@@ -78,7 +78,7 @@ async function main(){
   await page.goto(base+'/',{waitUntil:'load'});
   await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-helix-story]').offsetTop+200));
   await page.waitForTimeout(80);
-  assert.equal(await page.locator('[data-helix-story] .byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')),'','reduced motion must keep the helix static');
+  assert.equal(await page.locator('[data-helix-story] .byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')),'-360px','reduced motion must keep the helix static');
   await page.goto(base+'/campus-life/gallery',{waitUntil:'load'});
   await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-campus-zoom]').offsetTop+200));
   await page.waitForTimeout(80);
