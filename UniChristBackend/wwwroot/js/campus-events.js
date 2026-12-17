@@ -5,7 +5,8 @@ for(const catalogue of document.querySelectorAll('[data-ce-catalogue]')){
  const carousel=catalogue.querySelector('[data-ce-carousel]'),wheel=carousel?.querySelector('[data-ce-wheel]');
  const title=carousel?.querySelector('[data-ce-active-title]'),date=carousel?.querySelector('[data-ce-active-date]'),meta=carousel?.querySelector('[data-ce-active-meta]'),description=carousel?.querySelector('[data-ce-active-description]'),link=carousel?.querySelector('[data-ce-active-link]'),position=carousel?.querySelector('[data-ce-position]'),announcement=carousel?.querySelector('[data-ce-announcement]');
  const previous=carousel?.querySelector('[data-ce-previous]'),next=carousel?.querySelector('[data-ce-next]');
- let visible=[],active=0,dragStart=null;
+ let visible=[],active=0,dragStart=null,scrollFrame=0;
+ const mobile=window.matchMedia('(max-width: 660px)');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function record(card){
@@ -31,7 +32,7 @@ for(const catalogue of document.querySelectorAll('[data-ce-catalogue]')){
   wheel.style.setProperty('--ce-count',String(n));
   wheel.style.setProperty('--ce-radius',Math.max(118,Math.min(218,n*16))+'px');
  }
- function show(index,announce){
+ function show(index,announce,syncScroll=true){
   if(!visible.length||!carousel)return;
   active=(index+visible.length)%visible.length;
   const data=record(visible[active]);
@@ -41,9 +42,9 @@ for(const catalogue of document.querySelectorAll('[data-ce-catalogue]')){
   wheel.style.transform='translate(-50%,-50%) rotateX('+(-active*360/visible.length)+'deg)';
   [...wheel.children].forEach((node,i)=>node.toggleAttribute('data-active',i===active));
   if(announce&&announcement)announcement.textContent='Event '+(active+1)+' of '+visible.length+': '+data.title;
-  if(window.matchMedia('(max-width: 660px)').matches){
+  if(syncScroll&&mobile.matches&&stage){
    const activeCard=wheel.children[active];
-   activeCard?.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'nearest',inline:'center'});
+   if(activeCard){const left=activeCard.offsetLeft+activeCard.offsetWidth/2-stage.clientWidth/2;if(Math.abs(stage.scrollLeft-left)>2)stage.scrollLeft=Math.max(0,left);}
   }
   previous.disabled=next.disabled=visible.length<2;
  }
@@ -77,6 +78,15 @@ for(const catalogue of document.querySelectorAll('[data-ce-catalogue]')){
   if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.2)show(active+(dx<0?1:-1),true);
  });
  stage?.addEventListener('pointercancel',()=>{dragStart=null;});
+ stage?.addEventListener('scroll',()=>{
+  if(!mobile.matches||scrollFrame)return;
+  scrollFrame=requestAnimationFrame(()=>{
+   scrollFrame=0;const center=stage.scrollLeft+stage.clientWidth/2;
+   let nearest=0,distance=Infinity;
+   [...wheel.children].forEach((card,index)=>{const middle=card.offsetLeft+card.offsetWidth/2;const delta=Math.abs(middle-center);if(delta<distance){distance=delta;nearest=index;}});
+   if(nearest!==active)show(nearest,false,false);
+  });
+ },{passive:true});
  q?.addEventListener('input',update);cat?.addEventListener('change',update);status?.addEventListener('change',update);
  update();
 }
