@@ -85,7 +85,7 @@ for(const catalogue of document.querySelectorAll('[data-ce-catalogue]')){
  });
  stage?.addEventListener('pointercancel',()=>{dragStart=null;});
  stage?.addEventListener('pointermove',event=>{
-  if(event.pointerType!=='mouse'||mobile.matches)return;
+  if(event.pointerType!=='mouse'||mobile.matches||reduced.matches)return;
   const rect=stage.getBoundingClientRect();
   tiltY=-((event.clientX-rect.left)/Math.max(1,rect.width)-.5)*5;
   tiltX=((event.clientY-rect.top)/Math.max(1,rect.height)-.5)*5;
