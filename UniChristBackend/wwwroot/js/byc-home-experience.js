@@ -31,7 +31,8 @@ const story=document.querySelector('[data-helix-story]');
 if(!story)return;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const reveal=()=>story.classList.add('is-visible');
-if(reduce.matches||!('IntersectionObserver'in window)){reveal();return;}
+if(reduce.matches||!('IntersectionObserver'in window)||matchMedia('(max-width: 560px)').matches){reveal();return;}
+story.classList.add('is-enhanced');
 const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){reveal();observer.disconnect();}},{threshold:.12});
 observer.observe(story);
 reduce.addEventListener?.('change',event=>{if(event.matches){reveal();observer.disconnect();}});
