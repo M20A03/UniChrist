@@ -26,3 +26,13 @@ root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))paint(co
 image.addEventListener('error',()=>{if(image.getAttribute('src')!==read(committed).src){image.src=read(committed).src;image.alt=read(committed).alt;paint(committed,true);}});
 buttons.slice(1).forEach(b=>{const preload=new Image();preload.src=b.dataset.image;});
 })();
+(()=>{'use strict';
+const story=document.querySelector('[data-helix-story]');
+if(!story)return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const reveal=()=>story.classList.add('is-visible');
+if(reduce.matches||!('IntersectionObserver'in window)){reveal();return;}
+const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){reveal();observer.disconnect();}},{threshold:.12});
+observer.observe(story);
+reduce.addEventListener?.('change',event=>{if(event.matches){reveal();observer.disconnect();}});
+})();
