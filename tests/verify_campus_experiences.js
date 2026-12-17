@@ -39,9 +39,16 @@ async function main(){
    const home=page.locator('[data-helix-story]');
    assert.equal(await home.locator('.byc-helix-card').count(),7,'homepage must show all seven supplied scenes');
    assert.equal(await home.locator('.byc-helix-card .byc-helix-slices i').count(),28,'each of the seven scenes must render four decorative ribbon slices');
-   await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-helix-story]').offsetTop+document.querySelector('[data-helix-story]').offsetHeight*.35));
-   await page.waitForTimeout(120);
-   if(width>740)assert.notEqual(await home.locator('.byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')),'-360px','desktop helix should respond to scroll');
+   if(width>740){
+    await page.evaluate(()=>{
+     document.documentElement.style.scrollBehavior='auto';
+     const story=document.querySelector('[data-helix-story]'),rect=story.getBoundingClientRect();
+     window.scrollTo(0,rect.top+window.scrollY+rect.height*.35);
+    });
+    await page.waitForFunction(()=>document.querySelector('[data-helix-story] .byc-helix-card')?.style.getPropertyValue('--x')!=='-360px',null,{timeout:5000});
+   }else{
+    await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-helix-story]').offsetTop+200));
+   }
    await page.screenshot({path:path.join(evidence,engine+'-homepage-'+width+'.png'),fullPage:true,animations:'disabled'});
    await page.goto(base+'/events',{waitUntil:'load'});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),'events page horizontal overflow at '+width);
