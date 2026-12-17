@@ -4,7 +4,7 @@
     if (!root) return;
     const status=root.querySelector("[data-live-status]"), unread=root.querySelector("[data-live-unread]"),
         refresh=root.querySelector("[data-live-refresh]"), metrics=root.querySelector("[data-live-metrics]"), latest=root.querySelector("[data-live-latest]");
-    let running=false, expired=false, timer, failures=0, lastId=null, lastSignature="", lastUnread=null, connected=false;
+    let running=false, expired=false, timer, failures=0, lastId=null, lastSignature="", lastUnread=null, connected=false, initialized=false;
     const changed=root.querySelector("[data-live-changed]");
     const safePath=value=>typeof value==="string"&&/^\/(student|faculty|hod|admin|vendor|security|medical|printing)\/[a-z0-9/-]+$/.test(value);
     const refreshInterval = document.querySelector("[data-academic-live]") ? 4000 : 15000;
@@ -15,7 +15,7 @@
         const signature=JSON.stringify(data.metrics);
         const newest=data.notifications[0]?.id??null;
         const previousId=lastId;
-        const unseen=previousId===null?[]:data.notifications.filter(item=>Number.isInteger(item.id)&&item.id>previousId);
+        const unseen=!initialized?[]:previousId===null?data.notifications.filter(item=>Number.isInteger(item.id)):data.notifications.filter(item=>Number.isInteger(item.id)&&item.id>previousId);
         const academicChanged=unseen.some(item=>item.kind==="ACADEMIC");
         const academicOnly=unseen.length>0&&unseen.every(item=>item.kind==="ACADEMIC")&&signature===lastSignature;
         if(lastUnread!==null&&(newest!==lastId||signature!==lastSignature))changed.hidden=false;
@@ -36,6 +36,7 @@
             if(lastId!==null&&first.id!==lastId&&document.querySelector("[data-inbox-page]"))latest.textContent+=" · New activity available. Open Inbox to see it.";
             lastId=first.id;
         }else{latest.hidden=true;latest.textContent="";lastId=null;}
+        initialized=true;
         if(!connected){status.textContent="Live updates connected · refreshes every "+(refreshInterval/1000)+" seconds";connected=true;}
     }
     function schedule(){clearTimeout(timer);if(!expired&&!document.hidden)timer=setTimeout(sync, Math.min(120000,refreshInterval*2**failures));}
