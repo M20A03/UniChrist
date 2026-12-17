@@ -86,5 +86,5 @@ Historical manual baseline: 50 pass, 16 fail, 18 pending. Isolated results below
 | T80 | Integration | Cross-portal updates works | PENDING | PARTIAL | [HOD to student leave update; partial coverage only](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
 | T81 | Integration | No unexpected errors works | PENDING | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T82 | Integration | Loading states works | PENDING | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T83 | Integration | Network failure handling works | PENDING | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T83 | Integration | Network failure handling works | PENDING | PARTIAL | [Phase 3 feed 503 retry and 401 session-expiry behavior tested in Chromium, Firefox and WebKit](https://github.com/M20A03/UniChrist/actions/runs/50186167701); broader app network paths remain untested | BLOCKED |
 | T84 | Integration | No duplicate submissions works | PENDING | PARTIAL | [Duplicate checkout, leave and print guards; partial coverage only](https://github.com/M20A03/UniChrist/actions/runs/49419745285) | BLOCKED |
