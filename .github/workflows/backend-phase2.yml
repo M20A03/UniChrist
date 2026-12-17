@@ -1,7 +1,7 @@
 name: UniChrist Phase 2 MySQL integration
 on:
   push:
-    branches: [main, phase3-recovery-audit, phase3-concurrency-fix]
+    branches: [main, phase3-recovery-audit, phase3-concurrency-fix, chatgpt/unichrist-completion-loop-20261218-v3]
     paths:
       - 'UniChristBackend/**'
       - 'UniChristBackend.Tests/**'
