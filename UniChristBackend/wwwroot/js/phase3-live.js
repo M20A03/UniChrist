@@ -4,7 +4,7 @@
     if (!root) return;
     const status=root.querySelector("[data-live-status]"), unread=root.querySelector("[data-live-unread]"),
         refresh=root.querySelector("[data-live-refresh]"), metrics=root.querySelector("[data-live-metrics]"), latest=root.querySelector("[data-live-latest]");
-    let running=false, expired=false, timer, failures=0, lastId=null, lastSignature="", lastUnread=null, connected=false;
+    let running=false, expired=false, timer, failures=0, lastId=null, hasBaseline=false, lastSignature="", lastUnread=null, connected=false;
     const changed=root.querySelector("[data-live-changed]");
     const safePath=value=>typeof value==="string"&&/^\/(student|faculty|hod|admin|vendor|security|medical|printing)\/[a-z0-9/-]+$/.test(value);
     const refreshInterval = document.querySelector("[data-academic-live]") ? 4000 : 15000;
@@ -15,12 +15,18 @@
         const signature=JSON.stringify(data.metrics);
         const newest=data.notifications[0]?.id??null;
         const previousId=lastId;
-        const unseen=previousId===null?[]:data.notifications.filter(item=>Number.isInteger(item.id)&&item.id>previousId);
-        const academicChanged=unseen.some(item=>item.kind==="ACADEMIC");
+        const unseen=hasBaseline
+            ? data.notifications.filter(item=>Number.isInteger(item.id)&&(previousId===null||item.id>previousId))
+            : [];
+        // A first empty feed is a valid baseline too: the first later notification must not be discarded.
+        // If the initial feed already contains academic events, refresh the authoritative snapshot once.
+        const academicChanged=unseen.some(item=>item.kind==="ACADEMIC")||
+            (!hasBaseline&&data.notifications.some(item=>item.kind==="ACADEMIC"));
         const academicOnly=unseen.length>0&&unseen.every(item=>item.kind==="ACADEMIC")&&signature===lastSignature;
         if(lastUnread!==null&&(newest!==lastId||signature!==lastSignature))changed.hidden=false;
         if(academicChanged)document.dispatchEvent(new CustomEvent("unichrist:academic-records-changed",{detail:{academicOnly}}));
         lastUnread=data.unread;
+        hasBaseline=true;
         if(signature!==lastSignature){
             const fragment=document.createDocumentFragment();
             for(const item of data.metrics){
