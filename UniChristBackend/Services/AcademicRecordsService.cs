@@ -35,6 +35,34 @@ public sealed class AcademicRecordsService(UniChristDbContext db)
             .SingleOrDefaultAsync(ct);
         return new(records.Attendance, records.Scores, summary?.Total ?? 0, summary?.Present ?? 0);
     }
+    public async Task<bool> AttendanceBatchAsync(int actor,int scheduleId,DateOnly date,IReadOnlyCollection<int> presentStudentIds,CancellationToken ct)
+    {
+        var slot = await Assigned(actor).SingleOrDefaultAsync(x=>x.ScheduleId==scheduleId,ct);
+        if (slot==null || date>Today || date<Today.AddDays(-180) ||
+            !string.Equals(slot.DayOfWeek,date.DayOfWeek.ToString(),StringComparison.OrdinalIgnoreCase)) return false;
+
+        var rosterIds = await Roster(slot).AsNoTracking().OrderBy(x=>x.StudentId)
+            .Select(x=>x.StudentId).Take(201).ToListAsync(ct);
+        if (rosterIds.Count==0 || rosterIds.Count>200) return false;
+        var present = (presentStudentIds ?? Array.Empty<int>()).Distinct().ToHashSet();
+        if (present.Any(id=>!rosterIds.Contains(id))) return false;
+
+        var existing = await db.AttendanceEntries
+            .Where(x=>x.ScheduleId==scheduleId && x.SessionDate==date && rosterIds.Contains(x.StudentId))
+            .ToDictionaryAsync(x=>x.StudentId,ct);
+        foreach (var studentId in rosterIds)
+        {
+            if (!existing.TryGetValue(studentId,out var row))
+            {
+                row=new AttendanceEntry { ScheduleId=scheduleId, StudentId=studentId, SessionDate=date };
+                db.AttendanceEntries.Add(row);
+            }
+            row.Present=present.Contains(studentId);
+            row.UpdatedAt=DateTime.UtcNow;
+        }
+        return await Save(ct);
+    }
+
     public async Task<bool> AttendanceAsync(int actor,int scheduleId,int student,DateOnly date,bool present,CancellationToken ct)
     {
         var slot = await Assigned(actor).SingleOrDefaultAsync(x=>x.ScheduleId==scheduleId,ct);
