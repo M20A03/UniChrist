@@ -1,9 +1,9 @@
 # Project Progress Tracker
 
-- **Current Development Phase**: **Phase 1 — Flagship Page-by-Page Reengineering Complete (Awaiting User Visual Acceptance; Phase 2 Not Started)**.
-- **Latest Verified Commit**: `c413fca` (local Phase 1 dedicated-page reengineering & Visual QA catalogue ready for user review/commit).
+- **Current Development Phase**: **Phase 1/2 integration + Phase 3 live verification in progress; release remains blocked**.
+- **Current isolated branch**: `chatgpt/unichrist-completion-loop-20261218-v3` at `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`. Latest completed frontend CI passed on `479fe01`; Phase 2 MySQL 8.0/9 integration passed on `a397c1f`. The latest live-recovery run is pending.
 - **Build Status**: **PASSED** (`dotnet build UniChristBackend/UniChristBackend.csproj` — `0` errors).
-- **Test Status**:
+- **Test Status (latest evidence)**:
   - Static Preview Export (`scripts/export_static_preview.py`): **PASSED** (**93** canonical MVC public pages + `wwwroot/{css,js,images}`, `0` `href="#"`, `0` `__RequestVerificationToken`).
   - Playwright E2E (`BASE_URL=http://127.0.0.1:5000 npm test`): **PASSED** (`62 public routes, 2 404s, 6 Mega Menus + Escape, Programme Finder, Search ?q=BCA, 4 RBAC redirects, cross-role isolation, Student/Faculty/HOD/Admin E2E workflows, 8 viewports, 0 console errors, 20 full-page catalogue screenshots saved.`).
   - Independent Critic (`ef80ec79`): **PASS WITH NOTED LIMITATIONS** (offline EF Core KPIs show `0` on Faculty/HOD/Admin dashboards without seeded MySQL; live Vercel updates after user-approved push).
@@ -88,3 +88,13 @@ Main recovery merged; Android SDK correction passed. Web/backend post-merge CI a
 5. Implement the remaining public pages, the full ZoomParallax gallery using suitable high-resolution assets, and the Events/Clubs 3D carousel with verified event data.
 6. Integrate full-resolution campus photos into large surfaces; the committed 120×160 variants are thumbnail-only.
 7. Re-run the 84-case matrix, full browser/device/responsive checks, and certification gates. No production deployment or release certification is claimed.
+
+
+## Completion loop — 18 December 2026
+
+- Reviewed the complete master prompt, all seven supplied campus scenes, the five-page CSS reference and all three animation references. The CSS mapping is recorded in `docs/frontend/CSS_CHEAT_SHEET_COVERAGE.md`.
+- Added a seven-scene homepage helix with four decorative slices per photo, a seven-layer gallery zoom-parallax story, and a source-linked 3D events wheel with search, schedule filtering, scoped keyboard controls, mobile/tablet snap and venue disclosure.
+- Added a reduced-motion-safe baseline reset and fixed Phase 3's first-empty-feed bug so the first later academic notification refreshes student records.
+- Added a synthetic HTTP journey for two independent students and one faculty member: batch attendance, student-specific live updates, zero marks, score correction and above-maximum rejection. The newest live-recovery run is queued/pending; do not mark that journey PASS until it completes.
+- Frontend CI passed Chromium, Firefox and WebKit on revision `479fe01`; Phase 2 MySQL 8.0 and 9 integration passed on `a397c1f`. Latest branch head `8c4c467` includes later reduced-motion checks and awaits rerun.
+- No merge to `main`, production deployment or final certification was performed. The 84-case acceptance matrix remains incomplete. Only 120×160 image derivatives are committed; full-resolution originals remain outside the repository.
