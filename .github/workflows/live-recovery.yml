@@ -20,7 +20,7 @@ concurrency:
 jobs:
   browser-mysql:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     services:
       mysql:
         image: mysql:9
@@ -59,7 +59,7 @@ jobs:
       - name: Install isolated browser
         run: |
           npm install --prefix "$RUNNER_TEMP/recovery-playwright" playwright@1.50.1
-          "$RUNNER_TEMP/recovery-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/recovery-playwright/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
       - name: Build application and test explicit attendance states
         run: |
           dotnet build UniChristBackend/UniChristBackend.csproj -c Release
@@ -88,9 +88,14 @@ jobs:
             exit 1
           fi
           python3 scripts/export_static_preview.py --base-url "$BASE_URL"
-          node tests/verify_campus_experiences.js
+          for engine in chromium firefox webkit; do
+            echo "Testing campus experiences in $engine"
+            CAMPUS_EXPERIENCE_BROWSER="$engine" node tests/verify_campus_experiences.js
+          done
           node tests/verify_homepage_ribbon.js
           node tests/verify_recovery_http.js
+          mkdir -p artifacts/recovery-http/static-preview
+          cp -a unichrist-web/public/. artifacts/recovery-http/static-preview/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
