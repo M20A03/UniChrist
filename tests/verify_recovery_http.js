@@ -96,8 +96,8 @@ async function main(){
   await fill(registerFilter,{date:sessionDate});await submit(faculty,registerFilter);
   assert.equal(await faculty.locator('[data-attendance-row]').count(),2,'faculty should see exactly the two assigned synthetic students');
   const attendanceForm=faculty.locator('form[data-attendance-register]');
-  await attendanceForm.locator('[data-attendance-status]').nth(0).selectOption('present');
-  await attendanceForm.locator('[data-attendance-status]').nth(1).selectOption('absent');
+  await attendanceForm.locator('[data-attendance-status]').nth(0).selectOption('PRESENT');
+  await attendanceForm.locator('[data-attendance-status]').nth(1).selectOption('ABSENT');
   await submit(faculty,attendanceForm);await feedback(faculty,'Attendance updated for the selected class session.');
   await student.locator('#studentAttendanceRows tr[data-record-id]').first().waitFor({state:'visible',timeout:15000});
   await studentTwo.locator('#studentAttendanceRows tr[data-record-id]').first().waitFor({state:'visible',timeout:15000});
