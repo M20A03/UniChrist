@@ -3,7 +3,7 @@
 **Allowed States**: `Not Started` | `Design Implemented` | `Interaction Implemented` | `Browser Tested` | `Visual QA Passed` | `Backend Integration Pending` | `Fully Integrated`
 
 > [!NOTE]
-> Verified on `.NET 8.0.428` SDK + Playwright Chromium at `http://127.0.0.1:5000`: `62 public routes, 2 404s, 6 Mega Menus + Escape, Programme Finder, Search ?q=BCA, 4 RBAC redirects, cross-role isolation, Student/Faculty/HOD/Admin E2E workflows, 8 viewports, 0 console errors, 20 full-page catalogue screenshots saved.` Static export (`scripts/export_static_preview.py`) generated `93` canonical pages with `0` `href="#"` and `0` `__RequestVerificationToken`. Phase 2 MySQL 8.0 and 9 integration jobs now pass on isolated CI; production database access and deployment remain blocked.
+> Verified on `.NET 8.0.428` SDK + Playwright Chromium at `http://127.0.0.1:5000`: `62 public routes, 2 404s, 6 Mega Menus + Escape, Programme Finder, Search ?q=BCA, 4 RBAC redirects, cross-role isolation, Student/Faculty/HOD/Admin E2E workflows, 8 viewports, 0 console errors, 20 full-page catalogue screenshots saved.` Static export (`scripts/export_static_preview.py`) generated `93` canonical pages with `0` `href="#"` and `0` `__RequestVerificationToken`. Phase 2 MySQL 8.0 and 9 integration jobs now pass on isolated CI; production database access and deployment remain blocked. The frontend browser suite passed Chromium, Firefox and WebKit on the prior tested revision; the newest reduced-motion assertion and live-recovery run are still pending.
 
 | Feature / Module | Workspace | Current Status | Notes |
 |---|---|---|---|
