@@ -112,6 +112,11 @@ public sealed class AssessmentScore
     [ConcurrencyCheck, Column(TypeName="decimal(6,2)")] public decimal Maximum { get; set; }
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }
+public sealed class AttendanceBatchEntryInput
+{
+    public int StudentId { get; set; }
+    [MaxLength(12)] public string Status { get; set; } = "unmarked";
+}
 public sealed record AcademicStudent(int Id, string Name, string RegisterNumber);
 public sealed record AcademicWorkspace(IReadOnlyList<FacultyTimetable> Schedules, IReadOnlyList<AcademicStudent> Students, IReadOnlyList<AttendanceEntry> Attendance, IReadOnlyList<AssessmentScore> Scores, int? SelectedSchedule);
 public sealed record StudentAcademicRecords(IReadOnlyList<AttendanceEntry> Attendance, IReadOnlyList<AssessmentScore> Scores);
