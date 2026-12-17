@@ -9,14 +9,19 @@ public sealed class AcademicRecordsService(UniChristDbContext db)
     private IQueryable<FacultyTimetable> Assigned(int actor) => db.FacultyTimetables.Where(x => x.FacultyId == actor && x.Faculty!.User!.IsActive);
     private IQueryable<Student> Roster(FacultyTimetable slot) => db.Students.Where(s => s.User!.IsActive && s.ClassSection == slot.ClassSection &&
         db.Faculties.Any(f => f.FacultyId == slot.FacultyId && f.DeptId == s.DeptId));
-    public async Task<AcademicWorkspace> WorkspaceAsync(int actor, int? scheduleId, CancellationToken ct)
+    public Task<AcademicWorkspace> WorkspaceAsync(int actor, int? scheduleId, CancellationToken ct) =>
+        WorkspaceAsync(actor, scheduleId, null, ct);
+
+    public async Task<AcademicWorkspace> WorkspaceAsync(int actor, int? scheduleId, DateOnly? attendanceDate, CancellationToken ct)
     {
         var schedules = await Assigned(actor).AsNoTracking().OrderBy(x => x.CourseCode).ThenBy(x => x.DayOfWeek).ThenBy(x => x.PeriodNumber).ToListAsync(ct);
         var selected = schedules.FirstOrDefault(x => x.ScheduleId == scheduleId);
         if (selected == null) return new(schedules, [], [], [], null);
         var students = await Roster(selected).AsNoTracking().OrderBy(x => x.User!.RegisterNumber).Select(x => new AcademicStudent(x.StudentId,x.User!.FullName,x.User.RegisterNumber)).Take(200).ToListAsync(ct);
         var ids = students.Select(x => x.Id).ToArray();
-        var attendance = await db.AttendanceEntries.AsNoTracking().Where(x => x.ScheduleId == selected.ScheduleId && ids.Contains(x.StudentId)).OrderByDescending(x=>x.SessionDate).Take(500).ToListAsync(ct);
+        var attendanceQuery = db.AttendanceEntries.AsNoTracking().Where(x => x.ScheduleId == selected.ScheduleId && ids.Contains(x.StudentId));
+        if (attendanceDate.HasValue) attendanceQuery = attendanceQuery.Where(x => x.SessionDate == attendanceDate.Value);
+        var attendance = await attendanceQuery.OrderByDescending(x=>x.SessionDate).Take(500).ToListAsync(ct);
         var scores = await db.AssessmentScores.AsNoTracking().Where(x => x.FacultyId == actor && x.CourseCode == selected.CourseCode && ids.Contains(x.StudentId)).OrderByDescending(x=>x.UpdatedAt).Take(500).ToListAsync(ct);
         return new(schedules,students,attendance,scores,selected.ScheduleId);
     }
@@ -35,34 +40,57 @@ public sealed class AcademicRecordsService(UniChristDbContext db)
             .SingleOrDefaultAsync(ct);
         return new(records.Attendance, records.Scores, summary?.Total ?? 0, summary?.Present ?? 0);
     }
-    public async Task<bool> AttendanceBatchAsync(int actor,int scheduleId,DateOnly date,IReadOnlyCollection<int> presentStudentIds,CancellationToken ct)
+    public async Task<bool> AttendanceBatchAsync(int actor, int scheduleId, DateOnly date, IReadOnlyCollection<AttendanceBatchEntryInput> entries, CancellationToken ct)
     {
-        var slot = await Assigned(actor).SingleOrDefaultAsync(x=>x.ScheduleId==scheduleId,ct);
-        if (slot==null || date>Today || date<Today.AddDays(-180) ||
-            !string.Equals(slot.DayOfWeek,date.DayOfWeek.ToString(),StringComparison.OrdinalIgnoreCase)) return false;
+        var slot = await Assigned(actor).SingleOrDefaultAsync(x => x.ScheduleId == scheduleId, ct);
+        if (slot == null || date > Today || date < Today.AddDays(-180) ||
+            !string.Equals(slot.DayOfWeek, date.DayOfWeek.ToString(), StringComparison.OrdinalIgnoreCase)) return false;
 
-        // Never silently overwrite a previously recorded class session from a default-checked form.
-        if (await db.AttendanceEntries.AnyAsync(x=>x.ScheduleId==scheduleId && x.SessionDate==date,ct)) return false;
-        var rosterIds = await Roster(slot).AsNoTracking().OrderBy(x=>x.StudentId)
-            .Select(x=>x.StudentId).Take(201).ToListAsync(ct);
-        if (rosterIds.Count==0 || rosterIds.Count>200) return false;
-        var present = (presentStudentIds ?? Array.Empty<int>()).Distinct().ToHashSet();
-        if (present.Any(id=>!rosterIds.Contains(id))) return false;
+        var rosterIds = await Roster(slot).AsNoTracking().OrderBy(x => x.StudentId)
+            .Select(x => x.StudentId).Take(201).ToListAsync(ct);
+        if (rosterIds.Count == 0 || rosterIds.Count > 200 || entries == null || entries.Count != rosterIds.Count) return false;
+
+        var statuses = new Dictionary<int, string>();
+        foreach (var entry in entries)
+        {
+            var status = entry.Status?.Trim().ToLowerInvariant();
+            if (entry.StudentId <= 0 || status is not ("unmarked" or "present" or "absent") ||
+                !statuses.TryAdd(entry.StudentId, status)) return false;
+        }
+        if (rosterIds.Any(id => !statuses.ContainsKey(id)) || statuses.Keys.Any(id => !rosterIds.Contains(id))) return false;
 
         var existing = await db.AttendanceEntries
-            .Where(x=>x.ScheduleId==scheduleId && x.SessionDate==date && rosterIds.Contains(x.StudentId))
-            .ToDictionaryAsync(x=>x.StudentId,ct);
+            .Where(x => x.ScheduleId == scheduleId && x.SessionDate == date && rosterIds.Contains(x.StudentId))
+            .ToDictionaryAsync(x => x.StudentId, ct);
+        var changed = false;
         foreach (var studentId in rosterIds)
         {
-            if (!existing.TryGetValue(studentId,out var row))
+            var status = statuses[studentId];
+            var hasRecord = existing.TryGetValue(studentId, out var row);
+            if (status == "unmarked")
             {
-                row=new AttendanceEntry { ScheduleId=scheduleId, StudentId=studentId, SessionDate=date };
-                db.AttendanceEntries.Add(row);
+                if (hasRecord) { db.AttendanceEntries.Remove(row!); changed = true; }
+                continue;
             }
-            row.Present=present.Contains(studentId);
-            row.UpdatedAt=DateTime.UtcNow;
+
+            var present = status == "present";
+            if (!hasRecord)
+            {
+                db.AttendanceEntries.Add(new AttendanceEntry
+                {
+                    ScheduleId = scheduleId, StudentId = studentId, SessionDate = date,
+                    Present = present, UpdatedAt = DateTime.UtcNow
+                });
+                changed = true;
+            }
+            else if (row!.Present != present)
+            {
+                row.Present = present;
+                row.UpdatedAt = DateTime.UtcNow;
+                changed = true;
+            }
         }
-        return await Save(ct);
+        return !changed || await Save(ct);
     }
 
     public async Task<bool> AttendanceAsync(int actor,int scheduleId,int student,DateOnly date,bool present,CancellationToken ct)
