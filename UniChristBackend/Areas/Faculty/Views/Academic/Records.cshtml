@@ -148,7 +148,7 @@
                                         <td>@(student?.Name ?? "Student record")</td>
                                         <td>@(student?.RegisterNumber ?? "—")</td>
                                         <td><span class="faculty-register-state @(record.Present ? "is-present" : "is-absent")">@(record.Present ? "Present" : "Absent")</span></td>
-                                        <td>@record.UpdatedAt.AddMinutes(330).ToString("dd MMM yyyy, hh:mm tt") + " IST"</td>
+                                        <td>@(record.UpdatedAt.AddMinutes(330).ToString("dd MMM yyyy, hh:mm tt") + " IST")</td>
                                     </tr>
                                 }
                             </tbody>
