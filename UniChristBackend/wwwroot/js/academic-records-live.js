@@ -104,7 +104,7 @@
     }
     document.addEventListener("unichrist:academic-records-changed", event => sync(event));
     document.addEventListener("visibilitychange", () => {
-        if (document.hidden) { clearTimeout(retryTimer); controller?.abort(); }
+        if (document.hidden) { clearTimeout(retryTimer); pendingSync = false; pendingEvent = null; controller?.abort(); }
         else sync();
     });
     window.addEventListener("online", () => { clearTimeout(retryTimer); failures = 0; sync(); });
