@@ -41,6 +41,8 @@ public sealed class AcademicRecordsService(UniChristDbContext db)
         if (slot==null || date>Today || date<Today.AddDays(-180) ||
             !string.Equals(slot.DayOfWeek,date.DayOfWeek.ToString(),StringComparison.OrdinalIgnoreCase)) return false;
 
+        // Never silently overwrite a previously recorded class session from a default-checked form.
+        if (await db.AttendanceEntries.AnyAsync(x=>x.ScheduleId==scheduleId && x.SessionDate==date,ct)) return false;
         var rosterIds = await Roster(slot).AsNoTracking().OrderBy(x=>x.StudentId)
             .Select(x=>x.StudentId).Take(201).ToListAsync(ct);
         if (rosterIds.Count==0 || rosterIds.Count>200) return false;
