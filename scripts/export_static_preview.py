@@ -145,7 +145,7 @@ def fetch_html(base_url: str, route: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base-url", default="http://127.0.0.1:5000")
+    parser.add_argument("--base-url", default=os.environ.get("BASE_URL", "http://127.0.0.1:5000"))
     args = parser.parse_args()
 
     # The student preview is maintained separately from canonical MVC snapshots.
