@@ -1,7 +1,7 @@
 # Session Handoff
 
 - **Most Recent Task**: Eliminated generic `TopicDetail.cshtml` and implemented 19 dedicated Research, Placements, and Campus Life Razor views + searchable Contact directory, expanded the public Mega Menu to 6 accessible panels, upgraded Student Dashboard & Attendance (progress bars + 85% margin calculator), added `UniChristDemoStore.escapeHtml` XSS hardening, exported 93 static preview pages (`0` `href="#"`, `0` `__RequestVerificationToken`), passed Playwright E2E (`62` public routes, `6` Mega Menus + `Escape`, `8` viewports, `0` console errors, `20` full-page catalogue screenshots), synchronized all `docs/frontend/` registers, and obtained Independent Critic verdict (`PASS WITH NOTED LIMITATIONS`).
-- **Exact Next Action**: Wait for the latest `UniChrist real HTTP recovery journeys` run on branch head `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`; fix any browser/HTTP failures, then update the 84-case matrix and handoff. Do not merge to `main`, deploy Vercel/Railway, or claim final certification until user approval and all release gates are satisfied.
+- **Exact Next Action**: Wait for the latest `UniChrist real HTTP recovery journeys` run on branch head `7ce5f7d0fe7297df6b21d6080b6160e216411c20` (latest source/test commit `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`); fix any browser/HTTP failures, then update the 84-case matrix and handoff. Do not merge to `main`, deploy Vercel/Railway, or claim final certification until user approval and all release gates are satisfied.
 
 
 ## ChatGPT flagship branch — batch 01
