@@ -55,33 +55,34 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/recovery-playwright" playwright@1.50.1
           "$RUNNER_TEMP/recovery-playwright/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Build and start isolated HTTP application
+      - name: Build isolated HTTP application
+        run: dotnet build UniChristBackend/UniChristBackend.csproj -c Release
+      - name: Export preview and run isolated browser journeys
+        env:
+          NODE_PATH: ${{ runner.temp }}/recovery-playwright/node_modules
         run: |
-          dotnet build UniChristBackend/UniChristBackend.csproj -c Release
           ci_password="$(openssl rand -hex 24)"
           echo "::add-mask::$ci_password"
           echo "CI_BROWSER_PASSWORD=$ci_password" >> "$GITHUB_ENV"
+          export CI_BROWSER_PASSWORD="$ci_password"
           Bootstrap__AdminPassword="$ci_password" dotnet run --no-build -c Release --project UniChristBackend/UniChristBackend.csproj --no-launch-profile > "$RUNNER_TEMP/unichrist-http.log" 2>&1 &
-          echo "$!" > "$RUNNER_TEMP/unichrist-http.pid"
+          app_pid=$!
+          echo "$app_pid" > "$RUNNER_TEMP/unichrist-http.pid"
+          cleanup() { kill "$app_pid" 2>/dev/null || true; }
+          trap cleanup EXIT
+          ready=false
           for attempt in $(seq 1 60); do
-            if curl --fail --silent "$BASE_URL/health/ready" >/dev/null; then exit 0; fi
+            if curl --fail --silent "$BASE_URL/health/ready" >/dev/null; then ready=true; break; fi
             sleep 2
           done
-          echo "Isolated application did not become ready"; exit 1
-      - name: Export public preview from the running MVC application
-        run: python3 scripts/export_static_preview.py
-      - name: Verify exported seven-photo homepage ribbon
-        env:
-          NODE_PATH: ${{ runner.temp }}/recovery-playwright/node_modules
-        run: node tests/verify_homepage_ribbon.js
-      - name: Real authenticated browser journeys
-        env:
-          NODE_PATH: ${{ runner.temp }}/recovery-playwright/node_modules
-        run: node tests/verify_recovery_http.js
-      - name: Stop isolated app
-        if: always()
-        run: |
-          if [ -f "$RUNNER_TEMP/unichrist-http.pid" ]; then kill "$(cat "$RUNNER_TEMP/unichrist-http.pid")" || true; fi
+          if [ "$ready" != true ]; then
+            cat "$RUNNER_TEMP/unichrist-http.log"
+            echo "Isolated application did not become ready"
+            exit 1
+          fi
+          python3 scripts/export_static_preview.py
+          node tests/verify_homepage_ribbon.js
+          node tests/verify_recovery_http.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:
