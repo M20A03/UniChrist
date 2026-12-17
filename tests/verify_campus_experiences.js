@@ -30,7 +30,7 @@ async function main(){
  const browser=await playwright[engine].launch({headless:true});
  const results=[];
  try{
-  for(const width of [390,1440]){
+  for(const width of [390,700,1440]){
    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference'});
    await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
    const page=await context.newPage(),errors=[];
@@ -44,11 +44,12 @@ async function main(){
    if(width>740)assert.notEqual(await home.locator('.byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')),'-360px','desktop helix should respond to scroll');
    await page.screenshot({path:path.join(evidence,engine+'-homepage-'+width+'.png'),fullPage:true,animations:'disabled'});
    await page.goto(base+'/events',{waitUntil:'load'});
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),'events page horizontal overflow at '+width);
    const carousel=page.locator('[data-ce-carousel]');
    assert(await carousel.isVisible(),'event carousel should render');
    assert.equal(await page.locator('[data-ce-item]').count(),13,'complete source list should remain available');
    const title=carousel.locator('[data-ce-active-title]');
-   if(width===390){
+   if(width<=760){
     const beforeSwipe=await title.innerText();
     await page.locator('.ce-wheel-stage').evaluate(stage=>{const card=stage.querySelectorAll('.ce-wheel-card')[1];stage.scrollLeft=Math.max(0,card.offsetLeft+card.offsetWidth/2-stage.clientWidth/2);});
     await page.waitForFunction(before=>document.querySelector('[data-ce-active-title]')?.textContent!==before,beforeSwipe,{timeout:5000});
@@ -70,6 +71,7 @@ async function main(){
    assert.equal(await page.locator('[data-ce-wheel] .ce-wheel-card').count(),1,'schedule filter should apply to the carousel');
    await page.screenshot({path:path.join(evidence,engine+'-events-'+width+'.png'),fullPage:true,animations:'disabled'});
    await page.goto(base+'/campus-life/gallery',{waitUntil:'load'});
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),'gallery page horizontal overflow at '+width);
    const zoom=page.locator('[data-campus-zoom]');
    assert.equal(await zoom.locator('.campus-zoom-layer').count(),7,'gallery must contain seven photo layers');
    await zoom.scrollIntoViewIfNeeded();
