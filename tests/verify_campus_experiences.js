@@ -73,7 +73,7 @@ async function main(){
    const zoom=page.locator('[data-campus-zoom]');
    assert.equal(await zoom.locator('.campus-zoom-layer').count(),7,'gallery must contain seven photo layers');
    await zoom.scrollIntoViewIfNeeded();
-   await page.waitForTimeout(100);
+   await page.waitForFunction(()=>[...document.querySelectorAll('[data-campus-zoom] img')].every(image=>image.complete&&image.naturalWidth>0),null,{timeout:10000});
    const loaded=await zoom.locator('img').evaluateAll(images=>images.filter(i=>i.complete&&i.naturalWidth>0).length);
    assert.equal(loaded,7,'all seven campus preview images should load');
    if(width>760){
