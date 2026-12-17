@@ -28,14 +28,23 @@ async function main(){
   await go(admin,'/admin/setup');
   await formAction(admin,'/admin/setup/department',{school:'CI School',department:'CI Department'});await feedback(admin,'Project configuration saved.');
   await formAction(admin,'/admin/setup/block',{code:'CI-BLOCK',name:'CI Block',floors:2});await feedback(admin,'Project configuration saved.');
+  await formAction(admin,'/admin/setup/room',{number:'CI-ROOM',floor:1,type:'CLASSROOM',capacity:30},{blockId:'CI-BLOCK'});await feedback(admin,'Project configuration saved.');
   await formAction(admin,'/admin/setup/parking',{code:'CI-SLOT',vehicleType:'FOUR_WHEELER'},{blockId:'CI-BLOCK'});await feedback(admin,'Project configuration saved.');
   await formAction(admin,'/admin/setup/vendor',{name:'CI Outlet'},{blockId:'CI-BLOCK'});await feedback(admin,'Project configuration saved.');
   await formAction(admin,'/admin/setup/item',{name:'CI Food',category:'SNACKS',price:'12.50',stock:3},{vendorId:'CI Outlet'});await feedback(admin,'Project configuration saved.');
   await go(admin,'/admin/users');
-  for(const [id,role] of [['CI-STUDENT','STUDENT'],['CI-HOD','HOD'],['CI-FACULTY','FACULTY']]){
+  for(const [id,role] of [['CI-STUDENT','STUDENT'],['CI-STUDENT-OTHER','STUDENT'],['CI-HOD','HOD'],['CI-FACULTY','FACULTY']]){
    await formAction(admin,'/admin/users/create',{identity:id,name:id,role,section:'CI-A',semester:1,password:credential},{department:'CI Department'});
    await feedback(admin,'Project account created.');
   }
+  await go(admin,'/admin/setup');
+  const scheduleForm=admin.locator('form[action="/admin/setup/schedule"]');
+  const facultyId=await scheduleForm.locator('[name="facultyId"] option').filter({hasText:'CI-FACULTY'}).getAttribute('value');
+  const roomId=await scheduleForm.locator('[name="roomId"] option').filter({hasText:'CI-ROOM'}).getAttribute('value');
+  assert.ok(facultyId&&roomId,'CI faculty and room must be available for the test timetable');
+  await fill(scheduleForm,{facultyId,roomId,code:'CI101',title:'CI Attendance Session',section:'CI-A',day:'MONDAY',period:1,start:'14:00',end:'15:00'});
+  await submit(admin,scheduleForm);await feedback(admin,'Project configuration saved.');
+  completed.push('Assigned CI faculty timetable');
   await go(admin,'/admin/database-health');await feedback(admin,'Passed');completed.push('Admin setup and MySQL health');
   await go(admin,'/admin/menu');
   const photoForm=admin.locator('section.uc-card').filter({hasText:'CI Food'}).locator('form[action="/admin/menu/photo"]');
@@ -44,6 +53,7 @@ async function main(){
   await submit(admin,photoForm);await feedback(admin,'Project menu photo saved.');
   completed.push('Approved photo upload');
   const student=await newPage();await login(student,'CI-STUDENT','/student/profile');
+  const studentOther=await newPage();await login(studentOther,'CI-STUDENT-OTHER','/student/attendance');
   await formAction(student,'/student/profile',{phoneNumber:'1234567890'});await feedback(student,'Contact details updated.');
   await go(student,'/student/profile');assert.equal(await student.locator('#phoneNumber').inputValue(),'1234567890');
   for(const route of ['/admin/users','/hod/analytics','/faculty/requests','/admin/database-health']){
@@ -84,6 +94,56 @@ async function main(){
   await go(student,'/notifications');await feedback(student,'Leave request: APPROVED');
   completed.push('HOD leave approval and student notification');
   const faculty=await newPage();await login(faculty,'CI-FACULTY','/faculty/requests');completed.push('Faculty sign-in');
+  const indiaNow=new Date(Date.now()+330*60000);
+  const daysBack=(indiaNow.getUTCDay()+6)%7;
+  indiaNow.setUTCDate(indiaNow.getUTCDate()-daysBack);
+  const attendanceDate=indiaNow.toISOString().slice(0,10);
+  await go(student,'/student/attendance');
+  await go(studentOther,'/student/attendance');
+  await go(faculty,'/faculty/attendance');
+  const scheduleId=await faculty.locator('#scheduleId option').filter({hasText:'CI101'}).getAttribute('value');
+  assert.ok(scheduleId,'CI faculty attendance schedule must be assigned');
+  const attendanceUrl='/faculty/attendance?scheduleId='+scheduleId+'&date='+attendanceDate;
+  await go(faculty,attendanceUrl);
+  assert.equal(await faculty.locator('[data-attendance-row]').count(),2,'The assigned section should show both synthetic students');
+  async function rowFor(page,name){
+   const rows=page.locator('[data-attendance-row]');
+   for(let index=0;index<await rows.count();index++){
+    if((await rows.nth(index).locator('td').first().innerText()).trim()===name)return rows.nth(index);
+   }
+   throw new Error('Attendance register row missing for '+name);
+  }
+  let firstRow=await rowFor(faculty,'CI-STUDENT');
+  const secondRow=await rowFor(faculty,'CI-STUDENT-OTHER');
+  assert.equal(await firstRow.locator('[data-attendance-status]').inputValue(),'unmarked');
+  assert.equal(await secondRow.locator('[data-attendance-status]').inputValue(),'unmarked');
+  assert.equal(await faculty.locator('[data-attendance-save]').isDisabled(),true,'Unmarked students must not be pre-saved as present or absent');
+  await firstRow.locator('[data-attendance-status]').selectOption('present');
+  const started=Date.now();
+  await submit(faculty,faculty.locator('form[data-attendance-register]'));
+  await feedback(faculty,'Attendance updated for the selected class session.');
+  await student.waitForFunction(()=>document.querySelector('#studentAttendanceSummary')?.textContent.includes('1 of 1 sessions'),null,{timeout:7000});
+  const attendanceLatency=Date.now()-started;
+  assert.ok(attendanceLatency<=5000,'Committed attendance should reach the open student page within 5 seconds; measured '+attendanceLatency+'ms');
+  await student.waitForFunction(()=>document.querySelector('#studentAttendanceRows tr')?.textContent.includes('Present'),null,{timeout:5000});
+  assert.equal(await studentOther.locator('#studentAttendanceRows tr').count(),0,'A different student must not receive this attendance record');
+  const otherSnapshot=await studentOther.evaluate(async()=>{const response=await fetch('/student/academic/records',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Other-student snapshot failed');return response.json();});
+  assert.equal(otherSnapshot.attendance.length,0,'The other student must not read the first student\'s academic record');
+  await student.screenshot({path:evidence+'/student-attendance-live.png',fullPage:true});
+  await faculty.screenshot({path:evidence+'/faculty-attendance-register.png',fullPage:true});
+  firstRow=await rowFor(faculty,'CI-STUDENT');
+  await firstRow.locator('[data-attendance-status]').selectOption('absent');
+  await submit(faculty,faculty.locator('form[data-attendance-register]'));
+  await student.waitForFunction(()=>document.querySelector('#studentAttendanceSummary')?.textContent.includes('0 of 1 sessions'),null,{timeout:7000});
+  await student.waitForFunction(()=>document.querySelector('#studentAttendanceRows tr')?.textContent.includes('Absent'),null,{timeout:5000});
+  assert.equal(await studentOther.locator('#studentAttendanceRows tr').count(),0);
+  await go(faculty,attendanceUrl);
+  firstRow=await rowFor(faculty,'CI-STUDENT');
+  await firstRow.locator('[data-attendance-status]').selectOption('unmarked');
+  await submit(faculty,faculty.locator('form[data-attendance-register]'));
+  await student.waitForFunction(()=>document.querySelector('#studentAttendanceSummary')?.textContent.trim()==='No records'&&document.querySelectorAll('#studentAttendanceRows tr').length===0,null,{timeout:7000});
+  assert.equal(await studentOther.locator('#studentAttendanceRows tr').count(),0);
+  completed.push('Three-state faculty register, open-page attendance sync, 5-second target and student isolation');
   for(const width of [320,390,768,1440,1920]){
    await student.setViewportSize({width,height:900});
    for(const route of ['/student/profile','/student/cafeteria','/student/parking/reservations','/student/forms','/notifications']){
