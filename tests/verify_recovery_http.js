@@ -166,6 +166,8 @@ async function main(){
   await studentOther.waitForFunction(()=>document.querySelector('#studentScoreRows tr')?.textContent.includes('0 / 20'),null,{timeout:5000});
   assert.equal(await studentOther.locator('#studentScoreRows tr').count(),1,'A zero score must be retained as a real score, not treated as blank');
   assert.equal(await student.locator('#studentScoreRows tr').count(),0,'A different student must not see the assessment');
+  await studentOther.screenshot({path:evidence+'/student-marks-zero-live.png',fullPage:true});
+  completed.push('Marks zero score saved and visible to the target student');
   let scoreControlSnapshot=await student.evaluate(async()=>{const response=await fetch('/student/academic/records',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Control-student score snapshot failed');return response.json();});
   assert.equal(scoreControlSnapshot.scores.length,0,'The control student must not read the target student\'s score');
   await go(faculty,'/faculty/marks?scheduleId='+scheduleId);
@@ -176,6 +178,8 @@ async function main(){
   await studentOther.waitForFunction(()=>document.querySelector('#studentScoreRows tr')?.textContent.includes('14.5 / 20'),null,{timeout:7000});
   assert.equal(await studentOther.locator('#studentScoreRows tr').count(),1,'Correcting a score must update the existing record rather than create a duplicate');
   assert.equal(await studentOther.locator('[data-academic-summary]').innerText().then(text=>text.includes('1 recent assessment record')),true);
+  await studentOther.screenshot({path:evidence+'/student-marks-corrected-live.png',fullPage:true});
+  completed.push('Marks correction 14.5/20 updated the same record');
   assert.equal(await student.locator('#studentScoreRows tr').count(),0);
   scoreControlSnapshot=await student.evaluate(async()=>{const response=await fetch('/student/academic/records',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Control-student score snapshot failed');return response.json();});
   assert.equal(scoreControlSnapshot.scores.length,0);
