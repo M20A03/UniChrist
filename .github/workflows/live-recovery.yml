@@ -87,7 +87,7 @@ jobs:
             echo "Isolated application did not become ready"
             exit 1
           fi
-          python3 scripts/export_static_preview.py
+          python3 scripts/export_static_preview.py --base-url "$BASE_URL"
           node tests/verify_campus_experiences.js
           node tests/verify_homepage_ribbon.js
           node tests/verify_recovery_http.js
