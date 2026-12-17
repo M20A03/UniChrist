@@ -6,6 +6,23 @@
 <section class="uc-card"><form method="get" action="@url"><label class="uc-label" for="scheduleId">Assigned timetable slot</label><select class="uc-select" id="scheduleId" name="scheduleId" required><option value="">Choose a slot</option>
 @foreach(var slot in Model.Schedules){<option value="@slot.ScheduleId" selected="@(slot.ScheduleId==Model.SelectedSchedule)">@slot.CourseCode · @slot.ClassSection · @slot.DayOfWeek · Period @slot.PeriodNumber</option>}</select><button class="uc-btn uc-btn-primary" type="submit">Load register</button></form></section>
 @if(Model.SelectedSchedule.HasValue){<section class="uc-card"><h2>Student register</h2>@if(Model.Students.Count==0){<p>No students in this assignment.</p>}
+@if(!marks && Model.Students.Count>0){
+<form action="/faculty/attendance/batch" method="post" class="uc-card" style="margin:16px 0;padding:18px;background:#f7f9fc">
+@Html.AntiForgeryToken()
+<input type="hidden" name="scheduleId" value="@Model.SelectedSchedule"/>
+<h3>Take attendance for the whole class</h3>
+<p>All students start as present. Uncheck anyone who is absent. Saving updates the complete register together.</p>
+<label class="uc-label" for="batch-date">Session date (must match the timetable day)</label>
+<input class="uc-input" id="batch-date" type="date" name="date" min="@DateTime.UtcNow.AddMinutes(330).AddDays(-180).ToString("yyyy-MM-dd")" max="@DateTime.UtcNow.AddMinutes(330).ToString("yyyy-MM-dd")" required/>
+<fieldset style="border:1px solid #dce3e8;border-radius:12px;padding:14px;margin:14px 0">
+<legend>Students present</legend>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+@foreach(var student in Model.Students){<label style="display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #e2e8f0;border-radius:8px"><input type="checkbox" name="presentStudentIds" value="@student.Id" checked/><span>@student.Name <small>@student.RegisterNumber</small></span></label>}
+</div>
+</fieldset>
+<button class="uc-btn uc-btn-primary" type="submit">Save class attendance</button>
+</form>
+}
 @foreach(var s in Model.Students){<article style="border-bottom:1px solid #dce3e8;padding:14px 0"><h3>@s.Name · @s.RegisterNumber</h3><form action="@url" method="post">@Html.AntiForgeryToken()<input type="hidden" name="scheduleId" value="@Model.SelectedSchedule"/><input type="hidden" name="studentId" value="@s.Id"/>
 @if(marks){<label class="uc-label" for="term-@s.Id">Term</label><input class="uc-input" id="term-@s.Id" name="term" maxlength="20" required/><label class="uc-label" for="assess-@s.Id">Assessment</label><input class="uc-input" id="assess-@s.Id" name="assessment" maxlength="30" required/><label class="uc-label" for="score-@s.Id">Score</label><input class="uc-input" id="score-@s.Id" type="number" step=".01" min="0" name="score" required/><label class="uc-label" for="max-@s.Id">Maximum</label><input class="uc-input" id="max-@s.Id" type="number" step=".01" min=".01" max="1000" name="maximum" required/>}
 else{<label class="uc-label" for="date-@s.Id">Session date</label><input class="uc-input" id="date-@s.Id" type="date" name="date" required/><label class="uc-label" for="present-@s.Id">Attendance</label><select class="uc-select" id="present-@s.Id" name="present"><option value="true">Present</option><option value="false">Absent</option></select>}
