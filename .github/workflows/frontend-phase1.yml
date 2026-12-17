@@ -13,6 +13,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: unichrist-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   static-browser:
     strategy:
