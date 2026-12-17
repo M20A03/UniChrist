@@ -120,7 +120,7 @@
                             <span><strong data-count-unmarked>0</strong> unmarked</span>
                             <span class="faculty-register-dirty" data-dirty-count>0 unsaved changes</span>
                         </div>
-                        <button class="uc-btn uc-btn-primary" type="submit" data-attendance-save disabled>Save attendance</button>
+                        <button class="uc-btn uc-btn-primary" type="submit" data-attendance-save>Save attendance</button>
                         <p class="faculty-register-feedback" data-register-feedback role="status"></p>
                     </div>
                 </form>
@@ -148,7 +148,7 @@
                                         <td>@(student?.Name ?? "Student record")</td>
                                         <td>@(student?.RegisterNumber ?? "—")</td>
                                         <td><span class="faculty-register-state @(record.Present ? "is-present" : "is-absent")">@(record.Present ? "Present" : "Absent")</span></td>
-                                        <td>@record.UpdatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                                        <td>@record.UpdatedAt.AddMinutes(330).ToString("dd MMM yyyy, hh:mm tt") + " IST"</td>
                                     </tr>
                                 }
                             </tbody>
