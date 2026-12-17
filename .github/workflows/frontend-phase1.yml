@@ -1,7 +1,7 @@
 name: UniChrist browser and build verification
 on:
   push:
-    branches: [main, phase3-recovery-audit, phase3-concurrency-fix]
+    branches: [main, phase3-recovery-audit, phase3-concurrency-fix, chatgpt/unichrist-completion-loop-20261218-v3]
     paths:
       - 'UniChristBackend/**'
       - 'client/**'
@@ -64,4 +64,11 @@ jobs:
           fi
           test -f unichrist-web/public/css/editorial.css
           test -f unichrist-web/public/css/mobile-editorial.css
+      - name: Syntax-check campus experience scripts
+        run: |
+          node --check UniChristBackend/wwwroot/js/byc-home-experience.js
+          node --check UniChristBackend/wwwroot/js/campus-events.js
+          node --check UniChristBackend/wwwroot/js/campus-media.js
+          node --check UniChristBackend/wwwroot/js/campus-zoom-parallax.js
+          node --check tests/verify_campus_experiences.js
       - run: dotnet build UniChristBackend/UniChristBackend.csproj --configuration Release
