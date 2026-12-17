@@ -6,6 +6,8 @@ const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../unichrist-web/public');
+const evidence=path.resolve(__dirname,'../artifacts/recovery-http/campus-experiences');
+fs.mkdirSync(evidence,{recursive:true});
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 function resolve(url){
  const pathname=decodeURIComponent(new URL(url,'http://localhost').pathname);
@@ -38,11 +40,17 @@ async function main(){
    await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-helix-story]').offsetTop+document.querySelector('[data-helix-story]').offsetHeight*.35));
    await page.waitForTimeout(120);
    if(width>740)assert.ok(await home.locator('.byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')!==''),'desktop helix should respond to scroll');
+   await page.screenshot({path:path.join(evidence,'homepage-'+width+'.png'),fullPage:true,animations:'disabled'});
    await page.goto(base+'/events',{waitUntil:'load'});
    const carousel=page.locator('[data-ce-carousel]');
    assert(await carousel.isVisible(),'event carousel should render');
    assert.equal(await page.locator('[data-ce-item]').count(),13,'complete source list should remain available');
    const title=carousel.locator('[data-ce-active-title]');
+   if(width===390){
+    const beforeSwipe=await title.innerText();
+    await page.locator('.ce-wheel-stage').evaluate(stage=>{const card=stage.querySelectorAll('.ce-wheel-card')[1];stage.scrollLeft=Math.max(0,card.offsetLeft+card.offsetWidth/2-stage.clientWidth/2);});
+    await page.waitForFunction(before=>document.querySelector('[data-ce-active-title]')?.textContent!==before,beforeSwipe,{timeout:5000});
+   }
    const first=await title.innerText();
    await carousel.locator('[data-ce-next]').click();
    assert.notEqual(await title.innerText(),first,'Next should select another event');
@@ -55,6 +63,7 @@ async function main(){
    await page.locator('[data-ce-status]').selectOption('upcoming');
    assert.equal(await page.locator('[data-ce-item]:visible').count(),1,'schedule filter should apply to the list');
    assert.equal(await page.locator('[data-ce-wheel] .ce-wheel-card').count(),1,'schedule filter should apply to the carousel');
+   await page.screenshot({path:path.join(evidence,'events-'+width+'.png'),fullPage:true,animations:'disabled'});
    await page.goto(base+'/campus-life/gallery',{waitUntil:'load'});
    const zoom=page.locator('[data-campus-zoom]');
    assert.equal(await zoom.locator('.campus-zoom-layer').count(),7,'gallery must contain seven photo layers');
@@ -68,6 +77,7 @@ async function main(){
     assert.ok(await zoom.locator('.campus-zoom-layer').first().evaluate(el=>el.style.transform.includes('translate3d')),'desktop zoom layers should respond to scroll');
    }
    assert.equal(await page.locator('.media-gallery-item').count(),4,'original credited gallery should remain available');
+   await page.screenshot({path:path.join(evidence,'gallery-'+width+'.png'),fullPage:true,animations:'disabled'});
    assert.deepEqual(errors,[],'no uncaught browser errors');
    results.push({width,status:'PASS'});
    await context.close();
@@ -85,7 +95,8 @@ async function main(){
   assert.equal(await page.locator('[data-campus-zoom] .campus-zoom-layer').first().evaluate(el=>el.style.transform),'','reduced motion must keep gallery layers static');
   await reduced.close();
   results.push({reducedMotion:'PASS'});
+  fs.writeFileSync(path.join(evidence,'results.json'),JSON.stringify({status:'PASS',results},null,2));
   console.log('PASS: '+JSON.stringify(results));
  }finally{await browser.close();server.close();}
 }
-main().catch(error=>{console.error(error.stack||error);process.exitCode=1;server.close();});
+main().catch(error=>{fs.writeFileSync(path.join(evidence,'results.json'),JSON.stringify({status:'FAIL',error:error.stack||String(error)},null,2));console.error(error.stack||error);process.exitCode=1;server.close();});
