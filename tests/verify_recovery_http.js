@@ -113,22 +113,22 @@ async function main(){
   await submit(faculty,scoreForm);await feedback(faculty,'Assessment saved.');
   await go(student,'/student/marks');await go(studentTwo,'/student/marks');
   await student.locator('#studentScoreRows tr[data-record-id]').first().waitFor({state:'visible',timeout:15000});
-  assert.match(await student.locator('#studentScoreRows tr[data-record-id]').first().innerText(),/0\\s*\\/\\s*20/,'zero is a valid saved score');
+  assert.match(await student.locator('#studentScoreRows tr[data-record-id]').first().innerText(),/0\s*\/\s*20/,'zero is a valid saved score');
   assert.equal(await studentTwo.locator('#studentScoreRows tr[data-record-id]').count(),0,'student two must not receive student one assessment');
   await go(faculty,marksRoute);
   scoreForm=faculty.locator('form[action="/faculty/marks"][method="post"]').first();
   await fill(scoreForm,{term:'CIA-1',assessment:'Unit Test',score:'14.5',maximum:'20'});
   await submit(faculty,scoreForm);await feedback(faculty,'Assessment saved.');
   await student.waitForFunction(()=>document.querySelector('#studentScoreRows tr[data-record-id]')?.textContent.includes('14.5'),null,{timeout:15000});
-  assert.match(await student.locator('#studentScoreRows tr[data-record-id]').first().innerText(),/14\\.5\\s*\\/\\s*20/,'a corrected score should replace the previous score');
+  assert.match(await student.locator('#studentScoreRows tr[data-record-id]').first().innerText(),/14\\.5\s*\/\s*20/,'a corrected score should replace the previous score');
   assert.equal(await studentTwo.locator('#studentScoreRows tr[data-record-id]').count(),0,'corrected score must remain private to student one');
   await go(faculty,marksRoute);
   scoreForm=faculty.locator('form[action="/faculty/marks"][method="post"]').first();
   const overMaximum=String(20.5);
   await fill(scoreForm,{term:'CIA-1',assessment:'Unit Test',score:overMaximum,maximum:'20'});
   await submit(faculty,scoreForm);await feedback(faculty,'Invalid assessment, scope, score or concurrent change.');
-  assert.match(await faculty.locator('body').innerText(),/14\\.5\\s*\\/\\s*20/,'invalid score must not overwrite the last valid result');
-  assert.match(await student.locator('#studentScoreRows tr[data-record-id]').first().innerText(),/14\\.5\\s*\\/\\s*20/,'student view must retain the last valid score');
+  assert.match(await faculty.locator('body').innerText(),/14\\.5\s*\/\s*20/,'invalid score must not overwrite the last valid result');
+  assert.match(await student.locator('#studentScoreRows tr[data-record-id]').first().innerText(),/14\\.5\s*\/\s*20/,'student view must retain the last valid score');
   assert.equal(await studentTwo.locator('#studentScoreRows tr[data-record-id]').count(),0,'student two must never see student one score');
   completed.push('Zero score, correction, invalid-score rejection and cross-student privacy isolation');
   for(const width of [320,390,768,1440,1920]){
