@@ -55,3 +55,27 @@ Main recovery merged; Android SDK correction passed. Web/backend post-merge CI a
 ## Verification and asset follow-up — 18 December 2026
 - GitHub Actions for commit `3953f271daa8c389cf66d11663f6d46f6b20d063`: browser/build workflow `50176744751` PASSED (Release build plus Chromium, Firefox and WebKit static-browser jobs); Phase 2 MySQL workflow `50176744623` PASSED (MySQL 8.0, MySQL 9 and container build); live HTTP recovery workflow `50176744808` PASSED. Final certification workflow `50176744725` was still running its Firefox static-preview step at last inspection. These are repository CI results; they do not certify the whole master prompt or production.
 - Correction on the photo assets: all seven exact 18 December images are present in the user's Library and have been materialized to `/mnt/data/unichrist-redesign-assets/` for inspection. They are not yet in the GitHub repository. The connected GitHub write actions currently exposed in this session accept UTF-8 text or base64 strings but do not provide a direct local-file/binary upload bridge; no lossy thumbnails or fabricated paths have been committed. Existing repository images remain in the current hero until the original assets can be transferred safely. Seven-photo integration is still open, but the files themselves are available.
+
+
+## Continuation checkpoint — 18 December 2026, 04:45 IST
+
+### Main-branch changes
+- Direct commits are being made to `main` using the M20A03 GitHub connection, with expected-head checks. No CPMS or unrelated repository was opened or changed.
+- Homepage: added a seven-scene 3D photo ribbon immediately after the opening/facts area; removed unverified homepage fact counters; retained the six-link public destination index and the audience shortcuts. Cards have descriptive alt text, local routes, 120×160 intrinsic WebP dimensions, mobile horizontal scroll, keyboard focus and reduced-motion behaviour. The ribbon is a compact 3D arc/reveal, not yet the full sliced HelixRibbonHero reference.
+- Seven exact 18 December source photographs were found in the user's Library and inspected. Seven 120×160 WebP preview variants are now committed under `UniChristBackend/wwwroot/images/campus-redesign/`, with a README mapping each scene. The original 960×1280 source files remain unchanged in the user's Library. Do not use the small variants as full-screen parallax backgrounds; full-resolution repository variants remain outstanding.
+- Student academic sync: added `GET /student/academic/records` (student-role protected), an authoritative snapshot with full-history attendance totals and recent record lists, and event-triggered updates to the student dashboard, attendance and marks pages. The existing `ACADEMIC` notification events in `Phase3Events` are used; the existing live feed checks every 4 seconds on these pages and dispatches a targeted refresh. Hidden-tab pause, stale-request queueing, bounded retry and status feedback are included. The DOM uses stable record IDs and does not reload the page.
+- Static-preview parity: `scripts/export_static_preview.py` copies the new CSS/JS/images and exports canonical MVC pages. The live-recovery workflow now runs this existing exporter against the isolated HTTP app and executes `tests/verify_homepage_ribbon.js` against the generated preview. This workflow is pending; the committed `unichrist-web/public` snapshot has not yet been regenerated/committed.
+
+### Verification state
+- On commit `0dd0af84e6aac075587643182c9d52a33cc7d822`, the Release/browser-build, Phase 2 MySQL integration and real HTTP recovery workflow groups passed. These validate the snapshot service/controller build against the existing suite, not the later DOM event refresh end-to-end.
+- JavaScript syntax checks passed locally for the academic live-update code, phase3 feed code and ribbon observer snippet. No full local ASP.NET/MySQL browser session was available.
+- The later view/CSS/JS/ribbon changes and new export test are awaiting GitHub Actions. Do not claim the entire master prompt, all 84 acceptance cases, the 2-browser live update, all routes, production or physical-device checks are complete until their evidence is reviewed.
+
+### Remaining work
+1. Review the pending export/ribbon CI results and fix failures before starting another route group.
+2. Run the exported preview and keep the committed static snapshot in sync through the existing exporter, not hand-edited HTML.
+3. Complete the actual two-independent-session teacher-to-student attendance and marks acceptance test, including unauthorized student isolation and the open-page update latency.
+4. Replace the per-student faculty attendance forms with an efficient accessible register and explicit save scope; then continue teacher, HOD, administrator and campus-service journeys.
+5. Implement the remaining public pages, the full ZoomParallax gallery using suitable high-resolution assets, and the Events/Clubs 3D carousel with verified event data.
+6. Integrate full-resolution campus photos into large surfaces; the committed 120×160 variants are thumbnail-only.
+7. Re-run the 84-case matrix, full browser/device/responsive checks, and certification gates. No production deployment or release certification is claimed.
