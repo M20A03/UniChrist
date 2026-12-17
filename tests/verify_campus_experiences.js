@@ -4,7 +4,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
-const {chromium}=require('playwright');
+const playwright=require('playwright');
+const engine=process.env.CAMPUS_EXPERIENCE_BROWSER||'chromium';
 const root=path.resolve(__dirname,'../unichrist-web/public');
 const evidence=path.resolve(__dirname,'../artifacts/recovery-http/campus-experiences');
 fs.mkdirSync(evidence,{recursive:true});
@@ -26,7 +27,7 @@ const server=http.createServer((req,res)=>{
 async function main(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
- const browser=await chromium.launch({headless:true});
+ const browser=await playwright[engine].launch({headless:true});
  const results=[];
  try{
   for(const width of [390,1440]){
@@ -37,10 +38,11 @@ async function main(){
    await page.goto(base+'/',{waitUntil:'load'});
    const home=page.locator('[data-helix-story]');
    assert.equal(await home.locator('.byc-helix-card').count(),7,'homepage must show all seven supplied scenes');
+   assert.equal(await home.locator('.byc-helix-card .byc-helix-slices i').count(),28,'each of the seven scenes must render four decorative ribbon slices');
    await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-helix-story]').offsetTop+document.querySelector('[data-helix-story]').offsetHeight*.35));
    await page.waitForTimeout(120);
-   if(width>740)assert.ok(await home.locator('.byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')!==''),'desktop helix should respond to scroll');
-   await page.screenshot({path:path.join(evidence,'homepage-'+width+'.png'),fullPage:true,animations:'disabled'});
+   if(width>740)assert.notEqual(await home.locator('.byc-helix-card').first().evaluate(el=>el.style.getPropertyValue('--x')),'-360px','desktop helix should respond to scroll');
+   await page.screenshot({path:path.join(evidence,engine+'-homepage-'+width+'.png'),fullPage:true,animations:'disabled'});
    await page.goto(base+'/events',{waitUntil:'load'});
    const carousel=page.locator('[data-ce-carousel]');
    assert(await carousel.isVisible(),'event carousel should render');
@@ -63,7 +65,7 @@ async function main(){
    await page.locator('[data-ce-status]').selectOption('upcoming');
    assert.equal(await page.locator('[data-ce-item]:visible').count(),1,'schedule filter should apply to the list');
    assert.equal(await page.locator('[data-ce-wheel] .ce-wheel-card').count(),1,'schedule filter should apply to the carousel');
-   await page.screenshot({path:path.join(evidence,'events-'+width+'.png'),fullPage:true,animations:'disabled'});
+   await page.screenshot({path:path.join(evidence,engine+'-events-'+width+'.png'),fullPage:true,animations:'disabled'});
    await page.goto(base+'/campus-life/gallery',{waitUntil:'load'});
    const zoom=page.locator('[data-campus-zoom]');
    assert.equal(await zoom.locator('.campus-zoom-layer').count(),7,'gallery must contain seven photo layers');
@@ -77,9 +79,9 @@ async function main(){
     assert.ok(await zoom.locator('.campus-zoom-layer').first().evaluate(el=>el.style.transform.includes('translate3d')),'desktop zoom layers should respond to scroll');
    }
    assert.equal(await page.locator('.media-gallery-item').count(),4,'original credited gallery should remain available');
-   await page.screenshot({path:path.join(evidence,'gallery-'+width+'.png'),fullPage:true,animations:'disabled'});
+   await page.screenshot({path:path.join(evidence,engine+'-gallery-'+width+'.png'),fullPage:true,animations:'disabled'});
    assert.deepEqual(errors,[],'no uncaught browser errors');
-   results.push({width,status:'PASS'});
+   results.push({engine,width,status:'PASS'});
    await context.close();
   }
   const reduced=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
@@ -94,7 +96,7 @@ async function main(){
   await page.waitForTimeout(80);
   assert.equal(await page.locator('[data-campus-zoom] .campus-zoom-layer').first().evaluate(el=>el.style.transform),'','reduced motion must keep gallery layers static');
   await reduced.close();
-  results.push({reducedMotion:'PASS'});
+  results.push({engine,reducedMotion:'PASS'});
   fs.writeFileSync(path.join(evidence,'results.json'),JSON.stringify({status:'PASS',results},null,2));
   console.log('PASS: '+JSON.stringify(results));
  }finally{await browser.close();server.close();}
