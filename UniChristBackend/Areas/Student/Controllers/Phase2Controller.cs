@@ -40,4 +40,39 @@ public sealed class Phase2Controller(CampusWorkflowService workflows, AcademicRe
     public async Task<IActionResult> Attendance(CancellationToken ct)=>View(await academic.MineAsync(Actor,ct));
     [HttpGet("/student/marks")]
     public async Task<IActionResult> Marks(CancellationToken ct)=>View(await academic.MineAsync(Actor,ct));
+
+    [HttpGet("/student/academic/records")]
+    public async Task<IActionResult> AcademicSnapshot(CancellationToken ct)
+    {
+        if (Actor <= 0) return Unauthorized();
+        var snapshot = await academic.SnapshotAsync(Actor, ct);
+        return Json(new
+        {
+            attendance = snapshot.Attendance.Select(x => new
+            {
+                id = x.Id,
+                date = x.SessionDate.ToString("dd MMM yyyy"),
+                course = x.Schedule?.CourseCode ?? "Course",
+                period = x.Schedule?.PeriodNumber,
+                present = x.Present,
+                updatedAt = x.UpdatedAt
+            }),
+            scores = snapshot.Scores.Select(x => new
+            {
+                id = x.Id,
+                course = x.CourseCode,
+                term = x.Term,
+                assessment = x.Assessment,
+                score = x.Score,
+                maximum = x.Maximum,
+                updatedAt = x.UpdatedAt
+            }),
+            summary = new
+            {
+                total = snapshot.AttendanceTotal,
+                present = snapshot.AttendancePresent,
+                percentage = snapshot.AttendanceTotal == 0 ? (decimal?)null : Math.Round(100m * snapshot.AttendancePresent / snapshot.AttendanceTotal, 1)
+            }
+        });
+    }
 }
