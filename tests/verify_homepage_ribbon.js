@@ -86,7 +86,8 @@ async function main() {
   const browser = await chromium.launch({ headless: true });
   try {
     await runCase(browser, 1440, 'no-preference');
-    await runCase(browser, 680, 'no-preference');
+    await runCase(browser, 740, 'no-preference');
+    await runCase(browser, 768, 'no-preference');
     await runCase(browser, 390, 'no-preference');
     await runCase(browser, 390, 'reduce');
     console.log('Homepage ribbon export verification passed: desktop, mobile, reduced motion, 7 images and 7 local destinations.');
