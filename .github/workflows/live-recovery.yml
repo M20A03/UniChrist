@@ -71,10 +71,10 @@ jobs:
           echo "::add-mask::$ci_password"
           echo "CI_BROWSER_PASSWORD=$ci_password" >> "$GITHUB_ENV"
           export CI_BROWSER_PASSWORD="$ci_password"
-          Bootstrap__AdminPassword="$ci_password" setsid dotnet run --no-build -c Release --project UniChristBackend/UniChristBackend.csproj --no-launch-profile > "$RUNNER_TEMP/unichrist-http.log" 2>&1 &
+          Bootstrap__AdminPassword="$ci_password" dotnet UniChristBackend/bin/Release/net8.0/UniChristBackend.dll > "$RUNNER_TEMP/unichrist-http.log" 2>&1 &
           app_pid=$!
           echo "$app_pid" > "$RUNNER_TEMP/unichrist-http.pid"
-          cleanup() { kill -- -"$app_pid" 2>/dev/null || kill "$app_pid" 2>/dev/null || true; }
+          cleanup() { kill "$app_pid" 2>/dev/null || true; wait "$app_pid" 2>/dev/null || true; }
           trap cleanup EXIT
           ready=false
           for attempt in $(seq 1 60); do
@@ -86,7 +86,9 @@ jobs:
             echo "Isolated application did not become ready"
             exit 1
           fi
-          python3 scripts/export_static_preview.py
+          if ! kill -0 "$app_pid" 2>/dev/null; then cat "$RUNNER_TEMP/unichrist-http.log"; echo "Application process exited after readiness"; exit 1; fi
+          if ! curl --fail --silent "$BASE_URL/health/ready" >/dev/null; then cat "$RUNNER_TEMP/unichrist-http.log"; echo "Application stopped before export"; exit 1; fi
+          if ! python3 scripts/export_static_preview.py; then cat "$RUNNER_TEMP/unichrist-http.log"; exit 1; fi
           node tests/verify_homepage_ribbon.js
           node tests/verify_recovery_http.js
       - name: Publish verified static preview snapshot to main
