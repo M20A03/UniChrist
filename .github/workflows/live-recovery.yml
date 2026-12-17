@@ -88,7 +88,7 @@ jobs:
           fi
           if ! kill -0 "$app_pid" 2>/dev/null; then cat "$RUNNER_TEMP/unichrist-http.log"; echo "Application process exited after readiness"; exit 1; fi
           if ! curl --fail --silent "$BASE_URL/health/ready" >/dev/null; then cat "$RUNNER_TEMP/unichrist-http.log"; echo "Application stopped before export"; exit 1; fi
-          if ! python3 scripts/export_static_preview.py; then cat "$RUNNER_TEMP/unichrist-http.log"; exit 1; fi
+          if ! python3 scripts/export_static_preview.py --base-url "$BASE_URL"; then cat "$RUNNER_TEMP/unichrist-http.log"; exit 1; fi
           node tests/verify_homepage_ribbon.js
           node tests/verify_recovery_http.js
       - name: Publish verified static preview snapshot to main
