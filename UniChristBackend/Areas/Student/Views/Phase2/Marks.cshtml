@@ -6,7 +6,7 @@
 <section class="uc-card" data-academic-live data-academic-view="marks">
     <div class="uc-card-header"><h2>Recorded assessments</h2><span data-academic-summary>@Model.Scores.Count recent assessment record(s)</span></div>
     <p data-academic-status role="status" class="academic-live-status">Showing the latest saved records.</p>
-    <p data-academic-empty @(Model.Scores.Count == 0 ? "" : "hidden")>No assessment results have been recorded for this student yet.</p>
+    <p data-academic-empty hidden="@(Model.Scores.Count > 0)">No assessment results have been recorded for this student yet.</p>
     <div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Course</th><th>Term</th><th>Assessment</th><th>Score</th></tr></thead><tbody id="studentScoreRows">
     @foreach(var row in Model.Scores){<tr data-record-id="@row.Id"><td>@row.CourseCode</td><td>@row.Term</td><td>@row.Assessment</td><td>@row.Score / @row.Maximum</td></tr>}
     </tbody></table></div>
