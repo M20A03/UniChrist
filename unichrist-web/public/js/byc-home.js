@@ -13,5 +13,16 @@ if(more){more.hidden=filtering||matches.length<=limit;more.setAttribute('aria-ex
 for(const el of [level,school])el.addEventListener('change',()=>{expanded=false;update()});
 query.addEventListener('input',()=>{expanded=false;cancelAnimationFrame(searchFrame);searchFrame=requestAnimationFrame(update)});
 reset.addEventListener('click',()=>{level.value=school.value=query.value='';expanded=false;update();query.focus()});
-more?.addEventListener('click',()=>{expanded=!expanded;update();if(!expanded&&more.hidden)query.focus()});small.addEventListener?.('change',update);update();
+more?.addEventListener('click',()=>{expanded=!expanded;update();if(!expanded&&more.hidden)query.focus()});function restoreFinder(){
+ const saved=history.state?.uniChristFinder;
+ if(!saved)return;
+ level.value=saved.level;school.value=saved.school;query.value=saved.query;expanded=saved.expanded;update();
+ const selected=cards.find(c=>!c.hidden&&c.getAttribute('href')===saved.href);
+ if(selected)selected.focus({preventScroll:true});
+}
+for(const card of cards)card.addEventListener('click',()=>{
+ history.replaceState({...history.state,uniChristFinder:{level:level.value,school:school.value,query:query.value,expanded,href:card.getAttribute('href')}},'');
+});
+window.addEventListener('pageshow',e=>{if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')restoreFinder()});
+small.addEventListener?.('change',update);update();
 })();

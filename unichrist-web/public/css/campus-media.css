@@ -20,3 +20,57 @@
 .byc-media-grid h3{font-weight:400;line-height:1.12}
 .media-figure figcaption{border-bottom:1px solid #d9dedc}
 @media(max-width:640px){.byc-photo-hero{min-height:clamp(490px,75svh,640px)}.byc-photo-hero:before{background:linear-gradient(90deg,#061628d9,#0616288f),linear-gradient(0deg,#061628b0,transparent 30%)}.byc-photo-content h1{font-size:clamp(40px,10vw,60px)}}
+
+
+/* Seven-scene campus zoom story. Motion is scroll-linked, bounded and progressive. */
+.campus-zoom-story{min-height:158svh;padding:clamp(34px,5vw,68px) 0;background:#0B2343;color:#fff;overflow:clip}
+.campus-zoom-inner{position:sticky;top:5vh;min-height:88svh;display:grid;grid-template-rows:auto minmax(320px,1fr) auto;align-content:center;gap:12px}
+.campus-zoom-heading{max-width:680px;margin-inline:auto;text-align:center}
+.campus-zoom-heading .byc-kicker{color:#D8BD83}
+.campus-zoom-heading h2{margin:8px 0 10px;color:#fff;font:400 clamp(34px,4.8vw,62px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.04em}
+.campus-zoom-heading h2 em{color:#E5CA91}
+.campus-zoom-heading p{max-width:58ch;margin:0 auto;color:#DCE5ED;font-size:14px;line-height:1.65}
+.campus-zoom-stage{position:relative;min-height:340px;max-height:62vh;perspective:1350px;transform-style:preserve-3d;isolation:isolate}
+.campus-zoom-stage:before{content:"";position:absolute;inset:10% 17%;background:radial-gradient(ellipse,rgba(197,160,89,.2),transparent 68%);pointer-events:none}
+.campus-zoom-layer{position:absolute;left:50%;top:50%;width:clamp(112px,12vw,166px);margin:0;padding:5px;background:#F6F5F1;border:1px solid rgba(255,255,255,.28);box-shadow:0 22px 55px rgba(0,0,0,.3);transform:translate3d(-50%,-50%,0);transform-origin:center;will-change:transform;backface-visibility:hidden}
+.campus-zoom-layer img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#DCE3E8}
+.campus-zoom-layer figcaption{padding:7px 4px 3px;color:#0B2343;font:600 11px/1.25 Inter,system-ui,sans-serif}
+.campus-zoom-caption{min-height:24px;margin:0;text-align:center;color:#E5CA91;font-size:12px;letter-spacing:.06em}
+@media(max-width:760px){
+ .campus-zoom-story{min-height:0;padding:34px 0}
+ .campus-zoom-inner{position:relative;top:auto;min-height:0;display:block}
+ .campus-zoom-heading{text-align:left;margin:0 0 18px}
+ .campus-zoom-heading p{margin:0}
+ .campus-zoom-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:0;max-height:none;perspective:none}
+ .campus-zoom-stage:before{display:none}
+ .campus-zoom-layer,.campus-zoom-layer:nth-child(n){position:relative;left:auto;top:auto;width:100%;margin:0;transform:none!important;will-change:auto}
+ .campus-zoom-layer:nth-child(1){grid-column:1/-1;width:72%;justify-self:center}
+ .campus-zoom-layer img{max-height:240px}
+ .campus-zoom-caption{margin-top:12px;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.campus-zoom-layer{will-change:auto;transition:none!important}}
+
+.campus-zoom-stage{overflow:clip}
+.campus-zoom-layer:first-child{z-index:2}
+.campus-zoom-layer{border:0;padding:0;box-shadow:0 12px 24px #0002;width:min(13vw,16svh)}
+.campus-zoom-layer figcaption{display:none}
+.campus-zoom-layer img{height:auto;max-height:none}
+.campus-zoom-story:not(.is-moving) .campus-zoom-stage{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-content:center;min-height:0;max-height:none}
+.campus-zoom-story:not(.is-moving) .campus-zoom-layer{position:relative;inset:auto;transform:none;width:100%;grid-column:auto}
+.campus-contact-sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,45%),1fr));gap:16px;padding-block:32px}
+.campus-contact-sheet a{font:600 14px/1.4 Inter,sans-serif;color:#0b2343}
+.campus-contact-sheet img{width:100%;display:block;aspect-ratio:3/4;height:auto;margin-bottom:8px}
+.media-steps{display:flex;justify-content:center;gap:16px;margin-block:8px}
+.media-dialog #media-full{max-height:62svh;object-fit:contain}
+.media-dialog{max-height:94svh;overflow:auto}
+@media(max-width:760px),(prefers-reduced-motion:reduce){
+ .campus-zoom-story{min-height:0;padding:28px 0}
+ .campus-zoom-inner{min-height:0;position:relative;top:auto;display:block}
+ .campus-zoom-story:not(.is-moving) .campus-zoom-stage{grid-template-columns:repeat(4,1fr);padding-top:16px}
+ .campus-zoom-caption{display:none}
+}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+ .campus-zoom-story{padding-block:0;min-height:178svh}
+ .campus-zoom-inner{top:9svh;height:90svh;min-height:0;grid-template-rows:auto 1fr auto;padding:2svh 0}
+ .campus-zoom-stage{min-height:0}
+}

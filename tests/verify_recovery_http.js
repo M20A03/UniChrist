@@ -147,6 +147,40 @@ async function main(){
   await studentOther.waitForFunction(()=>document.querySelector('#studentAttendanceSummary')?.textContent.trim()==='No records'&&document.querySelectorAll('#studentAttendanceRows tr').length===0,null,{timeout:7000});
   assert.equal(await student.locator('#studentAttendanceRows tr').count(),0);
   completed.push('Three-state faculty register, first-notification live sync within 5 seconds and cross-student isolation');
+  // Recreate 20 legal weekly meetings on the assigned weekday within the service's 180-day window.
+  for(let week=0;week<20;week++){
+   const day=new Date(indiaNow.getTime()-week*7*86400000).toISOString().slice(0,10);
+   await go(faculty,attendanceUrl.replace(attendanceDate,day));
+   const row=await rowFor(faculty,'CI-STUDENT-OTHER');
+   await row.locator('[data-attendance-status]').selectOption(week<17?'present':'absent');
+   await submit(faculty,faculty.locator('form[data-attendance-register]'));
+   await feedback(faculty,'Attendance updated for the selected class session.');
+  }
+  await studentOther.waitForFunction(()=>document.querySelector('#studentAttendanceSummary')?.textContent.includes('17 of 20 sessions'),null,{timeout:10000});
+  const dash=await studentOther.context().newPage();
+  await go(dash,'/student/dashboard');
+  await dash.waitForFunction(()=>document.querySelector('[data-academic-summary]')?.textContent.includes('85.0%'));
+  await go(faculty,attendanceUrl);
+  const before=await studentOther.locator('#studentAttendanceRows tr').evaluateAll(rows=>rows.map(r=>[r.dataset.recordId,r.textContent]));
+  assert.equal(before.length,20);
+  const correction=await rowFor(faculty,'CI-STUDENT-OTHER');
+  await correction.locator('[data-attendance-status]').selectOption('absent');
+  const startCorrection=Date.now();
+  await submit(faculty,faculty.locator('form[data-attendance-register]'));
+  await feedback(faculty,'Attendance updated for the selected class session.');
+  await Promise.all([
+   studentOther.waitForFunction(()=>document.querySelector('#studentAttendanceSummary')?.textContent.includes('16 of 20 sessions · 80.0%'),null,{timeout:10000}),
+   dash.waitForFunction(()=>document.querySelector('[data-academic-summary]')?.textContent.includes('80.0%'),null,{timeout:10000})
+  ]);
+  const delay=Date.now()-startCorrection;
+  const after=await studentOther.locator('#studentAttendanceRows tr').evaluateAll(rows=>rows.map(r=>[r.dataset.recordId,r.textContent]));
+  assert.equal(after.length,20);
+  assert.deepEqual(after.map(r=>r[0]).sort(),before.map(r=>r[0]).sort());
+  assert.equal(after.filter(([id,value])=>new Map(before).get(id)!==value).length,1);
+  assert.equal(await student.locator('#studentAttendanceRows tr').count(),0);
+  await studentOther.screenshot({path:evidence+'/attendance-80.png',fullPage:true});
+  await dash.close();
+  completed.push('Attendance correction 17/20 to 16/20, stable IDs and open dashboard in '+delay+' ms; first record '+attendanceLatency+' ms');
   await go(studentOther,'/student/marks');
   await go(student,'/student/marks');
   const marksUrl='/faculty/marks?scheduleId='+scheduleId+'&term=CIA-1&assessment=CIA-1&maximum=20';
@@ -185,6 +219,12 @@ async function main(){
   await go(faculty,marksUrl);
   targetMarkRow=await markRowFor(faculty,'CI-STUDENT-OTHER');
   scoreInput=targetMarkRow.locator('[data-mark-score]');
+  await scoreInput.fill('21');
+  assert.equal(await scoreInput.evaluate(input=>input.checkValidity()),false,'21/20 must be rejected');
+  const saved=await studentOther.evaluate(async()=> (await (await fetch('/student/academic/records',{cache:'no-store'})).json()).scores);
+  assert.equal(saved.length,1);
+  assert.equal(Number(saved[0].score),14.5);
+  completed.push('21/20 blocked by form validity; server still reports 14.5/20');
   await scoreInput.fill('');
   await submit(faculty,faculty.locator('form[data-marks-register]'));
   await studentOther.waitForFunction(()=>{const empty=document.querySelector('[data-academic-empty]');return document.querySelectorAll('#studentScoreRows tr').length===0&&empty&&!empty.hidden&&empty.textContent.includes('No assessment results have been recorded for this student yet.');},null,{timeout:7000});

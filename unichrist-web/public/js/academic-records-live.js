@@ -10,9 +10,13 @@
         : view === "marks" ? root.querySelector("#studentScoreRows") : null;
     let running = false, stopped = false, controller = null, lastSignature = "", pendingSync = false, pendingEvent = null, retryTimer = null, failures = 0;
 
+    function formatScore(value) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number.toFixed(2).replace(/\.?0+$/, "") : "—";
+    }
     function values(record) {
         if (view === "attendance") return [record.date, record.course, record.period ?? "—", record.present ? "Present" : "Absent"];
-        return [record.course, record.term, record.assessment, Number(record.score).toFixed(2).replace(/\.?0+$/, "") + " / " + Number(record.maximum).toFixed(2).replace(/\.?0+$/, "")];
+        return [record.course, record.term, record.assessment, formatScore(record.score) + " / " + formatScore(record.maximum)];
     }
     function reconcile(records) {
         if (!body) return;
@@ -67,6 +71,8 @@
             }
             if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) throw new Error("Academic snapshot unavailable");
             const data = await response.json();
+            if (controller.signal.aborted || document.hidden) return;
+            const recovered = failures > 0;
             clearTimeout(retryTimer);
             failures = 0;
             if (!Array.isArray(data.attendance) || !Array.isArray(data.scores) || !data.summary ||
@@ -82,7 +88,7 @@
             }
             updateSummary(data);
             if (status && changed) status.textContent = "Academic records updated · " + new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date()) + " IST";
-            else if (status && lastSignature === "") status.textContent = "Live academic records connected.";
+            else if (status && (recovered || lastSignature === "")) status.textContent = "Live academic records connected.";
             lastSignature = signature;
             if (event?.detail?.academicOnly) {
                 const notice = document.querySelector("[data-live-changed]");
@@ -107,6 +113,8 @@
         if (document.hidden) { clearTimeout(retryTimer); pendingSync = false; pendingEvent = null; controller?.abort(); }
         else sync();
     });
+    window.addEventListener("pagehide", () => { clearTimeout(retryTimer); controller?.abort(); });
+    window.addEventListener("pageshow", e => { if (e.persisted) sync(); });
     window.addEventListener("online", () => { clearTimeout(retryTimer); failures = 0; sync(); });
     sync();
 })();

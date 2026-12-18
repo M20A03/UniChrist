@@ -43,11 +43,18 @@ jobs:
           FLAGSHIP_BROWSER: ${{ matrix.browser }}
           NODE_PATH: ${{ runner.temp }}/flagship-playwright/node_modules
         run: node tests/verify_phase3_live.js
+      - name: Check campus motion, controls and keyboard navigation
+        env:
+          CAMPUS_EXPERIENCE_BROWSER: ${{ matrix.browser }}
+          NODE_PATH: ${{ runner.temp }}/flagship-playwright/node_modules
+        run: node tests/verify_campus_experiences.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: flagship-browser-evidence-${{ matrix.browser }}
-          path: artifacts/flagship-qa
+          path: |
+            artifacts/flagship-qa
+            artifacts/recovery-http/campus-experiences
           if-no-files-found: warn
   canonical-build:
     runs-on: ubuntu-24.04

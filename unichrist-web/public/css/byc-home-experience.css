@@ -47,7 +47,7 @@
 .byc-helix-heading h2 em{text-align:right;color:#164B82;font-style:italic}
 .byc-helix-heading p{max-width:50ch;margin:0;color:#475569;font-size:15px;line-height:1.7}
 .byc-helix-stage{position:relative;height:300px;margin:12px auto 0;perspective:1400px;transform-style:preserve-3d}
-.byc-helix-card{position:absolute;left:50%;top:50%;display:block;width:120px;margin:-102px 0 0 -60px;padding:7px;background:#fff;border:1px solid #DCE3E8;box-shadow:0 18px 44px rgba(11,35,67,.13);color:#0B2343;text-decoration:none;opacity:1;transform:translate3d(var(--x),var(--y),var(--z)) rotateY(var(--ry)) rotateZ(var(--rz));transform-style:preserve-3d;transition:opacity .45s ease,transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease;transition-delay:var(--delay)}
+.byc-helix-card{position:absolute;left:50%;top:50%;display:block;box-sizing:content-box;width:120px;margin:-102px 0 0 -60px;padding:7px;background:#fff;border:1px solid #DCE3E8;box-shadow:0 18px 44px rgba(11,35,67,.13);color:#0B2343;text-decoration:none;opacity:1;transform:translate3d(var(--x),var(--y),var(--z)) rotateY(var(--ry)) rotateZ(var(--rz));transform-style:preserve-3d;transition:opacity .45s ease,transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease;transition-delay:var(--delay)}
 .byc-helix-story.is-enhanced:not(.is-visible) .byc-helix-card{opacity:0;transform:translate3d(var(--x),calc(var(--y) + 34px),var(--z)) rotateY(var(--ry)) rotateZ(var(--rz))}.byc-helix-story.is-enhanced.is-visible .byc-helix-card{opacity:1;transform:translate3d(var(--x),var(--y),var(--z)) rotateY(var(--ry)) rotateZ(var(--rz))}.byc-helix-story.is-enhanced:not(.is-visible) .byc-helix-card:focus-visible,.byc-helix-story.is-enhanced:not(.is-visible) .byc-helix-card:hover{opacity:1;transform:translate3d(var(--x),var(--y),var(--z)) rotateY(var(--ry)) rotateZ(var(--rz))}
 .byc-helix-card img{display:block;width:120px;height:160px;object-fit:cover;background:#E2E8F0}
 .byc-helix-card span{display:block;padding:8px 3px 3px;font:600 12px/1.25 Inter,system-ui,sans-serif;letter-spacing:.01em}
@@ -57,3 +57,62 @@
 @media(max-width:900px) and (min-width:741px){.byc-helix-stage{height:270px}.byc-helix-card:nth-child(1){--x:-285px}.byc-helix-card:nth-child(2){--x:-190px}.byc-helix-card:nth-child(3){--x:-95px}.byc-helix-card:nth-child(4){--x:0px}.byc-helix-card:nth-child(5){--x:95px}.byc-helix-card:nth-child(6){--x:190px}.byc-helix-card:nth-child(7){--x:285px}}
 @media(max-width:560px){.byc-helix-story{padding:30px 0 26px}.byc-helix-heading h2{font-size:clamp(36px,10vw,48px)}.byc-helix-stage{display:flex;align-items:stretch;gap:12px;height:auto;margin:18px -18px 0;padding:4px 18px 20px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;perspective:none}.byc-helix-card,.byc-helix-story.is-visible .byc-helix-card,.byc-helix-story.is-enhanced:not(.is-visible) .byc-helix-card{position:relative;left:auto;top:auto;flex:0 0 120px;margin:0;opacity:1;transform:none;scroll-snap-align:start;transition:box-shadow .18s ease}.byc-helix-card:hover,.byc-helix-card:focus-visible,.byc-helix-story.is-visible .byc-helix-card:hover,.byc-helix-story.is-visible .byc-helix-card:focus-visible{transform:translateY(-4px);z-index:2}.byc-helix-card:nth-child(n){z-index:auto}}
 @media(prefers-reduced-motion:reduce){.byc-helix-story *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.byc-helix-card,.byc-helix-story.is-visible .byc-helix-card,.byc-helix-story.is-enhanced .byc-helix-card{opacity:1;transform:none}}
+
+
+/* Scroll-led HelixRibbon story: no autoplay, no wheel interception, no pinned scroll hijack. */
+.byc-helix-story.is-enhanced{min-height:150svh;overflow:clip;position:relative}
+.byc-helix-heading{position:relative;z-index:2;padding-top:clamp(8px,2vh,24px)}
+.byc-helix-heading h2 span,.byc-helix-heading h2 em{will-change:transform;transition:transform .12s linear}
+.byc-helix-story.is-enhanced .byc-helix-stage{position:sticky;top:18vh;height:64vh;min-height:420px;margin-top:8px;perspective:1400px;transform-style:preserve-3d}
+.byc-helix-card{will-change:transform;transition:box-shadow .2s ease,opacity .35s ease}
+.byc-helix-card img{backface-visibility:hidden}
+.byc-helix-story.is-visible .byc-helix-card{opacity:1}
+@media(max-width:900px) and (min-width:741px){.byc-helix-stage{height:58vh;min-height:360px;top:20vh}}
+@media(max-width:740px){
+ .byc-helix-story{min-height:0;overflow:clip}
+ .byc-helix-heading{padding-top:0}
+ .byc-helix-heading h2 span,.byc-helix-heading h2 em{transform:none!important;will-change:auto}
+ .byc-helix-stage{position:relative;top:auto;display:flex;align-items:stretch;gap:12px;height:auto;min-height:0;margin:18px -18px 0;padding:4px 18px 20px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;perspective:none}
+ .byc-helix-card,.byc-helix-story.is-visible .byc-helix-card,.byc-helix-story.is-enhanced:not(.is-visible) .byc-helix-card{position:relative;left:auto;top:auto;flex:0 0 120px;margin:0;opacity:1;transform:none!important;scroll-snap-align:start;transition:box-shadow .18s ease}
+ .byc-helix-card:hover,.byc-helix-card:focus-visible{transform:translateY(-4px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .byc-helix-story{min-height:0}
+ .byc-helix-stage{position:relative;top:auto;height:300px;min-height:0}
+ .byc-helix-heading h2 span,.byc-helix-heading h2 em{transform:none!important;transition:none!important}
+ .byc-helix-card{will-change:auto}
+}
+
+
+/* Four independently moving image slices per campus photograph, with the original img retained for semantics. */
+.byc-helix-card .byc-helix-slices{padding:0;position:absolute;z-index:2;left:7px;top:7px;width:120px;height:160px;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.byc-helix-slices i{display:block;min-height:0;background-image:var(--helix-image);background-repeat:no-repeat;background-size:100% 400%;background-position:center calc(var(--slice-index)*33.333%);border-bottom:1px solid rgba(255,255,255,.26);box-shadow:0 1px 0 rgba(11,35,67,.12);transform:translate3d(var(--slice-x,0px),var(--slice-y,0px),var(--slice-z,0px)) rotateY(var(--slice-ry,0deg));backface-visibility:hidden}
+.byc-helix-story.is-visible .byc-helix-slices{opacity:1}
+.byc-helix-story.is-visible .byc-helix-card img{opacity:.14}
+@media(max-width:740px){.byc-helix-slices{display:none!important}.byc-helix-story .byc-helix-card img{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.byc-helix-slices{display:none!important}.byc-helix-story .byc-helix-card img{opacity:1!important}}
+
+.byc-experience-photo{width:100%;aspect-ratio:1/1.04}
+.byc-experience-photo img{min-height:0;object-position:50% 54%}
+.byc-experience-photo:after{inset:40% 0 0;background:linear-gradient(transparent,rgba(5,18,38,.87))}
+.byc-experience-photo figcaption span{font-variant-numeric:tabular-nums}
+.byc-nightfall{position:relative;margin:0;isolation:isolate;background:#0b2343}
+.byc-nightfall img{width:100%;height:clamp(250px,46vw,580px);display:block;object-fit:cover;object-position:50% 65%}
+.byc-nightfall figcaption{position:absolute;bottom:0;left:0;padding:32px 6%;font:italic clamp(26px,4vw,56px) Georgia,serif;color:white;background:linear-gradient(transparent,#071933cc);width:100%}
+#campus-discovery,#programme-finder{scroll-margin-top:118px}
+.byc-helix-story .byc-frame{min-height:inherit}
+.byc-helix-story .byc-helix-slices i{border:0;box-shadow:none}
+.byc-helix-story .byc-helix-card:focus-visible{z-index:15;outline:4px solid #164b82}
+@media(max-width:740px){
+ .byc-experience-photo{aspect-ratio:3/4}
+ .byc-experience-photo img{object-position:50% 48%}
+ .byc-helix-story .byc-helix-stage{position:relative;top:auto;min-height:0;height:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .byc-helix-story .byc-helix-stage{position:relative;top:auto;min-height:0;height:auto;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+ .byc-helix-story .byc-helix-stage .byc-helix-card{position:relative;inset:auto;margin:0;transform:none!important}
+}
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){
+ .byc-route-index-grid a{transform:translateY(var(--lift,0));transition:background .16s ease,transform .25s ease}
+ .byc-route-index-grid a:focus-visible{transform:none}
+}
