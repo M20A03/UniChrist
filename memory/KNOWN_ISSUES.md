@@ -103,3 +103,5 @@ The cafeteria cart stays editable while order history updates. The server rechec
 ## 18 December · Acceptance evidence
 
 [The certification check on e9f6fb6](https://github.com/M20A03/UniChrist/actions/runs/50322585402) correctly refused release. Same-revision isolated and production case evidence, independent manual and security review, and production database verification are still missing. The expanded route test cannot substitute for these. Historical Git revisions and older deployments may retain removed images. Do not redistribute them in evidence.
+
+Narrow academic tables need a separate assistive technology review. Screen widths and keyboard assertions cover only part of accessibility. Keep physical iPhone, field performance and final manual checks open.

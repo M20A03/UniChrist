@@ -170,8 +170,21 @@ async function main(){
    }
    throw new Error('Attendance register row missing for '+name);
   }
+  async function checkRegisterInput(locator){
+   assert.ok(await locator.evaluate(el=>{
+    const box=el.getBoundingClientRect(), table=el.closest('table');
+    return box.left>=0&&box.right<=innerWidth+1&&box.height>=44&&table.scrollWidth<=table.clientWidth+4;
+   }),'Each register control must fit its mobile row without sideways scrolling');
+  }
+  const details=faculty.locator('.live-overview');
+  assert.equal(await details.evaluate(el=>el.open),false);
+  await details.locator('summary').focus();
+  await faculty.keyboard.press('Enter');
+  assert.equal(await details.evaluate(el=>el.open),true);
+  await faculty.keyboard.press('Enter');
   const controlRow=await rowFor(faculty,'CI-STUDENT');
   let targetRow=await rowFor(faculty,'CI-STUDENT-OTHER');
+  await checkRegisterInput(controlRow.locator('[data-attendance-status]'));
   assert.equal(await controlRow.locator('[data-attendance-status]').inputValue(),'unmarked');
   assert.equal(await targetRow.locator('[data-attendance-status]').inputValue(),'unmarked');
   assert.equal(await faculty.locator('[data-attendance-save]').isDisabled(),true,'Unmarked students must not be pre-saved as present or absent');
@@ -253,6 +266,7 @@ async function main(){
   }
   let targetMarkRow=await markRowFor(faculty,'CI-STUDENT-OTHER');
   let scoreInput=targetMarkRow.locator('[data-mark-score]');
+  await checkRegisterInput(scoreInput);
   await scoreInput.fill('0');
   await submit(faculty,faculty.locator('form[data-marks-register]'));
   await feedback(faculty,'Scores saved. Students can see the updated results immediately.');

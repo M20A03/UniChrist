@@ -1,10 +1,13 @@
 <section class="live-workspace" data-live-workspace aria-label="Live workspace updates">
     <div class="live-workspace-header">
-        <div><span class="live-kicker">WORKSPACE ACTIVITY</span><p class="live-status" data-live-status role="status">Connecting to project data…</p></div>
+        <div><p class="live-status" data-live-status role="status">Checking for updates…</p></div>
         <div class="live-actions"><a class="live-inbox-link" href="/notifications">Inbox <span data-live-unread aria-label="Unread notifications">—</span></a><button type="button" data-live-refresh>Refresh</button></div>
     </div>
-    <div class="live-metrics" data-live-metrics></div>
-    <p class="live-latest" data-live-latest hidden></p>
+    <details class="live-overview" open>
+        <summary>Activity and recent updates</summary>
+        <div class="live-metrics" data-live-metrics></div>
+        <p class="live-latest" data-live-latest hidden></p>
+    </details>
     <p class="live-change" data-live-changed hidden role="status">New activity detected. Review the updated counts or <a href="">reload this page</a> when you have finished editing.</p>
     <noscript><p>Open the <a href="/notifications">notification inbox</a> for current activity.</p></noscript>
 </section>

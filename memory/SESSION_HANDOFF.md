@@ -106,3 +106,5 @@ At 4e5a230, [the isolated browser suite](https://github.com/M20A03/UniChrist/act
 ## 18 December · Route inspection
 
 Read the latest real HTTP run's isolated-browser-recovery-evidence. Compare signed-in/routes.json with the phone and desktop images under signed-in. Review redirected destinations separately. The private route sweep exercises 320, 390, 393, 852 landscape and 1440 using synthetic desktop Chromium viewports. Review unresolved diagrams, empty states, long rosters, zoom, focus, assistive technology and real-device behaviour before signing off. The build and public inspection are independent of the running Railway revision.
+
+Compare the mobile academic screenshots against run 50322585403. Review the latest register, attendance and marks images alongside signed-in/routes.json. Confirm the activity summary toggles with the keyboard, including under slow or offline conditions.

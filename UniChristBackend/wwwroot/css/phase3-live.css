@@ -16,3 +16,46 @@
 @media(max-width:480px){.live-workspace,.live-inbox{padding:12px}.live-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.live-metric strong{font-size:20px}.live-inbox-row{align-items:flex-start}.live-actions button,.live-inbox-row button{min-height:44px}}
 
 .live-change{margin:10px 0 0;border-left:3px solid #b18b47;background:#faf8f2;padding:8px 10px;font-size:12px}.live-change a{color:#235b79;font-weight:600}
+
+.live-overview summary{cursor:pointer;font-size:14px;font-weight:650;line-height:1.5;padding-block:10px;color:#164b82}
+.live-overview summary:focus-visible{outline:3px solid #164b82;outline-offset:2px}
+.live-inbox-link,.live-actions button{min-height:44px}
+.erp-main-canvas .live-workspace{padding-block:8px}
+.erp-top-header #ucSidebarToggle{align-items:center;justify-content:center;color:#102a43}
+.erp-top-header #ucSidebarToggle i{display:none}
+.erp-top-header #ucSidebarToggle::before{content:"";width:19px;height:2px;background:currentColor;box-shadow:0 6px currentColor,0 -6px currentColor}
+@media (max-width:760px){
+ .live-workspace-header{gap:4px 10px}
+ .live-workspace-header>div:first-child{flex:1 1 120px}
+ .live-actions{gap:8px}
+ .live-overview summary{min-height:44px;box-sizing:border-box}
+ .erp-main-canvas .live-workspace{margin-bottom:12px}
+ .erp-main-canvas .uw-intro{padding:16px;gap:4px}
+ .erp-main-canvas .uw-intro p{line-height:1.5;font-size:14px}
+ .erp-main-canvas .uc-card-header{flex-wrap:wrap;gap:6px}
+ /* Keep each control with its student, including after an asynchronous row replacement. */
+ .erp-main-canvas :is(.faculty-register-table,.faculty-marks-table,[data-academic-view="attendance"] .uc-table){
+   display:block;width:100%;min-width:0;border:0
+ }
+ .erp-main-canvas :is(.faculty-register-table,.faculty-marks-table,[data-academic-view="attendance"] .uc-table) thead{
+   position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap
+ }
+ .erp-main-canvas :is(.faculty-register-table,.faculty-marks-table,[data-academic-view="attendance"] .uc-table) :is(caption,tbody){display:block;width:100%;box-sizing:border-box}
+ .erp-main-canvas :is(.faculty-register-table,.faculty-marks-table,[data-academic-view="attendance"] .uc-table) tbody tr:not([hidden]){
+   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5px 10px;
+   padding:12px 8px;border-top:1px solid #dce3e8;scroll-margin-block:12px 160px
+ }
+ .erp-main-canvas :is(.faculty-register-table,.faculty-marks-table,[data-academic-view="attendance"] .uc-table) tbody td{
+   display:block;min-width:0;padding:0;border:0;white-space:normal;overflow-wrap:anywhere;line-height:1.45
+ }
+ .erp-main-canvas :is(.faculty-register-table,.faculty-marks-table) td:nth-child(2){text-align:right;font-size:12px;color:#475569}
+ .erp-main-canvas [data-attendance-row] td:nth-child(3){grid-column:1/-1}
+ .erp-main-canvas :is(.faculty-register-status,.faculty-marks-score){width:100%;min-width:0;max-width:none;min-height:44px;box-sizing:border-box;font-size:16px;scroll-margin-bottom:170px}
+ .erp-main-canvas .faculty-register-table-wrap,.erp-main-canvas .faculty-marks-table-wrap{overflow:visible}
+ .erp-main-canvas #studentAttendanceRows td:nth-child(3)::before{content:"Period "}
+ .erp-main-canvas #studentAttendanceRows td:nth-child(4){font-weight:650}
+ .erp-main-canvas :is(#studentAttendanceRows td:nth-child(5),.faculty-register-table td:nth-child(4)){grid-column:1/-1;color:#475569;font-size:12px}
+ .erp-main-canvas #studentAttendanceRows td:nth-child(5)::before{content:"Updated (IST) "}
+ .erp-main-canvas .faculty-register-table td:nth-child(4)::before{content:"Updated "}
+}
+@media (max-height:550px){.erp-main-canvas .faculty-register-summary{position:static}}

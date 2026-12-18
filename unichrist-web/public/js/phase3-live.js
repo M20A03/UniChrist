@@ -2,6 +2,10 @@
     "use strict";
     const root = document.querySelector("[data-live-workspace]");
     if (!root) return;
+    const overview=root.querySelector(".live-overview");
+    // Keep the inbox and connection status available while prioritising the current task.
+    if(overview && !/\/dashboard\/?$/i.test(location.pathname) && matchMedia("(max-width: 760px)").matches)
+        overview.open=false;
     const status=root.querySelector("[data-live-status]"), unread=root.querySelector("[data-live-unread]"),
         refresh=root.querySelector("[data-live-refresh]"), metrics=root.querySelector("[data-live-metrics]"), latest=root.querySelector("[data-live-latest]");
     let running=false, expired=false, timer, failures=0, lastId=null, hasBaseline=false, lastSignature="", lastUnread=null, connected=false;

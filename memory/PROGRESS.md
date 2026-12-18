@@ -112,3 +112,7 @@ Dining now refreshes only the assigned queue and the student's own order list. A
 ## 18 December 2026 · Private route coverage
 
 At e9f6fb6 the isolated HTTP run completed 33 recorded milestones, including private appointments, staff processing, retry-safe dining, limited capacity and reconnect. [Time-stamped test evidence](https://github.com/M20A03/UniChrist/actions/runs/50322585403) uses synthetic accounts. The public build, three browser engines and MySQL 8.0 and 9 also passed. The next run adds invalid credentials, guest boundaries and 55 authenticated pages at five widths.
+
+### Mobile academic records
+
+Earlier synthetic screenshots showed the activity panel pushing the task below the first screen and register inputs beyond the right edge. Narrow academic screens now group the input and student, and the activity panel on detail pages starts collapsed. The dashboard retains its overview. A keyboard and input geometry check now accompanies the actual register edits.
