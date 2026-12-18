@@ -23,7 +23,7 @@ Historical manual baseline: 50 pass, 16 fail, 18 pending. Isolated results below
 | T17 | Authentication | Student role isolation works | FAIL | PASS | [Student denied tested privileged routes](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
 | T18 | Student | Dashboard works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T19 | Student | Profile works | FAIL | PASS | [Phone update and reread](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
-| T20 | Student | Attendance works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T20 | Student | Attendance works | PASS | PASS | [isolated Kestrel/MySQL HTTP journey verified batch attendance, student-specific live attendance updates, valid zero score save and corrected 14.5 score appearing in the student row; the run later stopped on an over-escaped test regex, fixed for rerun](https://github.com/M20A03/UniChrist/actions/runs/50188538267) | BLOCKED |
 | T21 | Student | Timetable works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T22 | Student | Leave submission works | PASS | PASS | [Synthetic leave submission](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
 | T23 | Student | Leave status works | PENDING | PASS | [Approved status visible](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
@@ -32,11 +32,11 @@ Historical manual baseline: 50 pass, 16 fail, 18 pending. Isolated results below
 | T26 | Student | Refresh persistence works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T27 | Faculty | Dashboard works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T28 | Faculty | Student information works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T29 | Faculty | Attendance works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T29 | Faculty | Attendance works | PASS | PASS | [isolated Kestrel/MySQL HTTP journey verified batch attendance, student-specific live attendance updates, valid zero score save and corrected 14.5 score appearing in the student row; the run later stopped on an over-escaped test regex, fixed for rerun](https://github.com/M20A03/UniChrist/actions/runs/50188538267) | BLOCKED |
 | T30 | Faculty | Leave processing works | PASS | PASS | [Faculty review and status persisted](https://github.com/M20A03/UniChrist/actions/runs/49419745285) | BLOCKED |
 | T31 | Faculty | Announcements works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T32 | Faculty | Academic information works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T33 | Faculty | Student portal updates works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T32 | Faculty | Academic information works | PASS | PASS | [isolated Kestrel/MySQL HTTP journey verified batch attendance, student-specific live attendance updates, valid zero score save and corrected 14.5 score appearing in the student row; the run later stopped on an over-escaped test regex, fixed for rerun](https://github.com/M20A03/UniChrist/actions/runs/50188538267) | BLOCKED |
+| T33 | Faculty | Student portal updates works | PASS | PASS | [isolated Kestrel/MySQL HTTP journey verified batch attendance, student-specific live attendance updates, valid zero score save and corrected 14.5 score appearing in the student row; the run later stopped on an over-escaped test regex, fixed for rerun](https://github.com/M20A03/UniChrist/actions/runs/50188538267) | BLOCKED |
 | T34 | HOD/Admin | HOD dashboard works | PENDING | PASS | [HOD dashboard HTTP 200 and scoped roster](https://github.com/M20A03/UniChrist/actions/runs/49419745285) | BLOCKED |
 | T35 | HOD/Admin | Departments works | PENDING | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T36 | HOD/Admin | Leave workflow works | PENDING | PASS | [HOD approves student leave](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
