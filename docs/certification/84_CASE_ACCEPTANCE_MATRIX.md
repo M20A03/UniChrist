@@ -4,12 +4,12 @@ Historical manual baseline: 50 pass, 16 fail, 18 pending. Isolated results below
 
 | ID | Module | Expected behavior | Historical | Isolated | Actual/evidence | Production |
 |---|---|---|---|---|---|---|
-| T01 | Homepage | Homepage loads works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T02 | Homepage | Smooth animations works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T03 | Homepage | Campus photos works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T01 | Homepage | Homepage loads works | PASS | PASS | [exported MVC campus experience sub-suite passed in Chromium, Firefox and WebKit at 390/700/1440 widths; overall run later stopped on an HTTP-test fixture value mismatch](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
+| T02 | Homepage | Smooth animations works | PASS | PASS | [exported MVC campus experience sub-suite passed in Chromium, Firefox and WebKit at 390/700/1440 widths; overall run later stopped on an HTTP-test fixture value mismatch](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
+| T03 | Homepage | Campus photos works | PASS | PASS | [exported MVC campus experience sub-suite passed in Chromium, Firefox and WebKit at 390/700/1440 widths; overall run later stopped on an HTTP-test fixture value mismatch](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
 | T04 | Homepage | Navigation works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T05 | Homepage | Dedicated pages works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T06 | Homepage | Images and sections works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T06 | Homepage | Images and sections works | PASS | PASS | [exported MVC campus experience sub-suite passed in Chromium, Firefox and WebKit at 390/700/1440 widths; overall run later stopped on an HTTP-test fixture value mismatch](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
 | T07 | Homepage | Return home works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T08 | Homepage | Professional appearance works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T09 | Authentication | Student login works | PASS | PASS | [Synthetic student sign-in](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
@@ -67,16 +67,16 @@ Historical manual baseline: 50 pass, 16 fail, 18 pending. Isolated results below
 | T61 | Parking | Vehicle details works | FAIL | PASS | [Vehicle registration shown](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
 | T62 | Parking | Conflict prevention works | FAIL | PASS | [Concurrent slot booking; ownership cancellation](https://github.com/M20A03/UniChrist/actions/runs/49419745285) | BLOCKED |
 | T63 | Parking | History/cancellation works | FAIL | PASS | [Booking history and cancellation](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
-| T64 | Clubs/events | Events page works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T64 | Clubs/events | Events page works | PASS | PASS | [exported MVC campus experience sub-suite passed in Chromium, Firefox and WebKit at 390/700/1440 widths; overall run later stopped on an HTTP-test fixture value mismatch](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
 | T65 | Clubs/events | Campus clubs works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T66 | Clubs/events | CUYBC details works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T67 | Clubs/events | Event detail works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T68 | Clubs/events | Registration works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T69 | Clubs/events | Past/upcoming works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T69 | Clubs/events | Past/upcoming works | PASS | PASS | [exported MVC campus experience sub-suite passed in Chromium, Firefox and WebKit at 390/700/1440 widths; overall run later stopped on an HTTP-test fixture value mismatch](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
 | T70 | Mobile | iPhone 15 works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T71 | Mobile | Navigation works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
-| T72 | Mobile | No horizontal overflow works | PASS | PARTIAL | [Five student routes checked at five widths; partial coverage only](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
-| T73 | Mobile | Text/images fit works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T72 | Mobile | No horizontal overflow works | PASS | PARTIAL | [Five student routes plus events/gallery at 390, 700 and 1440 widths; partial coverage only](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
+| T73 | Mobile | Text/images fit works | PASS | PARTIAL | [Seven gallery layers loaded and campus experience layouts checked at 390, 700 and 1440 widths; remaining mobile routes not covered](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
 | T74 | Mobile | Touch targets works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T75 | Mobile | Dashboard works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T76 | Mobile | Forms works | PASS | NOT_EXECUTED | Not re-executed | BLOCKED |
@@ -84,7 +84,7 @@ Historical manual baseline: 50 pass, 16 fail, 18 pending. Isolated results below
 | T78 | Integration | Refresh persistence works | PENDING | PARTIAL | [Profile refreshed; partial coverage only](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
 | T79 | Integration | Relogin persistence works | PENDING | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T80 | Integration | Cross-portal updates works | PENDING | PARTIAL | [HOD to student leave update; partial coverage only](https://github.com/M20A03/UniChrist/actions/runs/49419745286) | BLOCKED |
-| T81 | Integration | No unexpected errors works | PENDING | NOT_EXECUTED | Not re-executed | BLOCKED |
+| T81 | Integration | No unexpected errors works | PENDING | PARTIAL | [No uncaught page errors on homepage, events and gallery across Chromium, Firefox and WebKit; other routes remain untested](https://github.com/M20A03/UniChrist/actions/runs/50187988747) | BLOCKED |
 | T82 | Integration | Loading states works | PENDING | NOT_EXECUTED | Not re-executed | BLOCKED |
 | T83 | Integration | Network failure handling works | PENDING | PARTIAL | [Phase 3 feed 503 retry and 401 session-expiry behavior tested in Chromium, Firefox and WebKit](https://github.com/M20A03/UniChrist/actions/runs/50186167701); broader app network paths remain untested | BLOCKED |
 | T84 | Integration | No duplicate submissions works | PENDING | PARTIAL | [Duplicate checkout, leave and print guards; partial coverage only](https://github.com/M20A03/UniChrist/actions/runs/49419745285) | BLOCKED |
