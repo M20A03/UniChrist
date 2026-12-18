@@ -106,10 +106,13 @@ namespace UniChristBackend.Areas.Faculty.Controllers
 
 
         [HttpGet("/faculty/requests")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> Requests([FromServices] LeaveRequestService leave, CancellationToken ct)
         {
             if (CurrentUserId <= 0) return Unauthorized();
-            return View(await leave.ReviewQueueAsync(CurrentUserId, User.IsInRole("ADMIN"), ct));
+            var rows = await leave.ReviewQueueAsync(CurrentUserId, User.IsInRole("ADMIN"), ct);
+            if (Request.Query["fragment"] == "rows") return PartialView("_LeaveQueue", rows);
+            return View(rows);
         }
 
         [HttpPost("/faculty/requests/review")]
@@ -119,7 +122,12 @@ namespace UniChristBackend.Areas.Faculty.Controllers
             if (CurrentUserId <= 0) return Unauthorized();
             var (ok, message) = await leave.ReviewAsync(CurrentUserId, User.IsInRole("ADMIN"), requestId, decision, note, ct);
             TempData[ok ? "Success" : "Error"] = message;
-            return RedirectToAction(nameof(Requests));
+            var state = Request.Query["review-state"].ToString();
+            var kind = Request.Query["review-kind"].ToString();
+            var filters = new Dictionary<string, string?>();
+            if (state is "PENDING" or "APPROVED" or "REJECTED") filters["review-state"] = state;
+            if (kind is "BLUE" or "YELLOW") filters["review-kind"] = kind;
+            return LocalRedirect("/faculty/requests" + QueryString.Create(filters) + "#request-" + requestId);
         }
 
         [HttpGet("/faculty/grievances")]

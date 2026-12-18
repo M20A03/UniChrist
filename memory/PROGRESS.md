@@ -100,3 +100,5 @@ Vercel served the corrected photos after 4e1d3b6. Subsequent build attempts reac
 ## 18 December 2026 · Follow-up evidence
 
 At ebc23b5 the [isolated test](https://github.com/M20A03/UniChrist/actions/runs/50197990811) measured 3,972 ms from attendance correction to the open dashboard and 3,892 ms for the first record. The test checked mark validation and readback, course and term filters, planning estimates, timetable, map, resource withdrawal, private grievance history, PDF validation, refusal of another student's download, a live staff quote, student acceptance, completed job, document removal and sign-in persistence. This is lab evidence. The gallery follow-up adds bounds checks for all seven captions and a sticky-position assertion.
+
+The faculty leave queue now uses a role-scoped Razor partial and preserves unchanged forms on refresh. Student history reconciles new requests and decisions independently of the draft. Tests cover the Yellow decision, the untouched second draft and simultaneous faculty and HOD decisions.

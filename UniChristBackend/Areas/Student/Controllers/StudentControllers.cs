@@ -79,7 +79,10 @@ namespace UniChristBackend.Areas.Student.Controllers
         {
             if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) || id <= 0) return Unauthorized();
             var rows = await leave.MineAsync(id, ct);
-            return Json(rows.Select(x => new { x.RequestId, x.Status, x.ReviewNote }));
+            return Json(rows.Select(x => new {
+                x.RequestId, x.Status, x.ReviewNote, x.FormType, x.Reason,
+                Day = x.AbsenceDate.ToString("dd MMM yyyy")
+            }));
         }
 
         [Authorize(Roles = "STUDENT")]

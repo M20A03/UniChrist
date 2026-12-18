@@ -8,18 +8,14 @@
 @if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
 <section class="uc-card">
     <h2>Request queue</h2>
-    @if (Model.Count == 0) { <p>No requests available in your review scope.</p> }
-    @foreach (var row in Model) {
-        <article style="border-bottom:1px solid #dce3e8;padding:18px 0">
-            <h3>#@row.RequestId · @row.StudentName</h3><p>@row.RegisterNumber · @row.FormType · @row.AbsenceDate.ToString("dd MMM yyyy")</p><p>@row.Reason</p><p><strong>@row.Status</strong> @row.ReviewNote</p>
-            @if (row.Status == "PENDING") {
-                <form action="/faculty/requests/review" method="post">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" name="requestId" value="@row.RequestId" />
-                    <label class="uc-label" for="note-@row.RequestId">Review note (optional)</label><textarea id="note-@row.RequestId" name="note" class="uc-textarea" rows="2" maxlength="500"></textarea>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="uc-btn uc-btn-primary" name="decision" value="APPROVED">Approve</button><button class="uc-btn uc-btn-outline" name="decision" value="REJECTED">Reject</button></div>
-                </form>
-            }
-        </article>
-    }
+    <p>Review up to 100 recent requests. Open a reason only when you need it to make a decision.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:end" id="review-filter" hidden>
+        <label>Decision<select class="uc-select" id="review-state"><option value="">All decisions</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="REJECTED">Rejected</option></select></label>
+        <label>Leave type<select class="uc-select" id="review-kind"><option value="">Both types</option><option value="BLUE">Blue · Activity</option><option value="YELLOW">Yellow · Medical</option></select></label>
+        <button type="button" class="uc-btn uc-btn-outline" id="review-refresh">Refresh queue</button>
+    </div>
+    <p id="review-count" role="status"></p>
+    <p id="review-feedback" role="status"></p>
+    @await Html.PartialAsync("_LeaveQueue", Model)
 </section>
+@section Scripts { <script src="~/js/leave-queue.js" defer></script> }
