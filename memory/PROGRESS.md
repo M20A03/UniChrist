@@ -108,3 +108,7 @@ The [8070e60 HTTP run](https://github.com/M20A03/UniChrist/actions/runs/50198910
 At 0790ea6 a class message reached an open student board in 4,418 ms in the isolated MySQL browser run. Chromium, Firefox, WebKit, server builds, MySQL and Vercel succeeded. Student grievance responses now project status transitions without internal audit comments. The availability test uses a future timetable lookup to verify the end of an override.
 
 Dining now refreshes only the assigned queue and the student's own order list. Anti-forgery token rotation alone does not replace a focused action. The test suite records elapsed time and UTC for each completed journey. Evidence for live status, availability and service conflicts belongs in the matching Actions run.
+
+## 18 December 2026 · Private route coverage
+
+At e9f6fb6 the isolated HTTP run completed 33 recorded milestones, including private appointments, staff processing, retry-safe dining, limited capacity and reconnect. [Time-stamped test evidence](https://github.com/M20A03/UniChrist/actions/runs/50322585403) uses synthetic accounts. The public build, three browser engines and MySQL 8.0 and 9 also passed. The next run adds invalid credentials, guest boundaries and 55 authenticated pages at five widths.

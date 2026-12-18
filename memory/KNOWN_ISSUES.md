@@ -99,3 +99,7 @@ Private notices require the additive phase3_class_notices table. The audience fo
 The 0790ea6 final gate rejected missing isolated and production evidence for the same revision, independent manual verification and backup checks. Railway was last observed on 7e72b833d. Keep the original 84 cases. Future-time lookup does not establish behaviour during a real clock rollover.
 
 The cafeteria cart stays editable while order history updates. The server rechecks stock at checkout. A new availability window, physical phone tests, full visual sign-off and authoritative content review still require separate evidence.
+
+## 18 December · Acceptance evidence
+
+[The certification check on e9f6fb6](https://github.com/M20A03/UniChrist/actions/runs/50322585402) correctly refused release. Same-revision isolated and production case evidence, independent manual and security review, and production database verification are still missing. The expanded route test cannot substitute for these. Historical Git revisions and older deployments may retain removed images. Do not redistribute them in evidence.

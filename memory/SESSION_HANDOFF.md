@@ -102,3 +102,7 @@ The owner chose assigned faculty publishing to enrolled students, with edits and
 ## Dining and remaining service journeys
 
 At 4e5a230, [the isolated browser suite](https://github.com/M20A03/UniChrist/actions/runs/50321805772) passed schedule lookup, live resources, private notices, grievance history, concurrent parking and printing. The next tests now exercise vendor fulfilment, repeated checkout, full offerings, medical decisions, moderation, claims and reconnect. Read the latest workflow logs and the timestamps in artifacts/recovery-http/result.json before crediting a new pass. The preview cannot authenticate. Keep actual production, backup and independent review separate.
+
+## 18 December · Route inspection
+
+Read the latest real HTTP run's isolated-browser-recovery-evidence. Compare signed-in/routes.json with the phone and desktop images under signed-in. Review redirected destinations separately. The private route sweep exercises 320, 390, 393, 852 landscape and 1440 using synthetic desktop Chromium viewports. Review unresolved diagrams, empty states, long rosters, zoom, focus, assistive technology and real-device behaviour before signing off. The build and public inspection are independent of the running Railway revision.

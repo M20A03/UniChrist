@@ -538,7 +538,7 @@ async function main(){
    assert.ok(!(await student.locator('body').innerText()).includes('CI synthetic detail'));
    record('Lost property moderation, claimant ownership, private evidence and closure');
    await go(admin,'/admin/users');
-   for(const [identity,role] of [['CI-KITCHEN','VENDOR'],['CI-CARE','MEDICAL_STAFF']]){
+   for(const [identity,role] of [['CI-KITCHEN','VENDOR'],['CI-CARE','MEDICAL_STAFF'],['CI-GUARD','SECURITY_STAFF']]){
     await formAction(admin,'/admin/users/create',{identity,name:identity,role,section:'CI-A',semester:1,password:credential},{department:'CI Department'});
     await feedback(admin,'Project account created.');
    }
@@ -641,6 +641,67 @@ async function main(){
   await go(student,'/student/profile');
   await student.screenshot({path:evidence+'/student-profile.png',fullPage:true});
   await admin.screenshot({path:evidence+'/admin-menu.png',fullPage:true});
+  // Exercise actual Razor pages with authenticated synthetic contexts. Never capture login fields.
+  const guest=await newPage();
+  await go(guest,'/Account/Login?returnUrl=/student/profile');
+  const failedLogin=guest.locator('#loginForm');
+  await fill(failedLogin,{registerNumberOrEmail:'CI-STUDENT',password:'Deliberately-incorrect-synthetic-password'});
+  await submit(guest,failedLogin);
+  assert.ok(await failedLogin.isVisible(),'Failed sign-in must stay on the sign-in page');
+  const routes={
+   student:['dashboard','attendance','marks','timetable','faculty','forms','resources','examinations',
+    'cafeteria','bookstore','library','parking','parking/reservations','medical','lostfound','grievance',
+    'events','registrations/event','clubs','registrations/club','map','transit','printing','directory','idcard','profile','announcements'],
+   faculty:['dashboard','timetable','location','attendance','marks','resources','requests','grievances','announcements'],
+   hod:['dashboard','faculty','approvals','analytics'],
+   admin:['dashboard','users','approvals','bookings','parking/reservations','menu','campus-workflows','logs','database-health','setup'],
+   vendor:['orders'],printing:['desk'],medical:['requests'],security:['parking']
+  };
+  const actors={student,faculty,hod,admin,vendor:await newPage(),printing:desk,medical:await newPage(),security:await newPage()};
+  await login(actors.vendor,'CI-KITCHEN','/vendor/orders');
+  await login(actors.medical,'CI-CARE','/medical/requests');
+  await login(actors.security,'CI-GUARD','/security/parking');
+  const findings=[],problems=[];
+  const out=evidence+'/signed-in';
+  fs.mkdirSync(out,{recursive:true});
+  for(const [role,actor] of Object.entries(actors)){
+   const paths=routes[role].map(suffix=>'/'+role+'/'+suffix);
+   if(role==='student')paths.push('/notifications');
+   for(const route of paths){
+    const denial=await guest.request.get(base+route,{maxRedirects:0});
+    const guestStatus=denial.status();
+    if(![302,303,401,403].includes(guestStatus))problems.push(route+' unexpected guest HTTP '+guestStatus);
+    await denial.dispose();
+    await actor.setViewportSize({width:390,height:844});
+    const response=await actor.goto(base+route,{waitUntil:'load'});
+    const destination=new URL(actor.url()).pathname;
+    if(!response?.ok() || /login|denied|error/i.test(destination)){
+     problems.push(route+' HTTP '+response?.status()+' at '+destination);
+     continue;
+    }
+    for(const width of [390,320,393,852,1440]){
+     await actor.setViewportSize({width,height:width===393?852:width===852?393:width===390?844:900});
+     await actor.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+     const metrics=await actor.evaluate(()=>({
+      title:!!document.title.trim(),content:document.body.innerText.trim().length>20,
+      overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
+      brokenLinks:document.querySelectorAll('a[href="#"]').length,
+      navigationMs:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)
+     }));
+     findings.push({role,route,destination,width,guestStatus,status:response.status(),...metrics});
+     if(!metrics.content||!metrics.title||metrics.overflow>4||metrics.brokenLinks)
+      problems.push(route+' '+width+'px '+JSON.stringify(metrics));
+     if(width===390||width===1440)await actor.screenshot({
+      path:out+'/'+route.slice(1).replaceAll('/','--')+'-'+width+'.png',fullPage:true,
+      animations:'disabled',mask:[actor.locator('input[type=password]')]
+     });
+    }
+   }
+  }
+  fs.writeFileSync(out+'/routes.json',JSON.stringify({findings,problems},null,2));
+  assert.deepEqual(problems,[]);
+  assert.equal(new Set(findings.map(x=>x.route)).size,55);
+  record('Invalid sign-in denied, 55 authenticated routes checked at five widths with guest controls and 110 screenshots');
   console.log('PASS: '+completed.join(' | '));
  }finally{await browser.close();fs.writeFileSync(evidence+'/result.json',JSON.stringify({scope:'Real HTTP application, isolated MySQL, synthetic users',completed,milestones},null,2));}
 }
