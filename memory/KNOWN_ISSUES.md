@@ -85,7 +85,7 @@ Main recovery merged; Android SDK correction passed. Web/backend post-merge CI a
 
 | ID | Category | Description | Severity | Status |
 |---|---|---|---|---|
-| ISS-006 | CI Queue | The exported-MVC campus sub-suite passes all three engines. The previous HTTP recovery run stopped on a test-fixture status-value mismatch; the fixture has been corrected and the latest HTTP recovery run is queued. Do not claim faculty-to-student attendance/marks E2E until it passes. | High | Pending CI |
+| ISS-006 | CI Queue | The exported-MVC campus sub-suite passes all three engines. The HTTP recovery journey confirmed attendance and valid score correction but stopped on an over-escaped decimal-point assertion regex; the regex is fixed and the latest run is queued to complete invalid-score and post-correction privacy checks. Do not claim the full faculty-to-student marks E2E until it passes. | High | Pending CI |
 | ISS-007 | Image Fidelity | Seven 120×160 WebP derivatives are committed and used in the helix/gallery. Full-resolution source photographs are not yet committed to GitHub. | Medium | Partial |
 | ISS-008 | Event Artwork | No verified event poster/club artwork was available in the kit. The 3D carousel uses source-linked typographic cards; venue is shown only when present in source data. | Low | Documented limitation |
 | ISS-009 | Acceptance | The full 84-case matrix, physical iPhone/Android checks, production security/performance review and deployment evidence remain incomplete. | High | Open |
