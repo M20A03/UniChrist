@@ -79,7 +79,7 @@ Main recovery merged; Android SDK correction passed. Web/backend post-merge CI a
 ## Current branch status — 18 December 2026
 
 - Branch: `chatgpt/unichrist-completion-loop-20261218-v3`; latest head `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`.
-- Frontend CI passed Chromium/Firefox/WebKit on `282383f`; the exported-MVC campus experience sub-suite also passed in all three engines. Phase 2 MySQL 8.0/9 integration passed on `a397c1f`. The corrected live HTTP recovery on `ce41c99` is queued.
+- Frontend CI passed Chromium/Firefox/WebKit on `282383f`; the exported-MVC campus experience sub-suite also passed in all three engines. Phase 2 MySQL 8.0/9 integration passed on `a397c1f`. The corrected live HTTP recovery on `859e130` is queued to verify invalid-score rejection and final post-correction student isolation.
 - Implementation details are recorded in `docs/frontend/CHATGPT_MASTER_PROMPT_BATCH_04.md` and CSS mapping in `docs/frontend/CSS_CHEAT_SHEET_COVERAGE.md`. The live-recovery test now runs campus experience checks in Chromium, Firefox and WebKit, then a real Kestrel + disposable MySQL journey for two students and one faculty account. The test captures screenshots/results and exports a static preview artifact only; it does not push to main.
 - Next after CI: review the artifact/screenshots, update only evidence-supported acceptance rows, continue remaining HOD/Admin/campus-service journeys and page-specific visual QA, then verify production deployment only after authorization.
 - Limitations: 84-case matrix incomplete; full-resolution originals not committed (only 120×160 derivatives); no verified event posters for all events; no physical-device or production verification.
