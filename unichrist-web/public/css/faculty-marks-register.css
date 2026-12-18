@@ -1,0 +1,23 @@
+.faculty-marks-panel{margin-top:1rem}
+.faculty-marks-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0;margin-bottom:1rem}
+.faculty-marks-heading h2{margin:0;color:#0b2343;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.35rem,2vw,1.8rem)}
+.faculty-marks-heading p{margin:.4rem 0 0;color:#475569;font-size:.92rem}
+.faculty-marks-scope{color:#164b82;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.faculty-marks-note{margin:1rem 0;padding:.85rem 1rem;border-left:3px solid #c5a059;background:#f6f5f1;color:#334155;line-height:1.55}
+.faculty-marks-warning{margin:1rem 0;padding:.8rem 1rem;border-left:3px solid #c58a32;background:#fff8eb;color:#684313}
+.faculty-marks-table-wrap{width:100%;overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px}
+.faculty-marks-table{width:100%;min-width:650px;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.faculty-marks-table caption{padding:.85rem 1rem;text-align:left;color:#475569;font-size:.84rem;background:#f8fafc}
+.faculty-marks-table th{padding:.8rem 1rem;text-align:left;background:#f1f5f9;color:#334155;font-size:.75rem;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+.faculty-marks-table td{padding:.75rem 1rem;border-top:1px solid #e2e8f0;vertical-align:middle;color:#182230}
+.faculty-marks-table tbody tr:focus-within{background:#f8fafc}
+.faculty-marks-score{width:120px;max-width:100%;min-height:42px;font-variant-numeric:tabular-nums}
+.faculty-marks-state{color:#64748b;font-size:.82rem}
+.faculty-marks-summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 0 0;margin-top:.9rem;border-top:1px solid #e2e8f0;background:#fff}
+.faculty-marks-counts{display:flex;gap:.8rem 1.2rem;align-items:center;flex-wrap:wrap;color:#475569;font-size:.85rem}
+.faculty-marks-counts strong{color:#0b2343;font-variant-numeric:tabular-nums}
+.faculty-marks-dirty{color:#164b82;font-weight:700}
+.faculty-marks-feedback{flex-basis:100%;min-height:1.2rem;margin:0;color:#475569;font-size:.85rem}
+.faculty-marks-hint{margin:.8rem 0 0;color:#64748b;font-size:.86rem;line-height:1.55}
+@media(max-width:640px){.faculty-marks-heading{align-items:flex-start;flex-direction:column}.faculty-marks-summary{align-items:stretch}.faculty-marks-summary .uc-btn{width:100%}.faculty-marks-table{min-width:590px}}
+@media(prefers-reduced-motion:reduce){.faculty-marks-table tbody tr{transition:none}}
