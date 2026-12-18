@@ -98,3 +98,7 @@ The owner chose assigned faculty publishing to enrolled students, with edits and
 ## Live service follow-up
 
 [Isolated run at 0790ea6](https://github.com/M20A03/UniChrist/actions/runs/50320883673) passed private publication, editing, withdrawal, cross-section and non-author denial, direct links, inbox counts and public isolation. The newest batch extends /student/resources, /student/faculty and /student/grievance through scoped partial updates and tests parking contention. Verify the current HTTP run. Next review assigned vendor and stock contention, other campus service workflows, resilience and outstanding visual states.
+
+## Dining and remaining service journeys
+
+At 4e5a230, [the isolated browser suite](https://github.com/M20A03/UniChrist/actions/runs/50321805772) passed schedule lookup, live resources, private notices, grievance history, concurrent parking and printing. The next tests now exercise vendor fulfilment, repeated checkout, full offerings, medical decisions, moderation, claims and reconnect. Read the latest workflow logs and the timestamps in artifacts/recovery-http/result.json before crediting a new pass. The preview cannot authenticate. Keep actual production, backup and independent review separate.

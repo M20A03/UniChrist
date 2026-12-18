@@ -46,18 +46,8 @@
     }else{<p>Sign in with a student project account to place an order.</p>}
     </section>
 }
-<section class="uc-card"><h2>My order history</h2>
-@if(orders.Count==0){<p>No orders recorded.</p>}
-@foreach(var row in orders){
-    <article><h3>Order #@row.OrderId</h3><p>Pickup token: <strong>@row.TokenNumber</strong> · @row.Vendor?.VendorName · INR @row.TotalAmount.ToString("F2") · @row.OrderStatus</p>
-    <p>@row.OrderTimestamp.ToString("yyyy-MM-dd HH:mm") UTC</p>
-    @foreach(var line in row.OrderItems){<p>@line.Item?.ItemName × @line.Quantity</p>}
-    @if(row.OrderStatus=="PLACED" && User.IsInRole("STUDENT")){
-        <form action="/student/cafeteria/cancel" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.OrderId"/><button class="uc-btn uc-btn-outline" type="submit">Cancel order</button></form>
-    }
-    </article>
-}
-</section>
+<p data-study-sync role="status"></p>
+@await Html.PartialAsync("_Orders",orders)
 @section Scripts {
 <script>
 (function(){

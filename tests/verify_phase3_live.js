@@ -38,6 +38,27 @@ async function main(){
         assert.equal(await page.locator("[data-live-metrics] a").count(),1);
         assert.ok(await page.locator("[data-live-changed]").isVisible());
         assert.equal(await page.locator("[data-live-metrics] strong").textContent(),"1");
+        // A repeated delivery cannot create a second academic change event.
+        payload.metrics[0].count=3;
+        await page.locator("[data-live-refresh]").click();
+        await page.waitForFunction(()=>document.querySelector("[data-live-metrics] strong").textContent==="3");
+        assert.equal(await page.evaluate(()=>window.__academicEvents.length),1);
+        // Simulate visibility and reconnect through browser events, keeping the saved draft in place.
+        await page.evaluate(()=>{
+            Object.defineProperty(document,"hidden",{configurable:true,value:true});
+            document.dispatchEvent(new Event("visibilitychange"));
+            window.dispatchEvent(new Event("online"));
+        });
+        assert.equal(calls,4);
+        payload.metrics[0].count=4;
+        await page.evaluate(()=>{
+            delete document.hidden;
+            document.dispatchEvent(new Event("visibilitychange"));
+            window.dispatchEvent(new Event("online"));
+        });
+        await page.waitForFunction(()=>document.querySelector("[data-live-metrics] strong").textContent==="4");
+        assert.equal(calls,5);
+        assert.equal(await page.locator("#draft").inputValue(),"Unsaved form text");
         status=503;await page.locator("[data-live-refresh]").click();
         await page.waitForFunction(()=>document.querySelector("[data-live-status]").textContent.includes("Connection unavailable"));
         assert.equal(await page.locator("[data-live-unread]").textContent(),"2");
@@ -47,7 +68,7 @@ async function main(){
         status=401;await page.locator("[data-live-refresh]").click();
         await page.waitForFunction(()=>document.querySelector("[data-live-status]").textContent.includes("Session ended"));
         assert.ok(await page.locator("[data-live-refresh]").isDisabled());
-        assert.deepEqual(errors,[]);assert.equal(calls,6);
+        assert.deepEqual(errors,[]);assert.equal(calls,8);
         console.log("PASS: "+engine+" · Phase 3 live client: refresh, unread counts, safe rendering, stale data, recovery, session expiry, no lost form input.");
     }finally{await browser.close();server.close();}
 }

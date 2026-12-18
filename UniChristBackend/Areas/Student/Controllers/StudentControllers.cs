@@ -156,12 +156,14 @@ namespace UniChristBackend.Areas.Student.Controllers
             return View(facultyLocations);
         }
 
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         [HttpGet("/student/cafeteria")]
         [HttpGet("/Student/Campus/Cafeteria")]
         public async Task<IActionResult> Cafeteria(int? vendorId = null)
         {
             try
             {
+                if (Request.Query["fragment"] == "rows") return PartialView("_Orders",await _cafeteriaService.GetUserOrdersAsync(CurrentUserId));
                 var vendors = await _cafeteriaService.GetMenuAsync();
                 if (vendorId.HasValue && !vendors.Any(v => v.VendorId == vendorId.Value)) return NotFound();
                 ViewBag.Vendors = vendors;

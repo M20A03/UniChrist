@@ -9,6 +9,13 @@ assert.ok(credential && credential.length>=16);
 const evidence='artifacts/recovery-http';
 fs.mkdirSync(evidence,{recursive:true});
 const completed=[];
+const startedRun=Date.now();
+const milestones=[];
+function record(label){
+ const now=Date.now();
+ milestones.push({utc:new Date(now).toISOString(),elapsedMs:now-startedRun,label});
+ completed.push(label);
+}
 async function main(){
  const browser=await chromium.launch({headless:true});
  try{
@@ -24,7 +31,7 @@ async function main(){
   async function login(page,id,target){await go(page,'/Account/Login?returnUrl='+encodeURIComponent(target));const f=page.locator('#loginForm');await fill(f,{registerNumberOrEmail:id,password:credential});await submit(page,f);assert.equal(new URL(page.url()).pathname,target);}
   async function feedback(page,phrase){assert.ok((await page.locator('body').innerText()).includes(phrase),phrase);}
   async function formAction(page,route,values,labels={}){const form=page.locator('form[action="'+route+'"]').first();await fill(form,values);for(const [name,label] of Object.entries(labels))await selectLabel(form,name,label);await submit(page,form);}
-  const admin=await newPage();await login(admin,'CI-BROWSER-ADMIN','/admin/users');completed.push('Admin sign-in');
+  const admin=await newPage();await login(admin,'CI-BROWSER-ADMIN','/admin/users');record('Admin sign-in');
   await go(admin,'/admin/setup');
   await formAction(admin,'/admin/setup/department',{school:'CI School',department:'CI Department'});await feedback(admin,'Project configuration saved.');
   await formAction(admin,'/admin/setup/block',{code:'CI-BLOCK',name:'CI Block',floors:2});await feedback(admin,'Project configuration saved.');
@@ -44,14 +51,14 @@ async function main(){
   assert.ok(facultyId&&roomId,'CI faculty and room must be available for the test timetable');
   await fill(scheduleForm,{facultyId,roomId,code:'CI101',title:'CI Attendance Session',section:'CI-A',day:'MONDAY',period:1,start:'14:00',end:'15:00'});
   await submit(admin,scheduleForm);await feedback(admin,'Project configuration saved.');
-  completed.push('Assigned CI faculty timetable');
-  await go(admin,'/admin/database-health');await feedback(admin,'Passed');completed.push('Admin setup and MySQL health');
+  record('Assigned CI faculty timetable');
+  await go(admin,'/admin/database-health');await feedback(admin,'Passed');record('Admin setup and MySQL health');
   await go(admin,'/admin/menu');
   const photoForm=admin.locator('section.uc-card').filter({hasText:'CI Food'}).locator('form[action="/admin/menu/photo"]');
   const fixture=await admin.locator('h1').screenshot();
   await photoForm.locator('[name=file]').setInputFiles({name:'ci.png',mimeType:'image/png',buffer:fixture});
   await submit(admin,photoForm);await feedback(admin,'Project menu photo saved.');
-  completed.push('Approved photo upload');
+  record('Approved photo upload');
   const student=await newPage();await login(student,'CI-STUDENT','/student/profile');
   const studentOther=await newPage();await login(studentOther,'CI-STUDENT-OTHER','/student/attendance');
   await formAction(student,'/student/profile',{phoneNumber:'1234567890'});await feedback(student,'Contact details updated.');
@@ -59,7 +66,7 @@ async function main(){
   for(const route of ['/admin/users','/hod/analytics','/faculty/requests','/admin/database-health']){
    await student.goto(base+route,{waitUntil:'domcontentloaded'});assert.notEqual(new URL(student.url()).pathname,route);
   }
-  completed.push('Student profile persistence and cross-role denial');
+  record('Student profile persistence and cross-role denial');
   await go(student,'/student/cafeteria');
   await Promise.all([student.waitForNavigation({waitUntil:'domcontentloaded'}),student.getByRole('link',{name:'View menu'}).first().click()]);
   const food=student.locator('#menu-order');await food.getByRole('button',{name:'Add to cart'}).first().click();
@@ -74,7 +81,7 @@ async function main(){
   const order=student.locator('article').filter({hasText:'CI Food'}).first();
   assert.match(await order.innerText(),/Pickup token: [1-9]/);
   await submit(student,order.locator('form[action="/student/cafeteria/cancel"]'));await feedback(student,'CANCELLED');
-  completed.push('Cafeteria menu photo, cart, token, history and cancellation');
+  record('Cafeteria menu photo, cart, token, history and cancellation');
   const pastDay=new Date(Date.now()-86400000+330*60000).toISOString().slice(0,10);
   await go(student,'/student/parking/reservations?day='+pastDay+'&hour=0');
   await feedback(student,'This interval is not bookable.');
@@ -84,9 +91,9 @@ async function main(){
   await selectLabel(parking,'slotId','CI-SLOT · FOUR_WHEELER');await fill(parking,{vehicleType:'FOUR_WHEELER',registration:'CITEST1234'});await submit(student,parking);await feedback(student,'confirmed.');
   const booking=student.locator('article').filter({hasText:'CITEST1234'});assert.equal(await booking.count(),1);
   await submit(student,booking.locator('form[action="/parking/reservations/cancel"]'));await feedback(student,'CANCELLED');
-  completed.push('Parking reservation and cancellation');
+  record('Parking reservation and cancellation');
   const tomorrow=new Date(Date.now()+86400000+330*60000).toISOString().slice(0,10);
-  const faculty=await newPage();await login(faculty,'CI-FACULTY','/faculty/requests');completed.push('Faculty sign-in');
+  const faculty=await newPage();await login(faculty,'CI-FACULTY','/faculty/requests');record('Faculty sign-in');
   const leaveDraft=await student.context().newPage();
   await go(leaveDraft,'/student/forms');
   await leaveDraft.locator('#lfReason').fill('Synthetic unsent draft');
@@ -100,7 +107,7 @@ async function main(){
   await student.locator('[data-leave-status]').filter({hasText:'APPROVED'}).waitFor({timeout:12000});
   await feedback(student,'0 pending in recent history');
   await go(student,'/notifications');await feedback(student,'Leave request: APPROVED');
-  completed.push('HOD leave approval and student notification, second-tab request history with draft preserved');
+  record('HOD leave approval and student notification, second-tab request history with draft preserved');
   await faculty.locator('#review-kind').selectOption('YELLOW');
   await go(student,'/student/forms');
   const yellowStart=Date.now();
@@ -118,7 +125,7 @@ async function main(){
   await feedback(student,'CI review note');
   await feedback(student,'0 pending in recent history');
   await go(student,'/notifications');await feedback(student,'Leave request: REJECTED');
-  completed.push('Yellow leave reached filtered queue in '+queueLatency+' ms, rejection reached open history in '+reviewLatency+' ms and inbox readback matched');
+  record('Yellow leave reached filtered queue in '+queueLatency+' ms, rejection reached open history in '+reviewLatency+' ms and inbox readback matched');
   await faculty.locator('#review-kind').selectOption('BLUE');
   await go(student,'/student/forms');
   await formAction(student,'/student/forms',{formType:'BLUE',absenceDate:tomorrow,reason:'CI concurrent review'});
@@ -143,7 +150,7 @@ async function main(){
   assert.equal(await stable.locator('[data-leave-note]').innerText(),'Decision '+winner);
   assert.equal(await stable.locator('[data-leave-status]').innerText(),decisions[winner]);
   assert.deepEqual(await (await studentOther.request.get(base+'/student/forms/status')).json(),[]);
-  completed.push('Concurrent HOD and faculty decisions saved exactly one matching result and note, with cross-student isolation');
+  record('Concurrent HOD and faculty decisions saved exactly one matching result and note, with cross-student isolation');
   const indiaNow=new Date(Date.now()+330*60000);
   const daysBack=(indiaNow.getUTCDay()+6)%7;
   indiaNow.setUTCDate(indiaNow.getUTCDate()-daysBack);
@@ -196,7 +203,7 @@ async function main(){
   await submit(faculty,faculty.locator('form[data-attendance-register]'));
   await studentOther.waitForFunction(()=>document.querySelector('#studentAttendanceSummary')?.textContent.trim()==='No records'&&document.querySelectorAll('#studentAttendanceRows tr').length===0,null,{timeout:7000});
   assert.equal(await student.locator('#studentAttendanceRows tr').count(),0);
-  completed.push('Three-state faculty register, first-notification live sync within 5 seconds and cross-student isolation');
+  record('Three-state faculty register, first-notification live sync within 5 seconds and cross-student isolation');
   // Recreate 20 legal weekly meetings on the assigned weekday within the service's 180-day window.
   for(let week=0;week<20;week++){
    const day=new Date(indiaNow.getTime()-week*7*86400000).toISOString().slice(0,10);
@@ -234,7 +241,7 @@ async function main(){
   assert.equal(await student.locator('#studentAttendanceRows tr').count(),0);
   await studentOther.screenshot({path:evidence+'/attendance-80.png',fullPage:true});
   await dash.close();
-  completed.push('Attendance correction 17/20 to 16/20, stable IDs and open dashboard in '+delay+' ms; first record '+attendanceLatency+' ms');
+  record('Attendance correction 17/20 to 16/20, stable IDs and open dashboard in '+delay+' ms; first record '+attendanceLatency+' ms');
   await go(studentOther,'/student/marks');
   await go(student,'/student/marks');
   const marksUrl='/faculty/marks?scheduleId='+scheduleId+'&term=CIA-1&assessment=CIA-1&maximum=20';
@@ -256,7 +263,7 @@ async function main(){
   let scoreControlSnapshot=await student.evaluate(async()=>{const response=await fetch('/student/academic/records',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Control-student score snapshot failed');return response.json();});
   assert.equal(scoreControlSnapshot.scores.length,0,'The control student must not read the target student\'s score');
   await studentOther.screenshot({path:evidence+'/student-marks-zero-live.png',fullPage:true});
-  completed.push('Marks zero score saved and visible to the target student');
+  record('Marks zero score saved and visible to the target student');
   await go(faculty,marksUrl);
   targetMarkRow=await markRowFor(faculty,'CI-STUDENT-OTHER');
   scoreInput=targetMarkRow.locator('[data-mark-score]');
@@ -280,7 +287,7 @@ async function main(){
   assert.match(await gradePlan.locator('output').textContent(),/9.00/);
   await studentOther.locator('[data-clear-filter]').click();
   await studentOther.screenshot({path:evidence+'/student-marks-corrected-live.png',fullPage:true});
-  completed.push('Marks correction 14.5/20 updated the same record');
+  record('Marks correction 14.5/20 updated the same record');
   assert.equal(await student.locator('#studentScoreRows tr').count(),0);
   scoreControlSnapshot=await student.evaluate(async()=>{const response=await fetch('/student/academic/records',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Control-student score snapshot failed');return response.json();});
   assert.equal(scoreControlSnapshot.scores.length,0);
@@ -297,13 +304,13 @@ async function main(){
   const saved=await studentOther.evaluate(async()=> (await (await fetch('/student/academic/records',{cache:'no-store'})).json()).scores);
   assert.equal(saved.length,1);
   assert.equal(Number(saved[0].score),14.5);
-  completed.push('21/20 rejected by form and server; server still reports 14.5/20');
+  record('21/20 rejected by form and server; server still reports 14.5/20');
   await scoreInput.fill('');
   await submit(faculty,faculty.locator('form[data-marks-register]'));
   await studentOther.waitForFunction(()=>{const empty=document.querySelector('[data-academic-empty]');return document.querySelectorAll('#studentScoreRows tr').length===0&&empty&&!empty.hidden&&empty.textContent.includes('No assessment results have been recorded for this student yet.');},null,{timeout:7000});
   assert.equal(await student.locator('#studentScoreRows tr').count(),0);
   await studentOther.screenshot({path:evidence+'/student-marks-cleared-live.png',fullPage:true});
-  completed.push('Faculty batch marks register, zero-versus-blank, same-row correction, clear and cross-student isolation');
+  record('Faculty batch marks register, zero-versus-blank, same-row correction, clear and cross-student isolation');
   await go(studentOther,'/student/timetable?span=week');
   assert.ok((await studentOther.locator('.study-agenda').innerText()).includes('CI101'));
   await go(studentOther,'/student/resources');
@@ -312,7 +319,7 @@ async function main(){
   assert.equal(await studentOther.locator('#examScheduleWrap tbody tr').count(),1);
   await go(studentOther,'/student/map?room=CI');
   assert.equal(await studentOther.locator('#mapSearch').inputValue(),'CI');
-  completed.push('Course and term filters, 85% estimate, weighted grade estimate, student timetable, exam filter and map search');
+  record('Course and term filters, 85% estimate, weighted grade estimate, student timetable, exam filter and map search');
   {
    // Exercise the existing time lookup after the override window without changing the server clock.
    await go(studentOther,'/student/faculty?search=CI-FACULTY');
@@ -331,7 +338,7 @@ async function main(){
    await go(studentOther,'/student/faculty?search=CI-FACULTY&day='+day+'&time='+later.toISOString().slice(11,16));
    assert.doesNotMatch(await lookup.innerText(),/IN_MEETING/);
    assert.match(await lookup.innerText(),/AVAILABLE|IN_CLASS/);
-   completed.push('Availability reached student in '+elapsed+' ms, private note absent and time lookup after the 15-minute window returned to schedule');
+   record('Availability reached student in '+elapsed+' ms, private note absent and time lookup after the 15-minute window returned to schedule');
   }
   // Track a published class resource through withdrawal without opening any third-party site.
   await go(studentOther,'/student/resources');
@@ -349,7 +356,7 @@ async function main(){
   assert.equal((await studentOther.request.get(base+resourcePath,{maxRedirects:0})).status(),404);
   await resource.waitFor({state:'detached',timeout:12000});
   assert.equal(await resource.count(),0);
-  completed.push('Class resource available to assigned student and denied after withdrawal');
+  record('Class resource available to assigned student and denied after withdrawal');
   // Private notices use the existing department and section roster, never the public catalogue.
   {
    await go(admin,'/admin/users');
@@ -365,6 +372,13 @@ async function main(){
    await go(faculty,writer);
    const feed=async p=> (await p.request.get(base+'/notifications/feed')).json();
    const original=(await feed(studentOther)).unread;
+   await studentOther.waitForFunction(()=>document.querySelector('[data-live-status]').textContent.includes('Live updates connected'));
+   await studentOther.context().setOffline(true);
+   await studentOther.locator('[data-live-refresh]').click();
+   await studentOther.waitForFunction(()=>document.querySelector('[data-live-status]').textContent.includes('Connection unavailable'),null,{timeout:12000});
+   await studentOther.context().setOffline(false);
+   await studentOther.waitForFunction(()=>document.querySelector('[data-live-status]').textContent.includes('Live updates connected'),null,{timeout:12000});
+   record('Offline notification feed recovered on reconnect');
    const form=faculty.locator('form[action="'+writer+'"]');
    await fill(form,{scheduleId,title:'CI private meeting',body:'CI private content <strong>plain text</strong>'});
    const fields=async el=>el.evaluate(e=>Object.fromEntries(new FormData(e)));
@@ -420,14 +434,14 @@ async function main(){
    assert.equal((await feed(studentOther)).unread,original);
    assert.ok(!(await feed(studentOther)).notifications.some(item=>item.kind==='CLASS'));
    await outside.close();await reviewer.close();
-   completed.push('Private notice reached enrolled section in '+elapsed+' ms, duplicate, stale version, other section and other author denied, public pages clean, edit and withdrawal synced with inbox');
+   record('Private notice reached enrolled section in '+elapsed+' ms, duplicate, stale version, other section and other author denied, public pages clean, edit and withdrawal synced with inbox');
   }
   await go(student,'/student/grievance');
   await formAction(student,'/student/grievance',{category:'CAMPUS_WIFI',priority:'MEDIUM',ticketSubject:'CI network request',description:'Synthetic test in the isolated student workspace'});
   await feedback(student,'CI network request');
   await go(studentOther,'/student/grievance');
   assert.equal((await studentOther.locator('body').innerText()).includes('CI network request'),false);
-  completed.push('Grievance creation and private student history');
+  record('Grievance creation and private student history');
   {
    await go(faculty,'/faculty/grievances');
    const ticket=faculty.locator('tr').filter({hasText:'CI network request'});
@@ -447,7 +461,7 @@ async function main(){
    assert.ok(!(await history.innerText()).includes('Ticket submitted by student.'));
    await go(student,'/notifications');
    await feedback(student,'Grievance updated: RESOLVED');
-   completed.push('Department grievance progressed to resolution, student history and inbox matched, staff audit text excluded and draft retained');
+   record('Department grievance progressed to resolution, student history and inbox matched, staff audit text excluded and draft retained');
   }
   {
    const peers=[student,studentOther], route='/student/parking/reservations';
@@ -473,7 +487,103 @@ async function main(){
    await feedback(owner,'Reservation cancelled.');
    await admin.reload({waitUntil:'domcontentloaded'});
    assert.equal(await active(admin).count(),0);
-   completed.push('Simultaneous requests for the same parking interval produced one booking, non-owner refused and owner cancellation reconciled with staff');
+   record('Simultaneous requests for the same parking interval produced one booking, non-owner refused and owner cancellation reconciled with staff');
+  }
+  {
+   const clickDecision=async (page,button)=>Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),button.click()]);
+   const managed='/admin/campus-workflows';
+   const review=async type=>{
+    await go(admin,managed);
+    const form=admin.locator('form[action="/admin/campus-workflows/review"]').filter({has:admin.locator('input[name=type][value="'+type+'"]')});
+    await clickDecision(admin,form.locator('button[value=true]'));
+    await feedback(admin,'Project record updated.');
+   };
+   for(const kind of ['STORE','EVENT','CLUB']){
+    const route=kind==='STORE'?'/student/bookstore':'/student/registrations/'+kind.toLowerCase();
+    await go(admin,managed);
+    await formAction(admin,managed+'/offering',{kind,title:'CI '+kind,description:'Single place',capacity:1,price:kind==='STORE'?10:0});
+    await feedback(admin,'Project record updated.');
+    await go(student,route);
+    await go(studentOther,route);
+    const request=page=>page.locator('article').filter({hasText:'CI '+kind}).locator('form[action="/student/reservations"]');
+    const original=await request(student).evaluate(el=>Object.fromEntries(new FormData(el)));
+    await submit(student,request(student));
+    await feedback(student,'Project record saved.');
+    await submit(studentOther,request(studentOther));
+    await feedback(studentOther,'Request could not be saved');
+    const repeat=await student.request.post(base+'/student/reservations',{form:original});
+    assert.ok((await repeat.text()).includes('Request could not be saved'));
+    await review('RESERVATION');
+    await go(student,route);
+    await feedback(student,'CI '+kind+' · APPROVED');
+    await go(studentOther,route);
+    assert.equal(await request(studentOther).count(),0);
+    assert.ok(!(await studentOther.locator('body').innerText()).includes('APPROVED'));
+    record(kind+' single place, stale request and retry refused, approval and private history');
+   }
+   await go(student,'/student/lostfound');
+   await formAction(student,'/student/lostfound/report',{kind:'FOUND',title:'CI test notebook',location:'CI lobby'});
+   await go(studentOther,'/student/lostfound');
+   assert.ok(!(await studentOther.locator('body').innerText()).includes('CI test notebook'));
+   await review('REPORT');
+   await go(student,'/student/lostfound');
+   assert.equal(await student.locator('form[action="/student/lostfound/claim"]').count(),0);
+   await go(studentOther,'/student/lostfound');
+   await formAction(studentOther,'/student/lostfound/claim',{evidence:'CI synthetic detail'});
+   await review('CLAIM');
+   await go(studentOther,'/student/lostfound');
+   await feedback(studentOther,'CI test notebook · APPROVED');
+   await go(student,'/student/lostfound');
+   await feedback(student,'CLOSED');
+   assert.ok(!(await student.locator('body').innerText()).includes('CI synthetic detail'));
+   record('Lost property moderation, claimant ownership, private evidence and closure');
+   await go(admin,'/admin/users');
+   for(const [identity,role] of [['CI-KITCHEN','VENDOR'],['CI-CARE','MEDICAL_STAFF']]){
+    await formAction(admin,'/admin/users/create',{identity,name:identity,role,section:'CI-A',semester:1,password:credential},{department:'CI Department'});
+    await feedback(admin,'Project account created.');
+   }
+   await go(student,'/student/medical');
+   await formAction(student,'/student/medical',{date:tomorrow,slot:'MORNING'});
+   await feedback(student,'Project record saved.');
+   await formAction(student,'/student/medical',{date:tomorrow,slot:'MORNING'});
+   await feedback(student,'Request could not be saved');
+   await go(studentOther,'/student/medical');
+   await feedback(studentOther,'No requests.');
+   const care=await newPage();await login(care,'CI-CARE','/medical/requests');
+   await clickDecision(care,care.locator('form[action="/medical/requests"] button[value=true]'));
+   await go(student,'/student/medical');
+   await feedback(student,'MORNING · APPROVED');
+   await care.close();
+   record('Private appointment duplicate refused, other student isolated and medical staff approval visible');
+   await go(admin,'/admin/setup');
+   await formAction(admin,'/admin/setup/assign-vendor',{},{userId:'CI-KITCHEN',vendorId:'CI Outlet'});
+   await feedback(admin,'Project configuration saved.');
+   const kitchen=await newPage();
+   await login(kitchen,'CI-KITCHEN','/vendor/orders');
+   await go(student,'/student/cafeteria');
+   await clickDecision(student,student.getByRole('link',{name:'View menu'}).first());
+   const cart=student.locator('#menu-order');
+   await cart.getByRole('button',{name:'Add to cart'}).first().click();
+   const submitted=await cart.evaluate(el=>Object.fromEntries(new FormData(el)));
+   // The client loses the reply after the first server commit. Retry the original logical request.
+   await student.request.post(base+'/student/cafeteria/order',{form:submitted,maxRedirects:0});
+   await student.request.post(base+'/student/cafeteria/order',{form:submitted,maxRedirects:0});
+   const open=student.locator('[data-order][data-state="PLACED"]');
+   await open.waitFor({timeout:12500});
+   assert.equal(await open.count(),1);
+   const id=await open.getAttribute('data-order');
+   const mine=student.locator('[data-order="'+id+'"]');
+   const staff=kitchen.locator('[data-order="'+id+'"]');
+   await staff.waitFor({timeout:12500});
+   assert.equal(await cart.locator('input[name^=quantities]').first().inputValue(),'1');
+   for(const state of ['PREPARING','READY_FOR_PICKUP','COMPLETED']){
+    await clickDecision(kitchen,staff.locator('button[value="'+state+'"]'));
+    await mine.filter({hasText:state}).waitFor({timeout:12500});
+   }
+   await go(studentOther,'/student/cafeteria');
+   assert.equal(await studentOther.locator('[data-order="'+id+'"]').count(),0);
+   await kitchen.close();
+   record('Dining retry with same key, live vendor queue, preserved cart, preparation, ready, pickup and order ownership');
   }
   const desk=await newPage();
   await login(desk,'CI-PRINT','/printing/desk');
@@ -511,7 +621,7 @@ async function main(){
   await action(desk,'COMPLETE');
   await student.locator('[data-job-status="COMPLETED"]').waitFor({timeout:12000});
   assert.equal((await student.request.get(base+attachment,{maxRedirects:0})).status(),404);
-  completed.push('Print PDF validation, ownership, staff quote, student acceptance, completion and file removal');
+  record('Print PDF validation, ownership, staff quote, student acceptance, completion and file removal');
   await submit(student,student.locator('form[action="/Account/LogoutPost"]').first());
   const privateResponse=await student.request.get(base+'/student/profile',{maxRedirects:0});
   assert.ok([302,401,403].includes(privateResponse.status()));
@@ -519,7 +629,7 @@ async function main(){
   assert.equal(await student.locator('#phoneNumber').inputValue(),'1234567890');
   await go(student,'/student/printing');
   assert.equal(await student.locator('[data-job-status="COMPLETED"]').count(),1);
-  completed.push('Sign-out blocks private access and profile and print history survive a new session');
+  record('Sign-out blocks private access and profile and print history survive a new session');
   for(const width of [320,390,768,1440,1920]){
    await student.setViewportSize({width,height:900});
    for(const route of ['/student/profile','/student/cafeteria','/student/parking/reservations','/student/forms','/notifications']){
@@ -532,6 +642,6 @@ async function main(){
   await student.screenshot({path:evidence+'/student-profile.png',fullPage:true});
   await admin.screenshot({path:evidence+'/admin-menu.png',fullPage:true});
   console.log('PASS: '+completed.join(' | '));
- }finally{await browser.close();fs.writeFileSync(evidence+'/result.json',JSON.stringify({scope:'Real HTTP application, isolated MySQL, synthetic users',completed},null,2));}
+ }finally{await browser.close();fs.writeFileSync(evidence+'/result.json',JSON.stringify({scope:'Real HTTP application, isolated MySQL, synthetic users',completed,milestones},null,2));}
 }
 main().catch(error=>{console.error(error.stack||error.message);process.exitCode=1;});

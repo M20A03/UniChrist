@@ -97,3 +97,5 @@ The Vercel build limit recurred for 5d89699. Recheck actual host revisions separ
 Private notices require the additive phase3_class_notices table. The audience follows the same section and department rules as the class register. The board displays 100 recent notices. T24 and T31 need new evidence. Authenticated journeys cannot run on the static Vercel preview.
 
 The 0790ea6 final gate rejected missing isolated and production evidence for the same revision, independent manual verification and backup checks. Railway was last observed on 7e72b833d. Keep the original 84 cases. Future-time lookup does not establish behaviour during a real clock rollover.
+
+The cafeteria cart stays editable while order history updates. The server rechecks stock at checkout. A new availability window, physical phone tests, full visual sign-off and authoritative content review still require separate evidence.

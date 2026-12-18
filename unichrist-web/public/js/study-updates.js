@@ -22,11 +22,14 @@
             if (!response.ok) throw Error();
             const markup = await response.text();
             if (ended) return;
-            if (previous !== markup) {
+            // Fresh anti-forgery tokens must not steal keyboard focus between identical reads.
+            const signature = markup.replace(/<input[^>]*name="__RequestVerificationToken"[^>]*>/gi, "");
+            if (previous !== signature) {
                 const next = new DOMParser().parseFromString(markup,"text/html").querySelector("[data-study-results]");
                 if (!next) throw Error();
                 const focused = document.activeElement;
                 const selectedLink = panel.contains(focused) && focused.getAttribute("href");
+                const order = focused.closest("[data-order]")?.dataset.order;
                 const ticket = focused.closest("[data-ticket]")?.dataset.ticket;
                 const open = new Set([...panel.querySelectorAll("details[open]")].map(d => d.closest("[data-ticket]")?.dataset.ticket));
                 for (const details of next.querySelectorAll("details")) {
@@ -36,12 +39,17 @@
                 panel.replaceChildren(...next.childNodes);
                 panel.dispatchEvent(new CustomEvent("study-refresh", {bubbles:true}));
                 panel.scrollLeft = offset;
-                if (selectedLink || ticket) {
+                if (order) {
+                    const article = Array.from(panel.querySelectorAll("[data-order]")).find(el => el.dataset.order === order);
+                    const button = Array.from(article?.querySelectorAll("button") || []).find(el => el.value === focused.value);
+                    if (article) article.tabIndex = -1;
+                    (button || article || document.querySelector("[data-live-refresh]"))?.focus({preventScroll:true});
+                } else if (selectedLink || ticket) {
                     const target = Array.from(panel.querySelectorAll("a,summary")).find(el => selectedLink
                         ? el.getAttribute("href") === selectedLink : el.closest("[data-ticket]")?.dataset.ticket === ticket);
                     (target || document.querySelector("#resource-clear") || document.querySelector("[data-live-refresh]"))?.focus({preventScroll:true});
                 }
-                previous = markup;
+                previous = signature;
             }
             status.textContent = "";
         } catch {

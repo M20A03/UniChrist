@@ -1,0 +1,15 @@
+@model List<UniChristBackend.Models.CafeteriaOrder>
+<div data-study-results>
+<section class="uc-card"><h2>My order history</h2>
+@if(Model.Count==0){<p>No orders recorded.</p>}
+@foreach(var row in Model){
+    <article data-order="@row.OrderId" data-state="@row.OrderStatus"><h3>Order #@row.OrderId</h3><p>Pickup token: <strong>@row.TokenNumber</strong> · @row.Vendor?.VendorName · INR @row.TotalAmount.ToString("F2") · @row.OrderStatus</p>
+    <p>@row.OrderTimestamp.AddMinutes(330).ToString("dd MMM yyyy, HH:mm") IST</p>
+    @foreach(var line in row.OrderItems){<p>@line.Item?.ItemName × @line.Quantity</p>}
+    @if(row.OrderStatus=="PLACED" && User.IsInRole("STUDENT")){
+        <form action="/student/cafeteria/cancel" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.OrderId"/><button class="uc-btn uc-btn-outline" type="submit">Cancel order</button></form>
+    }
+    </article>
+}
+</section>
+</div>

@@ -14,7 +14,9 @@ public sealed class StaffDeskController(UniChristDbContext db,ICafeteriaService 
     public async Task<IActionResult> Orders(CancellationToken ct)
     {
         var admin=User.IsInRole("ADMIN");
-        return View(await db.CafeteriaOrders.AsNoTracking().Include(x=>x.Vendor).Include(x=>x.OrderItems).ThenInclude(x=>x.Item).Where(x=>admin||db.VendorAssignments.Any(a=>a.UserId==Actor&&a.VendorId==x.VendorId)).OrderByDescending(x=>x.OrderTimestamp).Take(100).ToListAsync(ct));
+        var orders = await db.CafeteriaOrders.AsNoTracking().Include(x=>x.Vendor).Include(x=>x.OrderItems).ThenInclude(x=>x.Item).Where(x=>admin||db.VendorAssignments.Any(a=>a.UserId==Actor&&a.VendorId==x.VendorId)).OrderByDescending(x=>x.OrderTimestamp).Take(100).ToListAsync(ct);
+        if (Request.Query["fragment"] == "rows") return PartialView("_VendorQueue",orders);
+        return View(orders);
     }
     [HttpPost("/vendor/orders"),Authorize(Roles="VENDOR,ADMIN"),ValidateAntiForgeryToken]
     public async Task<IActionResult> Order(int id,string status){var ok=await cafeteria.UpdateOrderStatusAsync(id,status,User.IsInRole("ADMIN")?null:Actor);TempData[ok?"Success":"Error"]=ok?"Order updated.":"Order unavailable or transition refused.";return RedirectToAction(nameof(Orders));}
