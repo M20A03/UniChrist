@@ -27,7 +27,22 @@ public sealed class AcademicController(AcademicRecordsService records):Controlle
         return View("Records", await records.WorkspaceAsync(Actor, scheduleId, date, ct));
     }
     [HttpGet("/faculty/marks")]
-    public async Task<IActionResult> Marks(int? scheduleId,CancellationToken ct){ViewBag.IsMarks=true;return View("Records",await records.WorkspaceAsync(Actor,scheduleId,ct));}
+    public async Task<IActionResult> Marks(int? scheduleId, string? term, string? assessment, decimal? maximum, CancellationToken ct)
+    {
+        ViewBag.IsMarks = true;
+        var termValue = term?.Trim().ToUpperInvariant() ?? "";
+        var assessmentValue = assessment?.Trim().ToUpperInvariant() ?? "";
+        var workspace = await records.WorkspaceAsync(Actor, scheduleId, null, termValue, assessmentValue, ct);
+        var savedMaximum = workspace.Scores.FirstOrDefault()?.Maximum;
+        ViewBag.MarkTerm = termValue;
+        ViewBag.MarkAssessment = assessmentValue;
+        ViewBag.MarkMaximum = maximum.HasValue
+            ? maximum.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)
+            : (!string.IsNullOrWhiteSpace(termValue) && !string.IsNullOrWhiteSpace(assessmentValue) && savedMaximum.HasValue
+                ? savedMaximum.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)
+                : "");
+        return View("Records", workspace);
+    }
     [HttpPost("/faculty/attendance/batch"), ValidateAntiForgeryToken]
     public async Task<IActionResult> AttendanceBatch(int scheduleId, DateOnly date, List<AttendanceBatchEntryInput>? entries, CancellationToken ct)
     {
@@ -50,6 +65,28 @@ public sealed class AcademicController(AcademicRecordsService records):Controlle
     {
         var ok=ModelState.IsValid&&await records.AttendanceAsync(Actor,scheduleId,studentId,date,present,ct);TempData[ok?"Success":"Error"]=ok?"Attendance saved.":"Invalid date, student, schedule or concurrent change.";return LocalRedirect("/faculty/attendance?scheduleId="+scheduleId+"&date="+date.ToString("yyyy-MM-dd"));
     }
+    [HttpPost("/faculty/marks/batch"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> MarksBatch(int scheduleId, string? term, string? assessment, decimal maximum, List<AssessmentBatchEntryInput>? entries, CancellationToken ct)
+    {
+        var termValue = term?.Trim().ToUpperInvariant() ?? "";
+        var assessmentValue = assessment?.Trim().ToUpperInvariant() ?? "";
+        var ok = ModelState.IsValid && entries != null &&
+            await records.ScoresBatchAsync(Actor, scheduleId, termValue, assessmentValue, maximum, entries, ct);
+        if (ok)
+        {
+            TempData["Success"] = "Scores saved. Students can see the updated results immediately.";
+            return LocalRedirect($"/faculty/marks?scheduleId={scheduleId}&term={Uri.EscapeDataString(termValue)}&assessment={Uri.EscapeDataString(assessmentValue)}&maximum={maximum.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
+        }
+
+        ViewBag.IsMarks = true;
+        ViewBag.MarkTerm = termValue;
+        ViewBag.MarkAssessment = assessmentValue;
+        ViewBag.MarkMaximum = maximum.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+        ViewBag.SubmittedScoreEntries = entries ?? [];
+        ViewBag.MarksError = "We couldn't save the assessment register. Check the scores and maximum, then try again. Your entries are still here.";
+        return View("Records", await records.WorkspaceAsync(Actor, scheduleId, null, termValue, assessmentValue, ct));
+    }
+
     [HttpPost("/faculty/marks"),ValidateAntiForgeryToken]
     public async Task<IActionResult> Marks(int scheduleId,int studentId,string term,string assessment,decimal score,decimal maximum,CancellationToken ct)
     {
