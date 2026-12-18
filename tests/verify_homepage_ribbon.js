@@ -35,13 +35,15 @@ async function runCase(browser, width, reducedMotion) {
   assert.equal(response && response.status(), 200, 'Homepage must render from the canonical export');
   const sceneButtons = page.locator('[data-byc-scene]');
   assert.equal(await sceneButtons.count(), 3, 'The hero must expose three deliberate campus scene choices');
+  assert.equal(await page.locator('#bycSceneImage').getAttribute('src'), '/images/campus-redesign/chessboard-students.jpg');
+  assert.deepEqual(await sceneButtons.allTextContents(), ["Between classes","After the rain","After dark"]);
   await sceneButtons.nth(1).click();
-  await page.waitForFunction(() => document.querySelector('#bycSceneImage')?.getAttribute('src') === '/images/campus_academic_block.jpg', undefined, { timeout: 5000 });
+  await page.waitForFunction(() => document.querySelector('#bycSceneImage')?.getAttribute('src') === '/images/campus-redesign/rain-courtyard.jpg', undefined, { timeout: 5000 });
   assert.equal(await sceneButtons.nth(1).getAttribute('aria-pressed'), 'true', 'Pointer selection must commit the selected scene');
-  assert.equal((await page.locator('#bycSceneCaption strong').textContent()).trim(), 'Learning spaces');
+  assert.equal((await page.locator('#bycSceneCaption strong').textContent()).trim(), 'After the rain');
   await sceneButtons.nth(2).focus();
   await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.querySelector('#bycSceneImage')?.getAttribute('src') === '/images/campus_life_mosaic.jpg', undefined, { timeout: 5000 });
+  await page.waitForFunction(() => document.querySelector('#bycSceneImage')?.getAttribute('src') === '/images/campus-redesign/christ-building-flowers.webp', undefined, { timeout: 5000 });
   assert.equal(await sceneButtons.nth(2).getAttribute('aria-pressed'), 'true', 'Keyboard activation must commit the selected scene');
   const skipLink = page.locator('a[href="#campus-discovery"]');
   assert.equal(await skipLink.count(), 1, 'The campus tour must have a direct skip link');
@@ -94,6 +96,13 @@ async function runCase(browser, width, reducedMotion) {
 }
 let base;
 async function main() {
+  // Protect every tracked path, including renamed copies outside the web roots.
+  if (fs.existsSync(path.resolve(__dirname, '../.git'))) {
+    const retired = new Set(["3283b3835c2bf02ce13c2636dbc7d216c7284a88","5ec10de171a0e515c59b6dcac10df7369e2343b9","438b5fac12f54f0129efafe7aee07645a98b64a8"]);
+    const tracked = require('node:child_process').execFileSync('git', ['ls-files','--stage','-z'], { cwd:path.resolve(__dirname, '..'), encoding:'utf8', maxBuffer:32*1024*1024 });
+    const blocked = tracked.split('\0').filter(row => retired.has(row.split(' ')[1])).map(row => row.split('\t')[1]);
+    assert.deepEqual(blocked, [], 'Remove retired photographs from every tracked directory');
+  }
   await new Promise(resolveListen => server.listen(0, '127.0.0.1', resolveListen));
   base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ headless: true });

@@ -8,7 +8,7 @@ Baseline: `977d0753e441adf946b189be317ab9882b8657cd`
 
 - `UniChristBackend/Views/Home/Index.cshtml`: replaced the generic homepage hero with a campus-first editorial opening, a clear programme/visit action pair, independent-project disclosure, and a direct skip-tour path. Added a six-destination editorial index while retaining the existing audience shortcuts and programme finder.
 - `UniChristBackend/wwwroot/css/byc-home-experience.css`: added a scoped responsive visual system for the new homepage opening and destination index, including mobile layouts, visible keyboard focus and reduced-motion overrides.
-- `UniChristBackend/wwwroot/js/byc-home-experience.js`: added keyboard/touch-operable campus scene previews, committed selection, preview restoration and image fallback. The scene selector uses existing local repository images: `campus_hero_byc.jpg`, `campus_academic_block.jpg`, and `campus_life_mosaic.jpg`.
+- `UniChristBackend/wwwroot/js/byc-home-experience.js`: added keyboard/touch-operable campus scene previews, committed selection, preview restoration and image fallback. The original temporary files were removed after visual inspection. All three scenes now use reviewed photographs from the redesign kit.
 
 ## Commits
 
