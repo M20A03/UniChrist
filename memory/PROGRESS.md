@@ -1,7 +1,7 @@
 # Project Progress Tracker
 
 - **Current Development Phase**: **Phase 1/2 integration + Phase 3 live verification in progress; release remains blocked**.
-- **Current isolated branch**: `chatgpt/unichrist-completion-loop-20261218-v3` latest source/test commit `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`; documentation-only commits follow on the same branch. Latest completed frontend CI passed on `479fe01`; Phase 2 MySQL 8.0/9 integration passed on `a397c1f`. The latest live-recovery run is pending.
+- **Current isolated branch**: `chatgpt/unichrist-completion-loop-20261218-v3` latest source/test commit `8c4c46726e2129b35c4c55991c0b53a443ab6ea2`; documentation-only commits follow on the same branch. Latest frontend CI passed on `282383f`; Phase 2 MySQL 8.0/9 integration passed on `a397c1f`. The exported-MVC campus experience sub-suite passed Chromium, Firefox and WebKit; the corrected live-recovery HTTP run is pending.
 - **Build Status**: **PASSED** (`dotnet build UniChristBackend/UniChristBackend.csproj` — `0` errors).
 - **Test Status (latest evidence)**:
   - Static Preview Export (`scripts/export_static_preview.py`): **PASSED** (**93** canonical MVC public pages + `wwwroot/{css,js,images}`, `0` `href="#"`, `0` `__RequestVerificationToken`).
@@ -95,6 +95,6 @@ Main recovery merged; Android SDK correction passed. Web/backend post-merge CI a
 - Reviewed the complete master prompt, all seven supplied campus scenes, the five-page CSS reference and all three animation references. The CSS mapping is recorded in `docs/frontend/CSS_CHEAT_SHEET_COVERAGE.md`.
 - Added a seven-scene homepage helix with four decorative slices per photo, a seven-layer gallery zoom-parallax story, and a source-linked 3D events wheel with search, schedule filtering, scoped keyboard controls, mobile/tablet snap and venue disclosure.
 - Added a reduced-motion-safe baseline reset and fixed Phase 3's first-empty-feed bug so the first later academic notification refreshes student records.
-- Added a synthetic HTTP journey for two independent students and one faculty member: batch attendance, student-specific live updates, zero marks, score correction and above-maximum rejection. The newest live-recovery run is queued/pending; do not mark that journey PASS until it completes.
-- Frontend CI passed Chromium, Firefox and WebKit on revision `479fe01`; Phase 2 MySQL 8.0 and 9 integration passed on `a397c1f`. Latest branch head `8c4c467` includes later reduced-motion checks and awaits rerun.
+- Added a synthetic HTTP journey for two independent students and one faculty member: batch attendance, student-specific live updates, zero marks, score correction and above-maximum rejection. The previous run stopped only because the HTTP test used uppercase values for lowercase attendance options; the fixture is corrected and the latest run is queued. Do not mark that journey PASS until it completes.
+- Frontend CI passed Chromium, Firefox and WebKit on revision `479fe01`; Phase 2 MySQL 8.0 and 9 integration passed on `a397c1f`. Latest source/test commit `ce41c99` includes the lowercase attendance-form option correction; the new live-recovery HTTP run is queued.
 - No merge to `main`, production deployment or final certification was performed. The 84-case acceptance matrix remains incomplete. Only 120×160 image derivatives are committed; full-resolution originals remain outside the repository.
