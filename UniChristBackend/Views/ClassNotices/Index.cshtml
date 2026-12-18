@@ -1,0 +1,11 @@
+@model List<UniChristBackend.Models.ClassNotice>
+@{ Layout="_StudentLayout"; ViewData["Title"]="Class announcements"; }
+<section class="uw-intro"><div><span class="uw-kicker">My classes</span>
+<h1>Class announcements</h1><p>Messages from your teachers for your section. Times are in IST.</p>
+@if (ViewContext.RouteData.Values["id"] != null){ <a href="/student/announcements">All class announcements</a> }
+</div></section>
+<section class="uc-card" data-class-board>
+<p role="status" id="class-status"></p>
+@await Html.PartialAsync("_Messages", Model)
+</section>
+@section Scripts { <script src="~/js/class-notices.js" defer></script> }

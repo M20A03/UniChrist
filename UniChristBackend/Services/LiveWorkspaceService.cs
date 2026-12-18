@@ -6,7 +6,7 @@ public sealed class LiveWorkspaceService(UniChristDbContext db)
 {
     public async Task<LiveWorkspace> ReadAsync(int actor,string role,long before,CancellationToken ct)
     {
-        var mine=db.ProjectNotifications.AsNoTracking().Where(x=>x.UserId==actor);
+        var mine=ClassNoticeScope.Inbox(db,actor).AsNoTracking();
         var unread=await mine.CountAsync(x=>x.ReadAt==null,ct);
         if(before>0)mine=mine.Where(x=>x.Id<before);
         var rows=await mine.OrderByDescending(x=>x.Id).Take(50).Select(x=>new NotificationRow(x.Id,x.Kind,x.Message,x.Path,x.CreatedAt,x.ReadAt)).ToListAsync(ct);
@@ -59,11 +59,11 @@ public sealed class LiveWorkspaceService(UniChristDbContext db)
     public async Task<bool> MarkReadAsync(int actor,long id,CancellationToken ct)
     {
         var now=DateTime.UtcNow;
-        return await db.ProjectNotifications.Where(x=>x.UserId==actor&&x.Id==id).ExecuteUpdateAsync(s=>s.SetProperty(x=>x.ReadAt,x=>x.ReadAt??now),ct)>0;
+        return await ClassNoticeScope.Inbox(db,actor).Where(x=>x.Id==id).ExecuteUpdateAsync(s=>s.SetProperty(x=>x.ReadAt,x=>x.ReadAt??now),ct)>0;
     }
     public Task<int> MarkThroughAsync(int actor,long through,CancellationToken ct)
     {
         var now=DateTime.UtcNow;
-        return db.ProjectNotifications.Where(x=>x.UserId==actor&&x.Id<=through&&x.ReadAt==null).ExecuteUpdateAsync(s=>s.SetProperty(x=>x.ReadAt,now),ct);
+        return ClassNoticeScope.Inbox(db,actor).Where(x=>x.Id<=through&&x.ReadAt==null).ExecuteUpdateAsync(s=>s.SetProperty(x=>x.ReadAt,now),ct);
     }
 }

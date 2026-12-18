@@ -7,7 +7,7 @@
     let running=false, expired=false, timer, failures=0, lastId=null, hasBaseline=false, lastSignature="", lastUnread=null, connected=false;
     const changed=root.querySelector("[data-live-changed]");
     const safePath=value=>typeof value==="string"&&/^\/(student|faculty|hod|admin|vendor|security|medical|printing)\/[a-z0-9/-]+$/.test(value);
-    const refreshInterval = document.querySelector("[data-academic-live]") ? 4000 : 15000;
+    const refreshInterval = (document.querySelector("[data-academic-live]") || document.querySelector("[data-class-board]")) ? 4000 : 15000;
     function render(data){
         if(!Number.isInteger(data.unread)||!Array.isArray(data.metrics)||!Array.isArray(data.notifications))throw Error("Invalid feed");
         unread.textContent=data.unread>99?"99+":String(data.unread);
@@ -51,9 +51,10 @@
         const abort=new AbortController(), timeout=setTimeout(()=>abort.abort(),10000);
         try{
             const response=await fetch("/notifications/feed",{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"},signal:abort.signal});
-            if(response.redirected||response.status===401||response.status===403){expired=true;status.textContent="Session ended. Sign in again for live updates.";return;}
+            if(response.redirected||response.status===401||response.status===403){expired=true;document.dispatchEvent(new CustomEvent("unichrist:session-ended"));status.textContent="Session ended. Sign in again for live updates.";return;}
             if(!response.ok||!response.headers.get("content-type")?.includes("application/json"))throw Error("Feed unavailable");
             render(await response.json());failures=0;
+            if(document.querySelector("[data-class-board]"))document.dispatchEvent(new CustomEvent("unichrist:class-refresh"));
         }catch{failures=Math.min(3,failures+1);connected=false;status.textContent="Connection unavailable · showing last loaded data. Retrying automatically.";}
         finally{clearTimeout(timeout);running=false;refresh.disabled=expired;schedule();}
     }

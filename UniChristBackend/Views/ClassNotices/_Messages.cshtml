@@ -1,0 +1,12 @@
+@model List<UniChristBackend.Models.ClassNotice>
+<div id="class-messages">
+@if(Model.Count == 0){ <p>No announcements for your classes yet.</p> }
+@foreach(var row in Model){
+    <article data-notice="@row.Id" style="padding-block:1rem;overflow-wrap:anywhere;border-bottom:1px solid #dce3e8">
+        <span class="uw-kicker">@row.CourseCode · @row.Section</span>
+        <h2>@row.Title</h2>
+        <p style="white-space:pre-wrap">@row.Body</p>
+        <p>@(row.Version > 1 ? "Updated" : "Published") @row.UpdatedAt.AddMinutes(330).ToString("dd MMM yyyy, h:mm tt") IST</p>
+    </article>
+}
+</div>

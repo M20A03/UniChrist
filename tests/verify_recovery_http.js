@@ -330,6 +330,77 @@ async function main(){
   await studentOther.reload({waitUntil:'domcontentloaded'});
   assert.equal(await resource.count(),0);
   completed.push('Class resource available to assigned student and denied after withdrawal');
+  // Private notices use the existing department and section roster, never the public catalogue.
+  {
+   await go(admin,'/admin/users');
+   for (const [identity,role] of [['CI-OUTSIDE','STUDENT'],['CI-REVIEWER','FACULTY']]){
+    await formAction(admin,'/admin/users/create',{identity,name:identity,role,section:'CI-B',semester:1,password:credential},{department:'CI Department'});
+    await feedback(admin,'Project account created.');
+   }
+   const outside=await newPage(), reviewer=await newPage();
+   const reader='/student/announcements', writer='/faculty/announcements';
+   await login(outside,'CI-OUTSIDE',reader);
+   await login(reviewer,'CI-REVIEWER',writer);
+   await go(studentOther,reader);
+   await go(faculty,writer);
+   const feed=async p=> (await p.request.get(base+'/notifications/feed')).json();
+   const original=(await feed(studentOther)).unread;
+   const form=faculty.locator('form[action="'+writer+'"]');
+   await fill(form,{scheduleId,title:'CI private meeting',body:'CI private content <strong>plain text</strong>'});
+   const fields=async el=>el.evaluate(e=>Object.fromEntries(new FormData(e)));
+   const payload=await fields(form);
+   const start=Date.now();
+   await submit(faculty,form);
+   await feedback(faculty,'Published to 2 enrolled students.');
+   const published=studentOther.locator('#class-messages article');
+   await published.waitFor({timeout:12500});
+   const elapsed=Date.now()-start;
+   assert.equal(await published.count(),1);
+   assert.ok((await published.innerText()).includes('<strong>plain text</strong>'));
+   const id=await published.getAttribute('data-notice');
+   const direct=base+reader+'/'+id;
+   assert.equal((await student.request.get(direct)).status(),200);
+   assert.equal((await outside.request.get(direct)).status(),404);
+   assert.equal(await outside.locator('#class-messages article').count(),0);
+   assert.equal((await feed(outside)).notifications.some(item=>item.kind==='CLASS'),false);
+   const unread=await feed(studentOther);
+   assert.equal(unread.unread,original+1);
+   assert.equal(unread.notifications.filter(item=>item.kind==='CLASS').length,1);
+   assert.equal(unread.notifications.find(item=>item.kind==='CLASS').path,reader+'/'+id);
+   const duplicate=await faculty.request.post(base+writer,{form:payload});
+   assert.ok((await duplicate.text()).includes('already been submitted'));
+   assert.equal((await feed(studentOther)).unread,original+1);
+   for(const route of ['/news','/announcements','/']){
+    const page=await outside.request.get(base+route);
+    assert.equal(page.status(),200);
+    assert.ok(!(await page.text()).includes('CI private meeting'));
+   }
+   const csrf=await reviewer.locator('input[name=__RequestVerificationToken]').first().getAttribute('value');
+   const forbidden=async (route,body)=>assert.equal((await reviewer.request.post(base+route,{form:{...body,__RequestVerificationToken:csrf},maxRedirects:0})).status(),404);
+   await forbidden(writer,{...payload,requestKey:'b52534ae-db85-4793-90db-2c18362d4c65'});
+   const row=faculty.locator('article[data-notice="'+id+'"]');
+   await row.locator('summary').click();
+   const update=row.locator('form');
+   await fill(update,{title:'CI revised meeting',body:'Revised time'});
+   const old={...await fields(update),operation:'edit'};
+   await forbidden(writer+'/change',old);
+   await forbidden(writer+'/change',{...old,operation:'withdraw'});
+   await submit(faculty,update);
+   await feedback(faculty,'Announcement updated.');
+   await published.filter({hasText:'CI revised meeting'}).waitFor({timeout:12500});
+   assert.equal((await feed(studentOther)).unread,original+1);
+   const stale=await faculty.request.post(base+writer+'/change',{form:{...old,operation:'withdraw'}});
+   assert.ok((await stale.text()).includes('notice has changed'));
+   await row.locator('summary').click();
+   await Promise.all([faculty.waitForNavigation({waitUntil:'domcontentloaded'}),row.getByRole('button',{name:'Withdraw notice'}).click()]);
+   await feedback(faculty,'Announcement withdrawn.');
+   await published.waitFor({state:'detached',timeout:12500});
+   assert.equal((await studentOther.request.get(direct)).status(),404);
+   assert.equal((await feed(studentOther)).unread,original);
+   assert.ok(!(await feed(studentOther)).notifications.some(item=>item.kind==='CLASS'));
+   await outside.close();await reviewer.close();
+   completed.push('Private notice reached enrolled section in '+elapsed+' ms, duplicate, stale version, other section and other author denied, public pages clean, edit and withdrawal synced with inbox');
+  }
   await go(student,'/student/grievance');
   await formAction(student,'/student/grievance',{category:'CAMPUS_WIFI',priority:'MEDIUM',ticketSubject:'CI network request',description:'Synthetic test in the isolated student workspace'});
   await feedback(student,'CI network request');

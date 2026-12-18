@@ -93,3 +93,5 @@ Vercel served the corrected photos after 4e1d3b6. Subsequent build attempts reac
 The earlier Vercel limit cleared for ebc23b5. The public preview remains separate from production ERP. A passing build did not catch captions clipped within thumbnails or the gallery scrolling off too early. Check element bounds as well as page width. Preserve the original release requirements, including independent verification, restoration exercise, production revision alignment and physical devices. Historic Git objects and past deployments may still contain removed images.
 
 The Vercel build limit recurred for 5d89699. Recheck actual host revisions separately. Faculty reviews show at most 100 recent requests. Pending totals describe visible history only. The separate HOD analytics page requires reloading to see new records.
+
+Private notices require the additive phase3_class_notices table. The audience follows the same section and department rules as the class register. The board displays 100 recent notices. T24 and T31 need new evidence. Authenticated journeys cannot run on the static Vercel preview.

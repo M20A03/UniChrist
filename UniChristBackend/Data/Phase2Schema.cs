@@ -32,6 +32,7 @@ public static class Phase2Schema
         await db.PrintDocuments.AsNoTracking().Select(x=>new{x.JobId,x.ByteCount}).Take(1).ToListAsync(ct);
         await db.AcademicResources.AsNoTracking().Take(1).ToListAsync(ct);
         await db.VendorAssignments.AsNoTracking().Take(1).ToListAsync(ct);
+        await db.ClassNotices.AsNoTracking().Take(1).ToListAsync(ct);
         await db.ProjectNotifications.AsNoTracking().Take(1).ToListAsync(ct);
         await db.ParkingReservations.AsNoTracking().Take(1).ToListAsync(ct);
         await db.CafeteriaCheckouts.AsNoTracking().Take(1).ToListAsync(ct);

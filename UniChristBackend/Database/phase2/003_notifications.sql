@@ -45,3 +45,24 @@ CREATE TABLE IF NOT EXISTS phase3_cafeteria_photos (
  Bytes MEDIUMBLOB NOT NULL,
  FOREIGN KEY (ItemId) REFERENCES cafeteria_items(item_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS phase3_class_notices (
+ Id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ ScheduleId INT NOT NULL,
+ AuthorId INT NOT NULL,
+ DeptId INT NOT NULL,
+ Section VARCHAR(20) NOT NULL,
+ CourseCode VARCHAR(30) NOT NULL,
+ NoticeKey VARCHAR(64) NOT NULL,
+ RequestKey VARCHAR(64) NOT NULL UNIQUE,
+ Title VARCHAR(120) NOT NULL,
+ Body VARCHAR(1500) NOT NULL,
+ Version INT NOT NULL,
+ UpdatedAt DATETIME(6) NOT NULL,
+ Withdrawn TINYINT(1) NOT NULL,
+ UNIQUE KEY uq_class_notice_key (NoticeKey),
+ KEY ix_class_audience (DeptId,Section,Withdrawn,UpdatedAt),
+ KEY ix_class_author (AuthorId,UpdatedAt),
+ FOREIGN KEY (ScheduleId) REFERENCES faculty_timetables(schedule_id),
+ FOREIGN KEY (AuthorId) REFERENCES users(user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

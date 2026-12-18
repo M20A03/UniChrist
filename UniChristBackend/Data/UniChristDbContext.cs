@@ -9,6 +9,7 @@ namespace UniChristBackend.Data
         {
         }
 
+        public DbSet<ClassNotice> ClassNotices => Set<ClassNotice>();
         public DbSet<ProjectNotification> ProjectNotifications => Set<ProjectNotification>();
         // Capture notifications for all application write paths, including synchronous development fixtures.
         public override int SaveChanges(bool acceptAllChangesOnSuccess)

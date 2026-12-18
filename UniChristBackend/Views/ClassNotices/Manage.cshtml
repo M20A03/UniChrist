@@ -1,0 +1,60 @@
+@model UniChristBackend.Models.ClassBoard
+@{ Layout="_FacultyLayout"; ViewData["Title"]="Class announcements"; }
+<section class="uw-intro"><div><span class="uw-kicker">Teaching / Communication</span>
+<h1>Class announcements</h1><p>Only enrolled students in the selected section can read your message. It stays off the public website.</p></div></section>
+@if(TempData["Success"] is string saved){<p class="uc-alert" role="status">@saved</p>}
+@if(TempData["Error"] is string error){<p class="uc-alert" role="alert">@error</p>}
+<div class="uc-grid-asymmetric">
+<section class="uc-card">
+<h2>New announcement</h2>
+@if (Model.Slots.Count == 0) { <p>No classes are assigned to you.</p> }
+else {
+<form action="/faculty/announcements" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="requestKey" value="@Guid.NewGuid()" />
+    <label class="uc-label" for="audience">Course and section</label>
+    <select class="uc-select" id="audience" name="scheduleId" required>
+      <option value="">Choose a class</option>
+      @foreach(var slot in Model.Slots){
+        <option value="@slot.ScheduleId">@slot.CourseCode · @slot.ClassSection · @slot.DayOfWeek, period @slot.PeriodNumber</option>
+      }
+    </select>
+    <label class="uc-label" for="headline">Title</label>
+    <input class="uc-input" id="headline" name="title" maxlength="120" required />
+    <label class="uc-label" for="message">Message</label>
+    <textarea class="uc-textarea" id="message" name="body" maxlength="1500" rows="6" required></textarea>
+    <p>Keep individual marks, attendance and personal details out of class messages.</p>
+    <button type="submit" class="uc-btn uc-btn-primary">Publish to this section</button>
+</form>
+}
+</section>
+<section class="uc-card" style="min-width:0;overflow-wrap:anywhere">
+<h2>Your recent announcements</h2>
+@if (Model.Notices.Count == 0){ <p>You have no announcements for your current classes.</p> }
+@foreach(var row in Model.Notices){
+<article data-notice="@row.Id" style="padding-block:1rem;border-top:1px solid #dce3e8">
+    <span class="uw-kicker">@row.CourseCode · @row.Section · @(row.Withdrawn ? "Withdrawn" : "Published")</span>
+    <h3>@row.Title</h3><p style="white-space:pre-wrap">@row.Body</p>
+    <p>Version @row.Version · @row.UpdatedAt.AddMinutes(330).ToString("dd MMM yyyy, h:mm tt") IST</p>
+    @if(!row.Withdrawn){
+    <details><summary>Edit or withdraw</summary>
+    <form action="/faculty/announcements/change" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@row.Id" />
+        <input type="hidden" name="version" value="@row.Version" />
+        <label class="uc-label" for="title-@row.Id">Title</label>
+        <input class="uc-input" id="title-@row.Id" name="title" maxlength="120" required value="@row.Title" />
+        <label class="uc-label" for="body-@row.Id">Message</label>
+        <textarea class="uc-textarea" id="body-@row.Id" name="body" maxlength="1500" rows="5" required>@row.Body</textarea>
+        <p>Edits notify your original class. Withdrawing removes the message from student boards and inboxes.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="uc-btn uc-btn-primary" name="operation" value="edit">Save changes</button>
+          <button type="submit" class="uc-btn uc-btn-outline" name="operation" value="withdraw" formnovalidate>Withdraw notice</button>
+        </div>
+    </form>
+    </details>
+    }
+</article>
+}
+</section>
+</div>

@@ -48,6 +48,7 @@
                 <li><a href="/student/timetable" class="dir-nav-link"><i class="fa-solid fa-calendar-days fg-nav-icon" aria-hidden="true"></i><span>Timetable &amp; Faculty Location</span></a></li>
                 <li><a href="/student/forms" class="dir-nav-link"><i class="fa-solid fa-file-lines fg-nav-icon" aria-hidden="true"></i><span>Yellow &amp; Blue Forms</span></a></li>
                 <li><a href="/student/resources" class="dir-nav-link"><i class="fa-solid fa-folder-open fg-nav-icon" aria-hidden="true"></i><span>Resources, Notes &amp; PYQs</span></a></li>
+                @if (User.IsInRole("STUDENT")) { <li><a href="/student/announcements" class="dir-nav-link"><i class="fa-solid fa-bullhorn fg-nav-icon" aria-hidden="true"></i><span>Class announcements</span></a></li> }
                 <li><a href="/student/examinations" class="dir-nav-link"><i class="fa-solid fa-file-pen fg-nav-icon" aria-hidden="true"></i><span>Examinations (COE)</span></a></li>
             </ul>
 
