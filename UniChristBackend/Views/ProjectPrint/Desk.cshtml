@@ -3,7 +3,12 @@
 <section class="uc-card"><h1>Project print desk</h1><p>PDFs are untrusted attachments. Inspect sample files in a sandboxed PDF viewer. No automatic printing or payment. Files expire after seven days and are purged during new submissions or explicit cleanup.</p>
 @if(TempData["Success"] is string success){<p class="uc-alert" role="status">@success</p>}@if(TempData["Error"] is string error){<p class="uc-alert" role="alert">@error</p>}
 <form action="/printing/cleanup" method="post">@Html.AntiForgeryToken()<button class="uc-btn uc-btn-outline" type="submit">Purge expired files</button></form>
-@foreach(var row in Model){<article style="padding:12px 0;border-bottom:1px solid #dce3e8"><p>#@row.Id · Student #@row.StudentId · @row.Status · @row.Mode · @row.Binding · @row.Copies copies</p><a href="/printing/document/@row.Id">Download untrusted PDF attachment</a><form action="/printing/review" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.Id"/>
+<p data-print-status role="status">Updates automatically while this page is open.</p>
+<div data-print-list>
+@if (Model.Count == 0) { <p>No requests in this list.</p> }
+@foreach(var row in Model){<article data-job-id="@row.Id" data-job-status="@row.Status" style="padding:12px 0;border-bottom:1px solid #dce3e8"><p>#@row.Id · Student #@row.StudentId · @row.Status · @row.Mode · @row.Binding · @row.Copies copies</p><a href="/printing/document/@row.Id">Download untrusted PDF attachment</a><form action="/printing/review" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@row.Id"/>
 @if(row.Status=="PENDING"){<label for="pages-@row.Id">Verified pages</label><input id="pages-@row.Id" name="verifiedPages" type="number" min="1" max="200"/><label for="quote-@row.Id">Project quote INR</label><input id="quote-@row.Id" name="quote" type="number" min="0" max="100000" step=".01"/><button name="action" value="QUOTE">Send quote</button>}
 @if(row.Status=="APPROVED"){<button name="action" value="COMPLETE">Record completion and delete file</button>}<button name="action" value="CANCEL">Cancel and delete file</button></form></article>}
+</div>
 <form action="/Account/LogoutPost" method="post">@Html.AntiForgeryToken()<button type="submit">Sign out</button></form></section>
+@section Scripts { <script src="~/js/print-updates.js" defer></script> }

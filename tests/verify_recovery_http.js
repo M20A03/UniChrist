@@ -33,7 +33,7 @@ async function main(){
   await formAction(admin,'/admin/setup/vendor',{name:'CI Outlet'},{blockId:'CI-BLOCK'});await feedback(admin,'Project configuration saved.');
   await formAction(admin,'/admin/setup/item',{name:'CI Food',category:'SNACKS',price:'12.50',stock:3},{vendorId:'CI Outlet'});await feedback(admin,'Project configuration saved.');
   await go(admin,'/admin/users');
-  for(const [id,role] of [['CI-STUDENT','STUDENT'],['CI-STUDENT-OTHER','STUDENT'],['CI-HOD','HOD'],['CI-FACULTY','FACULTY']]){
+  for(const [id,role] of [['CI-STUDENT','STUDENT'],['CI-STUDENT-OTHER','STUDENT'],['CI-PRINT','PRINT_STAFF'],['CI-HOD','HOD'],['CI-FACULTY','FACULTY']]){
    await formAction(admin,'/admin/users/create',{identity:id,name:id,role,section:'CI-A',semester:1,password:credential},{department:'CI Department'});
    await feedback(admin,'Project account created.');
   }
@@ -263,6 +263,74 @@ async function main(){
   await go(studentOther,'/student/map?room=CI');
   assert.equal(await studentOther.locator('#mapSearch').inputValue(),'CI');
   completed.push('Course and term filters, 85% estimate, weighted grade estimate, student timetable, exam filter and map search');
+  // Track a published class resource through withdrawal without opening any third-party site.
+  await go(faculty,'/faculty/resources');
+  await formAction(faculty,'/faculty/resources',{scheduleId,title:'CI resource',kind:'NOTES',url:'https://christuniversity.in/'});
+  await feedback(faculty,'Resource published.');
+  await go(studentOther,'/student/resources');
+  const resource=studentOther.locator('article[data-course="CI101"] a').first();
+  const resourcePath=await resource.getAttribute('href');
+  assert.ok(resourcePath.startsWith('/student/resources/'));
+  const redirect=await studentOther.request.get(base+resourcePath,{maxRedirects:0});
+  assert.equal(redirect.status(),302);
+  assert.equal(redirect.headers()['location'],'https://christuniversity.in/');
+  await submit(faculty,faculty.locator('form[action="/faculty/resources/withdraw"]').first());
+  await feedback(faculty,'Resource withdrawn.');
+  assert.equal((await studentOther.request.get(base+resourcePath,{maxRedirects:0})).status(),404);
+  await studentOther.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await resource.count(),0);
+  completed.push('Class resource available to assigned student and denied after withdrawal');
+  await go(student,'/student/grievance');
+  await formAction(student,'/student/grievance',{category:'CAMPUS_WIFI',priority:'MEDIUM',ticketSubject:'CI network request',description:'Synthetic test in the isolated student workspace'});
+  await feedback(student,'CI network request');
+  await go(studentOther,'/student/grievance');
+  assert.equal((await studentOther.locator('body').innerText()).includes('CI network request'),false);
+  completed.push('Grievance creation and private student history');
+  const desk=await newPage();
+  await login(desk,'CI-PRINT','/printing/desk');
+  await go(student,'/student/printing');
+  const print=student.locator('form[action="/student/printing"]');
+  const file=print.locator('input[type=file]');
+  const documentPage=await newPage();
+  await documentPage.setContent('<h1>UniChrist synthetic print test</h1>');
+  const pdf=await documentPage.pdf({format:'A4'});
+  await documentPage.close();
+  async function upload(buffer) {
+    await file.setInputFiles({name:'sample.pdf',mimeType:'application/pdf',buffer});
+    await fill(print,{pages:1,copies:2,mode:'BW_DOUBLE',binding:'STAPLE'});
+    await submit(student,print);
+  }
+  async function action(page,value){
+    await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.locator('[data-job-id] button[value="'+value+'"]').first().click()]);
+    await feedback(page,'Project record saved.');
+  }
+  await upload(Buffer.from('Synthetic invalid file without a PDF header'));
+  await feedback(student,'Request could not be saved.');
+  assert.equal(await student.locator('[data-job-id]').count(),0);
+  await upload(pdf);
+  await feedback(student,'Project record saved.');
+  const attachment=await student.locator('[data-job-id] a').first().getAttribute('href');
+  const ownerFile=await student.request.get(base+attachment);
+  assert.deepEqual(await ownerFile.body(),pdf);
+  assert.equal((await studentOther.request.get(base+attachment,{maxRedirects:0})).status(),404);
+  await desk.locator('[data-job-status="PENDING"]').waitFor({timeout:12000});
+  await fill(desk.locator('form[action="/printing/review"]'),{verifiedPages:1,quote:12});
+  await action(desk,'QUOTE');
+  await student.locator('[data-job-status="QUOTED"]').waitFor({timeout:12000});
+  await action(student,'ACCEPT');
+  await desk.locator('[data-job-status="APPROVED"]').waitFor({timeout:12000});
+  await action(desk,'COMPLETE');
+  await student.locator('[data-job-status="COMPLETED"]').waitFor({timeout:12000});
+  assert.equal((await student.request.get(base+attachment,{maxRedirects:0})).status(),404);
+  completed.push('Print PDF validation, ownership, staff quote, student acceptance, completion and file removal');
+  await submit(student,student.locator('form[action="/Account/LogoutPost"]').first());
+  const privateResponse=await student.request.get(base+'/student/profile',{maxRedirects:0});
+  assert.ok([302,401,403].includes(privateResponse.status()));
+  await login(student,'CI-STUDENT','/student/profile');
+  assert.equal(await student.locator('#phoneNumber').inputValue(),'1234567890');
+  await go(student,'/student/printing');
+  assert.equal(await student.locator('[data-job-status="COMPLETED"]').count(),1);
+  completed.push('Sign-out blocks private access and profile and print history survive a new session');
   for(const width of [320,390,768,1440,1920]){
    await student.setViewportSize({width,height:900});
    for(const route of ['/student/profile','/student/cafeteria','/student/parking/reservations','/student/forms','/notifications']){
@@ -277,4 +345,4 @@ async function main(){
   console.log('PASS: '+completed.join(' | '));
  }finally{await browser.close();fs.writeFileSync(evidence+'/result.json',JSON.stringify({scope:'Real HTTP application, isolated MySQL, synthetic users',completed},null,2));}
 }
-main().catch(error=>{console.error(error.message);process.exitCode=1;});
+main().catch(error=>{console.error(error.stack||error.message);process.exitCode=1;});

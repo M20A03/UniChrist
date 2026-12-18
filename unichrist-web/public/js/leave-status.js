@@ -36,5 +36,7 @@
     }
     refresh.addEventListener("click", () => sync(true));
     document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
-    setInterval(sync, 20000);
+    window.addEventListener("pageshow", e => { if (e.persisted) sync(); });
+    window.addEventListener("online", () => sync());
+    setInterval(sync, 4000);
 })();
