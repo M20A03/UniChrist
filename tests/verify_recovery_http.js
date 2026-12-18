@@ -149,32 +149,31 @@ async function main(){
   completed.push('Three-state faculty register, first-notification live sync within 5 seconds and cross-student isolation');
   await go(studentOther,'/student/marks');
   await go(student,'/student/marks');
-  await go(faculty,'/faculty/marks?scheduleId='+scheduleId);
-  async function assessmentArticle(page,name){
-   const articles=page.locator('.faculty-assessment-row');
-   for(let index=0;index<await articles.count();index++){
-    if((await articles.nth(index).locator('h3').innerText()).trim().startsWith(name+' ·'))return articles.nth(index);
-   }
-   throw new Error('Assessment register row missing for '+name);
+  const marksUrl='/faculty/marks?scheduleId='+scheduleId+'&term=CIA-1&assessment=CIA-1&maximum=20';
+  await go(faculty,marksUrl);
+  async function markRowFor(page,name){
+   const rows=page.locator('[data-mark-row]');
+   for(let index=0;index<await rows.count();index++){if((await rows.nth(index).innerText()).includes(name))return rows.nth(index);}
+   throw new Error('Marks register row missing for '+name);
   }
-  let targetArticle=await assessmentArticle(faculty,'CI-STUDENT-OTHER');
-  let scoreForm=targetArticle.locator('form[action="/faculty/marks"]');
-  await fill(scoreForm,{term:'CIA-1',assessment:'CIA-1',score:'0',maximum:'20'});
-  await submit(faculty,scoreForm);
-  await feedback(faculty,'Assessment saved.');
+  let targetMarkRow=await markRowFor(faculty,'CI-STUDENT-OTHER');
+  let scoreInput=targetMarkRow.locator('[data-mark-score]');
+  await scoreInput.fill('0');
+  await submit(faculty,faculty.locator('form[data-marks-register]'));
+  await feedback(faculty,'Scores saved. Students can see the updated results immediately.');
   await studentOther.waitForFunction(()=>document.querySelector('[data-academic-summary]')?.textContent.includes('1 recent assessment record'),null,{timeout:7000});
   await studentOther.waitForFunction(()=>document.querySelector('#studentScoreRows tr')?.textContent.includes('0 / 20'),null,{timeout:5000});
   assert.equal(await studentOther.locator('#studentScoreRows tr').count(),1,'A zero score must be retained as a real score, not treated as blank');
   assert.equal(await student.locator('#studentScoreRows tr').count(),0,'A different student must not see the assessment');
-  await studentOther.screenshot({path:evidence+'/student-marks-zero-live.png',fullPage:true});
-  completed.push('Marks zero score saved and visible to the target student');
   let scoreControlSnapshot=await student.evaluate(async()=>{const response=await fetch('/student/academic/records',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Control-student score snapshot failed');return response.json();});
   assert.equal(scoreControlSnapshot.scores.length,0,'The control student must not read the target student\'s score');
-  await go(faculty,'/faculty/marks?scheduleId='+scheduleId);
-  targetArticle=await assessmentArticle(faculty,'CI-STUDENT-OTHER');
-  scoreForm=targetArticle.locator('form[action="/faculty/marks"]');
-  await fill(scoreForm,{term:'CIA-1',assessment:'CIA-1',score:'14.5',maximum:'20'});
-  await submit(faculty,scoreForm);
+  await studentOther.screenshot({path:evidence+'/student-marks-zero-live.png',fullPage:true});
+  completed.push('Marks zero score saved and visible to the target student');
+  await go(faculty,marksUrl);
+  targetMarkRow=await markRowFor(faculty,'CI-STUDENT-OTHER');
+  scoreInput=targetMarkRow.locator('[data-mark-score]');
+  await scoreInput.fill('14.5');
+  await submit(faculty,faculty.locator('form[data-marks-register]'));
   await studentOther.waitForFunction(()=>document.querySelector('#studentScoreRows tr')?.textContent.includes('14.5 / 20'),null,{timeout:7000});
   assert.equal(await studentOther.locator('#studentScoreRows tr').count(),1,'Correcting a score must update the existing record rather than create a duplicate');
   assert.equal(await studentOther.locator('[data-academic-summary]').innerText().then(text=>text.includes('1 recent assessment record')),true);
@@ -183,7 +182,14 @@ async function main(){
   assert.equal(await student.locator('#studentScoreRows tr').count(),0);
   scoreControlSnapshot=await student.evaluate(async()=>{const response=await fetch('/student/academic/records',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Control-student score snapshot failed');return response.json();});
   assert.equal(scoreControlSnapshot.scores.length,0);
-  completed.push('Faculty marks save, zero-versus-blank handling, same-row correction and cross-student isolation');
+  await go(faculty,marksUrl);
+  targetMarkRow=await markRowFor(faculty,'CI-STUDENT-OTHER');
+  scoreInput=targetMarkRow.locator('[data-mark-score]');
+  await scoreInput.fill('');
+  await submit(faculty,faculty.locator('form[data-marks-register]'));
+  await studentOther.waitForFunction(()=>document.querySelectorAll('#studentScoreRows tr').length===0&&document.querySelector('[data-academic-summary]')?.textContent.includes('No assessment results have been published'),null,{timeout:7000});
+  assert.equal(await student.locator('#studentScoreRows tr').count(),0);
+  completed.push('Faculty batch marks register, zero-versus-blank, same-row correction, clear and cross-student isolation');
   for(const width of [320,390,768,1440,1920]){
    await student.setViewportSize({width,height:900});
    for(const route of ['/student/profile','/student/cafeteria','/student/parking/reservations','/student/forms','/notifications']){

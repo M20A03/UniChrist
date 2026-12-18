@@ -10,9 +10,12 @@ public sealed class AcademicRecordsService(UniChristDbContext db)
     private IQueryable<Student> Roster(FacultyTimetable slot) => db.Students.Where(s => s.User!.IsActive && s.ClassSection == slot.ClassSection &&
         db.Faculties.Any(f => f.FacultyId == slot.FacultyId && f.DeptId == s.DeptId));
     public Task<AcademicWorkspace> WorkspaceAsync(int actor, int? scheduleId, CancellationToken ct) =>
-        WorkspaceAsync(actor, scheduleId, null, ct);
+        WorkspaceAsync(actor, scheduleId, null, null, null, ct);
 
-    public async Task<AcademicWorkspace> WorkspaceAsync(int actor, int? scheduleId, DateOnly? attendanceDate, CancellationToken ct)
+    public Task<AcademicWorkspace> WorkspaceAsync(int actor, int? scheduleId, DateOnly? attendanceDate, CancellationToken ct) =>
+        WorkspaceAsync(actor, scheduleId, attendanceDate, null, null, ct);
+
+    public async Task<AcademicWorkspace> WorkspaceAsync(int actor, int? scheduleId, DateOnly? attendanceDate, string? term, string? assessment, CancellationToken ct)
     {
         var schedules = await Assigned(actor).AsNoTracking().OrderBy(x => x.CourseCode).ThenBy(x => x.DayOfWeek).ThenBy(x => x.PeriodNumber).ToListAsync(ct);
         var selected = schedules.FirstOrDefault(x => x.ScheduleId == scheduleId);
@@ -22,7 +25,11 @@ public sealed class AcademicRecordsService(UniChristDbContext db)
         var attendanceQuery = db.AttendanceEntries.AsNoTracking().Where(x => x.ScheduleId == selected.ScheduleId && ids.Contains(x.StudentId));
         if (attendanceDate.HasValue) attendanceQuery = attendanceQuery.Where(x => x.SessionDate == attendanceDate.Value);
         var attendance = await attendanceQuery.OrderByDescending(x=>x.SessionDate).Take(500).ToListAsync(ct);
-        var scores = await db.AssessmentScores.AsNoTracking().Where(x => x.FacultyId == actor && x.CourseCode == selected.CourseCode && ids.Contains(x.StudentId)).OrderByDescending(x=>x.UpdatedAt).Take(500).ToListAsync(ct);
+        var scoreQuery = db.AssessmentScores.AsNoTracking()
+            .Where(x => x.FacultyId == actor && x.CourseCode == selected.CourseCode && ids.Contains(x.StudentId));
+        if (!string.IsNullOrWhiteSpace(term)) scoreQuery = scoreQuery.Where(x => x.Term == term.Trim().ToUpperInvariant());
+        if (!string.IsNullOrWhiteSpace(assessment)) scoreQuery = scoreQuery.Where(x => x.Assessment == assessment.Trim().ToUpperInvariant());
+        var scores = await scoreQuery.OrderByDescending(x => x.UpdatedAt).Take(500).ToListAsync(ct);
         return new(schedules,students,attendance,scores,selected.ScheduleId);
     }
     public async Task<StudentAcademicRecords> MineAsync(int student, CancellationToken ct)
@@ -102,6 +109,66 @@ public sealed class AcademicRecordsService(UniChristDbContext db)
         row.Present=present;row.UpdatedAt=DateTime.UtcNow;
         return await Save(ct);
     }
+    public async Task<bool> ScoresBatchAsync(int actor, int scheduleId, string? term, string? assessment, decimal maximum, IReadOnlyCollection<AssessmentBatchEntryInput>? entries, CancellationToken ct)
+    {
+        term = term?.Trim().ToUpperInvariant();
+        assessment = assessment?.Trim().ToUpperInvariant();
+        var slot = await Assigned(actor).SingleOrDefaultAsync(x => x.ScheduleId == scheduleId, ct);
+        if (slot == null || string.IsNullOrWhiteSpace(term) || term.Length > 20 ||
+            string.IsNullOrWhiteSpace(assessment) || assessment.Length > 30 ||
+            maximum <= 0 || maximum > 1000 || decimal.Round(maximum, 2) != maximum ||
+            entries == null) return false;
+
+        var rosterIds = await Roster(slot).AsNoTracking().OrderBy(x => x.StudentId)
+            .Select(x => x.StudentId).Take(201).ToListAsync(ct);
+        if (rosterIds.Count == 0 || rosterIds.Count > 200 || entries.Count != rosterIds.Count) return false;
+
+        var submitted = new Dictionary<int, decimal?>();
+        foreach (var entry in entries)
+        {
+            if (entry.StudentId <= 0 ||
+                (entry.Score.HasValue && (entry.Score.Value < 0 || entry.Score.Value > maximum ||
+                    decimal.Round(entry.Score.Value, 2) != entry.Score.Value)) ||
+                !submitted.TryAdd(entry.StudentId, entry.Score)) return false;
+        }
+        if (rosterIds.Any(id => !submitted.ContainsKey(id)) || submitted.Keys.Any(id => !rosterIds.Contains(id))) return false;
+
+        var existing = await db.AssessmentScores
+            .Where(x => x.FacultyId == actor && x.CourseCode == slot.CourseCode &&
+                x.Term == term && x.Assessment == assessment && rosterIds.Contains(x.StudentId))
+            .ToDictionaryAsync(x => x.StudentId, ct);
+
+        var changed = false;
+        foreach (var studentId in rosterIds)
+        {
+            var score = submitted[studentId];
+            var hasRecord = existing.TryGetValue(studentId, out var row);
+            if (!score.HasValue)
+            {
+                if (hasRecord) { db.AssessmentScores.Remove(row!); changed = true; }
+                continue;
+            }
+            if (!hasRecord)
+            {
+                db.AssessmentScores.Add(new AssessmentScore
+                {
+                    FacultyId = actor, StudentId = studentId, CourseCode = slot.CourseCode,
+                    Term = term, Assessment = assessment, Score = score.Value,
+                    Maximum = maximum, UpdatedAt = DateTime.UtcNow
+                });
+                changed = true;
+            }
+            else if (row!.Score != score.Value || row.Maximum != maximum)
+            {
+                row.Score = score.Value;
+                row.Maximum = maximum;
+                row.UpdatedAt = DateTime.UtcNow;
+                changed = true;
+            }
+        }
+        return !changed || await Save(ct);
+    }
+
     public async Task<bool> ScoreAsync(int actor,int scheduleId,int student,string? term,string? assessment,decimal score,decimal maximum,CancellationToken ct)
     {
         term=term?.Trim().ToUpperInvariant();assessment=assessment?.Trim().ToUpperInvariant();

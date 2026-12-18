@@ -1,4 +1,5 @@
 @using UniChristBackend.Models
+@using System.Globalization
 @model AcademicWorkspace
 @{
     Layout = "_FacultyLayout";
@@ -9,10 +10,20 @@
     var submittedEntries = ViewBag.SubmittedAttendanceEntries as List<AttendanceBatchEntryInput>;
     var submittedByStudent = submittedEntries?.GroupBy(x => x.StudentId).ToDictionary(g => g.Key, g => g.Last().Status)
         ?? new Dictionary<int, string>();
+    string markTerm = ViewBag.MarkTerm as string ?? "";
+    string markAssessment = ViewBag.MarkAssessment as string ?? "";
+    string markMaximum = ViewBag.MarkMaximum as string ?? "";
+    var submittedMarkEntries = ViewBag.SubmittedScoreEntries as List<AssessmentBatchEntryInput>;
+    var submittedMarksByStudent = submittedMarkEntries?.GroupBy(x => x.StudentId).ToDictionary(g => g.Key, g => g.Last().Score)
+        ?? new Dictionary<int, decimal?>();
+    var maximumValid = decimal.TryParse(markMaximum, NumberStyles.Number, CultureInfo.InvariantCulture, out var maximumValue)
+        && maximumValue > 0m && maximumValue <= 1000m;
+    bool marksReady = !string.IsNullOrWhiteSpace(markTerm) && !string.IsNullOrWhiteSpace(markAssessment) && maximumValid;
     ViewData["Title"] = marks ? "Assessment register" : "Attendance register";
 }
 @section Styles {
     @if (!marks) { <link rel="stylesheet" href="~/css/faculty-attendance-register.css" asp-append-version="true" /> }
+    else { <link rel="stylesheet" href="~/css/faculty-marks-register.css" asp-append-version="true" /> }
 }
 <section class="uw-intro">
     <div>
@@ -23,6 +34,7 @@
 @if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
 @if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
 @if (ViewBag.AttendanceError is string attendanceError) { <p class="uc-alert" role="alert">@attendanceError</p> }
+@if (ViewBag.MarksError is string marksError) { <p class="uc-alert" role="alert">@marksError</p> }
 
 <section class="uc-card">
     <form method="get" action="@url" class="faculty-register-filter">
@@ -40,9 +52,24 @@
         {
             <div>
                 <label class="uc-label" for="attendance-session-date">Session date</label>
-                <input class="uc-input" id="attendance-session-date" type="date" name="date" value="@sessionText"
+                <input class="uc-input" id="attendance-session-date" type="date" name="date" value="@sessionText" lang="en-IN"
                        min="@DateTime.UtcNow.AddMinutes(330).AddDays(-180).ToString("yyyy-MM-dd")"
                        max="@DateTime.UtcNow.AddMinutes(330).ToString("yyyy-MM-dd")" required />
+            </div>
+        }
+        else
+        {
+            <div>
+                <label class="uc-label" for="mark-term">Term</label>
+                <input class="uc-input" id="mark-term" name="term" maxlength="20" value="@markTerm" placeholder="e.g. CIA-1" required />
+            </div>
+            <div>
+                <label class="uc-label" for="mark-assessment">Assessment</label>
+                <input class="uc-input" id="mark-assessment" name="assessment" maxlength="30" value="@markAssessment" placeholder="e.g. Unit Test" required />
+            </div>
+            <div>
+                <label class="uc-label" for="mark-maximum">Maximum score</label>
+                <input class="uc-input" id="mark-maximum" name="maximum" type="number" min="0.01" max="1000" step="0.01" value="@markMaximum" required />
             </div>
         }
         <button class="uc-btn uc-btn-primary" type="submit">Load register</button>
@@ -160,37 +187,102 @@
     }
     else
     {
-        <section class="uc-card">
-            <h2>Student assessment register</h2>
-            @if (Model.Students.Count == 0) { <p>No active students are assigned to this course and section.</p> }
-            @foreach (var student in Model.Students)
+        <section class="uc-card faculty-marks-panel">
+            <div class="faculty-marks-heading">
+                <div><h2>Class assessment register</h2><p>@Model.Students.Count student(s) · @markTerm · @markAssessment</p></div>
+                <span class="faculty-marks-scope">Assigned class only</span>
+            </div>
+            @if (Model.Students.Count == 0)
             {
-                <article class="faculty-assessment-row">
-                    <h3>@student.Name · @student.RegisterNumber</h3>
-                    <form action="/faculty/marks" method="post">
-                        @Html.AntiForgeryToken()
-                        <input type="hidden" name="scheduleId" value="@Model.SelectedSchedule" />
-                        <input type="hidden" name="studentId" value="@student.Id" />
-                        <label class="uc-label" for="term-@student.Id">Term</label>
-                        <input class="uc-input" id="term-@student.Id" name="term" maxlength="20" required />
-                        <label class="uc-label" for="assess-@student.Id">Assessment</label>
-                        <input class="uc-input" id="assess-@student.Id" name="assessment" maxlength="30" required />
-                        <label class="uc-label" for="score-@student.Id">Score</label>
-                        <input class="uc-input" id="score-@student.Id" type="number" step=".01" min="0" name="score" required />
-                        <label class="uc-label" for="max-@student.Id">Maximum</label>
-                        <input class="uc-input" id="max-@student.Id" type="number" step=".01" min=".01" max="1000" name="maximum" required />
-                        <button class="uc-btn uc-btn-primary" type="submit">Save assessment</button>
-                    </form>
-                </article>
+                <p>No active students are assigned to this course and section.</p>
+            }
+            else if (!marksReady)
+            {
+                <p class="faculty-marks-note">Choose a term, assessment and maximum above, then load the register. A blank score means no score; <strong>0 is a recorded score</strong>.</p>
+            }
+            else
+            {
+                var maximumMismatch = Model.Scores.Any(x => x.Maximum != maximumValue);
+                @if (maximumMismatch)
+                {
+                    <p class="faculty-marks-warning">Existing scores use a different maximum. Saving will update the denominator to @maximumValue.ToString("0.##", CultureInfo.InvariantCulture) for every nonblank score in this assessment.</p>
+                }
+                <form action="/faculty/marks/batch" method="post" data-marks-register data-maximum-mismatch="@maximumMismatch.ToString().ToLowerInvariant()">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="scheduleId" value="@Model.SelectedSchedule" />
+                    <input type="hidden" name="term" value="@markTerm" />
+                    <input type="hidden" name="assessment" value="@markAssessment" />
+                    <input type="hidden" name="maximum" value="@maximumValue.ToString("0.##", CultureInfo.InvariantCulture)" />
+                    <p class="faculty-marks-note">Saving writes scores directly to the corresponding student records, so students can see them immediately. There is no separate publication step.</p>
+                    <div class="faculty-marks-table-wrap">
+                        <table class="faculty-marks-table">
+                            <caption>@markTerm · @markAssessment · Maximum @maximumValue.ToString("0.##", CultureInfo.InvariantCulture)</caption>
+                            <thead><tr><th scope="col">Student</th><th scope="col">Register number</th><th scope="col">Score / @maximumValue.ToString("0.##", CultureInfo.InvariantCulture)</th><th scope="col">Current record</th></tr></thead>
+                            <tbody>
+                                @for (var index = 0; index < Model.Students.Count; index++)
+                                {
+                                    var student = Model.Students[index];
+                                    var saved = Model.Scores.FirstOrDefault(x => x.StudentId == student.Id);
+                                    var initialValue = saved?.Score.ToString("0.##", CultureInfo.InvariantCulture) ?? "";
+                                    var hasSubmitted = submittedMarksByStudent.ContainsKey(student.Id);
+                                    var submittedValue = hasSubmitted ? submittedMarksByStudent[student.Id]?.ToString("0.##", CultureInfo.InvariantCulture) ?? "" : initialValue;
+                                    <tr data-mark-row data-student-id="@student.Id">
+                                        <td><span class="faculty-register-student">@student.Name</span></td>
+                                        <td class="faculty-register-id">@student.RegisterNumber</td>
+                                        <td>
+                                            <input type="hidden" name="entries[@index].StudentId" value="@student.Id" />
+                                            <input class="uc-input faculty-marks-score" type="number" step="0.01" min="0"
+                                                   max="@maximumValue.ToString("0.##", CultureInfo.InvariantCulture)"
+                                                   name="entries[@index].Score" value="@submittedValue"
+                                                   data-mark-score data-initial="@initialValue" aria-label="Score for @student.Name" />
+                                        </td>
+                                        <td><span class="faculty-marks-state">@(saved == null ? "Not recorded" : "Saved")</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="faculty-marks-summary">
+                        <div class="faculty-marks-counts" aria-live="off">
+                            <span><strong data-mark-entered>0</strong> scored</span>
+                            <span><strong data-mark-blank>0</strong> blank</span>
+                            <span class="faculty-marks-dirty" data-mark-dirty>0 unsaved changes</span>
+                        </div>
+                        <button class="uc-btn uc-btn-primary" type="submit" data-marks-save>Save scores</button>
+                        <p class="faculty-marks-feedback" data-marks-feedback role="status"></p>
+                    </div>
+                </form>
+                <p class="faculty-marks-hint">Leave a field blank for no score. Enter 0 when the student has received zero. Clearing a saved value removes that assessment record.</p>
             }
         </section>
-        <section class="uc-card">
-            <h2>Saved assessment records</h2>
-            @if (Model.Scores.Count == 0) { <p>No assessment scores have been recorded for this course yet.</p> }
-            @foreach (var record in Model.Scores) { <p>Student #@record.StudentId · @record.Term · @record.Assessment · @record.Score / @record.Maximum</p> }
-        </section>
+        @if (marksReady)
+        {
+            <section class="uc-card faculty-marks-panel">
+                <h2>Saved assessment records</h2>
+                @if (Model.Scores.Count == 0)
+                {
+                    <p>No scores have been recorded for this assessment yet.</p>
+                }
+                else
+                {
+                    <div class="faculty-marks-table-wrap">
+                        <table class="faculty-marks-table">
+                            <thead><tr><th scope="col">Student</th><th scope="col">Register number</th><th scope="col">Score</th><th scope="col">Last updated</th></tr></thead>
+                            <tbody>
+                                @foreach (var record in Model.Scores.OrderBy(x => x.StudentId))
+                                {
+                                    var student = Model.Students.FirstOrDefault(x => x.Id == record.StudentId);
+                                    <tr><td>@(student?.Name ?? "Student record")</td><td>@(student?.RegisterNumber ?? "—")</td><td>@record.Score.ToString("0.##", CultureInfo.InvariantCulture) / @record.Maximum.ToString("0.##", CultureInfo.InvariantCulture)</td><td>@(record.UpdatedAt.AddMinutes(330).ToString("dd MMM yyyy, hh:mm tt") + " IST")</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+        }
     }
 }
 @section Scripts {
     @if (!marks) { <script src="~/js/faculty-attendance-register.js" asp-append-version="true" defer></script> }
+    else { <script src="~/js/faculty-marks-register.js" asp-append-version="true" defer></script> }
 }

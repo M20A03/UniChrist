@@ -134,3 +134,9 @@ public sealed class VendorAssignment
     public CafeteriaVendor? Vendor {get;set;}
 }
 public sealed record ProjectSetupPage(IReadOnlyList<Department> Departments,IReadOnlyList<CampusBlock> Blocks,IReadOnlyList<CampusRoom> Rooms,IReadOnlyList<Faculty> Faculty,IReadOnlyList<CafeteriaVendor> Vendors,IReadOnlyList<User> VendorUsers,IReadOnlyList<VendorAssignment> Assignments);
+
+public sealed class AssessmentBatchEntryInput
+{
+    public int StudentId { get; set; }
+    public decimal? Score { get; set; }
+}
