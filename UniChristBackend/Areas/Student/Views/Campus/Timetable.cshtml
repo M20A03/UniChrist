@@ -31,7 +31,8 @@
       <article class="study-slot" aria-current="@(current ? "time" : null)">
        <div><strong>@slot.StartTime.ToString(@"hh\:mm") – @slot.EndTime.ToString(@"hh\:mm")</strong><br>Period @slot.PeriodNumber @(current ? "· Now" : "")</div>
        <div><strong>@slot.CourseName</strong><br>@slot.CourseCode · @slot.ClassSection · @slot.Faculty?.User?.FullName</div>
-       <span>@(slot.Room?.RoomNumber ?? "Room to be confirmed")</span>
+       @if (slot.Room != null) { <a href="/student/map?room=@Uri.EscapeDataString(slot.Room.RoomNumber)#mapRoomList">@slot.Room.RoomNumber</a> }
+       else { <span>Room to be confirmed</span> }
       </article>
     }
   }

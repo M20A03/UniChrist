@@ -79,3 +79,11 @@ Main recovery merged; Android SDK correction passed. Web/backend post-merge CI a
 5. Implement the remaining public pages, the full ZoomParallax gallery using suitable high-resolution assets, and the Events/Clubs 3D carousel with verified event data.
 6. Integrate full-resolution campus photos into large surfaces; the committed 120×160 variants are thumbnail-only.
 7. Re-run the 84-case matrix, full browser/device/responsive checks, and certification gates. No production deployment or release certification is claimed.
+
+## 18 December 2026 · Main branch recovery
+
+The three mislabeled notebook photos were removed in 4e1d3b6 and the corresponding tracked paths were removed from all nine other branch tips. The homepage now uses reviewed 960 × 1280 originals. The homepage test checks for the retired Git object IDs throughout the index. Prior Git history and old deployment snapshots have not been rewritten or purged.
+
+Main includes the seven-scene ribbon, campus zoom story, gallery dialog, event and club wheels, mobile and reduced-motion modes, and enrolled-student timetable. [Isolated HTTP test](https://github.com/M20A03/UniChrist/actions/runs/50197050916) at dd2b108 passed the 17/20 to 16/20 correction with the open dashboard in 3,981 ms and checked zero, 14.5/20 and clearing scores. See [browser run](https://github.com/M20A03/UniChrist/actions/runs/50197051166). Newer study filters, estimates and resource access checks require a fresh run.
+
+Vercel served the corrected photos after 4e1d3b6. Subsequent build attempts reached the Vercel build limit. Recheck deployment parity before crediting the later work as live. Remaining work includes full staff and service workflows, unverified content, independent 84-case evidence, backup and restore, security, physical devices and deployment certification. Keep the release gate closed.

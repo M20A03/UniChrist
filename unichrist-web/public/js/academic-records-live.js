@@ -14,6 +14,83 @@
         const number = Number(value);
         return Number.isFinite(number) ? number.toFixed(2).replace(/\.?0+$/, "") : "—";
     }
+    const tools = root.querySelector('[data-study-tools]');
+    const course = tools?.querySelector('[data-course]'), period = tools?.querySelector('[data-period]');
+    const count = root.querySelector('[data-study-count]');
+    const estimate = root.querySelector('[data-attendance-plan]');
+    let snapshot;
+    function populate(select, values, label) {
+        const selected = select.value;
+        const unique = [...new Set(values.filter(Boolean))];
+        if (selected && !unique.includes(selected)) unique.unshift(selected);
+        if (JSON.stringify(unique) === select.dataset.options) return;
+        select.dataset.options = JSON.stringify(unique);
+        select.replaceChildren(new Option(label, ''), ...unique.map(value => new Option(value, value)));
+        select.value = selected;
+    }
+    function applyFilters() {
+        if (!snapshot || !tools || !body) return;
+        const attendance = view === 'attendance';
+        const rows = attendance ? snapshot.attendance : snapshot.scores;
+        const key = row => attendance ? row.date.slice(3) : row.term;
+        populate(course, rows.map(r=>r.course).sort(), 'All courses');
+        populate(period, rows.map(key), attendance ? 'All months' : 'All terms');
+        tools.hidden = false;
+        const matches = rows.filter(row => (!course.value || course.value===row.course) && (!period.value || period.value===key(row)));
+        const ids = new Set(matches.map(r=>String(r.id)));
+        for (const tr of body.rows) tr.hidden = !ids.has(tr.dataset.recordId);
+        const filtered = !!(course.value || period.value);
+        const present = filtered ? matches.filter(r=>r.present).length : snapshot.summary.present;
+        const total = filtered ? matches.length : snapshot.summary.total;
+        count.textContent = !filtered ? '' : !matches.length ? 'No matching records. Clear filters to see all records.' :
+            attendance ? present+' of '+total+' sessions in this selection · '+(100*present/total).toFixed(2)+'%' :
+            matches.length+' matching assessments';
+        if (estimate) {
+            const needed = Math.max(0, Math.ceil((85*total-100*present)/15));
+            estimate.textContent = !total ? 'No recorded sessions to estimate from.' :
+                (filtered?'Selected sessions':'All recorded sessions')+' · '+present+' of '+total+' ('+(100*present/total).toFixed(2)+'%). '+
+                (needed ? 'Attend the next '+needed+' consecutive sessions to reach '+(present+needed)+' of '+(total+needed)+'.' : 'You meet this estimate.');
+        }
+    }
+    tools?.addEventListener('change',applyFilters);
+    tools?.querySelector('[data-clear-filter]').addEventListener('click',()=>{
+        period.value=course.value='';applyFilters();course.focus();
+    });
+    const plan = root.querySelector('[data-grade-plan]');
+    if (plan) {
+        const rows = () => [...plan.querySelectorAll('[data-grade-row]')];
+        const output = plan.querySelector('output');
+        const reset = () => {
+            output.textContent='';
+            for(const button of plan.querySelectorAll('[data-remove]')) button.disabled=rows().length===1;
+        };
+        plan.addEventListener('input',reset);
+        plan.addEventListener('click',event=>{
+            if(event.target.matches('[data-add]')){
+                const clone=rows()[0].cloneNode(true);
+                clone.querySelectorAll('input').forEach(input=>input.value='');
+                rows().at(-1).after(clone); clone.querySelector('input').focus(); reset();
+            } else if(event.target.matches('[data-remove]') && rows().length>1){
+                event.target.closest('[data-grade-row]').remove();reset();plan.querySelector('[data-add]').focus();
+            }
+        });
+        plan.addEventListener('submit',event=>{
+            event.preventDefault();
+            let credits=0,points=0;
+            for(const row of rows()){
+                const [c,g]=[...row.querySelectorAll('input')].map(input=>input.valueAsNumber);
+                if(!(c>0 && g>=0 && g<=10)) {output.textContent='Check credits and grade points.';return;}
+                credits+=c;points+=c*g;
+            }
+            output.textContent=credits>0 && Number.isFinite(points/credits)?'Estimated GPA · '+(points/credits).toFixed(2)+' / 10':'Enter valid credits.';
+        });
+        reset();
+    }
+    function lastUpdate(raw) {
+        if(!raw)return 'Unavailable';
+        const instant=new Date(/Z$|[+-]\d\d:\d\d$/.test(raw)?raw:raw+'Z');
+        return Number.isNaN(instant.valueOf())?'Unavailable':new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(instant);
+    }
     function values(record) {
         if (view === "attendance") return [record.date, record.course, record.period ?? "—", record.present ? "Present" : "Absent"];
         return [record.course, record.term, record.assessment, formatScore(record.score) + " / " + formatScore(record.maximum)];
@@ -29,7 +106,7 @@
             const wasPresent = Boolean(row);
             if (!row) row = document.createElement("tr");
             row.dataset.recordId = key;
-            const cells = values(record);
+            const cells = [...values(record),lastUpdate(record.updatedAt)];
             let changed = false;
             cells.forEach((value, index) => {
                 let cell = row.children[index];
@@ -86,6 +163,8 @@
                 reconcile(data.scores);
                 if (empty) empty.hidden = data.scores.length > 0;
             }
+            snapshot = data;
+            applyFilters();
             updateSummary(data);
             if (status && changed) status.textContent = "Academic records updated · " + new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date()) + " IST";
             else if (status && (recovered || lastSignature === "")) status.textContent = "Live academic records connected.";

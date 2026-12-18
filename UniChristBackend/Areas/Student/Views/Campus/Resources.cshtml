@@ -1,4 +1,50 @@
 @model List<UniChristBackend.Models.AcademicResourceLink>
 @{ Layout="_StudentLayout"; ViewData["Title"]="Academic resources"; }
-<section class="uw-intro"><div><h1>Academic resources</h1><p>Links published for your assigned department and class. External university resources may require their own access.</p></div></section>
-<section class="uc-card">@if(Model.Count==0){<p>No resources published for your class.</p>}@foreach(var row in Model){<article style="padding:12px 0;border-bottom:1px solid #dce3e8"><h3>@row.Title</h3><p>@row.Schedule?.CourseCode · @row.Kind</p><a href="@row.Url" target="_blank" rel="noopener noreferrer">Open source ↗</a></article>}</section>
+<section class="uc-card" data-study-library>
+<h1>Academic resources</h1>
+<p>Resources for your class. Each link checks your access again before opening the university website.</p>
+@if (Model.Count == 0) { <p>No resources published for your class.</p> }
+else {
+    <div class="study-filters">
+      <label>Course<select id="resource-course"><option value="">All courses</option>
+        @foreach(var course in Model.Select(r => r.Schedule?.CourseCode).Distinct().OrderBy(s => s)){<option>@course</option>}
+      </select></label>
+      <label>Type<select id="resource-kind"><option value="">All types</option>
+        @foreach(var kind in Model.Select(r => r.Kind).Distinct().OrderBy(s => s)){<option>@kind</option>}
+      </select></label>
+      <label>Posted since<input type="date" id="resource-date"></label>
+      <button type="button" id="resource-clear" class="uc-btn uc-btn-outline">Clear filters</button>
+    </div>
+    <p id="resource-count" role="status"></p>
+    @foreach(var row in Model){
+        var date = row.CreatedAt.AddMinutes(330);
+        <article class="study-slot" data-course="@row.Schedule?.CourseCode" data-kind="@row.Kind" data-date="@date.ToString("yyyy-MM-dd")">
+          <div>@row.Schedule?.CourseCode · @row.Kind<br>@date.ToString("dd MMM yyyy")</div>
+          <div><strong>@row.Title</strong><br>@row.Schedule?.Faculty?.User?.FullName</div>
+          <a href="/student/resources/@row.Id/open" target="_blank" rel="noopener noreferrer">Open resource ↗</a>
+        </article>
+    }
+}
+</section>
+@section Scripts {
+<script>
+(() => {
+ const panel=document.querySelector('[data-study-library]');
+ const fields=[...panel.querySelectorAll('select,input')];
+ if(!fields.length)return;
+ const [course,kind,date]=fields,items=[...panel.querySelectorAll('article')];
+ function update(){
+   let found=0;
+   for(const item of items){
+     const values=item.dataset;
+     item.hidden=!!((course.value&&course.value!==values.course)||(kind.value&&kind.value!==values.kind)||(date.value&&values.date<date.value));
+     if(!item.hidden)found++;
+   }
+   panel.querySelector('#resource-count').textContent=found?found+' of '+items.length+' resources':'No results. Clear filters to see all resources.';
+ }
+ fields.forEach(input=>input.addEventListener('change',update));
+ panel.querySelector('#resource-clear').addEventListener('click',()=>{fields.forEach(input=>input.value='');update();course.focus()});
+ update();
+})();
+</script>
+}

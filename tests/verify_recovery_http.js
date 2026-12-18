@@ -173,6 +173,10 @@ async function main(){
    dash.waitForFunction(()=>document.querySelector('[data-academic-summary]')?.textContent.includes('80.0%'),null,{timeout:10000})
   ]);
   const delay=Date.now()-startCorrection;
+  assert.match(await studentOther.locator('[data-attendance-plan]').textContent(),/next 7 consecutive sessions to reach 23 of 27/);
+  await studentOther.locator('[data-course]').selectOption('CI101');
+  assert.match(await studentOther.locator('[data-study-count]').textContent(),/16 of 20/);
+  await studentOther.locator('[data-clear-filter]').click();
   const after=await studentOther.locator('#studentAttendanceRows tr').evaluateAll(rows=>rows.map(r=>[r.dataset.recordId,r.textContent]));
   assert.equal(after.length,20);
   assert.deepEqual(after.map(r=>r[0]).sort(),before.map(r=>r[0]).sort());
@@ -211,6 +215,20 @@ async function main(){
   await studentOther.waitForFunction(()=>document.querySelector('#studentScoreRows tr')?.textContent.includes('14.5 / 20'),null,{timeout:7000});
   assert.equal(await studentOther.locator('#studentScoreRows tr').count(),1,'Correcting a score must update the existing record rather than create a duplicate');
   assert.equal(await studentOther.locator('[data-academic-summary]').innerText().then(text=>text.includes('1 recent assessment record')),true);
+  await studentOther.locator('[data-period]').selectOption('CIA-1');
+  assert.match(await studentOther.locator('[data-study-count]').textContent(),/1 matching assessment/);
+  await studentOther.locator('details.study-plan summary').click();
+  const gradePlan=studentOther.locator('[data-grade-plan]');
+  await gradePlan.locator('input').nth(0).fill('0');
+  await gradePlan.locator('input').nth(1).fill('10');
+  assert.equal(await gradePlan.evaluate(f=>f.checkValidity()),false);
+  await gradePlan.locator('input').nth(0).fill('3');
+  await gradePlan.locator('[data-add]').click();
+  await gradePlan.locator('input').nth(2).fill('1');
+  await gradePlan.locator('input').nth(3).fill('6');
+  await gradePlan.locator('button[type=submit]').click();
+  assert.match(await gradePlan.locator('output').textContent(),/9.00/);
+  await studentOther.locator('[data-clear-filter]').click();
   await studentOther.screenshot({path:evidence+'/student-marks-corrected-live.png',fullPage:true});
   completed.push('Marks correction 14.5/20 updated the same record');
   assert.equal(await student.locator('#studentScoreRows tr').count(),0);
@@ -221,16 +239,30 @@ async function main(){
   scoreInput=targetMarkRow.locator('[data-mark-score]');
   await scoreInput.fill('21');
   assert.equal(await scoreInput.evaluate(input=>input.checkValidity()),false,'21/20 must be rejected');
+  const rejected=await faculty.locator('form[data-marks-register]').evaluate(async form=>{
+    const response=await fetch(form.action,{method:'POST',body:new FormData(form),credentials:'same-origin'});
+    return (await response.text()).includes("save the assessment register");
+  });
+  assert.ok(rejected,'Server should reject an out-of-range assessment');
   const saved=await studentOther.evaluate(async()=> (await (await fetch('/student/academic/records',{cache:'no-store'})).json()).scores);
   assert.equal(saved.length,1);
   assert.equal(Number(saved[0].score),14.5);
-  completed.push('21/20 blocked by form validity; server still reports 14.5/20');
+  completed.push('21/20 rejected by form and server; server still reports 14.5/20');
   await scoreInput.fill('');
   await submit(faculty,faculty.locator('form[data-marks-register]'));
   await studentOther.waitForFunction(()=>{const empty=document.querySelector('[data-academic-empty]');return document.querySelectorAll('#studentScoreRows tr').length===0&&empty&&!empty.hidden&&empty.textContent.includes('No assessment results have been recorded for this student yet.');},null,{timeout:7000});
   assert.equal(await student.locator('#studentScoreRows tr').count(),0);
   await studentOther.screenshot({path:evidence+'/student-marks-cleared-live.png',fullPage:true});
   completed.push('Faculty batch marks register, zero-versus-blank, same-row correction, clear and cross-student isolation');
+  await go(studentOther,'/student/timetable?span=week');
+  assert.ok((await studentOther.locator('.study-agenda').innerText()).includes('CI101'));
+  await go(studentOther,'/student/resources');
+  await go(studentOther,'/student/examinations');
+  await studentOther.locator('#exam-date').fill('2026-12-21');
+  assert.equal(await studentOther.locator('#examScheduleWrap tbody tr').count(),1);
+  await go(studentOther,'/student/map?room=CI');
+  assert.equal(await studentOther.locator('#mapSearch').inputValue(),'CI');
+  completed.push('Course and term filters, 85% estimate, weighted grade estimate, student timetable, exam filter and map search');
   for(const width of [320,390,768,1440,1920]){
    await student.setViewportSize({width,height:900});
    for(const route of ['/student/profile','/student/cafeteria','/student/parking/reservations','/student/forms','/notifications']){

@@ -306,7 +306,17 @@ namespace UniChristBackend.Areas.Student.Controllers
         }
 
 
+        [HttpGet("/student/resources/{id:int}/open"), Authorize(Roles = "STUDENT")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> OpenResource(int id, [FromServices] ProjectDocumentService docs, CancellationToken ct)
+        {
+            var destination = await docs.AvailableResourceAsync(CurrentUserId,id,ct);
+            if (destination == null) return NotFound();
+            return Redirect(destination);
+        }
+
         [HttpGet("/student/resources")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         public async Task<IActionResult> Resources([FromServices] ProjectDocumentService docs,CancellationToken ct)=>View(await docs.ResourcesAsync(CurrentUserId,ct));
 
         [HttpGet("/student/examinations")]

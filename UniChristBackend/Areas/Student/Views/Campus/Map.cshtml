@@ -85,18 +85,11 @@
 @section Scripts {
 <script>
 (function () {
-    var dbRooms = [
-        @if (Model != null && Model.Any())
-        {
-            foreach (var b in Model)
-            {
-                foreach (var r in b.Rooms)
-                {
-                    @:{ block: '@b.BlockCode', blockName: '@b.BlockName', room: '@r.RoomNumber', floor: '@r.FloorNumber', type: '@r.RoomType', cap: @r.SeatingCapacity, access: 'Elevator & Ramp Accessible' },
-                }
-            }
-        }
-    ];
+    var dbRooms = @Json.Serialize(Model.SelectMany(block => block.Rooms.Select(room => new {
+        block = block.BlockCode, blockName = block.BlockName, room = room.RoomNumber,
+        floor = room.FloorNumber, type = room.RoomType, cap = room.SeatingCapacity,
+        access = "Confirm accessible routes with the campus office"
+    })));
 
     var fallbackRooms = [
         { block: 'BLK-A', blockName: 'Block A (Admin & SBM)', room: 'Main Auditorium (A-001)', floor: '0', type: 'AUDITORIUM', cap: 600, access: 'Step-free Ground Access' },
@@ -109,7 +102,14 @@
         { block: 'BLK-C', blockName: 'Block C (Knowledge Commons)', room: 'Experimental Psychology Lab C-302', floor: '3', type: 'LAB', cap: 40, access: 'Elevator Access' }
     ];
 
+    const roomQuery=new URLSearchParams(location.search).get('room');
+    if(roomQuery)document.getElementById('mapSearch').value=roomQuery;
     var rooms = dbRooms.length ? dbRooms : fallbackRooms;
+    if (!dbRooms.length) {
+        const warning=document.createElement('p');
+        warning.textContent='Sample map only. Saved room locations are unavailable.';
+        document.getElementById('mapCount').before(warning);
+    }
     var activeBlock = 'ALL';
 
     function render() {
@@ -132,8 +132,11 @@
         matches.forEach(function (r) {
             var item = document.createElement('div');
             item.style.cssText = 'padding:10px 12px; border:1px solid #E2E8F0; border-radius:4px; background:#F8FAFC;';
-            item.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#0B2343; font-size:13.5px;">' + r.room + '</strong><span class="uc-status uc-status-info">' + r.block + ' • Fl ' + r.floor + '</span></div>' +
-                             '<div style="font-size:12px; color:#475569; margin-top:4px;">' + r.type + ' &bull; Capacity: ' + r.cap + ' &bull; ' + r.access + '</div>';
+            const heading=document.createElement('strong');
+            heading.textContent = r.room+' · '+r.block+' · Floor '+r.floor;
+            const description=document.createElement('div');
+            description.textContent = r.type+' · Capacity '+r.cap+' · '+r.access;
+            item.append(heading,description);
             list.appendChild(item);
         });
     }
@@ -154,6 +157,10 @@
     document.getElementById('mapFloor').addEventListener('change', render);
     document.getElementById('mapType').addEventListener('change', render);
     render();
+    if(roomQuery){
+        const results=document.getElementById('mapRoomList');
+        results.tabIndex=-1;results.focus();
+    }
 })();
 </script>
 }

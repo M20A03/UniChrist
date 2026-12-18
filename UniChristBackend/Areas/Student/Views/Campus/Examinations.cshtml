@@ -2,7 +2,7 @@
     Layout = "_StudentLayout";
     ViewData["Title"] = "Controller of Examinations (COE)";
 }
-<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Examination planner</h1><p>Review example examination records and sample request tools.</p><a class="uc-btn uc-btn-gold" href="/student/resources">Study resources →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-file-circle-check"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review sample schedule</span></div><div><b>02</b><span>Inspect non-valid hall ticket</span></div><div><b>03</b><span>Prepare sample request</span></div></div>
+<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Examination planner</h1><p>Review example examination records and sample request tools.</p><a class="uc-btn uc-btn-gold" href="/student/resources">Study resources →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-file-circle-check"></i></div></div></section>
 @await Html.PartialAsync("~/Views/Shared/Partials/_DemoBanner.cshtml")
 
 <div class="uc-grid-asymmetric" style="margin-bottom:20px;">
@@ -11,6 +11,12 @@
             <h2 style="font-size:18px; margin:0;">End-Semester Examination Schedule</h2>
             <button type="button" class="uc-btn uc-btn-gold uc-btn-sm" onclick="UniChristDemoStore.openModal('hallTicketModal')">Preview Hall Ticket</button>
         </div>
+        <div class="study-filters">
+        <label>Exam date<input id="exam-date" type="date"></label>
+        <button id="exam-clear" type="button" class="uc-btn uc-btn-outline">All dates</button>
+        <button id="exam-print" type="button" class="uc-btn uc-btn-outline">Print sample schedule</button>
+        </div>
+        <p role="status" id="exam-count"></p>
         <div id="examScheduleWrap"></div>
     </div>
 
@@ -52,7 +58,7 @@
             <div style="text-align:center; font-weight:800; color:#991B1B; letter-spacing:1.5px; margin-bottom:10px;">SAMPLE — NOT VALID FOR EXAM ENTRY</div>
             <p style="font-size:13px; margin:4px 0;"><strong>Candidate:</strong> @(User.Identity?.Name ?? "Demo Scholar")</p>
             <p style="font-size:13px; margin:4px 0;"><strong>Register No:</strong> @(User.FindFirst("RegisterNumber")?.Value ?? "DEMO-STU-001") &bull; <strong>Section:</strong> 4BCA-B</p>
-            <p style="font-size:13px; margin:4px 0;"><strong>Attendance Eligibility:</strong> 88.4% (Eligible)</p>
+            <p style="font-size:13px; margin:4px 0;"><strong>Attendance Eligibility:</strong> No eligibility decision in this sample</p>
         </div>
     </div>
 </div>
@@ -60,12 +66,23 @@
 @section Scripts {
 <script>
 (function () {
+    const date=document.getElementById('exam-date');
+    date.addEventListener('change',render);
+    document.getElementById('exam-clear').addEventListener('click',()=>{date.value='';render();});
+    document.getElementById('exam-print').addEventListener('click',()=>window.print());
+    function safe(value) {
+      const span=document.createElement('span');
+      span.textContent=String(value??'');
+      return span.innerHTML;
+    }
     function render() {
         var s = UniChristDemoStore.load();
+        const filtered=s.examSchedules.filter(item=>!date.value||item.date===date.value);
+        document.getElementById('exam-count').textContent=filtered.length?'SAMPLE — NOT VALID · '+filtered.length+' exam(s)':'No sample exams on this date.';
         document.getElementById('examScheduleWrap').innerHTML =
             '<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Course</th><th>Date &amp; Session</th><th>Hall &amp; Seat</th></tr></thead><tbody>' +
-            s.examSchedules.map(function (e) {
-                return '<tr><td><strong>' + e.code + '</strong><br/><span style="font-size:12px; color:#475569;">' + e.title + '</span></td><td>' + e.date + '<br/><span style="font-size:12px; color:#64748B;">' + e.session + '</span></td><td>' + e.hall + '<br/><strong>' + e.seat + '</strong></td></tr>';
+            filtered.map(function (e) {
+                return '<tr><td><strong>' + safe(e.code) + '</strong><br/><span style="font-size:12px; color:#475569;">' + safe(e.title) + '</span></td><td>' + safe(e.date) + '<br/><span style="font-size:12px; color:#64748B;">' + safe(e.session) + '</span></td><td>' + safe(e.hall) + '<br/><strong>' + safe(e.seat) + '</strong></td></tr>';
             }).join('') + '</tbody></table></div>';
 
         var rh = document.getElementById('revalHistory');
@@ -73,7 +90,7 @@
             rh.innerHTML = '<span style="color:#64748B;">No revaluation requests submitted.</span>';
         } else {
             rh.innerHTML = '<strong>Submitted Preview Requests:</strong>' + s.revaluationRequests.map(function (r) {
-                return '<div style="padding:6px 0; border-bottom:1px solid #F1F5F9;"><strong>' + r.id + '</strong> (' + r.course + ' — ' + r.type + ') <span class="uc-status uc-status-warning">' + r.status + '</span></div>';
+                return '<div style="padding:6px 0; border-bottom:1px solid #F1F5F9;"><strong>' + safe(r.id) + '</strong> (' + safe(r.course) + ' — ' + safe(r.type) + ') <span class="uc-status uc-status-warning">' + safe(r.status) + '</span></div>';
             }).join('');
         }
     }

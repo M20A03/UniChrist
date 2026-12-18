@@ -55,7 +55,19 @@ public sealed class ProjectDocumentService(UniChristDbContext db,IConfiguration 
         }catch(DbUpdateException){await tx.RollbackAsync(ct);db.ChangeTracker.Clear();return false;}
     }
     public async Task CleanupAsync(CancellationToken ct){await using var tx=await db.Database.BeginTransactionAsync(ct);await PurgeAsync(ct);await tx.CommitAsync(ct);}
-    public async Task<List<AcademicResourceLink>> ResourcesAsync(int student,CancellationToken ct)=>await db.AcademicResources.AsNoTracking().Include(x=>x.Schedule).Where(x=>x.IsPublished&&db.Students.Any(s=>s.StudentId==student&&s.User!.IsActive&&s.ClassSection==x.Schedule!.ClassSection&&s.DeptId==x.Schedule.Faculty!.DeptId)).OrderByDescending(x=>x.CreatedAt).Take(200).ToListAsync(ct);
+    public async Task<List<AcademicResourceLink>> ResourcesAsync(int student,CancellationToken ct)=>await db.AcademicResources.AsNoTracking().Include(x=>x.Schedule).ThenInclude(t=>t!.Faculty).ThenInclude(f=>f!.User).Where(x=>x.IsPublished&&x.Schedule!.Faculty!.User!.IsActive&&db.Students.Any(s=>s.StudentId==student&&s.User!.IsActive&&s.ClassSection==x.Schedule!.ClassSection&&s.DeptId==x.Schedule.Faculty!.DeptId)).OrderByDescending(x=>x.CreatedAt).Take(200).ToListAsync(ct);
+    public async Task<string?> AvailableResourceAsync(int student, int id, CancellationToken ct)
+    {
+        var url = await db.AcademicResources.AsNoTracking()
+            .Where(x => x.Id == id && x.IsPublished && x.Schedule!.Faculty!.User!.IsActive &&
+                db.Students.Any(s => s.StudentId == student && s.User!.IsActive &&
+                   s.ClassSection == x.Schedule.ClassSection && s.DeptId == x.Schedule.Faculty.DeptId))
+            .Select(x => x.Url).SingleOrDefaultAsync(ct);
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var destination) || destination.Scheme != Uri.UriSchemeHttps ||
+            !destination.IsDefaultPort || !string.IsNullOrEmpty(destination.UserInfo)) return null;
+        return destination.Host.Equals("christuniversity.in", StringComparison.OrdinalIgnoreCase) ||
+               destination.Host.EndsWith(".christuniversity.in", StringComparison.OrdinalIgnoreCase) ? destination.AbsoluteUri : null;
+    }
     public async Task<ResourceWorkspace> FacultyResourcesAsync(int actor,CancellationToken ct)=>new(await db.FacultyTimetables.AsNoTracking().Where(x=>x.FacultyId==actor).ToListAsync(ct),await db.AcademicResources.AsNoTracking().Include(x=>x.Schedule).Where(x=>x.Schedule!.FacultyId==actor).OrderByDescending(x=>x.Id).Take(200).ToListAsync(ct));
     public async Task<bool> PublishAsync(int actor,int scheduleId,string? title,string? kind,string? url,CancellationToken ct)
     {

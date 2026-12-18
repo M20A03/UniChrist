@@ -7,7 +7,22 @@
     <div class="uc-card-header"><h2>Recorded assessments</h2><span data-academic-summary>@Model.Scores.Count recent assessment record(s)</span></div>
     <p data-academic-status role="status" class="academic-live-status">Showing the latest saved records.</p>
     <p data-academic-empty hidden="@(Model.Scores.Count > 0)">No assessment results have been recorded for this student yet.</p>
-    <div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Course</th><th>Term</th><th>Assessment</th><th>Score</th></tr></thead><tbody id="studentScoreRows">
-    @foreach(var row in Model.Scores){<tr data-record-id="@row.Id"><td>@row.CourseCode</td><td>@row.Term</td><td>@row.Assessment</td><td>@row.Score / @row.Maximum</td></tr>}
+    <div class="study-filters" data-study-tools hidden>
+    <label>Course<select data-course><option value="">All courses</option></select></label>
+    <label>Term<select data-period><option value="">All terms</option></select></label>
+    <button type="button" class="uc-btn uc-btn-outline" data-clear-filter>Clear filters</button>
+    </div>
+    <p role="status" data-study-count></p>
+    <div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Course</th><th>Term</th><th>Assessment</th><th>Score</th><th>Last updated (IST)</th></tr></thead><tbody id="studentScoreRows">
+    @foreach(var row in Model.Scores){<tr data-record-id="@row.Id"><td>@row.CourseCode</td><td>@row.Term</td><td>@row.Assessment</td><td>@row.Score / @row.Maximum</td><td>@row.UpdatedAt.AddMinutes(330).ToString("dd MMM yyyy, HH:mm")</td></tr>}
     </tbody></table></div>
+<details class="study-plan"><summary>Estimate SGPA or CGPA</summary>
+<p>Enter credits and points on a 0–10 scale for each course. For a cumulative estimate, use each term’s credits and SGPA. The estimate divides total credit-weighted points by total credits. It does not assign grades from marks.</p>
+<form data-grade-plan>
+<div class="study-filters" data-grade-row><label>Credits<input type="number" min="0.01" step="0.01" required></label>
+<label>Grade points<input type="number" min="0" max="10" step="0.01" required></label>
+<button class="uc-btn uc-btn-outline" type="button" data-remove>Remove</button></div>
+<div class="study-tools"><button class="uc-btn uc-btn-outline" type="button" data-add>Add row</button>
+<button class="uc-btn uc-btn-primary" type="submit">Calculate estimate</button></div>
+<output aria-live="polite"></output></form></details>
 </section>
