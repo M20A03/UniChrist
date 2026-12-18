@@ -2,7 +2,7 @@
 
 **Date:** 18 December 2026  
 **Branch:** `chatgpt/unichrist-completion-loop-20261218-v3`  
-**Latest source/test commit:** `ce41c9986adc9ffce29306eba43fd70c85444082`  
+**Latest source/test commit:** `859e130dacb975816955be902fb8e03fc5d405ac`  
 **State:** Implementation committed; final isolated HTTP recovery still pending. No merge or deployment.
 
 ## Scope implemented
@@ -31,7 +31,7 @@
 ## Verification evidence
 
 - [Frontend browser/build workflow — passed on revision 282383f](https://github.com/M20A03/UniChrist/actions/runs/50187988730): Chromium, Firefox and WebKit static/browser regression; Phase 3 first-empty-feed regression; canonical build.
-- [Campus experience sub-suite — passed in Chromium, Firefox and WebKit](https://github.com/M20A03/UniChrist/actions/runs/50187988747): 390/700/1440 widths, seven image layers, four slices per helix photo, venue disclosure, mobile/tablet swipe and reduced-motion checks. The overall workflow later stopped in the separate HTTP test because the test supplied uppercase attendance values while the form correctly uses lowercase values.
+- [Campus experience sub-suite — passed in Chromium, Firefox and WebKit](https://github.com/M20A03/UniChrist/actions/runs/50187988747): 390/700/1440 widths, seven image layers, four slices per helix photo, venue disclosure, mobile/tablet swipe and reduced-motion checks. The overall workflow later stopped in the separate HTTP test on an over-escaped decimal-point regex after the student row already contained the corrected `14.5` value; the regex is fixed for the rerun.
 - [Phase 2 MySQL integration — passed on revision a397c1f](https://github.com/M20A03/UniChrist/actions/runs/50186149225): MySQL 8.0 and 9 integration plus container build.
 - [Latest live HTTP recovery workflow — pending](https://github.com/M20A03/UniChrist/actions/runs/50186848628): this is the required evidence for the new MVC export, 3-browser motion tests and faculty-to-student HTTP journey. Do not mark those cases PASS until it completes.
 - [GitHub Actions overview](https://github.com/M20A03/UniChrist/actions).
