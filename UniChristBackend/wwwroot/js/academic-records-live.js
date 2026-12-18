@@ -10,9 +10,13 @@
         : view === "marks" ? root.querySelector("#studentScoreRows") : null;
     let running = false, stopped = false, controller = null, lastSignature = "", pendingSync = false, pendingEvent = null, retryTimer = null, failures = 0;
 
+    function formatScore(value) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number.toFixed(2).replace(/\.?0+$/, "") : "—";
+    }
     function values(record) {
         if (view === "attendance") return [record.date, record.course, record.period ?? "—", record.present ? "Present" : "Absent"];
-        return [record.course, record.term, record.assessment, Number(record.score).toFixed(2).replace(/\.00$/, "") + " / " + Number(record.maximum).toFixed(2).replace(/\.00$/, "")];
+        return [record.course, record.term, record.assessment, formatScore(record.score) + " / " + formatScore(record.maximum)];
     }
     function reconcile(records) {
         if (!body) return;
