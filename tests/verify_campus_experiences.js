@@ -30,7 +30,7 @@ async function main(){
  const browser=await playwright[engine].launch({headless:true});
  const results=[];
  try{
-  for(const width of [320,360,390,393,430,700,768,1024,1280,1440,1920]){
+  for(const width of [320,360,390,393,430,700,740,741,768,820,1024,1280,1440,1920]){
    const context=await browser.newContext({viewport:{width,height:width===393?852:900},reducedMotion:'no-preference'});
    await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
    const page=await context.newPage(),errors=[];

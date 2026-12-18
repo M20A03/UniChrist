@@ -120,3 +120,5 @@ Earlier synthetic screenshots showed the activity panel pushing the task below t
 ## 18 December · Homepage photography and backend readiness
 
 Removed the technical banner at export while keeping the project disclosure and sign-in boundary. Full 960 × 1280 images now replace 120 × 160 ribbon thumbnails. The seven cards rotate into two rows on desktop, with a swipe gallery on mobile. The evening section and hero retain the supplied portrait framing. The backend now checks for the required schema even if DDL is disabled. The new missing-table test runs only against the named disposable CI database.
+
+The first export check exposed a legacy banner on the separately authored login selector. Removed that line while retaining the credential-free selector. The first cross-browser run exposed a 768px collision in the final ribbon row. The outer frame now reserves enough room for four tablet cards with explicit tests on each side of the 740px breakpoint.

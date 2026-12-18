@@ -89,8 +89,8 @@ async function runCase(browser, width, reducedMotion) {
     assert.equal(motion.transform, 'none', 'Reduced-motion users must not receive 3D transforms');
   }
   const sizes=await cards.evaluateAll(nodes=>nodes.map(n=>n.querySelector('img').clientWidth));
-  assert.ok(sizes.every(w=>w>=(innerMinimum())), 'Larger portrait cards must remain readable: '+sizes);
-  function innerMinimum(){return width<=740?210:width>=1280?200:150;}
+  const minimumWidth=width<=740?210:width>=1280?200:150;
+  assert.ok(sizes.every(w=>w>=minimumWidth), 'Larger portrait cards must remain readable: '+sizes);
   const evening=page.locator('.byc-nightfall img');
   assert.equal(await evening.count(),2);
   for(const photo of await evening.all()){
