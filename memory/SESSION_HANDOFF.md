@@ -113,3 +113,4 @@ Compare the mobile academic screenshots against run 50322585403. Review the late
 
 Check the regenerated preview snapshot from the successful isolated workflow, including the absence of technical banners on routes beyond home. Inspect evening and ribbon evidence at phone and desktop widths. Check MySQL 8.0 and 9 for a missing class notice table resulting in a generic 503 and a healthy response after additive setup. Keep production backend changes on hold pending a verified backup.
 Use the latest cross-browser rerun for the tablet ribbon and inspect the regenerated preview. Both MySQL versions passed the missing-table readiness check on 2ab50c6.
+The new image and layout checks passed on 9011648. Confirm the late-evening parking fix with the full isolated workflow before treating the static snapshot as synchronized.

@@ -14,10 +14,9 @@ public sealed class ParkingReservationsController(ParkingReservationService park
     public Task<IActionResult> StaffIndex(DateOnly? day,int? hour,CancellationToken ct)=>Page(day,hour,ct);
     private async Task<IActionResult> Page(DateOnly? day,int? hour,CancellationToken ct)
     {
-        var next=DateTime.UtcNow.AddMinutes(330).AddHours(1);
-        var d=day??DateOnly.FromDateTime(next);var h=hour??next.Hour;
-        if(!ModelState.IsValid||h<0||h>23||d<DateOnly.FromDateTime(next).AddDays(-1)||d>DateOnly.FromDateTime(next).AddDays(30))return BadRequest();
-        return View("Index",await parking.PageAsync(Actor,d,h,Staff,ct));
+        var interval = ParkingReservationService.PageInterval(day, hour, DateTime.UtcNow);
+        if (!ModelState.IsValid || interval is null) return BadRequest();
+        return View("Index", await parking.PageAsync(Actor, interval.Value.Day, interval.Value.Hour, Staff, ct));
     }
     [HttpPost("/student/parking/reservations"),Authorize(Roles="STUDENT"),ValidateAntiForgeryToken]
     public async Task<IActionResult> Book(int slotId,DateOnly day,int hour,string? registration,string? vehicleType,CancellationToken ct)

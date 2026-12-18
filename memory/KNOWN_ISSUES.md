@@ -110,3 +110,4 @@ Narrow academic tables need a separate assistive technology review. Screen width
 
 Railway production reports no MySQL backups or point-in-time recovery. A manual volume backup was refused on the current plan. The owner directed that production backend deployment stay on hold until a backup is available. Do not redeploy the backend or modify production data. Verify the tested export and Vercel independently.
 The technical banner on the selector existed outside the generated routes. Check the entire export for recurrence. The project disclosure and preview boundary remain intentional.
+The 23:00–23:59 IST parking issue affects both student and staff lookups on older builds. The production hold still applies.

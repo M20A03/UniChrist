@@ -6,6 +6,20 @@ public sealed class ParkingReservationService(UniChristDbContext db)
 {
     // Academic prototype: fixed one-hour intervals in India local time, not a real gate authorization.
     public static DateTime Start(DateOnly day,int hour) => DateTime.SpecifyKind(day.ToDateTime(new TimeOnly(hour,0)).AddMinutes(-330),DateTimeKind.Utc);
+    // The suggested hour can cross midnight. The history and booking limits
+    // must still use today's campus date, even during the last hour of a day.
+    public static (DateOnly Day, int Hour)? PageInterval(DateOnly? day, int? hour, DateTime utcNow)
+    {
+        var local = utcNow.AddMinutes(330);
+        var today = DateOnly.FromDateTime(local);
+        var suggested = local.AddHours(1);
+        var selectedDay = day ?? DateOnly.FromDateTime(suggested);
+        var selectedHour = hour ?? suggested.Hour;
+        if (selectedHour is < 0 or > 23 || selectedDay < today.AddDays(-1) || selectedDay > today.AddDays(30))
+            return null;
+        return (selectedDay, selectedHour);
+    }
+
     public static bool Valid(DateOnly day,int hour,DateTime now) =>
         hour>=0 && hour<=23 && day>=DateOnly.FromDateTime(now.AddMinutes(330)) &&
         day<=DateOnly.FromDateTime(now.AddMinutes(330)).AddDays(30) && Start(day,hour)>now;
