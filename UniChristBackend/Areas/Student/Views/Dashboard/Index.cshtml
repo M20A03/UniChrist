@@ -4,49 +4,55 @@
     ViewData["Title"] = "Student Academic Life & Performance Hub";
     var liveFaculty = ViewBag.LiveFaculty as List<FacultyLiveLocationDto> ?? new List<FacultyLiveLocationDto>();
     var recentOrders = ViewBag.RecentOrders as List<CafeteriaOrder> ?? new List<CafeteriaOrder>();
+    var clock = DateTime.UtcNow.AddMinutes(330);
+    var classes = ViewBag.TodayClasses as List<FacultyTimetable>;
+    var nextClass = classes?.FirstOrDefault(x => x.EndTime > clock.TimeOfDay);
+    bool offline = ViewBag.DbOfflinePreview == true;
 }
-<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Your academic day</h1><p>Review academic planning and campus services in your authenticated workspace.</p><a class="uc-btn uc-btn-gold" href="/student/timetable">Teaching schedule →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-gauge-high"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review academic progress</span></div><div><b>02</b><span>Plan your schedule</span></div><div><b>03</b><span>Explore campus services</span></div></div>
-
-
-
-<div class="uc-card" style="margin-bottom:20px; border-left:4px solid #C5A059; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-    <div>
-        <span class="uc-status uc-status-info">Project account</span>
-        <h2 style="font-size:24px; margin:8px 0 4px;">Welcome, @(User.Identity?.Name ?? "Demo Scholar")</h2>
-        <p style="font-size:13.5px; color:#475569; margin:0;">Daily academic schedule, attendance compliance, active campus requests, and live service shortcuts.</p>
+<section class="uc-card study-today">
+    <div><span class="uw-kicker">@clock.ToString("dddd, dd MMMM yyyy") · IST</span>
+    <h1>Today</h1>
+    @if (offline || classes == null) { <p>Schedule unavailable. Try again when the connection returns.</p> }
+    else if (nextClass == null) { <p>@(classes.Count==0 ? "No classes scheduled today." : "No more classes today.")</p> }
+    else {
+        <p class="study-when">@(nextClass.StartTime <= clock.TimeOfDay ? "In progress" : "Next class") · @nextClass.StartTime.ToString(@"hh\:mm") – @nextClass.EndTime.ToString(@"hh\:mm")</p>
+        <h2>@nextClass.CourseName</h2>
+        <p>@nextClass.CourseCode · @nextClass.ClassSection · @(nextClass.Faculty?.User?.FullName ?? "Faculty to be confirmed") · @(nextClass.Room?.RoomNumber ?? "Room to be confirmed")</p>
+    }
     </div>
-    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="/student/forms" class="uc-btn uc-btn-primary uc-btn-sm">Submit Leave Form</a>
-        <a href="/student/grievance" class="uc-btn uc-btn-outline uc-btn-sm">Lodge Grievance</a>
-    </div>
-</div>
-
+    <nav aria-label="Student actions" class="study-tools">
+       <a class="uc-btn uc-btn-primary" href="/student/timetable">My timetable</a>
+       <a class="uc-btn uc-btn-outline" href="/student/forms">Request leave</a>
+       <a class="uc-btn uc-btn-outline" href="/student/marks">My marks</a>
+       <a class="uc-btn uc-btn-outline" href="/student/grievance">Report an issue</a>
+    </nav>
+</section>
 <!-- Metric Summary Strip -->
 <div class="uc-grid-4" style="margin-bottom:24px;" data-academic-live="@(User.IsInRole("STUDENT") ? "true" : null)" data-academic-view="dashboard">
     <div class="uc-card">
         <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Recorded attendance</span>
-        <div class="uc-kpi-value" id="stuAttPct" data-academic-summary style="font-size:24px; font-weight:700; color:#166534; margin:4px 0;">@(ViewBag.Attendance ?? "No records")</div>
+        <div class="uc-kpi-value" id="stuAttPct" data-academic-summary style="font-size:24px; font-weight:700; color:#166534; margin:4px 0;">@(offline ? "Unavailable" : ViewBag.Attendance ?? "No records")</div>
         <p data-academic-status role="status" class="academic-live-status">Attendance summary from saved records.</p><a href="/student/attendance" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Subject Breakdown &rarr;</a>
     </div>
 
     <div class="uc-card">
         <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Department Faculty</span>
-        <div class="uc-kpi-value" style="font-size:24px; font-weight:700; color:#0B2343; margin:4px 0;">@ViewBag.FacultyCount Active</div>
+        <div class="uc-kpi-value" style="font-size:24px; font-weight:700; color:#0B2343; margin:4px 0;">@(offline ? "Unavailable" : $"{ViewBag.FacultyCount} active")</div>
         <p style="font-size:12px; color:#64748B; margin:0 0 6px;">Schedule-based presence</p>
-        <a href="/student/timetable" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Check Live Location &rarr;</a>
+        <a href="/student/timetable" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Find faculty &rarr;</a>
     </div>
 
     <div class="uc-card">
         <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Available Parking</span>
-        <div class="uc-kpi-value" style="font-size:24px; font-weight:700; color:#164B82; margin:4px 0;">@ViewBag.AvailableParking / @ViewBag.TotalParking</div>
+        <div class="uc-kpi-value" style="font-size:24px; font-weight:700; color:#164B82; margin:4px 0;">@(offline ? "Unavailable" : $"{ViewBag.AvailableParking} / {ViewBag.TotalParking}")</div>
         <p style="font-size:12px; color:#64748B; margin:0 0 6px;">Blocks A &amp; B zones</p>
         <a href="/student/parking" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Manage Parking Slots &rarr;</a>
     </div>
 
     <div class="uc-card">
-        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Open Requests &amp; Orders</span>
-        <div class="uc-kpi-value" id="stuReqCount" style="font-size:24px; font-weight:700; color:#92400E; margin:4px 0;">@ViewBag.OpenGrievances Ticket(s)</div>
-        <p style="font-size:12px; color:#64748B; margin:0 0 6px;">@recentOrders.Count DB order(s)</p>
+        <span style="font-size:11.5px; color:#64748B; font-weight:600; text-transform:uppercase;">Open grievances</span>
+        <div class="uc-kpi-value" id="stuReqCount" style="font-size:24px; font-weight:700; color:#92400E; margin:4px 0;">@(offline ? "Unavailable" : $"{ViewBag.OpenGrievances} tickets")</div>
+        <p style="font-size:12px; color:#64748B; margin:0 0 6px;">@recentOrders.Count recent cafeteria order(s)</p>
         <a href="/student/cafeteria" style="font-size:12px; color:#164B82; text-decoration:none; font-weight:600;">Cafeteria &amp; Tokens &rarr;</a>
     </div>
 </div>
@@ -59,7 +65,7 @@
                 <h2 style="font-size:18px; margin:0;">Today's recorded schedule</h2>
                 <a href="/student/examinations" style="font-size:12.5px; color:#164B82; font-weight:600; text-decoration:none;">Exam Schedule &rarr;</a>
             </div>
-            <div class="uc-ruled-list">@foreach(var slot in ViewBag.TodayClasses as List<FacultyTimetable> ?? new List<FacultyTimetable>()){<p>@slot.CourseCode · @slot.CourseName · @slot.StartTime.ToString(@"hh\:mm") · @slot.Room?.RoomNumber</p>}@if((ViewBag.TodayClasses as List<FacultyTimetable>)?.Count is null or 0){<p>No assigned classes recorded for today.</p>}</div>
+            <div class="uc-ruled-list">@foreach(var slot in ViewBag.TodayClasses as List<FacultyTimetable> ?? new List<FacultyTimetable>()){<p>@slot.CourseCode · @slot.CourseName · @slot.StartTime.ToString(@"hh\:mm") · @slot.Room?.RoomNumber</p>}@if((ViewBag.TodayClasses as List<FacultyTimetable>)?.Count is null or 0){<p>@(offline ? "Schedule unavailable." : "No assigned classes recorded for today.")</p>}</div>
         </div>
 
         <div class="uc-card">
@@ -73,7 +79,7 @@
                     <tbody>
                         @if (!liveFaculty.Any())
                         {
-                            <tr><td colspan="3" style="color:#64748B; text-align:center;">No MySQL faculty rows loaded in offline preview. Open Faculty Timetable for sample schedules.</td></tr>
+                            <tr><td colspan="3" style="color:#64748B; text-align:center;">No faculty availability to display.</td></tr>
                         }
                         else
                         {
@@ -96,9 +102,9 @@
         <div class="uc-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <h2 style="font-size:18px; margin:0;">Recent Notifications</h2>
-                <a href="/student/profile" style="font-size:12px; color:#164B82; font-weight:600; text-decoration:none;">All &rarr;</a>
+                <a href="/notifications" style="font-size:12px; color:#164B82; font-weight:600; text-decoration:none;">All &rarr;</a>
             </div>
-            <p>View your latest recorded request and order statuses in <a href="/student/profile">your account</a>.</p>
+            <p>Review <a href="/student/forms">leave decisions</a>, <a href="/student/cafeteria">pickup tokens</a> and <a href="/student/printing">print quotes</a>.</p>
         </div>
 
         <div class="uc-card">

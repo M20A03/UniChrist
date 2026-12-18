@@ -1,1 +1,24 @@
 .academic-live-status{margin:6px 0 14px;color:#64748b;font-size:12px;line-height:1.5}.academic-record-updated{animation:academic-record-highlight 900ms ease-out}@keyframes academic-record-highlight{0%{background:#fef3c7}100%{background:transparent}}@media(prefers-reduced-motion:reduce){.academic-record-updated{animation:none}}
+
+.study-today,.study-tools,.study-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.study-today{justify-content:space-between;margin-bottom:20px;border-left:4px solid #c5a059}
+.study-today h1{margin:6px 0 12px;color:#0b2343;font:600 clamp(30px,4vw,42px)/1.12 "Source Serif 4",Georgia,serif}
+.study-today h2{margin:8px 0;font:600 22px/1.25 "Source Serif 4",Georgia,serif}
+.study-today p,.study-agenda p{margin:4px 0;color:#475569;line-height:1.6}
+.study-today>div,.study-tools{min-width:0;overflow-wrap:anywhere}
+.study-tools a{min-height:44px}
+.study-agenda{margin-bottom:22px}
+.study-agenda h2{margin:16px 0 6px;font:700 13px/1.3 Inter,sans-serif;letter-spacing:.08em}
+.study-agenda h2 a{color:#164b82}
+.study-slot{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;line-height:1.55;padding:16px 12px;border-top:1px solid #dce3e8;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.study-slot[aria-current=time]{border-left:4px solid #164b82;background:#eef5fc}
+#faculty-lookup{scroll-margin-top:98px}
+.study-filters{margin-block:16px;align-items:end}
+.study-filters label{font-size:13px;font-weight:600;flex:1 1 155px;min-width:0}
+.study-filters input,.study-filters select{display:block;width:100%;margin-top:6px;min-height:44px;padding:8px;font:inherit;border:1px solid #94a3b8;background:white;color:#0b2343;border-radius:5px}
+.study-plan{margin-top:20px;border-top:1px solid #dce3e8;padding-top:12px}
+.study-plan summary{padding:12px 0;cursor:pointer;color:#164b82;font-weight:600}
+.study-plan output,.study-plan p{display:block;line-height:1.55;color:#334155}
+[data-academic-live] tr[hidden],[data-study-library] article[hidden]{display:none!important}
+@media(max-width:640px){.study-slot{grid-template-columns:1fr;gap:4px}.study-tools{width:100%}.study-tools a{flex:auto}.study-filters select,.study-filters input{font-size:16px}}
+@media print{.study-tools,.study-filters,.study-plan{display:none!important}.study-slot{break-inside:avoid}}

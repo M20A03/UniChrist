@@ -108,7 +108,7 @@
  .byc-experience-photo img{object-position:50% 48%}
  .byc-helix-story .byc-helix-stage{position:relative;top:auto;min-height:0;height:auto}
 }
-@media(prefers-reduced-motion:reduce){
+@media(min-width:741px) and (prefers-reduced-motion:reduce){
  .byc-helix-story .byc-helix-stage{position:relative;top:auto;min-height:0;height:auto;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
  .byc-helix-story .byc-helix-stage .byc-helix-card{position:relative;inset:auto;margin:0;transform:none!important}
 }

@@ -18,7 +18,7 @@ The five-page CSS reference was reviewed and mapped to the current Razor/CSS imp
 
 ## Asset fidelity
 
-The repository currently uses the seven optimized 120×160 WebP derivatives for the helix and gallery story. The full-resolution originals are not yet committed to the repository; do not describe the thumbnails as full-resolution campus photography. The event wheel uses source-linked typographic cards because verified event poster artwork is not available. Only event venues present in source metadata are shown as confirmed.
+The compact ribbon and thumbnail links use 120 × 160 WebP derivatives. The homepage, zoom gallery, lightbox, visit and sports pages have access to all seven original 960 × 1280 photographs. The event wheel uses source-linked typographic cards because verified event poster artwork is not available. Only event venues present in source metadata are shown as confirmed.
 
 ## Deliberate exclusions
 

@@ -1,11 +1,43 @@
+@using UniChristBackend.Models
 @model List<UniChristBackend.Models.FacultyLiveLocationDto>
 @{
     Layout = "_StudentLayout";
     ViewData["Title"] = "Faculty timetable & schedule";
+    var week = ViewBag.MyWeek as List<FacultyTimetable>;
+    var now = DateTime.UtcNow.AddMinutes(330);
+    string selected = ViewBag.Day;
+    bool fullWeek = Context.Request.Query["span"].ToString() == "week";
+    var days = new[] {"MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"};
+    if (!days.Contains(selected)) selected = now.DayOfWeek.ToString().ToUpperInvariant();
 }
-<section class="uw-intro"><div><span class="uw-kicker">Student workspace / UniChrist</span><h1>Faculty directory &amp; schedule</h1><p>Find schedule-based availability using the existing server directory.</p><a class="uc-btn uc-btn-gold" href="/student/map">Campus map →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-calendar-days"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Find faculty</span></div><div><b>02</b><span>Review timetable-based status</span></div><div><b>03</b><span>Confirm actual availability</span></div></div>
-
-<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px; margin-bottom:20px;">
+<section class="uc-card study-today">
+  <div><span class="uw-kicker">Weekly schedule · IST</span><h1>My timetable</h1></div>
+  <nav class="study-tools" aria-label="Timetable views">
+    <a href="/student/timetable" class="uc-btn uc-btn-outline">Today</a>
+    <a href="/student/timetable?span=week" class="uc-btn uc-btn-outline">Week</a>
+    <a href="#faculty-lookup" class="uc-btn uc-btn-outline">Find faculty</a>
+    <a href="/student/map" class="uc-btn uc-btn-outline">Campus map</a>
+  </nav>
+</section>
+<section class="uc-card study-agenda">
+ @if (week == null) {<p>Schedule unavailable. Try again later.</p>}
+ else {
+  @foreach (var dayName in days.Where(name => fullWeek || name == selected)) {
+    var meetings = week.Where(slot => slot.DayOfWeek.Equals(dayName,StringComparison.OrdinalIgnoreCase)).ToList();
+    <h2><a href="/student/timetable?day=@dayName">@dayName</a></h2>
+    @if (meetings.Count == 0) { <p>No scheduled classes.</p> }
+    @foreach (var slot in meetings) {
+      var current = dayName == now.DayOfWeek.ToString().ToUpperInvariant() && slot.StartTime <= now.TimeOfDay && now.TimeOfDay < slot.EndTime;
+      <article class="study-slot" aria-current="@(current ? "time" : null)">
+       <div><strong>@slot.StartTime.ToString(@"hh\:mm") – @slot.EndTime.ToString(@"hh\:mm")</strong><br>Period @slot.PeriodNumber @(current ? "· Now" : "")</div>
+       <div><strong>@slot.CourseName</strong><br>@slot.CourseCode · @slot.ClassSection · @slot.Faculty?.User?.FullName</div>
+       <span>@(slot.Room?.RoomNumber ?? "Room to be confirmed")</span>
+      </article>
+    }
+  }
+ }
+</section>
+<div id="faculty-lookup" style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:24px; margin-bottom:20px;">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px;">
         <div>
             <h2 style="font-family:'Source Serif 4', serif; font-size:22px; color:#0B2343; margin:0 0 4px;">Faculty Directory &amp; Schedule-Based Location</h2>
@@ -13,7 +45,7 @@
         </div>
     </div>
 
-    <form method="get" action="/student/timetable" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
+    <form method="get" action="/student/timetable#faculty-lookup" style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
         <div>
             <label for="search" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Search Faculty / Dept</label>
             <input id="search" name="search" value="@ViewBag.Search" placeholder="e.g. Hemanth, Computer Science"
@@ -22,7 +54,7 @@
         <div>
             <label for="day" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Day of Week</label>
             <select id="day" name="day" style="padding:8px 12px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px;">
-                @foreach (var d in new[] { "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY" })
+                @foreach (var d in new[] { "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY" })
                 {
                     <option value="@d" selected="@(string.Equals((string?)ViewBag.Day, d, StringComparison.OrdinalIgnoreCase))">@d</option>
                 }

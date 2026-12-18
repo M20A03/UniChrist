@@ -29,11 +29,11 @@ namespace UniChristBackend.Areas.Student.Controllers
             var userId = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
             try
             {
-                ViewBag.FacultyCount = await _context.Faculties.CountAsync(f=>f.User!.IsActive);
+                ViewBag.FacultyCount = await _context.Faculties.CountAsync(f=>f.User!.IsActive && _context.Students.Any(s=>s.StudentId==userId && s.DeptId==f.DeptId));
                 var attendance=await _context.AttendanceEntries.AsNoTracking().Where(x=>x.StudentId==userId).GroupBy(x=>x.StudentId).Select(g=>new { Total=g.Count(),Present=g.Count(x=>x.Present) }).SingleOrDefaultAsync();
                 ViewBag.Attendance=attendance==null?"No records":(100m*attendance.Present/attendance.Total).ToString("F1")+"%";
                 var today=DateTime.UtcNow.AddMinutes(330).DayOfWeek.ToString().ToUpperInvariant();
-                ViewBag.TodayClasses=await _context.FacultyTimetables.AsNoTracking().Include(t=>t.Room).Where(t=>t.DayOfWeek==today && _context.Students.Any(s=>s.StudentId==userId && s.ClassSection==t.ClassSection && s.DeptId==t.Faculty!.DeptId)).OrderBy(t=>t.StartTime).ToListAsync();
+                ViewBag.TodayClasses=await _context.FacultyTimetables.AsNoTracking().Include(t=>t.Room).Include(t=>t.Faculty).ThenInclude(f=>f!.User).Where(t=>t.Faculty!.User!.IsActive && t.DayOfWeek==today && _context.Students.Any(s=>s.StudentId==userId && s.ClassSection==t.ClassSection && s.DeptId==t.Faculty!.DeptId)).OrderBy(t=>t.StartTime).ToListAsync();
                 ViewBag.AvailableParking = await _context.ParkingSlots.CountAsync(s => !s.IsOccupied);
                 ViewBag.TotalParking = await _context.ParkingSlots.CountAsync();
                 ViewBag.OpenGrievances = await _context.Grievances.CountAsync(g => g.StudentId == userId && g.Status != "RESOLVED" && g.Status != "CLOSED");
@@ -133,6 +133,12 @@ namespace UniChristBackend.Areas.Student.Controllers
             try
             {
                 facultyLocations = await _facultyService.GetLiveFacultyLocationsAsync(day, time, search);
+                var studentId = CurrentUserId;
+                ViewBag.MyWeek = await _context.FacultyTimetables.AsNoTracking()
+                    .Include(t => t.Room).Include(t => t.Faculty).ThenInclude(f => f!.User)
+                    .Where(t => t.Faculty!.User!.IsActive && _context.Students.Any(s =>
+                        s.StudentId == studentId && s.ClassSection == t.ClassSection && s.DeptId == t.Faculty!.DeptId))
+                    .OrderBy(t => t.StartTime).ThenBy(t => t.PeriodNumber).ToListAsync();
             }
             catch (Exception) when (_env.IsDevelopment())
             {
