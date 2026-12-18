@@ -82,3 +82,11 @@ The three mislabeled notebook photos were removed in 4e1d3b6 and the correspondi
 Main includes the seven-scene ribbon, campus zoom story, gallery dialog, event and club wheels, mobile and reduced-motion modes, and enrolled-student timetable. [Isolated HTTP test](https://github.com/M20A03/UniChrist/actions/runs/50197050916) at dd2b108 passed the 17/20 to 16/20 correction with the open dashboard in 3,981 ms and checked zero, 14.5/20 and clearing scores. See [browser run](https://github.com/M20A03/UniChrist/actions/runs/50197051166). Newer study filters, estimates and resource access checks require a fresh run.
 
 Vercel served the corrected photos after 4e1d3b6. Subsequent build attempts reached the Vercel build limit. Recheck deployment parity before crediting the later work as live. Remaining work includes full staff and service workflows, unverified content, independent 84-case evidence, backup and restore, security, physical devices and deployment certification. Keep the release gate closed.
+
+## 18 December 2026 · Live preview and print handoff
+
+This supersedes the earlier deployment limit note. Vercel accepted ebc23b5. The public preview showed the student avenue, seven full-resolution photos and both event and club carousels. Visual review found thumbnail captions using the enlargement icon’s 40px box. Scope the icon to the credited grid, put captions below the photo, and let the viewport drive the sticky layers. Verify this follow-up on Vercel and in the three browser jobs.
+
+[Real HTTP journeys](https://github.com/M20A03/UniChrist/actions/runs/50197990811) passed at ebc23b5 with disposable MySQL and synthetic sessions. [Browser verification](https://github.com/M20A03/UniChrist/actions/runs/50197990753) and [MySQL integration](https://github.com/M20A03/UniChrist/actions/runs/50197990854) passed there too. The exported preview contained 106 pages and matched the tracked files. The live Vercel site is static. The last inspected Railway backend revision was 7e72b833d. No production migration or user records were touched.
+
+Next open workflow is the review queue for /student/leave. Check Yellow rejection and concurrent final decisions. Then cover announcement scope, expiring overrides, remaining service races and resilience. Keep the 84-case gate and independent reviews open.

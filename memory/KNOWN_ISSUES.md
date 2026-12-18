@@ -87,3 +87,7 @@ The three mislabeled notebook photos were removed in 4e1d3b6 and the correspondi
 Main includes the seven-scene ribbon, campus zoom story, gallery dialog, event and club wheels, mobile and reduced-motion modes, and enrolled-student timetable. [Isolated HTTP test](https://github.com/M20A03/UniChrist/actions/runs/50197050916) at dd2b108 passed the 17/20 to 16/20 correction with the open dashboard in 3,981 ms and checked zero, 14.5/20 and clearing scores. See [browser run](https://github.com/M20A03/UniChrist/actions/runs/50197051166). Newer study filters, estimates and resource access checks require a fresh run.
 
 Vercel served the corrected photos after 4e1d3b6. Subsequent build attempts reached the Vercel build limit. Recheck deployment parity before crediting the later work as live. Remaining work includes full staff and service workflows, unverified content, independent 84-case evidence, backup and restore, security, physical devices and deployment certification. Keep the release gate closed.
+
+## 18 December 2026 · Preview update
+
+The earlier Vercel limit cleared for ebc23b5. The public preview remains separate from production ERP. A passing build did not catch captions clipped within thumbnails or the gallery scrolling off too early. Check element bounds as well as page width. Preserve the original release requirements, including independent verification, restoration exercise, production revision alignment and physical devices. Historic Git objects and past deployments may still contain removed images.

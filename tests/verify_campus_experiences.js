@@ -92,10 +92,19 @@ async function main(){
      window.scrollTo(0,rect.top+window.scrollY+rect.height*.4);
     });
     await page.waitForFunction(()=>document.querySelector('[data-campus-zoom] .campus-zoom-layer')?.style.transform.includes('translate3d'),null,{timeout:5000});
+    await page.waitForFunction(()=>Math.abs(document.querySelector('.campus-zoom-inner').getBoundingClientRect().top-innerHeight*.09)<4,null,{timeout:5000});
     assert.ok(await zoom.locator('.campus-zoom-layer').first().evaluate(el=>el.style.transform.includes('translate3d')),'desktop zoom layers should respond to scroll');
    }
    assert.equal(await page.locator('.media-gallery-item').count(),4,'original credited gallery should remain available');
    if([390,1440].includes(width))await page.screenshot({path:path.join(evidence,engine+'-gallery-'+width+'.png'),fullPage:true,animations:'disabled'});
+   const labels=page.locator('.campus-contact-sheet .media-open span');
+   assert.equal(await labels.count(),7);
+   assert.ok(await labels.evaluateAll(nodes=>nodes.every(label=>{
+    const text=label.getBoundingClientRect(),tile=label.closest('a').getBoundingClientRect();
+    return label.scrollWidth<=label.clientWidth+1 && label.scrollHeight<=label.clientHeight+1 &&
+     text.width>0 && text.height>0 && text.left>=tile.left-1 && text.right<=tile.right+1 &&
+     text.top>=label.previousElementSibling.getBoundingClientRect().bottom-1 && text.bottom<=tile.bottom+1;
+   })),'each caption must fit below its photograph at '+width);
    const firstPhoto=page.locator('.campus-contact-sheet .media-open').first();
    await firstPhoto.click();
    await page.keyboard.press('ArrowRight');

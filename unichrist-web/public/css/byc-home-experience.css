@@ -116,3 +116,5 @@
  .byc-route-index-grid a{transform:translateY(var(--lift,0));transition:background .16s ease,transform .25s ease}
  .byc-route-index-grid a:focus-visible{transform:none}
 }
+
+body[data-workspace="public"]:has([data-helix-story]){overflow-x:clip}
