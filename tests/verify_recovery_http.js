@@ -187,8 +187,9 @@ async function main(){
   scoreInput=targetMarkRow.locator('[data-mark-score]');
   await scoreInput.fill('');
   await submit(faculty,faculty.locator('form[data-marks-register]'));
-  await studentOther.waitForFunction(()=>document.querySelectorAll('#studentScoreRows tr').length===0&&document.querySelector('[data-academic-summary]')?.textContent.includes('No assessment results have been published'),null,{timeout:7000});
+  await studentOther.waitForFunction(()=>{const empty=document.querySelector('[data-academic-empty]');return document.querySelectorAll('#studentScoreRows tr').length===0&&empty&&!empty.hidden&&empty.textContent.includes('No assessment results have been recorded for this student yet.');},null,{timeout:7000});
   assert.equal(await student.locator('#studentScoreRows tr').count(),0);
+  await studentOther.screenshot({path:evidence+'/student-marks-cleared-live.png',fullPage:true});
   completed.push('Faculty batch marks register, zero-versus-blank, same-row correction, clear and cross-student isolation');
   for(const width of [320,390,768,1440,1920]){
    await student.setViewportSize({width,height:900});
