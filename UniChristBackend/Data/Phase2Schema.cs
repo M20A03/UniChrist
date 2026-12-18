@@ -20,22 +20,23 @@ public static class Phase2Schema
     }
     public static async Task CheckAsync(UniChristDbContext db, CancellationToken ct = default)
     {
-        await db.CampusOfferings.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.CampusReservations.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.MedicalRequests.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.LostFoundReports.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.LostFoundClaims.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.LibraryRequests.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.AttendanceEntries.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.AssessmentScores.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.PrintJobs.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.PrintDocuments.AsNoTracking().Select(x=>new{x.JobId,x.ByteCount}).Take(1).ToListAsync(ct);
-        await db.AcademicResources.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.VendorAssignments.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.ClassNotices.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.ProjectNotifications.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.ParkingReservations.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.CafeteriaCheckouts.AsNoTracking().Take(1).ToListAsync(ct);
-        await db.CafeteriaPhotos.AsNoTracking().Select(x=>x.ItemId).Take(1).ToListAsync(ct);
+        // Check the mapped columns without loading anyone's records into a health probe.
+        await db.CampusOfferings.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.CampusReservations.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.MedicalRequests.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.LostFoundReports.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.LostFoundClaims.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.LibraryRequests.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.AttendanceEntries.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.AssessmentScores.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.PrintJobs.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.PrintDocuments.AsNoTracking().Select(x=>new{x.JobId,x.ByteCount}).Take(0).ToListAsync(ct);
+        await db.AcademicResources.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.VendorAssignments.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.ClassNotices.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.ProjectNotifications.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.ParkingReservations.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.CafeteriaCheckouts.AsNoTracking().Take(0).ToListAsync(ct);
+        await db.CafeteriaPhotos.AsNoTracking().Select(x=>x.ItemId).Take(0).ToListAsync(ct);
     }
 }

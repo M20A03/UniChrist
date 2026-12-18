@@ -121,16 +121,6 @@ ROUTES = [
     ("/Home/NotFoundPage", "404.html"),
 ]
 
-PREVIEW_BANNER = (
-    '<div role="note" style="background:#0B2343;color:#F6F5F1;font-size:12px;'
-    'padding:6px 16px;text-align:center;border-bottom:1px solid #C5A059;">'
-    '<strong style="color:#C5A059;">STATIC UI PREVIEW</strong> — Rendered from the '
-    'canonical ASP.NET Core 8.0 MVC application (UniChristBackend). '
-    'Live MySQL authentication and ERP transactions require the .NET + MySQL server.'
-    '</div>'
-)
-
-
 def fetch_html(base_url: str, route: str) -> str:
     url = f"{base_url.rstrip('/')}{route}"
     req = urllib.request.Request(url, headers={"User-Agent": "UniChrist-Static-Exporter/1.0"})
@@ -177,7 +167,7 @@ def main() -> None:
             html = html.replace("</head>", '<script src="/js/legacy-navigation.js"></script>\n</head>', 1)
             html = html.replace('class="byc-actions">', 'class="byc-actions"><a class="byc-secondary" href="/preview/student/dashboard">Student workspace →</a>', 1)
         html = re.sub(r'<input[^>]*name="__RequestVerificationToken"[^>]*>', '', html, flags=re.IGNORECASE)
-        html = re.sub(r"<body([^>]*)>", r'<body\1 data-static-preview="true">\n' + PREVIEW_BANNER, html, count=1, flags=re.IGNORECASE)
+        html = re.sub(r"<body([^>]*)>", r'<body\1 data-static-preview="true">\n', html, count=1, flags=re.IGNORECASE)
         out_path = PUBLIC_OUT / rel_out
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(html, encoding="utf-8")

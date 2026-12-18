@@ -108,3 +108,7 @@ At 4e5a230, [the isolated browser suite](https://github.com/M20A03/UniChrist/act
 Read the latest real HTTP run's isolated-browser-recovery-evidence. Compare signed-in/routes.json with the phone and desktop images under signed-in. Review redirected destinations separately. The private route sweep exercises 320, 390, 393, 852 landscape and 1440 using synthetic desktop Chromium viewports. Review unresolved diagrams, empty states, long rosters, zoom, focus, assistive technology and real-device behaviour before signing off. The build and public inspection are independent of the running Railway revision.
 
 Compare the mobile academic screenshots against run 50322585403. Review the latest register, attendance and marks images alongside signed-in/routes.json. Confirm the activity summary toggles with the keyboard, including under slow or offline conditions.
+
+## 18 December · Photograph follow-up
+
+Check the regenerated preview snapshot from the successful isolated workflow, including the absence of technical banners on routes beyond home. Inspect evening and ribbon evidence at phone and desktop widths. Check MySQL 8.0 and 9 for a missing class notice table resulting in a generic 503 and a healthy response after additive setup. Keep production backend changes on hold pending a verified backup.

@@ -159,7 +159,7 @@ if (app.Configuration.GetValue<bool>("Database:InitializeEmpty"))
     app.Logger.LogInformation("Schema initialization checked; existing schemas are not migrated automatically.");
 }
 
-// Explicit additive schema rollout: creates only new phase2_ tables, never drops or modifies old tables.
+// Explicit additive schema rollout: creates only new phase2_ and phase3_ tables, never drops or modifies old tables.
 if (app.Configuration.GetValue<bool>("Database:ApplyPhase2Additions"))
 {
     using var scope = app.Services.CreateScope();
@@ -183,7 +183,9 @@ app.MapGet("/health/ready", async (UniChristDbContext db, ILogger<Program> logge
     {
         await db.Users.AsNoTracking().AnyAsync(ct);
         await db.LeaveRequests.AsNoTracking().AnyAsync(ct);
-        if (app.Configuration.GetValue<bool>("Database:ApplyPhase2Additions")) await Phase2Schema.CheckAsync(db, ct);
+        // Readiness is independent of permission to create tables. A pre-provisioned
+        // deployment must still be able to serve the authenticated workspaces.
+        await Phase2Schema.CheckAsync(db, ct);
         return Results.Ok(new { status = "ready" });
     }
     catch (Exception ex) when (!ct.IsCancellationRequested)

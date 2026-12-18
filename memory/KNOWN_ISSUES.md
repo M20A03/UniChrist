@@ -105,3 +105,7 @@ The cafeteria cart stays editable while order history updates. The server rechec
 [The certification check on e9f6fb6](https://github.com/M20A03/UniChrist/actions/runs/50322585402) correctly refused release. Same-revision isolated and production case evidence, independent manual and security review, and production database verification are still missing. The expanded route test cannot substitute for these. Historical Git revisions and older deployments may retain removed images. Do not redistribute them in evidence.
 
 Narrow academic tables need a separate assistive technology review. Screen widths and keyboard assertions cover only part of accessibility. Keep physical iPhone, field performance and final manual checks open.
+
+## 18 December · Production hold
+
+Railway production reports no MySQL backups or point-in-time recovery. A manual volume backup was refused on the current plan. The owner directed that production backend deployment stay on hold until a backup is available. Do not redeploy the backend or modify production data. Verify the tested export and Vercel independently.

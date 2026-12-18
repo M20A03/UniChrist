@@ -49,6 +49,19 @@ async function main(){
    }else{
     await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-helix-story]').offsetTop+200));
    }
+   if(width>740){
+    await page.evaluate(()=>{
+     const story=document.querySelector('[data-helix-story]');
+     window.scrollTo(0,story.getBoundingClientRect().top+scrollY+(story.offsetHeight-innerHeight)*.96);
+    });
+    await page.waitForSelector('.byc-helix-stage.is-settled',{timeout:5000});
+    const fits=await home.locator('.byc-helix-card').evaluateAll(cards=>{
+     const boxes=cards.map(card=>card.getBoundingClientRect());
+     return boxes.every((a,i)=>a.left>=-1 && a.right<=innerWidth+1 &&
+      boxes.every((b,j)=>i===j||a.left>=b.right-1||a.right<=b.left+1||a.top>=b.bottom-1||a.bottom<=b.top+1));
+    });
+    assert.ok(fits,'Settled photographs must not overlap at '+width);
+   }
    if([390,1440].includes(width))await page.screenshot({path:path.join(evidence,engine+'-homepage-'+width+'.png'),fullPage:true,animations:'disabled'});
    await page.goto(base+'/events',{waitUntil:'load'});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+4),'events page horizontal overflow at '+width);

@@ -49,7 +49,8 @@ const routes=[...document.querySelectorAll('.byc-route-index-grid a')];
 let visible=false,active=false,frame=0,observer=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function reset(){
- if(reduce.matches||mobile.matches)story.classList.remove('is-enhanced');
+ stage.classList.remove('is-settled');
+ story.classList.remove('is-enhanced');
  routes.forEach(a=>a.style.removeProperty('--lift'));
  cards.forEach((card,index)=>{
   for(const name of ['--x','--y','--z','--ry','--rz']){const value=basePositions[index][name];if(value)card.style.setProperty(name,value);else card.style.removeProperty(name);}
@@ -63,15 +64,20 @@ function render(){
  const rect=story.getBoundingClientRect();
  const travel=Math.max(1,story.offsetHeight-window.innerHeight);
  const progress=clamp(-rect.top/travel,0,1);
- const radiusX=Math.min(stage.clientWidth*.34,360),radiusY=Math.min(96,stage.clientHeight*.17);
- const spacing=Math.min(stage.clientWidth*.145,150),settle=clamp((progress-.62)/.28,0,1);
+ const w=stage.clientWidth,h=stage.clientHeight,cardWidth=cards[0].offsetWidth,cardHeight=cards[0].offsetHeight;
+ const radiusX=Math.max(0,(w-cardWidth)*.43),radiusY=Math.max(0,(h-cardHeight)*.36);
+ const spacing=Math.min(cardWidth+34,(w-cardWidth-12)/3);
+ const settle=clamp((progress-.53)/.34,0,1);
+ stage.classList.toggle('is-settled',settle===1);
  cards.forEach((card,index)=>{
   const angle=(index/cards.length)*Math.PI*2+progress*Math.PI*2.1-Math.PI/2;
   const orbitX=Math.sin(angle)*radiusX;
   const orbitY=Math.cos(angle)*radiusY+(index-(cards.length-1)/2)*8-progress*42;
   const orbitZ=Math.cos(angle)*112-54;
-  const x=orbitX*(1-settle)+(index-(cards.length-1)/2)*spacing*settle;
-  const y=orbitY*(1-settle);
+  // All seven links finish in two unobstructed rows, with the second row centred.
+  const row=index<4?0:1;
+  const x=orbitX*(1-settle)+(index-(row?5:1.5))*spacing*settle;
+  const y=orbitY*(1-settle)+(row-.5)*(cardHeight+18)*settle;
   const z=orbitZ*(1-settle);
   const ry=(-Math.sin(angle)*28)*(1-settle),rz=(Math.sin(angle)*5)*(1-settle);
   card.style.setProperty('--x',x.toFixed(1)+'px');
@@ -81,7 +87,7 @@ function render(){
   card.style.setProperty('--rz',rz.toFixed(1)+'deg');
   card.querySelectorAll('.byc-helix-slices i').forEach((slice,sliceIndex)=>{
    const wave=Math.sin(angle+sliceIndex*.58+progress*3.2);
-   const sliceX=wave*9*(1-settle),sliceY=(sliceIndex-1.5)*progress*4*(1-settle);
+   const sliceX=wave*3*(1-settle),sliceY=(sliceIndex-1.5)*progress*1.5*(1-settle);
    const sliceZ=Math.cos(angle+sliceIndex*.72)*20*(1-settle);
    const sliceRy=wave*5*(1-settle);
    slice.style.setProperty('--slice-x',sliceX.toFixed(1)+'px');
@@ -106,21 +112,22 @@ function activate(){
 function deactivate(){
  if(active){window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);active=false;}
  if(frame){cancelAnimationFrame(frame);frame=0;}
- reset();
+ if(reduce.matches||mobile.matches)reset();
 }
 function observe(){
+ observer?.disconnect();
  if(reduce.matches||mobile.matches){story.classList.add('is-visible');deactivate();return;}
  if(!('IntersectionObserver'in window)){story.classList.add('is-visible');return;}
- story.classList.add('is-enhanced');observer?.disconnect();
+ story.classList.add('is-enhanced');
  observer=new IntersectionObserver(entries=>{
   visible=entries.some(entry=>entry.isIntersecting);
   if(visible){story.classList.add('is-visible');activate();}else deactivate();
  },{rootMargin:'120px 0px'});
  observer.observe(story);
 }
-reduce.addEventListener?.('change',()=>{if(reduce.matches){story.classList.add('is-visible');deactivate();}else observe();});
+reduce.addEventListener?.('change',observe);
 mobile.addEventListener?.('change',observe);
 observe();
 window.addEventListener('pageshow',e=>{if(e.persisted)observe();});
-window.addEventListener('pagehide',()=>{deactivate();observer?.disconnect();},{once:true});
+window.addEventListener('pagehide',()=>{deactivate();observer?.disconnect();});
 })();

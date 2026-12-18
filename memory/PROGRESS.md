@@ -116,3 +116,7 @@ At e9f6fb6 the isolated HTTP run completed 33 recorded milestones, including pri
 ### Mobile academic records
 
 Earlier synthetic screenshots showed the activity panel pushing the task below the first screen and register inputs beyond the right edge. Narrow academic screens now group the input and student, and the activity panel on detail pages starts collapsed. The dashboard retains its overview. A keyboard and input geometry check now accompanies the actual register edits.
+
+## 18 December · Homepage photography and backend readiness
+
+Removed the technical banner at export while keeping the project disclosure and sign-in boundary. Full 960 × 1280 images now replace 120 × 160 ribbon thumbnails. The seven cards rotate into two rows on desktop, with a swipe gallery on mobile. The evening section and hero retain the supplied portrait framing. The backend now checks for the required schema even if DDL is disabled. The new missing-table test runs only against the named disposable CI database.

@@ -33,6 +33,7 @@ async function runCase(browser, width, reducedMotion) {
   page.on('response', response => { if (response.url().startsWith(base + '/') && response.status() >= 400) errors.push('HTTP ' + response.status() + ' ' + response.url()); });
   const response = await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
   assert.equal(response && response.status(), 200, 'Homepage must render from the canonical export');
+  assert.ok(!(await page.locator('body').innerText()).includes('STATIC UI PREVIEW'));
   const sceneButtons = page.locator('[data-byc-scene]');
   assert.equal(await sceneButtons.count(), 3, 'The hero must expose three deliberate campus scene choices');
   assert.equal(await page.locator('#bycSceneImage').getAttribute('src'), '/images/campus-redesign/chessboard-students.jpg');
@@ -57,7 +58,7 @@ async function runCase(browser, width, reducedMotion) {
   for (let index = 0; index < 7; index++) {
     const image = cards.nth(index).locator('img');
     await cards.nth(index).scrollIntoViewIfNeeded();
-    await page.waitForFunction(i => { const img = document.querySelectorAll('[data-helix-story] .byc-helix-card img')[i]; return img && img.complete && img.naturalWidth === 120; }, index, { timeout: 5000 });
+    await page.waitForFunction(i => { const img = document.querySelectorAll('[data-helix-story] .byc-helix-card img')[i]; return img && img.complete && img.naturalWidth === 960; }, index, { timeout: 5000 });
   }
   await page.locator('.byc-helix-stage').evaluate(element => { element.scrollLeft = 0; });
   const data = await cards.evaluateAll(nodes => nodes.map(node => {
@@ -69,8 +70,8 @@ async function runCase(browser, width, reducedMotion) {
     assert.ok(resolve(card.href), 'Scene destination must exist in the exported route set: ' + card.href);
     assert.ok(card.src && card.src.startsWith('/images/campus-redesign/'), 'Every scene must use a supplied campus photo variant');
     assert.ok(card.alt && card.alt.trim(), 'Every campus photo needs descriptive alternative text');
-    assert.equal(card.width, 120, 'Ribbon images must retain their optimized intrinsic width');
-    assert.equal(card.height, 160, 'Ribbon images must retain their optimized intrinsic height');
+    assert.equal(card.width, 960, 'Ribbon images must retain their full-resolution intrinsic width');
+    assert.equal(card.height, 1280, 'Ribbon images must retain their full-resolution intrinsic height');
     assert.ok(card.focusable, 'Every scene link must be keyboard focusable');
   }
   assert.equal(await page.locator('.byc-route-index a').count(), 6, 'The campus story must resolve into six useful public destinations');
@@ -87,6 +88,19 @@ async function runCase(browser, width, reducedMotion) {
     assert.equal(motion.opacity, '1', 'Reduced-motion users must see all content immediately');
     assert.equal(motion.transform, 'none', 'Reduced-motion users must not receive 3D transforms');
   }
+  const sizes=await cards.evaluateAll(nodes=>nodes.map(n=>n.querySelector('img').clientWidth));
+  assert.ok(sizes.every(w=>w>=(innerMinimum())), 'Larger portrait cards must remain readable: '+sizes);
+  function innerMinimum(){return width<=740?210:width>=1280?200:150;}
+  const evening=page.locator('.byc-nightfall img');
+  assert.equal(await evening.count(),2);
+  for(const photo of await evening.all()){
+    await photo.scrollIntoViewIfNeeded();
+    await photo.evaluate(img=>img.decode());
+    const box=await photo.evaluate(img=>[img.clientWidth,img.clientHeight,img.naturalWidth,img.naturalHeight,getComputedStyle(img).objectFit]);
+    assert.equal(box[4],'contain');
+    assert.ok(box[0]>=245 && Math.abs(box[0]/box[1]-box[2]/box[3])<.006,'Full uncropped evening image '+box);
+  }
+  if(width===1440||width===390)await page.locator('.byc-nightfall').screenshot({path:path.join(out,'evening-'+width+'.png')});
   await cards.first().focus();
   assert.equal(await cards.first().evaluate(node => document.activeElement === node), true, 'Ribbon links must accept keyboard focus');
   if (width === 1440) await page.screenshot({ path: path.join(out, 'homepage-ribbon-desktop.png'), fullPage: true, animations: 'disabled' });
@@ -102,6 +116,9 @@ async function main() {
     const tracked = require('node:child_process').execFileSync('git', ['ls-files','--stage','-z'], { cwd:path.resolve(__dirname, '..'), encoding:'utf8', maxBuffer:32*1024*1024 });
     const blocked = tracked.split('\0').filter(row => retired.has(row.split(' ')[1])).map(row => row.split('\t')[1]);
     assert.deepEqual(blocked, [], 'Remove retired photographs from every tracked directory');
+  }
+  for(const name of fs.readdirSync(root,{recursive:true})){
+    if(name.endsWith('.html'))assert.ok(!fs.readFileSync(path.join(root,name),'utf8').includes('STATIC UI PREVIEW'), 'Banner returned in '+name);
   }
   await new Promise(resolveListen => server.listen(0, '127.0.0.1', resolveListen));
   base = 'http://127.0.0.1:' + server.address().port;

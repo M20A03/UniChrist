@@ -42,6 +42,17 @@ public sealed class Phase2MySqlTests
             await Phase2Schema.ApplyAsync(db);
             await Phase2Schema.ApplyAsync(db);
             await Phase2Schema.CheckAsync(db);
+            // Model the previous release in the disposable CI schema. An older database
+            // should fail readiness without leaking details, until additive setup runs.
+            Assert.Equal("unichrist_phase2_ci", db.Database.GetDbConnection().Database);
+            await db.Database.ExecuteSqlRawAsync("DROP TABLE IF EXISTS phase3_class_notices");
+            using var missingNoticeTable = await client.GetAsync("/health/ready");
+            Assert.Equal(HttpStatusCode.ServiceUnavailable,missingNoticeTable.StatusCode);
+            Assert.Equal("{\"status\":\"not_ready\"}",await missingNoticeTable.Content.ReadAsStringAsync());
+            Assert.Equal(HttpStatusCode.OK,(await client.GetAsync("/health/live")).StatusCode);
+            await Phase2Schema.ApplyAsync(db);
+            await Phase2Schema.ApplyAsync(db);
+            await Phase2Schema.CheckAsync(db);
             var passwords = scope.ServiceProvider.GetRequiredService<IPasswordService>();
             var studentRole = await db.Roles.FirstOrDefaultAsync(x => x.RoleName == "STUDENT") ?? new Role { RoleName = "STUDENT" };
             var facultyRole = await db.Roles.FirstOrDefaultAsync(x => x.RoleName == "FACULTY") ?? new Role { RoleName = "FACULTY" };
