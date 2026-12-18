@@ -86,8 +86,12 @@ async function main(){
    const loaded=await zoom.locator('img').evaluateAll(images=>images.filter(i=>i.complete&&i.naturalWidth>0).length);
    assert.equal(loaded,7,'all seven campus preview images should load');
    if(width>760){
-    await page.evaluate(()=>{const r=document.querySelector('[data-campus-zoom]');window.scrollTo(0,r.offsetTop+r.offsetHeight*.4);});
-    await page.waitForTimeout(120);
+    await page.evaluate(()=>{
+     document.documentElement.style.scrollBehavior='auto';
+     const root=document.querySelector('[data-campus-zoom]'),rect=root.getBoundingClientRect();
+     window.scrollTo(0,rect.top+window.scrollY+rect.height*.4);
+    });
+    await page.waitForFunction(()=>document.querySelector('[data-campus-zoom] .campus-zoom-layer')?.style.transform.includes('translate3d'),null,{timeout:5000});
     assert.ok(await zoom.locator('.campus-zoom-layer').first().evaluate(el=>el.style.transform.includes('translate3d')),'desktop zoom layers should respond to scroll');
    }
    assert.equal(await page.locator('.media-gallery-item').count(),4,'original credited gallery should remain available');
