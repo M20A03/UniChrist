@@ -83,7 +83,7 @@ namespace UniChristBackend.Services
                             : "Location not shared",
                         CabinRoomNumber = cabinDesc,
                         ConsultationHours = faculty.ConsultationHours,
-                        LastUpdatedMessage = "Faculty-reported availability override"
+                        LastUpdatedMessage = $"Faculty-reported availability until {activeOverride.OverrideDate.Add(activeOverride.EndTime):dd MMM HH:mm} IST"
                     });
                     continue;
                 }

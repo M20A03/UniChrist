@@ -94,3 +94,7 @@ Follow-up in /student/forms and /faculty/requests adds a filtered live queue and
 ## Private announcements · 18 December 2026
 
 The owner chose assigned faculty publishing to enrolled students, with edits and withdrawal by the author alone. Use the existing timetable and active department/section roster. Only original recipients who remain eligible can read the message. Public news remains independent. The new table is part of the existing explicit additive schema path. Do not change production configuration or production data. Check the isolated browser job for edits, withdrawal, inbox totals and direct-link denial before crediting this work. The next checklist items include location expiry, service contention, visual inspection, accessibility and release evidence.
+
+## Live service follow-up
+
+[Isolated run at 0790ea6](https://github.com/M20A03/UniChrist/actions/runs/50320883673) passed private publication, editing, withdrawal, cross-section and non-author denial, direct links, inbox counts and public isolation. The newest batch extends /student/resources, /student/faculty and /student/grievance through scoped partial updates and tests parking contention. Verify the current HTTP run. Next review assigned vendor and stock contention, other campus service workflows, resilience and outstanding visual states.

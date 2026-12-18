@@ -5,14 +5,14 @@
     ViewData["Title"] = "Availability & Location Overrides";
     var rooms = ViewBag.Rooms as List<CampusRoom> ?? new List<CampusRoom>();
 }
-<section class="uw-intro"><div><span class="uw-kicker">Faculty workspace / UniChrist</span><h1>Availability &amp; schedule</h1><p>Manage schedule-based availability, not personal location tracking.</p><a class="uc-btn uc-btn-gold" href="/faculty/timetable">Teaching schedule →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-location-dot"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Review schedule-based presence</span></div><div><b>02</b><span>Choose an availability override</span></div><div><b>03</b><span>Confirm scope and duration</span></div></div>
-
+<section class="uw-intro"><div><span class="uw-kicker">Teaching</span><h1>My availability</h1><p>Share a temporary status with students. Your timetable and class attendance stay unchanged. All times are in IST.</p></div></section>
+@if(TempData["Error"] is string problem){<p class="uc-alert" role="alert">@problem</p>}
 @if (TempData["Success"] != null)
 {
     <div style="background:#DCFCE7; border:1px solid #86EFAC; color:#166534; padding:12px 16px; border-radius:4px; margin-bottom:16px; font-size:13px;">@TempData["Success"]</div>
 }
 
-<div style="display:grid; grid-template-columns:1fr 1.5fr; gap:20px; align-items:start;">
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:20px; align-items:start;">
     <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:22px;">
         <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Set Availability Override</h2>
         <form method="post" action="/faculty/location/override">
@@ -29,7 +29,7 @@
             <div style="margin-bottom:12px;">
                 <label for="assignedRoomId" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Room (Optional)</label>
                 <select id="assignedRoomId" name="assignedRoomId" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px;">
-                    <option value="">Default Cabin</option>
+                    <option value="">Do not share a room</option>
                     @foreach (var r in rooms)
                     {
                         <option value="@r.RoomId">@r.RoomNumber</option>
@@ -42,15 +42,15 @@
             </div>
             <div style="margin-bottom:14px;">
                 <label for="notes" style="display:block; font-size:12px; font-weight:600; color:#475569; margin-bottom:4px;">Notes</label>
-                <input id="notes" name="notes" placeholder="e.g. Department Board Meeting" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px; box-sizing:border-box;" />
+                <p id="private-note">Private note. Students see only your availability and the room you choose to share.</p><input id="notes" name="notes" maxlength="255" aria-describedby="private-note" placeholder="e.g. Department Board Meeting" style="width:100%; padding:8px; border:1px solid #CBD5E1; border-radius:4px; font-size:13px; box-sizing:border-box;" />
             </div>
             <button type="submit" style="width:100%; background:#0B2343; color:#FFFFFF; border:none; border-radius:4px; padding:10px; font-size:13px; font-weight:600; cursor:pointer;">Update My Status</button>
         </form>
     </div>
 
     <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:6px; padding:20px;">
-        <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Schedule-based availability</h2>
-        <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
+        <h2 style="font-family:'Source Serif 4', serif; font-size:18px; color:#0B2343; margin-top:0;">Student view of availability</h2>
+        <table style="width:100%;overflow-wrap:anywhere;table-layout:fixed; border-collapse:collapse; font-size:13px; text-align:left;">
             <thead>
                 <tr style="background:#F8FAFC; border-bottom:1px solid #E2E8F0; color:#475569;">
                     <th style="padding:10px;">Faculty</th>
@@ -64,7 +64,7 @@
                     <tr style="border-bottom:1px solid #F1F5F9;">
                         <td style="padding:10px; font-weight:600;">@f.FacultyName</td>
                         <td style="padding:10px;">@f.StatusBadge</td>
-                        <td style="padding:10px;">@f.CurrentLocationDescription</td>
+                        <td style="padding:10px;">@f.CurrentLocationDescription<br /><small>@f.LastUpdatedMessage</small></td>
                     </tr>
                 }
             </tbody>

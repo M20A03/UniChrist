@@ -313,11 +313,31 @@ async function main(){
   await go(studentOther,'/student/map?room=CI');
   assert.equal(await studentOther.locator('#mapSearch').inputValue(),'CI');
   completed.push('Course and term filters, 85% estimate, weighted grade estimate, student timetable, exam filter and map search');
+  {
+   // Exercise the existing time lookup after the override window without changing the server clock.
+   await go(studentOther,'/student/faculty?search=CI-FACULTY');
+   await go(faculty,'/faculty/location');
+   const started=Date.now();
+   await formAction(faculty,'/faculty/location/override',{statusType:'IN_MEETING',assignedRoomId:roomId,notes:'CI private planning note',durationMinutes:15});
+   const preview=faculty.locator('tr').filter({hasText:'CI-FACULTY'});
+   assert.match(await preview.innerText(),/IN_MEETING/);
+   const lookup=studentOther.locator('[data-study-results] tr').filter({hasText:'CI-FACULTY'});
+   await lookup.filter({hasText:'IN_MEETING'}).waitFor({timeout:12000});
+   const elapsed=Date.now()-started;
+   assert.match(await lookup.innerText(),/CI-ROOM/);
+   assert.ok(!(await studentOther.content()).includes('CI private planning note'));
+   const later=new Date(Date.now()+346*60000);
+   const day=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'][later.getUTCDay()];
+   await go(studentOther,'/student/faculty?search=CI-FACULTY&day='+day+'&time='+later.toISOString().slice(11,16));
+   assert.doesNotMatch(await lookup.innerText(),/IN_MEETING/);
+   assert.match(await lookup.innerText(),/AVAILABLE|IN_CLASS/);
+   completed.push('Availability reached student in '+elapsed+' ms, private note absent and time lookup after the 15-minute window returned to schedule');
+  }
   // Track a published class resource through withdrawal without opening any third-party site.
+  await go(studentOther,'/student/resources');
   await go(faculty,'/faculty/resources');
   await formAction(faculty,'/faculty/resources',{scheduleId,title:'CI resource',kind:'NOTES',url:'https://christuniversity.in/'});
   await feedback(faculty,'Resource published.');
-  await go(studentOther,'/student/resources');
   const resource=studentOther.locator('article[data-course="CI101"] a').first();
   const resourcePath=await resource.getAttribute('href');
   assert.ok(resourcePath.startsWith('/student/resources/'));
@@ -327,7 +347,7 @@ async function main(){
   await submit(faculty,faculty.locator('form[action="/faculty/resources/withdraw"]').first());
   await feedback(faculty,'Resource withdrawn.');
   assert.equal((await studentOther.request.get(base+resourcePath,{maxRedirects:0})).status(),404);
-  await studentOther.reload({waitUntil:'domcontentloaded'});
+  await resource.waitFor({state:'detached',timeout:12000});
   assert.equal(await resource.count(),0);
   completed.push('Class resource available to assigned student and denied after withdrawal');
   // Private notices use the existing department and section roster, never the public catalogue.
@@ -361,6 +381,7 @@ async function main(){
    const direct=base+reader+'/'+id;
    assert.equal((await student.request.get(direct)).status(),200);
    assert.equal((await outside.request.get(direct)).status(),404);
+   assert.equal((await outside.request.get(base+resourcePath,{maxRedirects:0})).status(),404);
    assert.equal(await outside.locator('#class-messages article').count(),0);
    assert.equal((await feed(outside)).notifications.some(item=>item.kind==='CLASS'),false);
    const unread=await feed(studentOther);
@@ -407,6 +428,53 @@ async function main(){
   await go(studentOther,'/student/grievance');
   assert.equal((await studentOther.locator('body').innerText()).includes('CI network request'),false);
   completed.push('Grievance creation and private student history');
+  {
+   await go(faculty,'/faculty/grievances');
+   const ticket=faculty.locator('tr').filter({hasText:'CI network request'});
+   const history=student.locator('[data-ticket]').filter({hasText:'CI network request'});
+   const draft=student.locator('form[action="/student/grievance"] [name=ticketSubject]');
+   await draft.fill('Another unsent issue');
+   for (const status of ['IN_PROGRESS','RESOLVED']){
+    const form=ticket.locator('form');
+    await fill(form,{newStatus:status,resolutionNotes:status==='RESOLVED'?'CI connection restored':''});
+    await submit(faculty,form);
+    await history.locator('[data-ticket-status]').filter({hasText:status}).waitFor({timeout:12500});
+   }
+   assert.equal(await draft.inputValue(),'Another unsent issue');
+   assert.match(await history.innerText(),/CI connection restored/);
+   await history.locator('summary').click();
+   assert.match(await history.innerText(),/PENDING[\s\S]*IN_PROGRESS[\s\S]*RESOLVED/);
+   assert.ok(!(await history.innerText()).includes('Ticket submitted by student.'));
+   await go(student,'/notifications');
+   await feedback(student,'Grievance updated: RESOLVED');
+   completed.push('Department grievance progressed to resolution, student history and inbox matched, staff audit text excluded and draft retained');
+  }
+  {
+   const peers=[student,studentOther], route='/student/parking/reservations';
+   const registrations=['CIWIN100','CIWIN200'];
+   await Promise.all(peers.map(async (page,i)=>{
+    await go(page,route+'?day='+tomorrow+'&hour=13');
+    const form=page.locator('form[action="'+route+'"][method=post]');
+    await selectLabel(form,'slotId','CI-SLOT · FOUR_WHEELER');
+    await fill(form,{vehicleType:'FOUR_WHEELER',registration:registrations[i]});
+   }));
+   await Promise.all(peers.map(page=>submit(page,page.locator('form[action="'+route+'"][method=post]'))));
+   const active=page=>page.locator('article').filter({hasText:/CIWIN/}).filter({hasText:'RESERVED'});
+   const totals=await Promise.all(peers.map(p=>active(p).count()));
+   assert.equal(totals[0]+totals[1],1);
+   const owner=peers[totals.indexOf(1)],loser=peers[totals.indexOf(0)];
+   const reservation=await active(owner).locator('input[name=id]').inputValue();
+   const csrf=await loser.locator('input[name=__RequestVerificationToken]').first().inputValue();
+   const denied=await loser.request.post(base+'/parking/reservations/cancel',{form:{id:reservation,__RequestVerificationToken:csrf}});
+   assert.ok((await denied.text()).includes('Reservation not found or no longer cancellable'));
+   await go(admin,'/admin/parking/reservations');
+   assert.equal(await active(admin).count(),1);
+   await submit(owner,active(owner).locator('form'));
+   await feedback(owner,'Reservation cancelled.');
+   await admin.reload({waitUntil:'domcontentloaded'});
+   assert.equal(await active(admin).count(),0);
+   completed.push('Simultaneous requests for the same parking interval produced one booking, non-owner refused and owner cancellation reconciled with staff');
+  }
   const desk=await newPage();
   await login(desk,'CI-PRINT','/printing/desk');
   await go(student,'/student/printing');

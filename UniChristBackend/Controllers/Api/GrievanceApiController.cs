@@ -20,12 +20,21 @@ namespace UniChristBackend.Controllers.Api
 
         [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme)]
         [HttpGet]
-                public async Task<IActionResult> GetGrievances([FromQuery] string? status = null, [FromQuery] int? studentId = null)
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+        public async Task<IActionResult> GetGrievances([FromQuery] string? status = null, [FromQuery] int? studentId = null)
         {
             if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var actor) || actor <= 0) return Unauthorized();
             if (!User.IsInRole("ADMIN")) { if (!User.IsInRole("STUDENT")) return Forbid(BearerTokenDefaults.AuthenticationScheme); studentId = actor; }
             var list = await _grievanceService.GetGrievancesAsync(status, studentId);
-            return Ok(list);
+            if (User.IsInRole("ADMIN")) return Ok(list);
+            // Return only the student's ticket and public timeline. Never serialise staff or audit comments.
+            return Ok(list.Select(g => new {
+                g.TicketId, g.StudentId, g.Category, g.RoomId, g.TicketSubject, g.Description,
+                g.Priority, g.Status, g.CreatedAt, g.ResolvedAt,
+                ResolutionNotes = g.Status is "RESOLVED" or "CLOSED" ? g.ResolutionNotes : null,
+                AuditLogs = g.AuditLogs.OrderBy(e => e.ActionTimestamp).ThenBy(e => e.LogId)
+                    .Select(e => new { e.TicketId, e.PreviousStatus, e.NewStatus, e.ActionTimestamp })
+            }));
         }
 
         [Authorize(AuthenticationSchemes = BearerTokenDefaults.AuthenticationScheme)]

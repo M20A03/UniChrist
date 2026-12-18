@@ -7,7 +7,7 @@
     let running=false, expired=false, timer, failures=0, lastId=null, hasBaseline=false, lastSignature="", lastUnread=null, connected=false;
     const changed=root.querySelector("[data-live-changed]");
     const safePath=value=>typeof value==="string"&&/^\/(student|faculty|hod|admin|vendor|security|medical|printing)\/[a-z0-9/-]+$/.test(value);
-    const refreshInterval = (document.querySelector("[data-academic-live]") || document.querySelector("[data-class-board]")) ? 4000 : 15000;
+    const refreshInterval = (document.querySelector("[data-academic-live]") || document.querySelector("[data-class-board], [data-study-results]")) ? 4000 : 15000;
     function render(data){
         if(!Number.isInteger(data.unread)||!Array.isArray(data.metrics)||!Array.isArray(data.notifications))throw Error("Invalid feed");
         unread.textContent=data.unread>99?"99+":String(data.unread);
@@ -55,6 +55,7 @@
             if(!response.ok||!response.headers.get("content-type")?.includes("application/json"))throw Error("Feed unavailable");
             render(await response.json());failures=0;
             if(document.querySelector("[data-class-board]"))document.dispatchEvent(new CustomEvent("unichrist:class-refresh"));
+            if(document.querySelector("[data-study-results]"))document.dispatchEvent(new CustomEvent("unichrist:study-refresh"));
         }catch{failures=Math.min(3,failures+1);connected=false;status.textContent="Connection unavailable · showing last loaded data. Retrying automatically.";}
         finally{clearTimeout(timeout);running=false;refresh.disabled=expired;schedule();}
     }

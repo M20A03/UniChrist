@@ -3,8 +3,8 @@
     Layout = "_FacultyLayout";
     ViewData["Title"] = "Assigned Grievances";
 }
-<section class="uw-intro"><div><span class="uw-kicker">Faculty workspace / UniChrist</span><h1>Assigned student concerns</h1><p>Review assigned concerns and act within your existing authorized queue.</p><a class="uc-btn uc-btn-gold" href="/faculty/dashboard">Faculty overview →</a></div><div class="uw-art" aria-hidden="true"><div class="uw-object"><i class="fa-solid fa-life-ring"></i></div></div></section><div class="uw-steps" aria-label="Workflow guidance"><div><b>01</b><span>Inspect assigned ticket</span></div><div><b>02</b><span>Review current status</span></div><div><b>03</b><span>Use the authorized update action</span></div></div>
-
+<section class="uw-intro"><div><span class="uw-kicker">Department support</span><h1>Student concerns</h1><p>Review tickets in your department. Students can read the resolution you enter when resolving or closing a ticket.</p></div></section>
+@if(TempData["Error"] is string error){<p class="uc-alert" role="alert">@error</p>}
 @if (TempData["Success"] != null)
 {
     <div style="background:#DCFCE7; border:1px solid #86EFAC; color:#166534; padding:12px 16px; border-radius:4px; margin-bottom:16px; font-size:13px;">@TempData["Success"]</div>
@@ -27,17 +27,17 @@
                 <tr style="border-bottom:1px solid #F1F5F9;">
                     <td style="padding:10px; font-weight:700;">#@g.TicketId</td>
                     <td style="padding:10px;"><strong>@g.TicketSubject</strong><br /><span style="font-size:12px; color:#64748B;">@g.Description</span></td>
-                    <td style="padding:10px;">@g.Status (@g.Priority)</td>
+                    <td style="padding:10px;">@g.Status (@g.Priority)<br />@g.ResolutionNotes</td>
                     <td style="padding:10px;">
-                        <form method="post" action="/faculty/grievances/update" style="display:flex; gap:6px;">
+                        <form method="post" action="/faculty/grievances/update" style="display:flex;flex-wrap:wrap;gap:8px">
                             @Html.AntiForgeryToken()
                             <input type="hidden" name="ticketId" value="@g.TicketId" />
-                            <select name="newStatus" style="padding:5px; border:1px solid #CBD5E1; border-radius:4px; font-size:12px;">
+                            <select aria-label="Status for ticket @g.TicketId" name="newStatus" style="padding:5px; border:1px solid #CBD5E1; border-radius:4px; font-size:12px;">
                                 <option value="IN_PROGRESS">IN_PROGRESS</option>
                                 <option value="RESOLVED">RESOLVED</option>
                                 <option value="CLOSED">CLOSED</option>
                             </select>
-                            <input type="text" name="resolutionNotes" placeholder="Notes" style="padding:5px; border:1px solid #CBD5E1; border-radius:4px; font-size:12px;" />
+                            <input type="text" name="resolutionNotes" maxlength="4000" aria-label="Student-facing resolution for ticket @g.TicketId" placeholder="Resolution for the student" style="padding:5px; border:1px solid #CBD5E1; border-radius:4px; font-size:12px;" />
                             <button type="submit" style="background:#0B2343; color:#FFFFFF; border:none; border-radius:4px; padding:5px 10px; font-size:12px; cursor:pointer;">Save</button>
                         </form>
                     </td>

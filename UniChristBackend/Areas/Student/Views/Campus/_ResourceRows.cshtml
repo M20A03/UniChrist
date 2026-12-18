@@ -1,0 +1,11 @@
+@model List<UniChristBackend.Models.AcademicResourceLink>
+<div data-study-results>
+    @foreach(var row in Model){
+        var date = row.CreatedAt.AddMinutes(330);
+        <article class="study-slot" data-course="@row.Schedule?.CourseCode" data-kind="@row.Kind" data-date="@date.ToString("yyyy-MM-dd")">
+          <div>@row.Schedule?.CourseCode · @row.Kind<br>@date.ToString("dd MMM yyyy")</div>
+          <div><strong>@row.Title</strong><br>@row.Schedule?.Faculty?.User?.FullName</div>
+          <a href="/student/resources/@row.Id/open" target="_blank" rel="noopener noreferrer">Open resource ↗</a>
+        </article>
+    }
+</div>

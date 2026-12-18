@@ -1,0 +1,23 @@
+@model List<UniChristBackend.Models.Grievance>
+<div data-study-results style="padding:1rem;overflow-wrap:anywhere">
+    <h2>My requests</h2>
+    <p>@Model.Count(g => g.Status != "RESOLVED" && g.Status != "CLOSED" && g.Status != "REJECTED") open · @Model.Count total</p>
+    @if (Model.Count == 0) { <p>You have no submitted grievance tickets.</p> }
+    @foreach (var ticket in Model) {
+        <article data-ticket="@ticket.TicketId" style="border-top:1px solid #dce3e8;padding-block:1rem">
+            <span class="uw-kicker">#@ticket.TicketId · @ticket.Category · @ticket.Priority</span>
+            <h3>@ticket.TicketSubject</h3>
+            <strong data-ticket-status>@ticket.Status</strong>
+            @if ((ticket.Status == "RESOLVED" || ticket.Status == "CLOSED") && !string.IsNullOrWhiteSpace(ticket.ResolutionNotes)){
+                <p><strong>Resolution</strong> @ticket.ResolutionNotes</p>
+            }
+            <details><summary>Request history</summary>
+              <ol>
+                @foreach (var entry in ticket.AuditLogs.OrderBy(e => e.ActionTimestamp).ThenBy(e => e.LogId)){
+                    <li>@entry.NewStatus · @entry.ActionTimestamp.AddMinutes(330).ToString("dd MMM yyyy, h:mm tt") IST</li>
+                }
+              </ol>
+            </details>
+        </article>
+    }
+</div>

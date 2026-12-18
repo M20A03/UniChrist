@@ -36,7 +36,7 @@ namespace UniChristBackend.Areas.Student.Controllers
                 ViewBag.TodayClasses=await _context.FacultyTimetables.AsNoTracking().Include(t=>t.Room).Include(t=>t.Faculty).ThenInclude(f=>f!.User).Where(t=>t.Faculty!.User!.IsActive && t.DayOfWeek==today && _context.Students.Any(s=>s.StudentId==userId && s.ClassSection==t.ClassSection && s.DeptId==t.Faculty!.DeptId)).OrderBy(t=>t.StartTime).ToListAsync();
                 ViewBag.AvailableParking = await _context.ParkingSlots.CountAsync(s => !s.IsOccupied);
                 ViewBag.TotalParking = await _context.ParkingSlots.CountAsync();
-                ViewBag.OpenGrievances = await _context.Grievances.CountAsync(g => g.StudentId == userId && g.Status != "RESOLVED" && g.Status != "CLOSED");
+                ViewBag.OpenGrievances = await _context.Grievances.CountAsync(g => g.StudentId == userId && g.Status != "RESOLVED" && g.Status != "CLOSED" && g.Status != "REJECTED");
                 ViewBag.RecentOrders = await _context.CafeteriaOrders
                     .Include(o => o.Vendor)
                     .Where(o => o.UserId == userId)
@@ -128,6 +128,7 @@ namespace UniChristBackend.Areas.Student.Controllers
         private int CurrentUserId => int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : 0;
 
         [HttpGet("/student/timetable")]
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         [HttpGet("/student/faculty")]
         [HttpGet("/Student/Campus/Timetable")]
         public async Task<IActionResult> Timetable(string? day = null, string? time = null, string? search = null)
@@ -136,6 +137,7 @@ namespace UniChristBackend.Areas.Student.Controllers
             try
             {
                 facultyLocations = await _facultyService.GetLiveFacultyLocationsAsync(day, time, search);
+                if (Request.Query["fragment"] == "rows") return PartialView("_Lookup", facultyLocations);
                 var studentId = CurrentUserId;
                 ViewBag.MyWeek = await _context.FacultyTimetables.AsNoTracking()
                     .Include(t => t.Room).Include(t => t.Faculty).ThenInclude(f => f!.User)
@@ -199,14 +201,16 @@ namespace UniChristBackend.Areas.Student.Controllers
             var ok=await _cafeteriaService.UpdateOrderStatusAsync(id,"CANCELLED",studentActor:CurrentUserId);TempData[ok?"Success":"Error"]=ok?"Order cancelled.":"Cancellation unavailable.";return RedirectToAction(nameof(Cafeteria));
         }
 
+        [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
         [HttpGet("/student/grievance")]
         [HttpGet("/Student/Campus/Grievance")]
         public async Task<IActionResult> Grievance()
         {
             try
             {
-                ViewBag.Rooms = await _context.CampusRooms.Include(r => r.Block).OrderBy(r => r.RoomNumber).ToListAsync();
                 var tickets = await _grievanceService.GetGrievancesAsync(studentId: CurrentUserId);
+                if (Request.Query["fragment"] == "rows") return PartialView("_Tickets", tickets);
+                ViewBag.Rooms = await _context.CampusRooms.Include(r => r.Block).OrderBy(r => r.RoomNumber).ToListAsync();
                 return View(tickets);
             }
             catch (Exception) when (_env.IsDevelopment())
@@ -320,7 +324,12 @@ namespace UniChristBackend.Areas.Student.Controllers
 
         [HttpGet("/student/resources")]
         [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-        public async Task<IActionResult> Resources([FromServices] ProjectDocumentService docs,CancellationToken ct)=>View(await docs.ResourcesAsync(CurrentUserId,ct));
+        public async Task<IActionResult> Resources([FromServices] ProjectDocumentService docs,CancellationToken ct)
+        {
+            var rows = await docs.ResourcesAsync(CurrentUserId,ct);
+            if (Request.Query["fragment"] == "rows") return PartialView("_ResourceRows", rows);
+            return View(rows);
+        }
 
         [HttpGet("/student/examinations")]
         public IActionResult Examinations() => View();
