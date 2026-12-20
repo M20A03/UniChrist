@@ -1,18 +1,190 @@
 @model UniChristBackend.Models.DepartmentAnalytics
-@{ Layout="_HodLayout"; ViewData["Title"]="Department academic reports"; }
-<section class="uw-intro"><div><h1>Department academic reports</h1><p>Database-backed records restricted to your assigned department. Scores are recorded assessment totals, not official grades.</p></div></section>
-@if(TempData["Success"] is string success){<p role="status">@success</p>}
-@if(TempData["Error"] is string error){<p role="alert">@error</p>}
-<section class="uc-card"><h2>Student roster</h2>
-@if(Model.Students.Count==0){<p>No department students.</p>}
-<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Project ID</th><th>Name</th><th>Department</th><th>Section</th><th>Semester</th><th>Active</th></tr></thead><tbody>
-@foreach(var s in Model.Students){<tr><td>@s.RegisterNumber</td><td>@s.Name</td><td>@s.Department</td><td>@s.Section</td><td>@s.Semester</td><td>@(s.Active?"Yes":"No")</td></tr>}
-</tbody></table></div></section>
-<section class="uc-card"><h2>Attendance</h2>@if(Model.Attendance.Count==0){<p>No attendance records.</p>}
-@foreach(var row in Model.Attendance){<p>@row.Course · @row.Present / @row.Total marked present · @(row.Total==0?"—":(100m*row.Present/row.Total).ToString("F1")+"%")</p>}</section>
-<section class="uc-card"><h2>Assessment summaries</h2>@if(Model.Scores.Count==0){<p>No assessment records.</p>}
-@foreach(var row in Model.Scores){<p>@row.Course · @row.Term · @row.Count records · @(row.Maximum==0?"—":(100m*row.Earned/row.Maximum).ToString("F1")+"%") weighted recorded score</p>}</section>
-<section class="uc-card"><h2>Leave review</h2>@if(Model.Leave.Count==0){<p>No requests in your department.</p>}
-@foreach(var row in Model.Leave){<article><h3>#@row.RequestId · @row.StudentName</h3><p>@row.AbsenceDate · @row.FormType · @row.Status</p><p>@row.Reason</p><p>@row.ReviewNote</p>
-@if(row.Status=="PENDING"){<form action="/hod/analytics/review" method="post">@Html.AntiForgeryToken()<input type="hidden" name="requestId" value="@row.RequestId"/><label class="uc-label">Review note<textarea class="uc-textarea" name="note" maxlength="500"></textarea></label><button class="uc-btn uc-btn-primary" name="decision" value="APPROVED">Approve</button> <button class="uc-btn uc-btn-outline" name="decision" value="REJECTED">Reject</button></form>}</article>}
-</section>
+@{
+    Layout = "_HodLayout";
+    ViewData["Title"] = "Department academic reports";
+    var pendingLeaves = Model.Leave.Count(l => l.Status == "PENDING");
+}
+<div class="pf-page">
+    <section class="uw-intro">
+        <div>
+            <span class="uw-kicker">HOD workspace / Departmental Reports</span>
+            <h1>Department academic reports</h1>
+            <p>Database-backed records restricted to your assigned department. Scores are recorded assessment totals, not official grades.</p>
+        </div>
+    </section>
+
+    @if (TempData["Success"] is string success) { <p class="pf-alert-success" role="status">@success</p> }
+    @if (TempData["Error"] is string error) { <p class="pf-alert-error" role="alert">@error</p> }
+
+    <section class="pf-kpi-strip" aria-label="Department analytics summary">
+        <div class="pf-kpi"><span class="pf-kpi-label">Department Students</span><span class="pf-kpi-value">@Model.Students.Count</span></div>
+        <div class="pf-kpi pf-kpi-blue"><span class="pf-kpi-label">Attendance Courses</span><span class="pf-kpi-value">@Model.Attendance.Count</span></div>
+        <div class="pf-kpi pf-kpi-blue"><span class="pf-kpi-label">Assessment Summaries</span><span class="pf-kpi-value">@Model.Scores.Count</span></div>
+        <div class="pf-kpi pf-kpi-gold"><span class="pf-kpi-label">Pending Leave Reviews</span><span class="pf-kpi-value">@pendingLeaves</span></div>
+    </section>
+
+    <section class="pf-panel">
+        <div class="pf-panel-head">
+            <h2 class="pf-panel-title">Student roster</h2>
+            <span data-pf-count="hod-students" role="status" class="pf-badge pf-badge-neutral">@Model.Students.Count</span>
+        </div>
+        @if (Model.Students.Count == 0)
+        {
+            <div class="pf-empty">No department students found.</div>
+        }
+        else
+        {
+            <div class="pf-toolbar">
+                <label for="hod-student-search" class="skip-link">Search student roster</label>
+                <input id="hod-student-search" type="search" class="uc-input pf-search" placeholder="Search by ID, name, or section..." data-pf-filter="hod-students" />
+            </div>
+            <div class="uc-table-wrap">
+                <table class="uc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Project ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">Section</th>
+                            <th scope="col">Semester</th>
+                            <th scope="col">Active</th>
+                        </tr>
+                    </thead>
+                    <tbody id="hod-students">
+                        @foreach (var s in Model.Students)
+                        {
+                            <tr data-pf-item data-pf-search="@($"{s.RegisterNumber} {s.Name} {s.Department} {s.Section}")">
+                                <td>@s.RegisterNumber</td>
+                                <td><strong>@s.Name</strong></td>
+                                <td>@s.Department</td>
+                                <td>@s.Section</td>
+                                <td>@s.Semester</td>
+                                <td><span class="pf-badge @(s.Active ? "pf-badge-approved" : "pf-badge-closed")">@(s.Active ? "Yes" : "No")</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <div class="pf-grid-2">
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">Attendance</h2>
+                <span class="pf-badge pf-badge-neutral">@Model.Attendance.Count</span>
+            </div>
+            @if (Model.Attendance.Count == 0)
+            {
+                <div class="pf-empty">No attendance records.</div>
+            }
+            else
+            {
+                <div class="pf-list">
+                    @foreach (var row in Model.Attendance)
+                    {
+                        var pct = row.Total == 0 ? (decimal?)null : 100m * row.Present / row.Total;
+                        <div class="pf-row">
+                            <div class="pf-row-main">
+                                <p class="pf-row-title">@row.Course</p>
+                                <p class="pf-row-meta"><span>@row.Present / @row.Total marked present</span></p>
+                            </div>
+                            <span class="pf-badge @(pct >= 85m ? "pf-badge-approved" : pct.HasValue ? "pf-badge-pending" : "pf-badge-neutral")">@(pct.HasValue ? pct.Value.ToString("F1") + "%" : "—")</span>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">Assessment summaries</h2>
+                <span class="pf-badge pf-badge-neutral">@Model.Scores.Count</span>
+            </div>
+            @if (Model.Scores.Count == 0)
+            {
+                <div class="pf-empty">No assessment records.</div>
+            }
+            else
+            {
+                <div class="pf-list">
+                    @foreach (var row in Model.Scores)
+                    {
+                        var pct = row.Maximum == 0 ? "—" : (100m * row.Earned / row.Maximum).ToString("F1") + "%";
+                        <div class="pf-row">
+                            <div class="pf-row-main">
+                                <p class="pf-row-title">@row.Course · @row.Term</p>
+                                <p class="pf-row-meta"><span>@row.Count records</span><span>Weighted recorded score</span></p>
+                            </div>
+                            <span class="pf-badge pf-badge-info">@pct</span>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+
+    <section class="pf-panel">
+        <div class="pf-panel-head">
+            <h2 class="pf-panel-title">Leave review</h2>
+            <span data-pf-count="hod-leaves" role="status" class="pf-badge pf-badge-neutral">@Model.Leave.Count</span>
+        </div>
+        @if (Model.Leave.Count > 0)
+        {
+            <div class="pf-toolbar">
+                <label for="hod-leave-search" class="skip-link">Search leave requests</label>
+                <input id="hod-leave-search" type="search" class="uc-input pf-search" placeholder="Search scholar or reason..." data-pf-filter="hod-leaves" />
+                <label for="hod-leave-status" class="skip-link">Filter by status</label>
+                <select id="hod-leave-status" class="uc-select" style="width:auto;" data-pf-select="hod-leaves">
+                    <option value="ALL">All Statuses</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="APPROVED">APPROVED</option>
+                    <option value="REJECTED">REJECTED</option>
+                </select>
+            </div>
+        }
+        @if (Model.Leave.Count == 0)
+        {
+            <div class="pf-empty">No requests in your department.</div>
+        }
+        else
+        {
+            <div id="hod-leaves" class="pf-list">
+                @foreach (var row in Model.Leave)
+                {
+                    var badge = row.Status == "APPROVED" ? "pf-badge-approved" : row.Status == "REJECTED" ? "pf-badge-rejected" : "pf-badge-pending";
+                    <article class="pf-row" data-pf-item data-pf-kind="@row.Status" data-pf-search="@($"{row.RequestId} {row.StudentName} {row.FormType} {row.Reason}")">
+                        <div class="pf-row-main">
+                            <h3 class="pf-row-title">#@row.RequestId · @row.StudentName</h3>
+                            <p class="pf-row-meta">
+                                <span>@row.AbsenceDate</span>
+                                <span class="pf-badge pf-badge-info">@row.FormType</span>
+                                <span class="pf-badge @badge">@row.Status</span>
+                            </p>
+                            <p style="margin:6px 0 0; font-size:13.5px; color:#182230; overflow-wrap:anywhere;">@row.Reason</p>
+                            @if (!string.IsNullOrWhiteSpace(row.ReviewNote))
+                            {
+                                <p style="margin:4px 0 0; font-size:13px; color:#475569;"><strong>Note:</strong> @row.ReviewNote</p>
+                            }
+                            @if (row.Status == "PENDING")
+                            {
+                                <form action="/hod/analytics/review" method="post" style="margin-top:12px;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="requestId" value="@row.RequestId" />
+                                    <div class="pf-field">
+                                        <label class="uc-label" for="hod-note-@row.RequestId">Review note</label>
+                                        <textarea id="hod-note-@row.RequestId" class="uc-textarea" name="note" maxlength="500"></textarea>
+                                    </div>
+                                    <div class="pf-actions">
+                                        <button class="uc-btn uc-btn-primary" name="decision" value="APPROVED">Approve</button>
+                                        <button class="uc-btn uc-btn-outline" name="decision" value="REJECTED">Reject</button>
+                                    </div>
+                                </form>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+</div>

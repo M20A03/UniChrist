@@ -1,24 +1,109 @@
 @model UniChristBackend.Models.ResourceWorkspace
-@{ Layout="_FacultyLayout"; ViewData["Title"]="Publish academic resources"; }
-<section class="uw-intro"><div><h1>Publish academic resources</h1><p>Publish verified HTTPS links hosted on the official CHRIST domain for your assigned class.</p></div></section>
-@if(TempData["Success"] is string success){<p class="uc-alert" role="status">@success</p>}@if(TempData["Error"] is string error){<p class="uc-alert" role="alert">@error</p>}
-<section class="uc-card"><form action="/faculty/resources" method="post">@Html.AntiForgeryToken()<label for="scheduleId">Assigned class</label><select class="uc-select" id="scheduleId" name="scheduleId" required>@foreach(var slot in Model.Schedules){<option value="@slot.ScheduleId">@slot.CourseCode · @slot.ClassSection</option>}</select>
-<label for="title">Title</label><input class="uc-input" id="title" name="title" maxlength="160" required/>
-<label for="kind">Type</label><select class="uc-select" id="kind" name="kind"><option>NOTES</option><option>PYQ</option><option>SYLLABUS</option><option>MANUAL</option></select>
-<label for="url">Verified source URL</label><input class="uc-input" type="url" id="url" name="url" maxlength="500" required/><button class="uc-btn uc-btn-primary" type="submit">Publish</button></form></section>
-<section class="uc-card">
-@foreach(var row in Model.Resources)
-{
-    <article>
-        <p>@row.Title · @(row.IsPublished?"Published":"Withdrawn")</p>
-        @if(row.IsPublished)
-        {
-            <form method="post" action="/faculty/resources/withdraw">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" value="@row.Id"/>
-                <button class="uc-btn uc-btn-outline" type="submit">Withdraw</button>
-            </form>
-        }
-    </article>
+@{
+    Layout = "_FacultyLayout";
+    ViewData["Title"] = "Publish academic resources";
+    var publishedCount = Model.Resources.Count(r => r.IsPublished);
+    var withdrawnCount = Model.Resources.Count(r => !r.IsPublished);
 }
-</section>
+<div class="pf-page">
+    <section class="uw-intro">
+        <div>
+            <span class="uw-kicker">Faculty workspace / Learning Materials</span>
+            <h1>Publish academic resources</h1>
+            <p>Publish verified HTTPS links hosted on the official CHRIST domain for your assigned class.</p>
+        </div>
+    </section>
+
+    @if (TempData["Success"] is string success) { <p class="pf-alert-success" role="status">@success</p> }
+    @if (TempData["Error"] is string error) { <p class="pf-alert-error" role="alert">@error</p> }
+
+    <section class="pf-kpi-strip" aria-label="Academic resources summary">
+        <div class="pf-kpi"><span class="pf-kpi-label">Assigned Classes</span><span class="pf-kpi-value">@Model.Schedules.Count</span></div>
+        <div class="pf-kpi pf-kpi-blue"><span class="pf-kpi-label">Published</span><span class="pf-kpi-value">@publishedCount</span></div>
+        <div class="pf-kpi pf-kpi-gold"><span class="pf-kpi-label">Withdrawn</span><span class="pf-kpi-value">@withdrawnCount</span></div>
+    </section>
+
+    <div class="pf-split">
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">Publish resource link</h2>
+            </div>
+            <form action="/faculty/resources" method="post" class="pf-form-grid">
+                @Html.AntiForgeryToken()
+                <div class="pf-field">
+                    <label class="uc-label" for="scheduleId">Assigned class</label>
+                    <select class="uc-select" id="scheduleId" name="scheduleId" required>
+                        @foreach (var slot in Model.Schedules)
+                        {
+                            <option value="@slot.ScheduleId">@slot.CourseCode · @slot.ClassSection</option>
+                        }
+                    </select>
+                </div>
+                <div class="pf-field">
+                    <label class="uc-label" for="kind">Type</label>
+                    <select class="uc-select" id="kind" name="kind">
+                        <option>NOTES</option>
+                        <option>PYQ</option>
+                        <option>SYLLABUS</option>
+                        <option>MANUAL</option>
+                    </select>
+                </div>
+                <div class="pf-field pf-field-full">
+                    <label class="uc-label" for="title">Title</label>
+                    <input class="uc-input" id="title" name="title" maxlength="160" required />
+                </div>
+                <div class="pf-field pf-field-full">
+                    <label class="uc-label" for="url">Verified source URL</label>
+                    <input class="uc-input" type="url" id="url" name="url" maxlength="500" required placeholder="https://..." />
+                </div>
+                <div class="pf-field pf-field-full pf-actions">
+                    <button class="uc-btn uc-btn-primary" type="submit">Publish</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">Published resources</h2>
+                <span data-pf-count="faculty-resources" role="status" class="pf-badge pf-badge-neutral">@Model.Resources.Count</span>
+            </div>
+            @if (Model.Resources.Count > 0)
+            {
+                <div class="pf-toolbar">
+                    <label for="res-search" class="skip-link">Search resources</label>
+                    <input id="res-search" type="search" class="uc-input pf-search" placeholder="Search title..." data-pf-filter="faculty-resources" />
+                </div>
+            }
+            @if (Model.Resources.Count == 0)
+            {
+                <div class="pf-empty">No resources published yet.</div>
+            }
+            else
+            {
+                <div id="faculty-resources" class="pf-list">
+                    @foreach (var row in Model.Resources)
+                    {
+                        <article class="pf-row" data-pf-item data-pf-search="@row.Title">
+                            <div class="pf-row-main">
+                                <p class="pf-row-title">@row.Title</p>
+                                <p class="pf-row-meta">
+                                    <span class="pf-badge @(row.IsPublished ? "pf-badge-approved" : "pf-badge-neutral")">@(row.IsPublished ? "Published" : "Withdrawn")</span>
+                                </p>
+                            </div>
+                            <div class="pf-row-actions">
+                                @if (row.IsPublished)
+                                {
+                                    <form method="post" action="/faculty/resources/withdraw" style="margin:0;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@row.Id" />
+                                        <button class="uc-btn uc-btn-outline" type="submit">Withdraw</button>
+                                    </form>
+                                }
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+</div>

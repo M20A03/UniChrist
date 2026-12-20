@@ -17,8 +17,8 @@
 <div class="fg-work-grid">
 <section class="fg-panel"><h2>Department faculty availability</h2><p>Schedule-based location, not physical tracking</p>
 @if (live.Any()) {
-<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Faculty</th><th>Status</th><th>Location</th></tr></thead><tbody>
-@foreach(var f in live) { <tr><td><strong>@f.FacultyName</strong></td><td>@f.StatusBadge</td><td>@f.CurrentLocationDescription</td></tr> }
+<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th scope="col">Faculty</th><th scope="col">Status</th><th scope="col">Location</th></tr></thead><tbody>
+@foreach(var f in live) { <tr><td><strong>@f.FacultyName</strong></td><td><span class="pf-badge pf-badge-info">@f.StatusBadge</span></td><td>@f.CurrentLocationDescription</td></tr> }
 </tbody></table></div>
 } else if (demo) {
 <span class="uc-status uc-status-info">Sample faculty workload</span>

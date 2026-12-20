@@ -1,14 +1,115 @@
 @model UniChristBackend.Models.CampusReservationPage
-@{ Layout="_StudentLayout"; var title=Model.Kind=="STORE"?"Bookstore reservations":Model.Kind=="EVENT"?"Event registrations":"Club applications"; ViewData["Title"]=title; }
-<section class="uw-intro"><div><h1>@title</h1><p>Only project-admin configured openings are listed. These requests do not constitute official university registration or payment.</p></div></section>
-@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
-@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
-<section class="uc-card"><h2>Available catalogue</h2>
-@if(Model.Offerings.Count==0){<p>No project openings configured.</p>}
-@foreach(var item in Model.Offerings){
-<article style="padding:14px 0;border-bottom:1px solid #dce3e8"><h3>@item.Title</h3><p>@item.Description</p><p>Remaining: @item.Remaining @if(Model.Kind=="STORE"){<span> · INR @item.UnitPrice.ToString("F2")</span>}</p>
-@if(item.Remaining>0 && !Model.Reservations.Any(r=>r.OfferingId==item.Id)){
-<form action="/student/reservations" method="post">@Html.AntiForgeryToken()<input type="hidden" name="kind" value="@Model.Kind"/><input type="hidden" name="offeringId" value="@item.Id"/><button class="uc-btn uc-btn-primary" type="submit">Submit request</button></form>
-}</article>}
-</section><section class="uc-card"><h2>My requests</h2>@if(Model.Reservations.Count==0){<p>No requests recorded.</p>}
-@foreach(var row in Model.Reservations){<p>#@row.Id · @row.Offering?.Title · @row.Status</p>}</section>
+@{
+    Layout = "_StudentLayout";
+    var title = Model.Kind == "STORE" ? "Bookstore reservations" : Model.Kind == "EVENT" ? "Event registrations" : "Club applications";
+    ViewData["Title"] = title;
+    var openSpots = Model.Offerings.Sum(o => Math.Max(0, o.Remaining));
+}
+<div class="pf-page">
+    <section class="uw-intro">
+        <div>
+            <span class="uw-kicker">UniChrist / Campus Offerings</span>
+            <h1>@title</h1>
+            <p>Only project-admin configured openings are listed. These requests do not constitute official university registration or payment.</p>
+        </div>
+    </section>
+
+    @if (TempData["Success"] is string success) { <p class="pf-alert-success" role="status">@success</p> }
+    @if (TempData["Error"] is string error) { <p class="pf-alert-error" role="alert">@error</p> }
+
+    <section class="pf-kpi-strip" aria-label="Catalogue summary">
+        <div class="pf-kpi"><span class="pf-kpi-label">Available Openings</span><span class="pf-kpi-value">@Model.Offerings.Count</span></div>
+        <div class="pf-kpi pf-kpi-gold"><span class="pf-kpi-label">Remaining Capacity</span><span class="pf-kpi-value">@openSpots</span></div>
+        <div class="pf-kpi pf-kpi-blue"><span class="pf-kpi-label">My Requests</span><span class="pf-kpi-value">@Model.Reservations.Count</span></div>
+    </section>
+
+    <div class="pf-split">
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">Available catalogue</h2>
+                <span data-pf-count="catalogue-list" role="status" class="pf-badge pf-badge-neutral">@Model.Offerings.Count items</span>
+            </div>
+            @if (Model.Offerings.Count > 0)
+            {
+                <div class="pf-toolbar">
+                    <label for="catalogue-search" class="skip-link">Search available catalogue</label>
+                    <input id="catalogue-search" type="search" class="uc-input pf-search" placeholder="Search title or description..." data-pf-filter="catalogue-list" />
+                </div>
+            }
+            @if (Model.Offerings.Count == 0)
+            {
+                <div class="pf-empty">No project openings configured at this time.</div>
+            }
+            else
+            {
+                <div id="catalogue-list" class="pf-list">
+                    @foreach (var item in Model.Offerings)
+                    {
+                        var alreadyRequested = Model.Reservations.Any(r => r.OfferingId == item.Id);
+                        <article class="pf-row" data-pf-item data-pf-search="@($"{item.Title} {item.Description}")">
+                            <div class="pf-row-main">
+                                <h3 class="pf-row-title">@item.Title</h3>
+                                @if (!string.IsNullOrWhiteSpace(item.Description))
+                                {
+                                    <p style="margin:0 0 6px; font-size:13.5px; color:#334155;">@item.Description</p>
+                                }
+                                <p class="pf-row-meta">
+                                    <span class="pf-badge @(item.Remaining > 0 ? "pf-badge-info" : "pf-badge-closed")">Remaining: @item.Remaining</span>
+                                    @if (Model.Kind == "STORE")
+                                    {
+                                        <span class="pf-badge pf-badge-neutral">INR @item.UnitPrice.ToString("F2")</span>
+                                    }
+                                </p>
+                            </div>
+                            <div class="pf-row-actions">
+                                @if (alreadyRequested)
+                                {
+                                    <span class="pf-badge pf-badge-approved">Requested</span>
+                                }
+                                else if (item.Remaining > 0)
+                                {
+                                    <form action="/student/reservations" method="post" style="margin:0;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="kind" value="@Model.Kind" />
+                                        <input type="hidden" name="offeringId" value="@item.Id" />
+                                        <button class="uc-btn uc-btn-primary" type="submit">Submit request</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="pf-badge pf-badge-closed">Full</span>
+                                }
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">My requests</h2>
+                <span class="pf-badge pf-badge-neutral">@Model.Reservations.Count total</span>
+            </div>
+            @if (Model.Reservations.Count == 0)
+            {
+                <div class="pf-empty">No requests recorded yet.</div>
+            }
+            else
+            {
+                <div class="pf-list">
+                    @foreach (var row in Model.Reservations)
+                    {
+                        var badge = row.Status == "APPROVED" ? "pf-badge-approved" : row.Status == "REJECTED" ? "pf-badge-rejected" : "pf-badge-pending";
+                        <div class="pf-row">
+                            <div class="pf-row-main">
+                                <p class="pf-row-title">#@row.Id · @row.Offering?.Title</p>
+                            </div>
+                            <span class="pf-badge @badge">@row.Status</span>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+</div>

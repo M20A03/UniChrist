@@ -1,17 +1,46 @@
 @model IReadOnlyList<UniChristBackend.Models.LeaveRequestRow>
-<div id="review-rows">
-    @if (Model.Count == 0) { <p>No requests available in your review scope.</p> }
-    @foreach (var row in Model) {
-        <article id="request-@row.RequestId" data-state="@row.Status" data-kind="@row.FormType" style="border-bottom:1px solid #dce3e8;padding:18px 0">
-            <h3>#@row.RequestId · @row.StudentName</h3><p>@row.RegisterNumber · @(row.FormType == "BLUE" ? "Blue · Activity leave" : "Yellow · Medical leave") · @row.AbsenceDate.ToString("dd MMM yyyy")</p><details><summary>View reason</summary><p style="overflow-wrap:anywhere">@row.Reason</p></details><p style="overflow-wrap:anywhere"><strong>@row.Status</strong> @row.ReviewNote</p>
-            @if (row.Status == "PENDING") {
-                <form action="/faculty/requests/review" method="post">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" name="requestId" value="@row.RequestId" />
-                    <label class="uc-label" for="note-@row.RequestId">Note for the student (optional)</label><textarea id="note-@row.RequestId" name="note" class="uc-textarea" rows="2" maxlength="500"></textarea>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="uc-btn uc-btn-primary" name="decision" value="APPROVED">Approve</button><button class="uc-btn uc-btn-outline" name="decision" value="REJECTED">Reject</button></div>
-                </form>
-            }
+<div id="review-rows" class="pf-list">
+    @if (Model.Count == 0)
+    {
+        <div class="pf-empty">No requests available in your review scope.</div>
+    }
+    @foreach (var row in Model)
+    {
+        var statusBadge = row.Status == "APPROVED" ? "pf-badge-approved" : row.Status == "REJECTED" ? "pf-badge-rejected" : "pf-badge-pending";
+        var kindBadge = row.FormType == "BLUE" ? "pf-badge-info" : "pf-badge-pending";
+        <article id="request-@row.RequestId" data-pf-item data-pf-search="@($"{row.RequestId} {row.StudentName} {row.RegisterNumber} {row.FormType} {row.Status}")" data-state="@row.Status" data-kind="@row.FormType" class="pf-row">
+            <div class="pf-row-main">
+                <h3 class="pf-row-title">#@row.RequestId · @row.StudentName</h3>
+                <p class="pf-row-meta">
+                    <span>@row.RegisterNumber</span>
+                    <span class="pf-badge @kindBadge">@(row.FormType == "BLUE" ? "Blue · Activity leave" : "Yellow · Medical leave")</span>
+                    <span>@row.AbsenceDate.ToString("dd MMM yyyy")</span>
+                    <span class="pf-badge @statusBadge">@row.Status</span>
+                </p>
+                <details style="margin-top:8px;">
+                    <summary style="cursor:pointer; font-size:13px; font-weight:600; color:#164B82;">View reason</summary>
+                    <p style="overflow-wrap:anywhere; margin:6px 0 0; font-size:13.5px; color:#182230;">@row.Reason</p>
+                </details>
+                @if (!string.IsNullOrWhiteSpace(row.ReviewNote))
+                {
+                    <p style="overflow-wrap:anywhere; margin:6px 0 0; font-size:13px; color:#475569;"><strong>Note:</strong> @row.ReviewNote</p>
+                }
+                @if (row.Status == "PENDING")
+                {
+                    <form action="/faculty/requests/review" method="post" style="margin-top:12px;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="requestId" value="@row.RequestId" />
+                        <div class="pf-field">
+                            <label class="uc-label" for="note-@row.RequestId">Note for the student (optional)</label>
+                            <textarea id="note-@row.RequestId" name="note" class="uc-textarea" rows="2" maxlength="500"></textarea>
+                        </div>
+                        <div class="pf-actions">
+                            <button class="uc-btn uc-btn-primary" name="decision" value="APPROVED">Approve</button>
+                            <button class="uc-btn uc-btn-outline" name="decision" value="REJECTED">Reject</button>
+                        </div>
+                    </form>
+                }
+            </div>
         </article>
     }
 </div>

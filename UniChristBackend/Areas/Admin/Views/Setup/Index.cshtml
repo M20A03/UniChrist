@@ -1,15 +1,202 @@
 @model UniChristBackend.Models.ProjectSetupPage
-@{Layout="_AdminLayout";ViewData["Title"]="Project data setup";}
-<section class="uw-intro"><div><h1>Project data setup</h1><p>Create the reference records needed by project accounts and workflows. Only use synthetic or authorized project data.</p><a href="/admin/users">Manage project accounts →</a></div></section>
-@if(TempData["Success"] is string success){<p class="uc-alert" role="status">@success</p>}@if(TempData["Error"] is string error){<p class="uc-alert" role="alert">@error</p>}
-<section class="uc-card"><h2>School and department</h2><form method="post" action="/admin/setup/department">@Html.AntiForgeryToken()<label class="uc-label">School<input class="uc-input" name="school" type="text"  required/></label><label class="uc-label">Department<input class="uc-input" name="department" type="text"  required/></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Existing departments</h2><p>Rename project departments without deleting linked academic history.</p>@foreach(var dept in Model.Departments){<form method="post" action="/admin/setup/department/update">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@dept.DeptId"/><label class="uc-label">Department<input class="uc-input" name="name" value="@dept.DeptName" maxlength="100" required/></label><button class="uc-btn uc-btn-outline">Save name</button></form>}</section>
-<section class="uc-card"><h2>Campus block</h2><form method="post" action="/admin/setup/block">@Html.AntiForgeryToken()<label class="uc-label">Block code<input class="uc-input" name="code" type="text"  required/></label><label class="uc-label">Block name<input class="uc-input" name="name" type="text"  required/></label><label class="uc-label">Floors<input class="uc-input" name="floors" type="number" min="1" max="30" required/></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Room</h2><form method="post" action="/admin/setup/room">@Html.AntiForgeryToken()<label class="uc-label">Block<select name="blockId" class="uc-select" required>@foreach(var item in Model.Blocks){<option value="@item.BlockId">@item.BlockCode</option>}</select></label><label class="uc-label">Room number<input class="uc-input" name="number" type="text"  required/></label><label class="uc-label">Floor<input class="uc-input" name="floor" type="number" min="0" required/></label><label class="uc-label">Room type<select name="type" class="uc-select" required><option>CLASSROOM</option><option>LAB</option><option>CABIN</option><option>OTHER</option></select></label><label class="uc-label">Capacity<input class="uc-input" name="capacity" type="number" min="1" max="1000" required/></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Assign timetable</h2><form method="post" action="/admin/setup/schedule">@Html.AntiForgeryToken()<label class="uc-label">Faculty<select name="facultyId" class="uc-select" required>@foreach(var item in Model.Faculty){<option value="@item.FacultyId">@item.User?.FullName</option>}</select></label><label class="uc-label">Room<select name="roomId" class="uc-select" required>@foreach(var item in Model.Rooms){<option value="@item.RoomId">@item.Block?.BlockCode · @item.RoomNumber</option>}</select></label><label class="uc-label">Course code<input class="uc-input" name="code" type="text"  required/></label><label class="uc-label">Course title<input class="uc-input" name="title" type="text"  required/></label><label class="uc-label">Class section<input class="uc-input" name="section" type="text"  required/></label><label class="uc-label">Day<select name="day" class="uc-select" required><option>MONDAY</option><option>TUESDAY</option><option>WEDNESDAY</option><option>THURSDAY</option><option>FRIDAY</option><option>SATURDAY</option><option>SUNDAY</option></select></label><label class="uc-label">Period<input class="uc-input" name="period" type="number" min="1" max="20" required/></label><label class="uc-label">Start time<input class="uc-input" name="start" type="time"  required/></label><label class="uc-label">End time<input class="uc-input" name="end" type="time"  required/></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Library book</h2><form method="post" action="/admin/setup/book">@Html.AntiForgeryToken()<label class="uc-label">ISBN or project catalogue code<input class="uc-input" name="isbn" type="text"  required/></label><label class="uc-label">Title<input class="uc-input" name="title" type="text"  required/></label><label class="uc-label">Author<input class="uc-input" name="author" type="text"  required/></label><label class="uc-label">Category<input class="uc-input" name="category" type="text"  required/></label><label class="uc-label">Copies<input class="uc-input" name="copies" type="number" min="1" max="10000" required/></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Cafeteria outlet</h2><form method="post" action="/admin/setup/vendor">@Html.AntiForgeryToken()<label class="uc-label">Block<select name="blockId" class="uc-select" required>@foreach(var item in Model.Blocks){<option value="@item.BlockId">@item.BlockCode</option>}</select></label><label class="uc-label">Project outlet name<input class="uc-input" name="name" type="text"  required/></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Cafeteria item</h2><form method="post" action="/admin/setup/item">@Html.AntiForgeryToken()<label class="uc-label">Outlet<select name="vendorId" class="uc-select" required>@foreach(var item in Model.Vendors){<option value="@item.VendorId">@item.VendorName</option>}</select></label><label class="uc-label">Item name<input class="uc-input" name="name" type="text"  required/></label><label class="uc-label">Category<input class="uc-input" name="category" type="text"  required/></label><label class="uc-label">Price INR<input class="uc-input" name="price" type="number" min="0" step=".01" required/></label><label class="uc-label">Stock<input class="uc-input" name="stock" type="number" min="0" max="10000" required/></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Parking slot</h2><form method="post" action="/admin/setup/parking">@Html.AntiForgeryToken()<label class="uc-label">Block<select name="blockId" class="uc-select" required>@foreach(var item in Model.Blocks){<option value="@item.BlockId">@item.BlockCode</option>}</select></label><label class="uc-label">Slot code<input class="uc-input" name="code" type="text"  required/></label><label class="uc-label">Vehicle<select name="vehicleType" class="uc-select" required><option>TWO_WHEELER</option><option>FOUR_WHEELER</option></select></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Assign vendor staff</h2><form method="post" action="/admin/setup/assign-vendor">@Html.AntiForgeryToken()<label class="uc-label">Vendor account<select name="userId" class="uc-select" required>@foreach(var item in Model.VendorUsers){<option value="@item.UserId">@item.FullName</option>}</select></label><label class="uc-label">Outlet<select name="vendorId" class="uc-select" required>@foreach(var item in Model.Vendors){<option value="@item.VendorId">@item.VendorName</option>}</select></label><button class="uc-btn uc-btn-primary" type="submit">Save</button></form></section>
-<section class="uc-card"><h2>Current vendor assignments</h2>@foreach(var item in Model.Assignments){<p>@item.User?.FullName · @item.Vendor?.VendorName</p>}</section>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Project data setup";
+}
+<div class="pf-page">
+    <section class="uw-intro">
+        <div>
+            <span class="uw-kicker">Admin workspace / Reference Data</span>
+            <h1>Project data setup</h1>
+            <p>Create the reference records needed by project accounts and workflows. Only use synthetic or authorized project data.</p>
+            <a class="uc-btn uc-btn-gold" href="/admin/users">Manage project accounts &rarr;</a>
+        </div>
+    </section>
+
+    @if (TempData["Success"] is string success) { <p class="pf-alert-success" role="status">@success</p> }
+    @if (TempData["Error"] is string error) { <p class="pf-alert-error" role="alert">@error</p> }
+
+    <section class="pf-kpi-strip" aria-label="Setup inventory">
+        <div class="pf-kpi"><span class="pf-kpi-label">Departments</span><span class="pf-kpi-value">@Model.Departments.Count</span></div>
+        <div class="pf-kpi pf-kpi-blue"><span class="pf-kpi-label">Blocks &amp; Rooms</span><span class="pf-kpi-value">@Model.Blocks.Count / @Model.Rooms.Count</span></div>
+        <div class="pf-kpi pf-kpi-gold"><span class="pf-kpi-label">Faculty Profiles</span><span class="pf-kpi-value">@Model.Faculty.Count</span></div>
+        <div class="pf-kpi"><span class="pf-kpi-label">Cafeteria Outlets</span><span class="pf-kpi-value">@Model.Vendors.Count</span></div>
+    </section>
+
+    <details class="pf-accordion" open>
+        <summary>1. Academic Structure (Schools, Departments &amp; Timetable) <span class="pf-badge pf-badge-neutral">@Model.Departments.Count Depts</span></summary>
+        <div class="pf-accordion-body">
+            <div class="pf-grid-2">
+                <section class="pf-panel">
+                    <div class="pf-panel-head"><h2 class="pf-panel-title">School and department</h2></div>
+                    <form method="post" action="/admin/setup/department" class="pf-form-grid">
+                        @Html.AntiForgeryToken()
+                        <div class="pf-field pf-field-full"><label class="uc-label" for="setup-school">School</label><input class="uc-input" id="setup-school" name="school" type="text" required /></div>
+                        <div class="pf-field pf-field-full"><label class="uc-label" for="setup-dept">Department</label><input class="uc-input" id="setup-dept" name="department" type="text" required /></div>
+                        <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                    </form>
+                </section>
+
+                <section class="pf-panel">
+                    <div class="pf-panel-head"><h2 class="pf-panel-title">Existing departments</h2></div>
+                    <p style="margin:0 0 12px; font-size:13px; color:#475569;">Rename project departments without deleting linked academic history.</p>
+                    <div class="pf-list">
+                        @foreach (var dept in Model.Departments)
+                        {
+                            <form method="post" action="/admin/setup/department/update" class="pf-row">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@dept.DeptId" />
+                                <div class="pf-field pf-row-main">
+                                    <label class="uc-label" for="dept-name-@dept.DeptId">Department</label>
+                                    <input class="uc-input" id="dept-name-@dept.DeptId" name="name" value="@dept.DeptName" maxlength="100" required />
+                                </div>
+                                <button class="uc-btn uc-btn-outline" style="align-self:end;">Save name</button>
+                            </form>
+                        }
+                    </div>
+                </section>
+            </div>
+
+            <section class="pf-panel">
+                <div class="pf-panel-head"><h2 class="pf-panel-title">Assign timetable</h2></div>
+                <form method="post" action="/admin/setup/schedule" class="pf-form-grid">
+                    @Html.AntiForgeryToken()
+                    <div class="pf-field"><label class="uc-label" for="sch-faculty">Faculty</label><select id="sch-faculty" name="facultyId" class="uc-select" required>@foreach(var item in Model.Faculty){<option value="@item.FacultyId">@item.User?.FullName</option>}</select></div>
+                    <div class="pf-field"><label class="uc-label" for="sch-room">Room</label><select id="sch-room" name="roomId" class="uc-select" required>@foreach(var item in Model.Rooms){<option value="@item.RoomId">@item.Block?.BlockCode · @item.RoomNumber</option>}</select></div>
+                    <div class="pf-field"><label class="uc-label" for="sch-code">Course code</label><input id="sch-code" class="uc-input" name="code" type="text" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="sch-title">Course title</label><input id="sch-title" class="uc-input" name="title" type="text" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="sch-section">Class section</label><input id="sch-section" class="uc-input" name="section" type="text" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="sch-day">Day</label><select id="sch-day" name="day" class="uc-select" required><option>MONDAY</option><option>TUESDAY</option><option>WEDNESDAY</option><option>THURSDAY</option><option>FRIDAY</option><option>SATURDAY</option><option>SUNDAY</option></select></div>
+                    <div class="pf-field"><label class="uc-label" for="sch-period">Period</label><input id="sch-period" class="uc-input" name="period" type="number" min="1" max="20" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="sch-start">Start time</label><input id="sch-start" class="uc-input" name="start" type="time" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="sch-end">End time</label><input id="sch-end" class="uc-input" name="end" type="time" required /></div>
+                    <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                </form>
+            </section>
+        </div>
+    </details>
+
+    <details class="pf-accordion" open>
+        <summary>2. Campus Infrastructure (Blocks, Rooms &amp; Parking) <span class="pf-badge pf-badge-neutral">@Model.Blocks.Count Blocks</span></summary>
+        <div class="pf-accordion-body">
+            <div class="pf-grid-2">
+                <section class="pf-panel">
+                    <div class="pf-panel-head"><h2 class="pf-panel-title">Campus block</h2></div>
+                    <form method="post" action="/admin/setup/block" class="pf-form-grid">
+                        @Html.AntiForgeryToken()
+                        <div class="pf-field"><label class="uc-label" for="blk-code">Block code</label><input id="blk-code" class="uc-input" name="code" type="text" required /></div>
+                        <div class="pf-field"><label class="uc-label" for="blk-floors">Floors</label><input id="blk-floors" class="uc-input" name="floors" type="number" min="1" max="30" required /></div>
+                        <div class="pf-field pf-field-full"><label class="uc-label" for="blk-name">Block name</label><input id="blk-name" class="uc-input" name="name" type="text" required /></div>
+                        <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                    </form>
+                </section>
+
+                <section class="pf-panel">
+                    <div class="pf-panel-head"><h2 class="pf-panel-title">Parking slot</h2></div>
+                    <form method="post" action="/admin/setup/parking" class="pf-form-grid">
+                        @Html.AntiForgeryToken()
+                        <div class="pf-field"><label class="uc-label" for="prk-block">Block</label><select id="prk-block" name="blockId" class="uc-select" required>@foreach(var item in Model.Blocks){<option value="@item.BlockId">@item.BlockCode</option>}</select></div>
+                        <div class="pf-field"><label class="uc-label" for="prk-type">Vehicle</label><select id="prk-type" name="vehicleType" class="uc-select" required><option>TWO_WHEELER</option><option>FOUR_WHEELER</option></select></div>
+                        <div class="pf-field pf-field-full"><label class="uc-label" for="prk-code">Slot code</label><input id="prk-code" class="uc-input" name="code" type="text" required /></div>
+                        <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                    </form>
+                </section>
+            </div>
+
+            <section class="pf-panel">
+                <div class="pf-panel-head"><h2 class="pf-panel-title">Room</h2></div>
+                <form method="post" action="/admin/setup/room" class="pf-form-grid">
+                    @Html.AntiForgeryToken()
+                    <div class="pf-field"><label class="uc-label" for="rm-block">Block</label><select id="rm-block" name="blockId" class="uc-select" required>@foreach(var item in Model.Blocks){<option value="@item.BlockId">@item.BlockCode</option>}</select></div>
+                    <div class="pf-field"><label class="uc-label" for="rm-num">Room number</label><input id="rm-num" class="uc-input" name="number" type="text" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="rm-floor">Floor</label><input id="rm-floor" class="uc-input" name="floor" type="number" min="0" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="rm-type">Room type</label><select id="rm-type" name="type" class="uc-select" required><option>CLASSROOM</option><option>LAB</option><option>CABIN</option><option>OTHER</option></select></div>
+                    <div class="pf-field pf-field-full"><label class="uc-label" for="rm-cap">Capacity</label><input id="rm-cap" class="uc-input" name="capacity" type="number" min="1" max="1000" required /></div>
+                    <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                </form>
+            </section>
+        </div>
+    </details>
+
+    <details class="pf-accordion" open>
+        <summary>3. Library Catalogue Setup</summary>
+        <div class="pf-accordion-body">
+            <section class="pf-panel">
+                <div class="pf-panel-head"><h2 class="pf-panel-title">Library book</h2></div>
+                <form method="post" action="/admin/setup/book" class="pf-form-grid">
+                    @Html.AntiForgeryToken()
+                    <div class="pf-field"><label class="uc-label" for="bk-isbn">ISBN or project catalogue code</label><input id="bk-isbn" class="uc-input" name="isbn" type="text" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="bk-copies">Copies</label><input id="bk-copies" class="uc-input" name="copies" type="number" min="1" max="10000" required /></div>
+                    <div class="pf-field pf-field-full"><label class="uc-label" for="bk-title">Title</label><input id="bk-title" class="uc-input" name="title" type="text" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="bk-author">Author</label><input id="bk-author" class="uc-input" name="author" type="text" required /></div>
+                    <div class="pf-field"><label class="uc-label" for="bk-cat">Category</label><input id="bk-cat" class="uc-input" name="category" type="text" required /></div>
+                    <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                </form>
+            </section>
+        </div>
+    </details>
+
+    <details class="pf-accordion" open>
+        <summary>4. Cafeteria Outlets, Items &amp; Vendor Staff <span class="pf-badge pf-badge-neutral">@Model.Vendors.Count Outlets</span></summary>
+        <div class="pf-accordion-body">
+            <div class="pf-grid-2">
+                <section class="pf-panel">
+                    <div class="pf-panel-head"><h2 class="pf-panel-title">Cafeteria outlet</h2></div>
+                    <form method="post" action="/admin/setup/vendor" class="pf-form-grid">
+                        @Html.AntiForgeryToken()
+                        <div class="pf-field"><label class="uc-label" for="vnd-block">Block</label><select id="vnd-block" name="blockId" class="uc-select" required>@foreach(var item in Model.Blocks){<option value="@item.BlockId">@item.BlockCode</option>}</select></div>
+                        <div class="pf-field"><label class="uc-label" for="vnd-name">Project outlet name</label><input id="vnd-name" class="uc-input" name="name" type="text" required /></div>
+                        <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                    </form>
+                </section>
+
+                <section class="pf-panel">
+                    <div class="pf-panel-head"><h2 class="pf-panel-title">Cafeteria item</h2></div>
+                    <form method="post" action="/admin/setup/item" class="pf-form-grid">
+                        @Html.AntiForgeryToken()
+                        <div class="pf-field"><label class="uc-label" for="itm-vendor">Outlet</label><select id="itm-vendor" name="vendorId" class="uc-select" required>@foreach(var item in Model.Vendors){<option value="@item.VendorId">@item.VendorName</option>}</select></div>
+                        <div class="pf-field"><label class="uc-label" for="itm-name">Item name</label><input id="itm-name" class="uc-input" name="name" type="text" required /></div>
+                        <div class="pf-field"><label class="uc-label" for="itm-cat">Category</label><input id="itm-cat" class="uc-input" name="category" type="text" required /></div>
+                        <div class="pf-field"><label class="uc-label" for="itm-price">Price INR</label><input id="itm-price" class="uc-input" name="price" type="number" min="0" step=".01" required /></div>
+                        <div class="pf-field pf-field-full"><label class="uc-label" for="itm-stock">Stock</label><input id="itm-stock" class="uc-input" name="stock" type="number" min="0" max="10000" required /></div>
+                        <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                    </form>
+                </section>
+            </div>
+
+            <div class="pf-grid-2">
+                <section class="pf-panel">
+                    <div class="pf-panel-head"><h2 class="pf-panel-title">Assign vendor staff</h2></div>
+                    <form method="post" action="/admin/setup/assign-vendor" class="pf-form-grid">
+                        @Html.AntiForgeryToken()
+                        <div class="pf-field"><label class="uc-label" for="asgn-user">Vendor account</label><select id="asgn-user" name="userId" class="uc-select" required>@foreach(var item in Model.VendorUsers){<option value="@item.UserId">@item.FullName</option>}</select></div>
+                        <div class="pf-field"><label class="uc-label" for="asgn-vendor">Outlet</label><select id="asgn-vendor" name="vendorId" class="uc-select" required>@foreach(var item in Model.Vendors){<option value="@item.VendorId">@item.VendorName</option>}</select></div>
+                        <div class="pf-field pf-field-full pf-actions"><button class="uc-btn uc-btn-primary" type="submit">Save</button></div>
+                    </form>
+                </section>
+
+                <section class="pf-panel">
+                    <div class="pf-panel-head"><h2 class="pf-panel-title">Current vendor assignments</h2><span class="pf-badge pf-badge-neutral">@Model.Assignments.Count</span></div>
+                    @if (Model.Assignments.Count == 0)
+                    {
+                        <div class="pf-empty">No vendor staff assignments yet.</div>
+                    }
+                    else
+                    {
+                        <div class="pf-list">
+                            @foreach (var item in Model.Assignments)
+                            {
+                                <div class="pf-row">
+                                    <div class="pf-row-main">
+                                        <p class="pf-row-title">@item.User?.FullName</p>
+                                        <p class="pf-row-meta"><span>Outlet: @item.Vendor?.VendorName</span></p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </section>
+            </div>
+        </div>
+    </details>
+</div>

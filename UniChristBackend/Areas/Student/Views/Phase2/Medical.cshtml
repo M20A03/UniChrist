@@ -1,10 +1,77 @@
 @model List<UniChristBackend.Models.MedicalRequest>
-@{ Layout="_StudentLayout"; ViewData["Title"]="Health room request"; }
-<section class="uw-intro"><div><span class="uw-kicker">UniChrist / Project workspace</span><h1>Health room request</h1><p>Project scheduling requests only. Do not enter health details. Not an emergency or actual clinic booking.</p></div></section>
-@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
-@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
-<section class="uc-card"><h2>Request a preferred time</h2><form action="/student/medical" method="post">@Html.AntiForgeryToken()
-<label class="uc-label" for="date">Preferred date</label><input class="uc-input" type="date" id="date" name="date" required/>
-<label class="uc-label" for="slot">Preferred window</label><select class="uc-select" name="slot" id="slot"><option value="MORNING">Morning</option><option value="AFTERNOON">Afternoon</option></select>
-<button class="uc-btn uc-btn-primary" type="submit">Request review</button></form></section>
-<section class="uc-card"><h2>My requests</h2>@if(Model.Count==0){<p>No requests.</p>}@foreach(var row in Model){<p>#@row.Id · @row.PreferredDate.ToString("dd MMM yyyy") · @row.Slot · @row.Status</p>}</section>
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Health room request";
+    var pendingCount = Model.Count(r => r.Status == "PENDING");
+    var reviewedCount = Model.Count(r => r.Status != "PENDING");
+}
+<div class="pf-page">
+    <section class="uw-intro">
+        <div>
+            <span class="uw-kicker">UniChrist / Campus Wellness</span>
+            <h1>Health room request</h1>
+            <p>Project scheduling requests only. Do not enter sensitive health details. Not an emergency or official clinic booking.</p>
+        </div>
+    </section>
+
+    @if (TempData["Success"] is string success) { <p class="pf-alert-success" role="status">@success</p> }
+    @if (TempData["Error"] is string error) { <p class="pf-alert-error" role="alert">@error</p> }
+
+    <section class="pf-kpi-strip" aria-label="Health room request summary">
+        <div class="pf-kpi"><span class="pf-kpi-label">Total Requests</span><span class="pf-kpi-value">@Model.Count</span></div>
+        <div class="pf-kpi pf-kpi-gold"><span class="pf-kpi-label">Pending Review</span><span class="pf-kpi-value">@pendingCount</span></div>
+        <div class="pf-kpi pf-kpi-blue"><span class="pf-kpi-label">Reviewed</span><span class="pf-kpi-value">@reviewedCount</span></div>
+    </section>
+
+    <div class="pf-split">
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">Request a preferred time</h2>
+            </div>
+            <form action="/student/medical" method="post" class="pf-form-grid">
+                @Html.AntiForgeryToken()
+                <div class="pf-field">
+                    <label class="uc-label" for="date">Preferred date</label>
+                    <input class="uc-input" type="date" id="date" name="date" required />
+                </div>
+                <div class="pf-field">
+                    <label class="uc-label" for="slot">Preferred window</label>
+                    <select class="uc-select" name="slot" id="slot">
+                        <option value="MORNING">Morning (09:00 – 12:30)</option>
+                        <option value="AFTERNOON">Afternoon (14:00 – 17:00)</option>
+                    </select>
+                </div>
+                <div class="pf-field pf-field-full pf-actions">
+                    <button class="uc-btn uc-btn-primary" type="submit">Request review</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">My requests</h2>
+                <span class="pf-badge pf-badge-neutral">@Model.Count total</span>
+            </div>
+            @if (Model.Count == 0)
+            {
+                <div class="pf-empty">No health room requests submitted yet.</div>
+            }
+            else
+            {
+                <div class="pf-list">
+                    @foreach (var row in Model)
+                    {
+                        var badge = row.Status == "APPROVED" ? "pf-badge-approved" : row.Status == "REJECTED" ? "pf-badge-rejected" : "pf-badge-pending";
+                        <div class="pf-row">
+                            <div class="pf-row-main">
+                                <p class="pf-row-title">#@row.Id · @row.PreferredDate.ToString("dd MMM yyyy")</p>
+                                <p class="pf-row-meta"><span>Window: @row.Slot</span></p>
+                            </div>
+                            <span class="pf-badge @badge">@row.Status</span>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+</div>

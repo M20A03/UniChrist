@@ -1,0 +1,353 @@
+/* UniChrist Portal Flagship — Editorial Institutional Utility Design System */
+.pf-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pf-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.pf-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pf-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.pf-kpi {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #0B2343;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.pf-kpi-gold {
+    border-top-color: #C5A059;
+}
+
+.pf-kpi-blue {
+    border-top-color: #164B82;
+}
+
+.pf-kpi-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #475569;
+}
+
+.pf-kpi-value {
+    display: block;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #0B2343;
+    font-variant-numeric: tabular-nums;
+    margin-top: 4px;
+}
+
+.pf-panel {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 20px 22px;
+}
+
+.pf-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.pf-panel-title {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 19px;
+    color: #0B2343;
+    margin: 0;
+}
+
+.pf-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.pf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pf-field-full {
+    grid-column: 1 / -1;
+}
+
+.pf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.pf-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.pf-row {
+    padding: 14px 0;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.pf-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.pf-row-main {
+    min-width: 0;
+    flex: 1 1 260px;
+    overflow-wrap: anywhere;
+}
+
+.pf-row-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0B2343;
+    margin: 0 0 4px;
+}
+
+.pf-row-meta {
+    font-size: 13px;
+    color: #475569;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.pf-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.pf-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.pf-badge-pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.pf-badge-approved,
+.pf-badge-open {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.pf-badge-rejected,
+.pf-badge-closed {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.pf-badge-info {
+    background: #E0F2FE;
+    color: #075985;
+}
+
+.pf-badge-neutral {
+    background: #F1F5F9;
+    color: #334155;
+}
+
+.pf-alert-success {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-left: 4px solid #15803D;
+    color: #14532D;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.pf-alert-error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-left: 4px solid #B91C1C;
+    color: #7F1D1D;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.pf-empty {
+    padding: 24px 18px;
+    text-align: center;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+    background: #F8FAFC;
+    color: #475569;
+    font-size: 14px;
+}
+
+.pf-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.pf-search {
+    flex: 1 1 220px;
+    min-height: 44px;
+}
+
+.pf-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pf-jump-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #0B2343;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pf-jump-link:hover {
+    background: #F6F5F1;
+    border-color: #164B82;
+}
+
+.pf-accordion {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.pf-accordion > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    min-height: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0B2343;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.pf-accordion[open] > summary {
+    background: #FFFFFF;
+}
+
+.pf-accordion-body {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pf-inline-edit summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: #164B82;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.pf-search-hidden {
+    display: none !important;
+}
+
+.pf-page .uc-btn,
+.pf-page .uc-input,
+.pf-page .uc-select {
+    min-height: 44px;
+}
+
+.pf-page :focus-visible {
+    outline: 3px solid #C5A059;
+    outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+    .pf-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .pf-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .pf-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-page * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

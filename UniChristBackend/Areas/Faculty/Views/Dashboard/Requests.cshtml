@@ -2,20 +2,63 @@
 @{
     Layout = "_FacultyLayout";
     ViewData["Title"] = "Student Leave Requests";
+    var pendingCount = Model.Count(r => r.Status == "PENDING");
+    var approvedCount = Model.Count(r => r.Status == "APPROVED");
+    var rejectedCount = Model.Count(r => r.Status == "REJECTED");
 }
-<section class="uw-intro"><div><span class="uw-kicker">Faculty workspace / Academic requests</span><h1>Student request reviews</h1><p>Review requests from your department. Each final decision is stored with the reviewer and timestamp.</p></div></section>
-@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
-@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
-<section class="uc-card">
-    <h2>Request queue</h2>
-    <p>Review up to 100 recent requests. Open a reason only when you need it to make a decision.</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:end" id="review-filter" hidden>
-        <label>Decision<select class="uc-select" id="review-state"><option value="">All decisions</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="REJECTED">Rejected</option></select></label>
-        <label>Leave type<select class="uc-select" id="review-kind"><option value="">Both types</option><option value="BLUE">Blue · Activity</option><option value="YELLOW">Yellow · Medical</option></select></label>
-        <button type="button" class="uc-btn uc-btn-outline" id="review-refresh">Refresh queue</button>
-    </div>
-    <p id="review-count" role="status"></p>
-    <p id="review-feedback" role="status"></p>
-    @await Html.PartialAsync("_LeaveQueue", Model)
-</section>
+<div class="pf-page">
+    <section class="uw-intro">
+        <div>
+            <span class="uw-kicker">Faculty workspace / Academic requests</span>
+            <h1>Student request reviews</h1>
+            <p>Review requests from your department. Each final decision is stored with the reviewer and timestamp.</p>
+        </div>
+    </section>
+
+    @if (TempData["Success"] is string success) { <p class="pf-alert-success" role="status">@success</p> }
+    @if (TempData["Error"] is string error) { <p class="pf-alert-error" role="alert">@error</p> }
+
+    <section class="pf-kpi-strip" aria-label="Leave queue summary">
+        <div class="pf-kpi"><span class="pf-kpi-label">Total in Queue</span><span class="pf-kpi-value">@Model.Count</span></div>
+        <div class="pf-kpi pf-kpi-gold"><span class="pf-kpi-label">Pending</span><span class="pf-kpi-value">@pendingCount</span></div>
+        <div class="pf-kpi pf-kpi-blue"><span class="pf-kpi-label">Approved</span><span class="pf-kpi-value">@approvedCount</span></div>
+        <div class="pf-kpi"><span class="pf-kpi-label">Rejected</span><span class="pf-kpi-value">@rejectedCount</span></div>
+    </section>
+
+    <section class="pf-panel">
+        <div class="pf-panel-head">
+            <div>
+                <h2 class="pf-panel-title">Request queue</h2>
+                <p style="margin:4px 0 0; font-size:13px; color:#475569;">Review up to 100 recent requests. Open a reason only when you need it to make a decision.</p>
+            </div>
+        </div>
+        <div class="pf-toolbar" id="review-filter" hidden>
+            <div class="pf-field">
+                <label class="uc-label" for="review-state">Decision</label>
+                <select class="uc-select" id="review-state">
+                    <option value="">All decisions</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="APPROVED">Approved</option>
+                    <option value="REJECTED">Rejected</option>
+                </select>
+            </div>
+            <div class="pf-field">
+                <label class="uc-label" for="review-kind">Leave type</label>
+                <select class="uc-select" id="review-kind">
+                    <option value="">Both types</option>
+                    <option value="BLUE">Blue · Activity</option>
+                    <option value="YELLOW">Yellow · Medical</option>
+                </select>
+            </div>
+            <div class="pf-field">
+                <label class="uc-label" for="review-text-search">Search scholar</label>
+                <input class="uc-input" id="review-text-search" type="search" placeholder="Name or register no..." data-pf-filter="review-rows" />
+            </div>
+            <button type="button" class="uc-btn uc-btn-outline" id="review-refresh" style="align-self:end;">Refresh queue</button>
+        </div>
+        <p id="review-count" role="status" style="font-size:13px; color:#475569;"></p>
+        <p id="review-feedback" role="status" style="font-size:13px; color:#164B82;"></p>
+        @await Html.PartialAsync("_LeaveQueue", Model)
+    </section>
+</div>
 @section Scripts { <script src="~/js/leave-queue.js" defer></script> }

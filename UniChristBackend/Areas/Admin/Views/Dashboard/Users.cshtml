@@ -1,17 +1,160 @@
 @model List<UniChristBackend.Models.User>
-@{ Layout="_AdminLayout"; ViewData["Title"]="Project account management"; var departments=ViewBag.Departments as List<UniChristBackend.Models.Department> ?? new(); }
-<section class="uw-intro"><div><h1>Project account management</h1><p>Create synthetic project identities only. Never reuse official university credentials. Administrator creation is restricted to the one-time server bootstrap.</p></div></section>
-@if(TempData["Success"] is string success){<p class="uc-alert" role="status">@success</p>}
-@if(TempData["Error"] is string error){<p class="uc-alert" role="alert">@error</p>}
-<section class="uc-card"><h2>Create account</h2><form action="/admin/users/create" method="post">@Html.AntiForgeryToken()
-<label class="uc-label" for="identity">Project identifier</label><input class="uc-input" id="identity" name="identity" maxlength="50" required/>
-<label class="uc-label" for="name">Project display name</label><input class="uc-input" id="name" name="name" maxlength="120" required/>
-<label class="uc-label" for="role">Role</label><select class="uc-select" id="role" name="role">@foreach(var role in UniChristBackend.Services.ProjectAccountsService.ManagedRoles){<option>@role</option>}</select>
-<label class="uc-label" for="department">Academic department (required for academic roles)</label><select class="uc-select" id="department" name="department"><option value="">None</option>@foreach(var dept in departments){<option value="@dept.DeptId">@dept.DeptName</option>}</select>
-<label class="uc-label" for="section">Class section (students)</label><input class="uc-input" id="section" name="section" maxlength="20"/>
-<label class="uc-label" for="semester">Semester (students)</label><input class="uc-input" id="semester" name="semester" type="number" min="1" max="12" value="1"/>
-<label class="uc-label" for="password">Unique project password (16–128 characters)</label><input class="uc-input" id="password" name="password" type="password" autocomplete="new-password" minlength="16" maxlength="128" required/>
-<button class="uc-btn uc-btn-primary" type="submit">Create project account</button></form></section>
-<section class="uc-card"><h2>Accounts</h2><form method="get" action="/admin/users"><label class="uc-label">Search ID or name<input class="uc-input" name="search" value="@ViewBag.Search" maxlength="120"/></label><label class="uc-label">Role filter<input class="uc-input" name="role" value="@ViewBag.RoleFilter" maxlength="50"/></label><button class="uc-btn uc-btn-outline">Search accounts</button></form><div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>
-@foreach(var user in Model){<tr><td>@user.RegisterNumber</td><td>@user.FullName</td><td>@user.Role?.RoleName</td><td>@(user.IsActive?"Active":"Disabled")</td><td>@if(user.Role?.RoleName!="ADMIN"){<details><summary>Edit account</summary><form action="/admin/users/update" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@user.UserId"/><label class="uc-label">Display name<input class="uc-input" name="name" value="@user.FullName" maxlength="120" required/></label><label class="uc-label">Phone<input class="uc-input" name="phone" value="@user.PhoneNumber" maxlength="20"/></label><button class="uc-btn uc-btn-outline">Save</button></form></details><form action="/admin/users/active" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@user.UserId"/><input type="hidden" name="active" value="@(!user.IsActive?"true":"false")"/><button class="uc-btn uc-btn-outline" type="submit">@(user.IsActive?"Disable":"Enable")</button></form>}</td></tr>}
-</tbody></table></div></section>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Project account management";
+    var departments = ViewBag.Departments as List<UniChristBackend.Models.Department> ?? new();
+    var activeCount = Model.Count(u => u.IsActive);
+    var disabledCount = Model.Count(u => !u.IsActive);
+}
+<div class="pf-page">
+    <section class="uw-intro">
+        <div>
+            <span class="uw-kicker">Admin workspace / Identity &amp; Access</span>
+            <h1>Project account management</h1>
+            <p>Create synthetic project identities only. Never reuse official university credentials. Administrator creation is restricted to the one-time server bootstrap.</p>
+        </div>
+    </section>
+
+    @if (TempData["Success"] is string success) { <p class="pf-alert-success" role="status">@success</p> }
+    @if (TempData["Error"] is string error) { <p class="pf-alert-error" role="alert">@error</p> }
+
+    <section class="pf-kpi-strip" aria-label="Account summary">
+        <div class="pf-kpi"><span class="pf-kpi-label">Listed Accounts</span><span class="pf-kpi-value">@Model.Count</span></div>
+        <div class="pf-kpi pf-kpi-blue"><span class="pf-kpi-label">Active</span><span class="pf-kpi-value">@activeCount</span></div>
+        <div class="pf-kpi pf-kpi-gold"><span class="pf-kpi-label">Disabled</span><span class="pf-kpi-value">@disabledCount</span></div>
+    </section>
+
+    <div class="pf-split">
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">Create account</h2>
+            </div>
+            <form action="/admin/users/create" method="post" class="pf-form-grid">
+                @Html.AntiForgeryToken()
+                <div class="pf-field">
+                    <label class="uc-label" for="identity">Project identifier</label>
+                    <input class="uc-input" id="identity" name="identity" maxlength="50" required />
+                </div>
+                <div class="pf-field">
+                    <label class="uc-label" for="role">Role</label>
+                    <select class="uc-select" id="role" name="role">
+                        @foreach (var role in UniChristBackend.Services.ProjectAccountsService.ManagedRoles)
+                        {
+                            <option>@role</option>
+                        }
+                    </select>
+                </div>
+                <div class="pf-field pf-field-full">
+                    <label class="uc-label" for="name">Project display name</label>
+                    <input class="uc-input" id="name" name="name" maxlength="120" required />
+                </div>
+                <div class="pf-field pf-field-full">
+                    <label class="uc-label" for="department">Academic department (required for academic roles)</label>
+                    <select class="uc-select" id="department" name="department">
+                        <option value="">None</option>
+                        @foreach (var dept in departments)
+                        {
+                            <option value="@dept.DeptId">@dept.DeptName</option>
+                        }
+                    </select>
+                </div>
+                <div class="pf-field">
+                    <label class="uc-label" for="section">Class section (students)</label>
+                    <input class="uc-input" id="section" name="section" maxlength="20" />
+                </div>
+                <div class="pf-field">
+                    <label class="uc-label" for="semester">Semester (students)</label>
+                    <input class="uc-input" id="semester" name="semester" type="number" min="1" max="12" value="1" />
+                </div>
+                <div class="pf-field pf-field-full">
+                    <label class="uc-label" for="password">Unique project password (16–128 characters)</label>
+                    <input class="uc-input" id="password" name="password" type="password" autocomplete="new-password" minlength="16" maxlength="128" required />
+                </div>
+                <div class="pf-field pf-field-full pf-actions">
+                    <button class="uc-btn uc-btn-primary" type="submit">Create project account</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="pf-panel">
+            <div class="pf-panel-head">
+                <h2 class="pf-panel-title">Accounts</h2>
+                <span class="pf-badge pf-badge-neutral">@Model.Count</span>
+            </div>
+            <form method="get" action="/admin/users" class="pf-toolbar">
+                <div class="pf-field pf-search">
+                    <label class="uc-label" for="user-search">Search ID or name</label>
+                    <input class="uc-input" id="user-search" name="search" value="@ViewBag.Search" maxlength="120" />
+                </div>
+                <div class="pf-field">
+                    <label class="uc-label" for="user-role-filter">Role filter</label>
+                    <input class="uc-input" id="user-role-filter" name="role" value="@ViewBag.RoleFilter" maxlength="50" />
+                </div>
+                <button class="uc-btn uc-btn-outline" style="align-self:end;">Search accounts</button>
+            </form>
+
+            @if (Model.Count == 0)
+            {
+                <div class="pf-empty">No accounts matched your filter.</div>
+            }
+            else
+            {
+                <div class="uc-table-wrap">
+                    <table class="uc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Role</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>@user.RegisterNumber</td>
+                                    <td><strong>@user.FullName</strong></td>
+                                    <td><span class="pf-badge pf-badge-info">@user.Role?.RoleName</span></td>
+                                    <td><span class="pf-badge @(user.IsActive ? "pf-badge-approved" : "pf-badge-closed")">@(user.IsActive ? "Active" : "Disabled")</span></td>
+                                    <td>
+                                        @if (user.Role?.RoleName != "ADMIN")
+                                        {
+                                            <div class="pf-row-actions">
+                                                <details class="pf-inline-edit">
+                                                    <summary>Edit account</summary>
+                                                    <form action="/admin/users/update" method="post" class="pf-form-grid" style="margin-top:8px; min-width:220px;">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@user.UserId" />
+                                                        <div class="pf-field pf-field-full">
+                                                            <label class="uc-label" for="edit-name-@user.UserId">Display name</label>
+                                                            <input class="uc-input" id="edit-name-@user.UserId" name="name" value="@user.FullName" maxlength="120" required />
+                                                        </div>
+                                                        <div class="pf-field pf-field-full">
+                                                            <label class="uc-label" for="edit-phone-@user.UserId">Phone</label>
+                                                            <input class="uc-input" id="edit-phone-@user.UserId" name="phone" value="@user.PhoneNumber" maxlength="20" />
+                                                        </div>
+                                                        <div class="pf-field pf-field-full">
+                                                            <button class="uc-btn uc-btn-outline" type="submit">Save</button>
+                                                        </div>
+                                                    </form>
+                                                </details>
+                                                <form action="/admin/users/active" method="post" style="margin:0;">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@user.UserId" />
+                                                    <input type="hidden" name="active" value="@(!user.IsActive ? "true" : "false")" />
+                                                    <button class="uc-btn uc-btn-outline" type="submit">@(user.IsActive ? "Disable" : "Enable")</button>
+                                                </form>
+                                            </div>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    </div>
+</div>

@@ -129,3 +129,18 @@ At 23:14 IST the HTTP suite found the parking date window jumped one day early. 
 - **Backend Circulation & Discovery**: Extended `CampusWorkflowService` with `CancelLibraryAsync` (`PENDING -> CANCELLED` + atomic `AvailableCopies++`) and `RenewLibraryAsync` (+7 days up to 28-day cap, non-overdue check); added `/student/library/cancel` & `/student/library/renew` endpoints in `Areas/Student/Controllers/Phase2Controller.cs`; upgraded `StudentControllers.Library` and `LibraryApiController.GetBooks` with subject category and availability filtering (`all`, `available`, `checkedout`).
 - **Frontend (Harvard HOLLIS / Stanford SearchWorks Pattern)**: Rebuilt `UniChristBackend/Areas/Student/Views/Campus/Library.cshtml` and `unichrist-web/public/preview/student/library.html` with `wwwroot/css/library-opac.css` and `wwwroot/js/library-opac.js` (faceted search, 4 accessible tabs, Bibliographic MARC Record Inspector modal with `Escape` & APA citation copy, Personal Reading List, Study Space Reservations, and Digital E-Resources).
 - **Verified**: `dotnet test --filter LibraryWorkflowTests` (`2/2` passed), `node tests/verify_library_opac.js` (`PASS` across `1440px` & `390px`, `0` console errors, `0` overflow), and desktop/mobile screenshots inspected.
+
+
+## Roadmap Alignment & Deployment Checkpoint — 20 December 2026
+- Recorded full 8-phase roadmap and 5-step pre-Phase 4 verification gate in `docs/ROADMAP.md`.
+- **Verified Live Deployments (`c1025d7`)**:
+  - **Vercel**: `https://unichrist.vercel.app/` (`dpl_BXw9zAETynAfNw6XTRkvZJbY4WvD`, `READY`, `HTTP/2 200` including `/preview/student/library`).
+  - **Railway**: `UniChrist-Backend` (`https://unichrist-backend-production.up.railway.app/`, `Online`, `HTTP/2 200`) + `MySQL` (`Online`).
+  - **GitHub CI**: All code, MySQL 8/9, Docker, Android APK, and cross-browser Playwright jobs green on `c1025d7`; `final-certification` `gate` job remains fail-closed pending `docs/certification/certification.json` 84-case production evidence & sign-off.
+- **Pre-Phase 4 Gate**: Phase 4 remains held until the 5 pre-Phase 4 verification tasks (accounts, RBAC, MySQL service E2E, live Railway/Vercel check, and 84-case matrix) are completed.
+
+
+## A2A Portal Flagship Upgrade — 20 December 2026
+- **A2A Agents**: `uiux-director` (`8c9a2b12`, specification), implementation across `portal-flagship.css` + `portal-filter.js` + 4 layouts + 10 Razor views, and `independent-critic` (`e5e50c89`, **PASS**).
+- **Upgraded Views**: `Student/Phase2/{Medical,Catalogue,LostFound}.cshtml`, `Faculty/Dashboard/Requests.cshtml` + `_LeaveQueue.cshtml`, `Faculty/Academic/Resources.cshtml`, `HOD/Dashboard/{Analytics,Index}.cshtml`, `Admin/Phase2/Index.cshtml`, `Admin/Dashboard/Users.cshtml`, `Admin/Setup/Index.cshtml`.
+- **Verified**: `dotnet build` (`0` errors, `0` warnings), `LibraryWorkflowTests` (`2/2` passed), `independent-critic` (`PASS`: `0` `href="#"`, 100% `<label for>` bindings, all Phase 2/3 form actions, `@Html.AntiForgeryToken()`, and `#review-*` JS hooks preserved).
