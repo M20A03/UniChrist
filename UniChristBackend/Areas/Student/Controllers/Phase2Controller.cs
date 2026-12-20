@@ -36,6 +36,10 @@ public sealed class Phase2Controller(CampusWorkflowService workflows, AcademicRe
     public async Task<IActionResult> Claim(int reportId,string evidence,CancellationToken ct)=>Result(ModelState.IsValid&&await workflows.ClaimAsync(Actor,reportId,evidence,ct),"/student/lostfound");
     [HttpPost("/student/library/reserve"),ValidateAntiForgeryToken]
     public async Task<IActionResult> Library(int bookId,CancellationToken ct)=>Result(ModelState.IsValid&&await workflows.LibraryAsync(Actor,bookId,ct),"/student/library");
+    [HttpPost("/student/library/cancel"),ValidateAntiForgeryToken]
+    public async Task<IActionResult> CancelLibrary(int id,CancellationToken ct)=>Result(ModelState.IsValid&&await workflows.CancelLibraryAsync(Actor,id,ct),"/student/library");
+    [HttpPost("/student/library/renew"),ValidateAntiForgeryToken]
+    public async Task<IActionResult> RenewLibrary(int id,CancellationToken ct)=>Result(ModelState.IsValid&&await workflows.RenewLibraryAsync(Actor,id,ct),"/student/library");
     [HttpGet("/student/attendance")]
     public async Task<IActionResult> Attendance(CancellationToken ct)=>View(await academic.MineAsync(Actor,ct));
     [HttpGet("/student/marks")]

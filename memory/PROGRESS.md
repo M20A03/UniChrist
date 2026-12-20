@@ -123,3 +123,9 @@ Removed the technical banner at export while keeping the project disclosure and 
 
 The first export check exposed a legacy banner on the separately authored login selector. Removed that line while retaining the credential-free selector. The first cross-browser run exposed a 768px collision in the final ribbon row. The outer frame now reserves enough room for four tablet cards with explicit tests on each side of the 740px breakpoint.
 At 23:14 IST the HTTP suite found the parking date window jumped one day early. Separated the next available hour from the IST calendar bounds. Added tests before, during and after the final hour at year-end.
+
+
+## Library OPAC & Circulation Upgrade — 20 December 2026
+- **Backend Circulation & Discovery**: Extended `CampusWorkflowService` with `CancelLibraryAsync` (`PENDING -> CANCELLED` + atomic `AvailableCopies++`) and `RenewLibraryAsync` (+7 days up to 28-day cap, non-overdue check); added `/student/library/cancel` & `/student/library/renew` endpoints in `Areas/Student/Controllers/Phase2Controller.cs`; upgraded `StudentControllers.Library` and `LibraryApiController.GetBooks` with subject category and availability filtering (`all`, `available`, `checkedout`).
+- **Frontend (Harvard HOLLIS / Stanford SearchWorks Pattern)**: Rebuilt `UniChristBackend/Areas/Student/Views/Campus/Library.cshtml` and `unichrist-web/public/preview/student/library.html` with `wwwroot/css/library-opac.css` and `wwwroot/js/library-opac.js` (faceted search, 4 accessible tabs, Bibliographic MARC Record Inspector modal with `Escape` & APA citation copy, Personal Reading List, Study Space Reservations, and Digital E-Resources).
+- **Verified**: `dotnet test --filter LibraryWorkflowTests` (`2/2` passed), `node tests/verify_library_opac.js` (`PASS` across `1440px` & `390px`, `0` console errors, `0` overflow), and desktop/mobile screenshots inspected.

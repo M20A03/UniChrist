@@ -1,0 +1,484 @@
+/* UniChrist Library OPAC — Harvard HOLLIS / Stanford SearchWorks Institutional Pattern */
+.lib-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.lib-hero {
+    background: linear-gradient(135deg, #0B2343 0%, #164B82 100%);
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 24px 28px;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lib-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E8C987;
+}
+
+.lib-hero h1 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    margin: 4px 0 6px;
+    color: #FFFFFF;
+}
+
+.lib-hero p {
+    margin: 0;
+    color: #DBEAFE;
+    max-width: 68ch;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.lib-search-bar {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(170px, 1fr) minmax(150px, 1fr) auto;
+    gap: 10px;
+    background: #FFFFFF;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    align-items: end;
+}
+
+.lib-search-bar label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #475569;
+    margin-bottom: 4px;
+}
+
+.lib-search-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.lib-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.lib-kpi {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-top: 3px solid #0B2343;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.lib-kpi.gold {
+    border-top-color: #C5A059;
+}
+
+.lib-kpi-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.lib-kpi-value {
+    display: block;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0B2343;
+    margin-top: 4px;
+}
+
+.lib-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #E2E8F0;
+    padding-bottom: 8px;
+}
+
+.lib-tab-btn {
+    appearance: none;
+    background: #F6F5F1;
+    color: #182230;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.lib-tab-btn:hover {
+    background: #E2E8F0;
+}
+
+.lib-tab-btn[aria-selected="true"] {
+    background: #0B2343;
+    color: #FFFFFF;
+    border-color: #0B2343;
+}
+
+.lib-tab-btn:focus-visible,
+.lib-btn:focus-visible {
+    outline: 2px solid #C5A059;
+    outline-offset: 2px;
+}
+
+.lib-panel {
+    display: none;
+}
+
+.lib-panel.active {
+    display: block;
+}
+
+.lib-catalog-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.lib-facets {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.lib-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF;
+    color: #182230;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+}
+
+.lib-facets h2 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1rem;
+    color: #0B2343;
+    margin: 0 0 10px;
+}
+
+.lib-facet-group {
+    border-top: 1px solid #E2E8F0;
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.lib-facet-group h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #475569;
+    margin: 0 0 8px;
+}
+
+.lib-facet-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lib-facet-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #182230;
+    text-decoration: none;
+    border: 1px solid transparent;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lib-facet-link:hover {
+    background: #F6F5F1;
+}
+
+.lib-facet-link.active {
+    background: #EFF6FF;
+    border-color: #164B82;
+    color: #0B2343;
+    font-weight: 600;
+}
+
+.lib-results-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    color: #475569;
+}
+
+.lib-record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lib-record {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: start;
+}
+
+.lib-record-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.lib-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.lib-badge-avail {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.lib-badge-out {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.lib-badge-hold {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.lib-badge-cat {
+    background: #F1F5F9;
+    color: #0B2343;
+}
+
+.lib-badge-shelf {
+    background: #EFF6FF;
+    color: #164B82;
+}
+
+.lib-record-title {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.15rem;
+    color: #0B2343;
+    margin: 0 0 4px;
+}
+
+.lib-record-author {
+    margin: 0 0 8px;
+    font-size: 0.92rem;
+    color: #334155;
+    font-weight: 500;
+}
+
+.lib-record-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+    color: #475569;
+    margin: 0;
+}
+
+.lib-record-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 158px;
+}
+
+.lib-record-actions .uc-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 13px;
+}
+
+.lib-circulation-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.lib-study-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.3fr);
+    gap: 18px;
+}
+
+.lib-eresources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.lib-eresource-card {
+    background: #F6F5F1;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lib-eresource-card h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #0B2343;
+}
+
+.lib-eresource-card p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #475569;
+}
+
+.lib-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 35, 67, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1050;
+}
+
+.lib-modal-backdrop.open {
+    display: flex;
+}
+
+.lib-modal {
+    background: #FFFFFF;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    max-width: 680px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 45px rgba(11, 35, 67, 0.25);
+}
+
+.lib-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.lib-modal-header h2 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.35rem;
+    color: #0B2343;
+    margin: 4px 0 0;
+}
+
+.lib-marc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.lib-marc-table th,
+.lib-marc-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #E2E8F0;
+    text-align: left;
+}
+
+.lib-marc-table th {
+    width: 34%;
+    color: #475569;
+    font-weight: 600;
+    background: #F8FAFC;
+}
+
+.lib-citation-box {
+    background: #F6F5F1;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 12.5px;
+    color: #182230;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 960px) {
+    .lib-search-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .lib-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lib-catalog-layout,
+    .lib-study-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .lib-record {
+        grid-template-columns: 1fr;
+    }
+
+    .lib-record-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .lib-record-actions .uc-btn {
+        width: auto;
+        flex: 1 1 130px;
+    }
+}

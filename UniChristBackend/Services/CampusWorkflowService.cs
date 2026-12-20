@@ -106,6 +106,21 @@ public sealed class CampusWorkflowService(UniChristDbContext db)
         else return false;
         row.ReviewedById=actor;return await Save(ct);
     }
+    public async Task<bool> CancelLibraryAsync(int student,int id,CancellationToken ct)
+    {
+        var row=await db.LibraryRequests.Include(x=>x.Book).SingleOrDefaultAsync(x=>x.Id==id&&x.StudentId==student&&x.Status=="PENDING",ct);
+        if(row?.Book==null||row.Book.AvailableCopies>=row.Book.TotalCopies)return false;
+        row.Book.AvailableCopies++;
+        row.Status="CANCELLED";
+        return await Save(ct);
+    }
+    public async Task<bool> RenewLibraryAsync(int student,int id,CancellationToken ct)
+    {
+        var row=await db.LibraryRequests.SingleOrDefaultAsync(x=>x.Id==id&&x.StudentId==student&&x.Status=="ISSUED",ct);
+        if(row?.DueDate is not DateOnly due||due<Today||due.AddDays(7)>Today.AddDays(28))return false;
+        row.DueDate=due.AddDays(7);
+        return await Save(ct);
+    }
     public async Task<CampusAdminPage> AdminAsync(CancellationToken ct)=>new(
         await db.CampusOfferings.AsNoTracking().OrderByDescending(x=>x.Id).Take(200).ToListAsync(ct),
         await db.CampusReservations.AsNoTracking().Include(x=>x.Offering).Where(x=>x.Status=="PENDING").OrderBy(x=>x.CreatedAt).Take(200).ToListAsync(ct),

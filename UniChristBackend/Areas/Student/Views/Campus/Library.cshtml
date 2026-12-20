@@ -1,8 +1,485 @@
 @model List<UniChristBackend.Models.LibraryBook>
-@{ Layout="_StudentLayout"; ViewData["Title"]="Library catalogue"; var loans=ViewBag.Loans as List<UniChristBackend.Models.LibraryRequest> ?? new List<UniChristBackend.Models.LibraryRequest>(); }
-<section class="uw-intro"><div><h1>Library catalogue</h1><p>Reserve available project catalogue copies. Issue and return are recorded by administrators; no official library lending is implied.</p></div></section>
-@if (TempData["Success"] is string success) { <p class="uc-alert" role="status">@success</p> }
-@if (TempData["Error"] is string error) { <p class="uc-alert" role="alert">@error</p> }
-<section class="uc-card"><form method="get" action="/student/library"><label for="query" class="uc-label">Search by title, author or ISBN</label><input id="query" name="query" class="uc-input" value="@ViewBag.Query"/><button class="uc-btn uc-btn-primary" type="submit">Search</button></form>
-<div class="uc-table-wrap"><table class="uc-table"><thead><tr><th>Title</th><th>ISBN</th><th>Available</th><th>Reserve</th></tr></thead><tbody>@foreach(var b in Model){<tr><td>@b.Title · @b.Author</td><td>@b.Isbn</td><td>@b.AvailableCopies</td><td>@if(b.AvailableCopies>0 && !loans.Any(x=>x.BookId==b.BookId&&(x.Status=="PENDING"||x.Status=="ISSUED"))){<form action="/student/library/reserve" method="post">@Html.AntiForgeryToken()<input type="hidden" name="bookId" value="@b.BookId"/><button class="uc-btn uc-btn-outline" type="submit">Reserve</button></form>}</td></tr>}</tbody></table></div>@if(Model.Count==0){<p>No matching books.</p>}</section>
-<section class="uc-card"><h2>My circulation records</h2>@if(loans.Count==0){<p>No requests.</p>}@foreach(var row in loans){<p>#@row.Id · @row.Book?.Title · @row.Status · @row.DueDate</p>}</section>
+@using System.Text.Json
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Knowledge Commons Library & OPAC";
+    var loans = ViewBag.Loans as List<UniChristBackend.Models.LibraryRequest> ?? new List<UniChristBackend.Models.LibraryRequest>();
+    var categories = ViewBag.Categories as List<UniChristBackend.Models.BookCategory> ?? new List<UniChristBackend.Models.BookCategory>();
+    var selectedCategory = ViewBag.CategoryId as int?;
+    var availability = (ViewBag.Availability as string) ?? "all";
+    var query = (ViewBag.Query as string) ?? string.Empty;
+    var dbOffline = ViewBag.DbOfflinePreview is bool flag && flag;
+
+    var activeHolds = loans.Where(l => l.Status == "PENDING").ToList();
+    var issuedLoans = loans.Where(l => l.Status == "ISSUED").ToList();
+    var historyLoans = loans.Where(l => l.Status != "PENDING" && l.Status != "ISSUED").ToList();
+    var availableCount = Model.Count(b => b.AvailableCopies > 0);
+    var today = DateOnly.FromDateTime(DateTime.UtcNow.AddMinutes(330));
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/library-opac.css" />
+}
+
+<div id="libOpacRoot" class="lib-shell" data-offline-preview="@(dbOffline ? "true" : "false")">
+    <section class="lib-hero">
+        <div>
+            <span class="lib-kicker">CHRIST (BYC) Knowledge Commons · Integrated Library OPAC</span>
+            <h1>SearchWorks &amp; Circulation Desk</h1>
+            <p>Discover print holdings, inspect bibliographic MARC-style records and shelf locations, place or cancel holds, renew active loans, curate reading lists, and reserve study spaces.</p>
+        </div>
+
+        <form method="get" action="/student/library" class="lib-search-bar" role="search" aria-label="Library catalogue search">
+            <div>
+                <label for="query">Keyword, Title, Author, ISBN or Call Number</label>
+                <input id="query" name="query" class="uc-input" type="search" value="@query" placeholder="e.g. Database Systems, Elmasri, 978-0133970777, Stack 3" />
+            </div>
+            <div>
+                <label for="categoryId">Collection / Subject</label>
+                <select id="categoryId" name="categoryId" class="uc-select">
+                    <option value="">All Collections</option>
+                    @foreach (var cat in categories)
+                    {
+                        <option value="@cat.CategoryId" selected="@(selectedCategory == cat.CategoryId)">@cat.CategoryName</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label for="availability">Availability</label>
+                <select id="availability" name="availability" class="uc-select">
+                    <option value="all" selected="@(availability == "all")">All Holdings</option>
+                    <option value="available" selected="@(availability == "available")">Available Now</option>
+                    <option value="checkedout" selected="@(availability == "checkedout")">Checked Out</option>
+                </select>
+            </div>
+            <div class="lib-search-actions">
+                <button class="uc-btn uc-btn-primary" type="submit">Search Catalogue</button>
+                <a class="uc-btn uc-btn-outline" href="/student/library">Reset</a>
+            </div>
+        </form>
+    </section>
+
+    @if (dbOffline)
+    {
+        <div class="uc-alert" role="note">
+            <strong>OFFLINE PREVIEW MODE:</strong> Live MySQL is disconnected on this host. Displaying interactive demonstration catalogue &amp; local browser circulation so you can test search, record inspection, reading lists, and study rooms.
+        </div>
+    }
+
+    @if (TempData["Success"] is string success)
+    {
+        <p class="uc-alert" role="status">@success</p>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <p class="uc-alert" role="alert">@error</p>
+    }
+
+    <section class="lib-kpi-strip" aria-label="Library account summary">
+        <div class="lib-kpi">
+            <span class="lib-kpi-label">Catalogue Titles Shown</span>
+            <span class="lib-kpi-value">@(dbOffline ? 4 : Model.Count)</span>
+        </div>
+        <div class="lib-kpi gold">
+            <span class="lib-kpi-label">Available on Shelf</span>
+            <span class="lib-kpi-value">@(dbOffline ? 3 : availableCount)</span>
+        </div>
+        <div class="lib-kpi">
+            <span class="lib-kpi-label">Active Holds &amp; Loans</span>
+            <span class="lib-kpi-value">@(activeHolds.Count + issuedLoans.Count)</span>
+        </div>
+        <div class="lib-kpi gold">
+            <span class="lib-kpi-label">Saved Reading List</span>
+            <span id="libKpiBookmarks" class="lib-kpi-value">0</span>
+        </div>
+    </section>
+
+    <div class="lib-tabs" role="tablist" aria-label="Library workspace sections">
+        <button type="button" id="tab-discover" class="lib-tab-btn" role="tab" aria-selected="true" aria-controls="panel-discover">Catalogue Discovery</button>
+        <button type="button" id="tab-circulation" class="lib-tab-btn" role="tab" aria-selected="false" aria-controls="panel-circulation">My Holds &amp; Loans (@(activeHolds.Count + issuedLoans.Count))</button>
+        <button type="button" id="tab-readinglist" class="lib-tab-btn" role="tab" aria-selected="false" aria-controls="panel-readinglist">Reading List &amp; Citations</button>
+        <button type="button" id="tab-spaces" class="lib-tab-btn" role="tab" aria-selected="false" aria-controls="panel-spaces">Study Spaces &amp; E-Resources</button>
+    </div>
+
+    <section id="panel-discover" class="lib-panel active" role="tabpanel" aria-labelledby="tab-discover">
+        <div class="lib-catalog-layout">
+            <aside class="lib-facets" aria-label="Catalogue facets">
+                <h2>Refine Results</h2>
+                <label for="libQuickFilter" class="uc-label" style="font-size:12px;">Instant Filter in View</label>
+                <input id="libQuickFilter" class="uc-input" type="search" placeholder="Filter visible titles..." />
+
+                <div class="lib-facet-group">
+                    <h3>Availability</h3>
+                    <ul class="lib-facet-list">
+                        <li><a class="lib-facet-link @(availability == "all" ? "active" : "")" href="/student/library?query=@Uri.EscapeDataString(query)&categoryId=@selectedCategory&availability=all"><span>All Holdings</span></a></li>
+                        <li><a class="lib-facet-link @(availability == "available" ? "active" : "")" href="/student/library?query=@Uri.EscapeDataString(query)&categoryId=@selectedCategory&availability=available"><span>Available on Shelf</span></a></li>
+                        <li><a class="lib-facet-link @(availability == "checkedout" ? "active" : "")" href="/student/library?query=@Uri.EscapeDataString(query)&categoryId=@selectedCategory&availability=checkedout"><span>Checked Out</span></a></li>
+                    </ul>
+                </div>
+
+                @if (categories.Count > 0)
+                {
+                    <div class="lib-facet-group">
+                        <h3>Subject Collections</h3>
+                        <ul class="lib-facet-list">
+                            <li><a class="lib-facet-link @(!selectedCategory.HasValue ? "active" : "")" href="/student/library?query=@Uri.EscapeDataString(query)&availability=@availability"><span>All Subjects</span></a></li>
+                            @foreach (var cat in categories)
+                            {
+                                <li><a class="lib-facet-link @(selectedCategory == cat.CategoryId ? "active" : "")" href="/student/library?query=@Uri.EscapeDataString(query)&categoryId=@cat.CategoryId&availability=@availability"><span>@cat.CategoryName</span></a></li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </aside>
+
+            <div>
+                <div class="lib-results-meta">
+                    <span>Showing <strong id="libVisibleCount">@Model.Count</strong> bibliographic record(s)</span>
+                    <a class="uc-btn uc-btn-outline uc-btn-sm" href="https://library.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official CHRIST Library Portal &nearr;</a>
+                </div>
+
+                <div id="libRecordList" class="lib-record-list">
+                    @if (!dbOffline && Model.Count == 0)
+                    {
+                        <div class="uc-card">
+                            <h3 style="margin-top:0;">No matching bibliographic records</h3>
+                            <p style="color:#475569; margin-bottom:12px;">Try clearing your subject/availability filters or searching by broader author or ISBN terms.</p>
+                            <a class="uc-btn uc-btn-primary" href="/student/library">Show Full Catalogue</a>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var b in Model)
+                        {
+                            var hasActive = loans.Any(x => x.BookId == b.BookId && (x.Status == "PENDING" || x.Status == "ISSUED"));
+                            var bookPayload = JsonSerializer.Serialize(new
+                            {
+                                bookId = b.BookId,
+                                isbn = b.Isbn,
+                                title = b.Title,
+                                author = b.Author,
+                                publisher = b.Publisher ?? "Academic Press",
+                                edition = b.Edition ?? "Standard",
+                                categoryName = b.Category?.CategoryName ?? "General Collection",
+                                totalCopies = b.TotalCopies,
+                                availableCopies = b.AvailableCopies,
+                                shelfLocation = b.ShelfLocation ?? "BYC Knowledge Commons"
+                            });
+                            <article class="lib-record" data-search="@($"{b.Title} {b.Author} {b.Isbn} {b.Publisher} {b.ShelfLocation} {b.Category?.CategoryName}")">
+                                <div>
+                                    <div class="lib-record-meta">
+                                        @if (b.AvailableCopies > 0)
+                                        {
+                                            <span class="lib-badge lib-badge-avail">@b.AvailableCopies of @b.TotalCopies Available</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="lib-badge lib-badge-out">Checked Out (0 of @b.TotalCopies)</span>
+                                        }
+                                        <span class="lib-badge lib-badge-cat">@(b.Category?.CategoryName ?? "General Collection")</span>
+                                        @if (!string.IsNullOrWhiteSpace(b.ShelfLocation))
+                                        {
+                                            <span class="lib-badge lib-badge-shelf">@b.ShelfLocation</span>
+                                        }
+                                    </div>
+                                    <h3 class="lib-record-title">@b.Title</h3>
+                                    <p class="lib-record-author">@b.Author</p>
+                                    <p class="lib-record-details">
+                                        <span>ISBN: @b.Isbn</span>
+                                        @if (!string.IsNullOrWhiteSpace(b.Publisher))
+                                        {
+                                            <span>Publisher: @b.Publisher</span>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(b.Edition))
+                                        {
+                                            <span>Edition: @b.Edition</span>
+                                        }
+                                    </p>
+                                </div>
+                                <div class="lib-record-actions">
+                                    @if (hasActive)
+                                    {
+                                        <span class="lib-badge lib-badge-hold">Active Hold / Loan</span>
+                                    }
+                                    else if (b.AvailableCopies > 0)
+                                    {
+                                        <form action="/student/library/reserve" method="post" style="margin:0;">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="bookId" value="@b.BookId" />
+                                            <button class="uc-btn uc-btn-primary" type="submit">Place Hold</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span style="font-size:12px; color:#64748B;">All copies checked out</span>
+                                    }
+                                    <button type="button" class="uc-btn uc-btn-outline lib-inspect-btn" data-book-json="@bookPayload">Inspect Record</button>
+                                    <button type="button" class="uc-btn uc-btn-outline lib-bookmark-btn" data-book-id="@b.BookId" data-book-json="@bookPayload">Save to Reading List</button>
+                                </div>
+                            </article>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="panel-circulation" class="lib-panel" role="tabpanel" aria-labelledby="tab-circulation">
+        <div class="lib-circulation-grid">
+            @if (dbOffline)
+            {
+                <div class="uc-card">
+                    <h2 style="margin-top:0;">Offline Circulation Desk (Demo)</h2>
+                    <div id="libOfflineLoansList"></div>
+                </div>
+            }
+            else
+            {
+                <div class="uc-card">
+                    <h2 style="margin-top:0;">Active Holds (Awaiting Desk Pickup)</h2>
+                    @if (activeHolds.Count == 0)
+                    {
+                        <p style="color:#475569; margin:0;">You have no pending holds. Place a hold from Catalogue Discovery to reserve a copy for pickup.</p>
+                    }
+                    else
+                    {
+                        <div class="uc-table-wrap">
+                            <table class="uc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Request #</th>
+                                        <th>Title &amp; Shelf</th>
+                                        <th>Requested</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var row in activeHolds)
+                                    {
+                                        <tr>
+                                            <td>#@row.Id</td>
+                                            <td><strong>@row.Book?.Title</strong><br /><small style="color:#475569;">@(row.Book?.ShelfLocation ?? "Circulation Desk")</small></td>
+                                            <td>@row.CreatedAt.ToString("dd MMM yyyy")</td>
+                                            <td><span class="lib-badge lib-badge-hold">PENDING PICKUP</span></td>
+                                            <td>
+                                                <form action="/student/library/cancel" method="post" style="margin:0;">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@row.Id" />
+                                                    <button class="uc-btn uc-btn-outline uc-btn-sm" type="submit">Cancel Hold</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+                <div class="uc-card">
+                    <h2 style="margin-top:0;">Checked-Out Loans &amp; Renewals</h2>
+                    @if (issuedLoans.Count == 0)
+                    {
+                        <p style="color:#475569; margin:0;">No books currently issued to your account.</p>
+                    }
+                    else
+                    {
+                        <div class="uc-table-wrap">
+                            <table class="uc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Loan #</th>
+                                        <th>Title</th>
+                                        <th>Due Date</th>
+                                        <th>Loan Standing</th>
+                                        <th>Renew</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var row in issuedLoans)
+                                    {
+                                        var overdue = row.DueDate.HasValue && row.DueDate.Value < today;
+                                        var canRenew = row.DueDate.HasValue && !overdue && row.DueDate.Value.AddDays(7) <= today.AddDays(28);
+                                        <tr>
+                                            <td>#@row.Id</td>
+                                            <td><strong>@row.Book?.Title</strong><br /><small style="color:#475569;">ISBN: @row.Book?.Isbn</small></td>
+                                            <td>@(row.DueDate?.ToString("dd MMM yyyy") ?? "Unscheduled")</td>
+                                            <td>
+                                                @if (overdue)
+                                                {
+                                                    <span class="lib-badge lib-badge-out">Overdue — Return at Desk</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="lib-badge lib-badge-avail">In Good Standing</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (canRenew)
+                                                {
+                                                    <form action="/student/library/renew" method="post" style="margin:0;">
+                                                        @Html.AntiForgeryToken()
+                                                        <input type="hidden" name="id" value="@row.Id" />
+                                                        <button class="uc-btn uc-btn-primary uc-btn-sm" type="submit">Renew (+7 Days)</button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <span style="font-size:12px; color:#64748B;">@(overdue ? "Overdue loan" : "Max renewal window reached")</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+                <div class="uc-card">
+                    <h2 style="margin-top:0;">Circulation History</h2>
+                    @if (historyLoans.Count == 0)
+                    {
+                        <p style="color:#475569; margin:0;">No past returned, cancelled, or rejected requests.</p>
+                    }
+                    else
+                    {
+                        <div class="uc-table-wrap">
+                            <table class="uc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Request #</th>
+                                        <th>Title</th>
+                                        <th>Date</th>
+                                        <th>Outcome</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var row in historyLoans)
+                                    {
+                                        <tr>
+                                            <td>#@row.Id</td>
+                                            <td>@row.Book?.Title</td>
+                                            <td>@row.CreatedAt.ToString("dd MMM yyyy")</td>
+                                            <td><span class="lib-badge lib-badge-cat">@row.Status</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+
+    <section id="panel-readinglist" class="lib-panel" role="tabpanel" aria-labelledby="tab-readinglist">
+        <div class="uc-card">
+            <h2 style="margin-top:0;">Personal Reading List &amp; Citations</h2>
+            <p style="color:#475569; margin-top:0;">Bookmarked titles are stored locally in your browser for quick reference and APA citation export.</p>
+            <div id="libReadingListContainer"></div>
+        </div>
+    </section>
+
+    <section id="panel-spaces" class="lib-panel" role="tabpanel" aria-labelledby="tab-spaces">
+        <div class="lib-study-grid">
+            <div class="uc-card">
+                <h2 style="margin-top:0;">Reserve Knowledge Commons Study Space</h2>
+                <p style="color:#475569; font-size:13px;">Book a quiet study carrel or group discussion room in Block C Knowledge Commons (client-side preview scheduler).</p>
+                <form id="libStudyRoomForm">
+                    <div class="uc-field">
+                        <label class="uc-label" for="libSpaceSelect">Library Zone / Room</label>
+                        <select id="libSpaceSelect" class="uc-select">
+                            <option value="Quiet Reading Carrel — Level 1">Quiet Reading Carrel — Level 1</option>
+                            <option value="Group Discussion Room A (4 Seats)">Group Discussion Room A (4 Seats)</option>
+                            <option value="Group Discussion Room B (6 Seats)">Group Discussion Room B (6 Seats)</option>
+                            <option value="DigiWorld Research Terminal">DigiWorld Research Terminal</option>
+                        </select>
+                    </div>
+                    <div class="uc-field">
+                        <label class="uc-label" for="libSpaceDate">Date</label>
+                        <input id="libSpaceDate" class="uc-input" type="date" value="@today.ToString("yyyy-MM-dd")" required />
+                    </div>
+                    <div class="uc-field">
+                        <label class="uc-label" for="libSpaceSlot">Time Slot</label>
+                        <select id="libSpaceSlot" class="uc-select">
+                            <option value="09:00 – 11:00">09:00 – 11:00</option>
+                            <option value="11:30 – 13:30">11:30 – 13:30</option>
+                            <option value="14:00 – 16:00">14:00 – 16:00</option>
+                            <option value="16:30 – 18:30">16:30 – 18:30</option>
+                        </select>
+                    </div>
+                    <div class="uc-field">
+                        <label class="uc-label" for="libSpacePurpose">Study Purpose</label>
+                        <input id="libSpacePurpose" class="uc-input" type="text" placeholder="e.g. BCA381-4 DBMS Project Review" maxlength="80" />
+                    </div>
+                    <button type="submit" class="uc-btn uc-btn-primary">Confirm Space Reservation</button>
+                    <p id="libStudyRoomMsg" role="status" aria-live="polite" style="font-size:13px; color:#164B82; margin:10px 0 0;"></p>
+                </form>
+            </div>
+
+            <div class="uc-card">
+                <h2 style="margin-top:0;">My Study Space Reservations</h2>
+                <div id="libStudyRoomList"></div>
+
+                <hr style="border:0; border-top:1px solid #E2E8F0; margin:18px 0;" />
+                <h2 style="margin-top:0;">Digital Libraries &amp; Research Databases</h2>
+                <div class="lib-eresources">
+                    <article class="lib-eresource-card">
+                        <h3>CHRIST Library Portal</h3>
+                        <p>Official OPAC, institutional repository, and campus borrowing hours.</p>
+                        <a class="uc-btn uc-btn-outline uc-btn-sm" href="https://library.christuniversity.in/" target="_blank" rel="noopener noreferrer">Open Portal &nearr;</a>
+                    </article>
+                    <article class="lib-eresource-card">
+                        <h3>IEEE Xplore Digital Library</h3>
+                        <p>Computing, electronics, and software engineering journals &amp; standards.</p>
+                        <a class="uc-btn uc-btn-outline uc-btn-sm" href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener noreferrer">Open IEEE Xplore &nearr;</a>
+                    </article>
+                    <article class="lib-eresource-card">
+                        <h3>ACM Digital Library</h3>
+                        <p>Peer-reviewed computer science proceedings and database research.</p>
+                        <a class="uc-btn uc-btn-outline uc-btn-sm" href="https://dl.acm.org/" target="_blank" rel="noopener noreferrer">Open ACM DL &nearr;</a>
+                    </article>
+                    <article class="lib-eresource-card">
+                        <h3>DELNET &amp; JSTOR</h3>
+                        <p>Inter-library loan network and humanities/social sciences archives.</p>
+                        <a class="uc-btn uc-btn-outline uc-btn-sm" href="https://www.jstor.org/" target="_blank" rel="noopener noreferrer">Open JSTOR &nearr;</a>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="libRecordModal" class="lib-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="libModalTitle" aria-hidden="true">
+    <div class="lib-modal">
+        <div class="lib-modal-header">
+            <div>
+                <span class="lib-kicker" style="color:#164B82;">Bibliographic MARC Record</span>
+                <h2 id="libModalTitle">Book Title</h2>
+                <p id="libModalAuthor" style="margin:4px 0 0; color:#475569;"></p>
+            </div>
+            <button id="libModalCloseBtn" type="button" class="uc-btn uc-btn-outline uc-btn-sm" aria-label="Close bibliographic record">Close (Esc)</button>
+        </div>
+        <table class="lib-marc-table">
+            <tbody>
+                <tr><th>ISBN</th><td id="libModalIsbn"></td></tr>
+                <tr><th>Subject Collection</th><td id="libModalCategory"></td></tr>
+                <tr><th>Publisher</th><td id="libModalPublisher"></td></tr>
+                <tr><th>Edition</th><td id="libModalEdition"></td></tr>
+                <tr><th>Shelf / Call Location</th><td id="libModalShelf"></td></tr>
+                <tr><th>Holdings Availability</th><td id="libModalCopies"></td></tr>
+            </tbody>
+        </table>
+        <div class="lib-citation-box">
+            <strong>APA Citation:</strong>
+            <div id="libModalCitation" style="margin-top:4px;"></div>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button id="libModalCopyCitationBtn" type="button" class="uc-btn uc-btn-primary">Copy APA Citation</button>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/library-opac.js" defer></script>

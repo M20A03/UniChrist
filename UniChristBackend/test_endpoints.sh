@@ -4,7 +4,7 @@
 # CHRIST (Deemed to be University) - DBMS Project (BCA381-4)
 # ==============================================================================
 
-BASE_URL="http://localhost:5000"
+BASE_URL="${BASE_URL:-https://unichrist-backend-production.up.railway.app}"
 
 echo "=========================================================="
 echo "Testing UniChrist C# .NET + MySQL Backend REST Endpoints"

@@ -278,22 +278,44 @@ namespace UniChristBackend.Areas.Student.Controllers
 
         [HttpGet("/student/library")]
         [HttpGet("/Student/Campus/Library")]
-        public async Task<IActionResult> Library(string? query = null, [FromServices] CampusWorkflowService workflows = null!)
+        public async Task<IActionResult> Library(string? query = null, int? categoryId = null, string? availability = null, [FromServices] CampusWorkflowService workflows = null!)
         {
             ViewBag.Query = query;
+            ViewBag.CategoryId = categoryId;
+            ViewBag.Availability = availability ?? "all";
             try
             {
+                ViewBag.Categories = await _context.BookCategories.AsNoTracking().OrderBy(c => c.CategoryName).ToListAsync();
                 ViewBag.Loans = await workflows.LibraryMineAsync(CurrentUserId, HttpContext.RequestAborted);
                 var booksQuery = _context.LibraryBooks.AsNoTracking().Include(b => b.Category).AsQueryable();
                 if (!string.IsNullOrWhiteSpace(query))
                 {
-                    booksQuery = booksQuery.Where(b => b.Title.Contains(query) || b.Author.Contains(query) || b.Isbn.Contains(query));
+                    var q = query.Trim();
+                    booksQuery = booksQuery.Where(b =>
+                        b.Title.Contains(q) ||
+                        b.Author.Contains(q) ||
+                        b.Isbn.Contains(q) ||
+                        (b.Publisher != null && b.Publisher.Contains(q)) ||
+                        (b.ShelfLocation != null && b.ShelfLocation.Contains(q)));
+                }
+                if (categoryId.HasValue && categoryId.Value > 0)
+                {
+                    booksQuery = booksQuery.Where(b => b.CategoryId == categoryId.Value);
+                }
+                if (string.Equals(availability, "available", StringComparison.OrdinalIgnoreCase))
+                {
+                    booksQuery = booksQuery.Where(b => b.AvailableCopies > 0);
+                }
+                else if (string.Equals(availability, "checkedout", StringComparison.OrdinalIgnoreCase))
+                {
+                    booksQuery = booksQuery.Where(b => b.AvailableCopies == 0);
                 }
                 return View(await booksQuery.OrderBy(b => b.Title).Take(200).ToListAsync());
             }
             catch (Exception) when (_env.IsDevelopment())
             {
                 ViewBag.DbOfflinePreview = true;
+                ViewBag.Categories = new List<BookCategory>();
                 return View(new List<LibraryBook>());
             }
         }
