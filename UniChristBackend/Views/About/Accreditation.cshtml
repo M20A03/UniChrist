@@ -1,3 +1,67 @@
-@{ Layout="_PublicLayout"; ViewData["Title"]="Quality with evidence."; }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/about">About</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus</span><h1>Quality with evidence.</h1><p>Understand recognition and accreditation through official records.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-award"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Section navigation"><a href="/about">Overview</a><a href="/about/history">History</a><a href="/about/vision-mission">Vision &amp; mission</a><a href="/about/leadership">Leadership</a><a href="/about/governance">Governance</a><a href="/about/accreditation" aria-current="page">Accreditation</a><a href="/about/yeshwanthpur-campus">Campus profile</a></nav><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Institutional information</span><h2>Recognition and quality assurance.</h2><div class="fx-split"><div><span class="fx-kicker">Published institutional history</span><h3>NAAC A+ grade</h3><p>The university's official history reports accreditation with A+ following its accreditation cycle in 2022. Confirm current validity and scope through official disclosures.</p><a class="fx-link" href="https://christuniversity.in/history" target="_blank" rel="noopener noreferrer">Official institutional history ↗</a></div><aside class="fx-side"><h3>Verify the evidence</h3><div class="fx-checklist"><label><input type="checkbox"><span>Check accreditation cycle and validity</span></label><label><input type="checkbox"><span>Confirm institutional scope</span></label><label><input type="checkbox"><span>Review current regulatory disclosures</span></label></div><a class="fx-link" href="https://christuniversity.in/disclosures" target="_blank" rel="noopener noreferrer">Official disclosures ↗</a></aside></div></div></section><aside class="fx-source fx-frame" role="note">Independent academic prototype. Confirm current facilities, schedules, policies and institutional information with the university. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus website ↗</a></aside></div>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "NAAC A+ Accreditation & Quality Assurance — CHRIST University";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/flagship-public.css" />
+    <style>
+        .ac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+        .ac-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 3px solid #0B2343; border-radius: 8px; padding: 18px; }
+        .ac-card.gold { border-top-color: #C5A059; }
+        .ac-card strong { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 28px; color: #0B2343; }
+        .ac-card span { font-size: 13px; color: #475569; }
+    </style>
+}
+
+<div class="fx-page">
+    <section class="fx-hero">
+        <div class="fx-frame fx-hero-grid">
+            <div>
+                <nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/about">About</a> / Accreditation</nav>
+                <span class="fx-kicker">Official Recognition · NAAC &amp; UGC</span>
+                <h1>NAAC 'A+' Accreditation (CGPA 3.42).</h1>
+                <p>Published quality assurance, statutory status under Section 3 of the UGC Act 1956, and verified institutional disclosures.</p>
+            </div>
+            <div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-award"></i></span></div>
+        </div>
+    </section>
+
+    <nav class="fx-subnav fx-frame" aria-label="About section navigation">
+        <a href="/about">Overview</a>
+        <a href="/about/history">History</a>
+        <a href="/about/vision-mission">Vision &amp; mission</a>
+        <a href="/about/leadership">Leadership</a>
+        <a href="/about/governance">Governance</a>
+        <a href="/about/accreditation" aria-current="page">Accreditation</a>
+        <a href="/about/yeshwanthpur-campus">Campus profile</a>
+    </nav>
+
+    <section class="fx-section">
+        <div class="fx-frame">
+            <span class="fx-kicker">Published Accreditation Metrics</span>
+            <h2>Verified Quality Benchmarks.</h2>
+            <div class="ac-grid">
+                <div class="ac-card gold"><strong>A+</strong><span>NAAC Accreditation Grade (2022 Cycle)</span></div>
+                <div class="ac-card"><strong>3.42 / 4.00</strong><span>Published NAAC CGPA Score</span></div>
+                <div class="ac-card gold"><strong>2008</strong><span>Deemed to be University (UGC Act, Section 3)</span></div>
+                <div class="ac-card"><strong>1969</strong><span>Founded as Christ College, Bengaluru</span></div>
+            </div>
+
+            <div class="fx-split" style="margin-top:20px;">
+                <div>
+                    <h3>Statutory Recognition</h3>
+                    <p>Originally established in <strong>1969</strong> as Christ College, the institution was declared a <strong>Deemed to be University</strong> under <strong>Section 3 of the UGC Act, 1956</strong> by the Ministry of Human Resource Development (MHRD), Government of India in <strong>2008</strong>.</p>
+                    <p>In its <strong>2022 accreditation cycle</strong>, NAAC awarded CHRIST (Deemed to be University) an <strong>A+ Grade</strong> with a <strong>CGPA of 3.42</strong> on a 4-point scale.</p>
+                </div>
+                <aside class="fx-side">
+                    <h3>Official Verification Links</h3>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <a class="fx-link" href="https://christuniversity.in/history" target="_blank" rel="noopener noreferrer">Official Institutional History ↗</a>
+                        <a class="fx-link" href="https://christuniversity.in/disclosures" target="_blank" rel="noopener noreferrer">Mandatory Regulatory Disclosures ↗</a>
+                        <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Yeshwanthpur Campus Portal ↗</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+</div>

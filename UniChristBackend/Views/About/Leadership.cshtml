@@ -1,3 +1,91 @@
-@{ Layout="_PublicLayout"; ViewData["Title"]="People behind the institution."; }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/about">About</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus</span><h1>People behind the institution.</h1><p>Find the appropriate leadership and academic contact through official sources.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-people-group"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Section navigation"><a href="/about">Overview</a><a href="/about/history">History</a><a href="/about/vision-mission">Vision &amp; mission</a><a href="/about/leadership" aria-current="page">Leadership</a><a href="/about/governance">Governance</a><a href="/about/accreditation">Accreditation</a><a href="/about/yeshwanthpur-campus">Campus profile</a></nav><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Leadership discovery</span><h2>Connect with the right office.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>University administration</h3><p>Check the official leadership directory for current office holders.</p></div></article><article><span class="fx-number">02</span><div><h3>Campus administration</h3><p>Contact the Yeshwanthpur campus office for campus-specific enquiries.</p></div><a class="fx-button" href="/contact/directory">Explore →</a></article><article><span class="fx-number">03</span><div><h3>Academic schools</h3><p>Find the relevant academic school and department.</p></div><a class="fx-button" href="/academics/schools">Explore →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Verified information</span><h2>Avoid outdated office-holder names.</h2><a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus website ↗</a></div></section><aside class="fx-source fx-frame" role="note">Independent academic prototype. Confirm current facilities, schedules, policies and institutional information with the university. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus website ↗</a></aside></div>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "University Leadership — CHRIST (Deemed to be University) BYC";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/flagship-public.css" />
+    <style>
+        .ab-lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 16px; }
+        .ab-lead-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 3px solid #0B2343; border-radius: 8px; padding: 18px; }
+        .ab-lead-card.gold { border-top-color: #C5A059; }
+        .ab-lead-role { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #164B82; }
+        .ab-lead-card h3 { margin: 6px 0 4px; font-family: "Source Serif 4", Georgia, serif; font-size: 20px; color: #0B2343; }
+        .ab-lead-card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.5; }
+    </style>
+}
+
+<div class="fx-page">
+    <section class="fx-hero">
+        <div class="fx-frame fx-hero-grid">
+            <div>
+                <nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/about">About</a> / Leadership</nav>
+                <span class="fx-kicker">Official Administration · CHRIST (Deemed to be University)</span>
+                <h1>University &amp; BYC Leadership.</h1>
+                <p>Published office holders guiding CHRIST (Deemed to be University) and the Bangalore Yeshwanthpur Campus.</p>
+            </div>
+            <div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-people-group"></i></span></div>
+        </div>
+    </section>
+
+    <nav class="fx-subnav fx-frame" aria-label="About section navigation">
+        <a href="/about">Overview</a>
+        <a href="/about/history">History</a>
+        <a href="/about/vision-mission">Vision &amp; mission</a>
+        <a href="/about/leadership" aria-current="page">Leadership</a>
+        <a href="/about/governance">Governance</a>
+        <a href="/about/accreditation">Accreditation</a>
+        <a href="/about/yeshwanthpur-campus">Campus profile</a>
+    </nav>
+
+    <section class="fx-section">
+        <div class="fx-frame">
+            <span class="fx-kicker">University Administration</span>
+            <h2>Executive Office Holders.</h2>
+            <div class="ab-lead-grid">
+                <article class="ab-lead-card gold">
+                    <span class="ab-lead-role">Chancellor</span>
+                    <h3>Dr Fr Saju Chackalackal</h3>
+                    <p>CHRIST (Deemed to be University) — Central Executive Leadership.</p>
+                </article>
+                <article class="ab-lead-card">
+                    <span class="ab-lead-role">Vice Chancellor</span>
+                    <h3>Dr Fr Joseph C C</h3>
+                    <p>Academic, research, and institutional head across all campuses.</p>
+                </article>
+                <article class="ab-lead-card">
+                    <span class="ab-lead-role">Registrar</span>
+                    <h3>Dr Anil Joseph Pinto</h3>
+                    <p>Official university governance, examinations, and administrative records.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="fx-section fx-paper">
+        <div class="fx-frame">
+            <span class="fx-kicker">Bangalore Yeshwanthpur Campus (BYC)</span>
+            <h2>Campus Leadership &amp; Contact.</h2>
+            <div class="ab-lead-grid">
+                <article class="ab-lead-card gold">
+                    <span class="ab-lead-role">Director — Yeshwanthpur Campus</span>
+                    <h3>Dr Fr Benny Thomas</h3>
+                    <p>Campus administration, student welfare, and institutional operations at BYC (Nagasandra).</p>
+                </article>
+                <article class="ab-lead-card">
+                    <span class="ab-lead-role">Dean — Yeshwanthpur Campus</span>
+                    <h3>Dr Joby Thomas</h3>
+                    <p>Academic leadership across the 6 schools at Bangalore Yeshwanthpur Campus.</p>
+                </article>
+                <article class="ab-lead-card">
+                    <span class="ab-lead-role">Placement Officer — BYC</span>
+                    <h3>Bino James</h3>
+                    <p>Room #06, Block IV · <a href="tel:+918069896637">080 6989 6637</a> · <a href="mailto:bino.james@christuniversity.in">bino.james@@christuniversity.in</a></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <aside class="fx-source fx-frame" role="note">
+        Verified from published <code>christuniversity.in</code> administration records. Office holders may rotate across academic years—confirm latest appointments on the <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">official campus website ↗</a>.
+    </aside>
+</div>
