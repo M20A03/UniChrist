@@ -1,3 +1,81 @@
-@{ Layout="_PublicLayout"; ViewData["Title"]="Sport at Yeshwanthpur"; }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus life</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus</span><h1>Sport at Yeshwanthpur</h1><p>Find the rooftop football turf and explore campus sports activities.</p></div><figure class="fx-image"><img src="/images/campus-redesign/rooftop-turf.webp" width="960" height="1280" alt="Green rooftop football pitch overlooking the Bengaluru skyline" decoding="async"><figcaption>Rooftop football turf</figcaption></figure></div></section><nav class="fx-subnav fx-frame" aria-label="Section navigation"><a href="/campus-life">Overview</a><a href="/campus-life/infrastructure">Infrastructure</a><a href="/campus-life/library">Library</a><a href="/campus-life/sports" aria-current="page">Sports</a><a href="/campus-life/cultural-activities">Culture</a><a href="/campus-life/clubs">Clubs</a><a href="/campus-life/dining">Dining</a><a href="/campus-life/wellness">Wellness</a><a href="/campus-life/student-support">Support</a><a href="/campus-life/gallery">Gallery</a></nav><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Active campus life</span><h2>Find your next activity.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Recreational sport</h3><p>Explore opportunities for regular physical activity.</p></div></article><article><span class="fx-number">02</span><div><h3>Team participation</h3><p>Ask the campus sports office about trials, teams and practice schedules.</p></div></article><article><span class="fx-number">03</span><div><h3>Events and competitions</h3><p>Check official notices for upcoming opportunities.</p></div></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Before participating</span><h2>Plan your visit.</h2><div class="fx-checklist"><label><input type="checkbox"><span>Confirm current facility availability</span></label><label><input type="checkbox"><span>Check participation requirements</span></label><label><input type="checkbox"><span>Confirm actual practice or event timings</span></label></div></div></section><aside class="fx-source fx-frame" role="note">Independent academic prototype. Confirm current facilities, schedules, policies and institutional information with the university. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus website ↗</a></aside></div>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Sports & Recreation — BYC";
+}
+@section Styles { <link rel="stylesheet" href="~/css/campus-life-flagship.css" /> }
+
+<div class="cl-shell">
+    <section class="cl-hero">
+        <div class="cl-frame cl-hero-split">
+            <div>
+                <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus Life</a> / <span>Sports &amp; Recreation</span></nav>
+                <span class="cl-kicker"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Department of Physical Education</span>
+                <h1>Athletics, Fitness &amp; CUBYC-SPO</h1>
+                <p>Physical education and competitive athletics at Bangalore Yeshwanthpur Campus encompass outdoor turf sports, court games, indoor recreation, yoga, and national-level intercollegiate tournaments.</p>
+                <div class="cl-actions">
+                    <a class="cl-btn-gold" href="https://byc.christuniversity.in/events/34464" target="_blank" rel="noopener noreferrer">CUBYC-SPO Official Announcement &#8599;</a>
+                    <a class="cl-btn-ghost" href="/student/campus/map">Campus Map</a>
+                </div>
+            </div>
+            <aside class="cl-hero-card">
+                <span class="cl-kicker">Flagship Tournament</span>
+                <h2>CUBYC-SPO 2026–27</h2>
+                <p>National-level intercollegiate tournament inaugurated 15 September 2026 featuring football, basketball, beach volleyball, table tennis, yoga, and chess.</p>
+                <a class="cl-btn-gold" href="https://sites.google.com/christuniversity.in/cubycspo/home" target="_blank" rel="noopener noreferrer">Tournament Site &#8599;</a>
+            </aside>
+        </div>
+    </section>
+
+    <nav class="cl-subnav" aria-label="Campus Life Navigation">
+        <div class="cl-frame cl-subnav-inner">
+            <a class="cl-pill" href="/campus-life">Overview</a>
+            <a class="cl-pill" href="/campus-life/infrastructure">Infrastructure &amp; Blocks</a>
+            <a class="cl-pill" href="/campus-life/library">Library</a>
+            <a class="cl-pill active" href="/campus-life/sports">Sports</a>
+            <a class="cl-pill" href="/campus-life/gallery">Photo Gallery</a>
+            <a class="cl-pill" href="/campus-life/clubs">Clubs (24)</a>
+            <a class="cl-pill" href="/campus-life/cultural-activities">Cultural</a>
+            <a class="cl-pill" href="/campus-life/wellness">Medical &amp; CCHS</a>
+            <a class="cl-pill" href="/campus-life/dining">Dining</a>
+            <a class="cl-pill" href="/campus-life/student-support">Student Support</a>
+        </div>
+    </nav>
+
+    <section class="cl-section">
+        <div class="cl-frame">
+            <div class="cl-toolbar">
+                <div class="cl-tabs" role="tablist" aria-label="Filter sports">
+                    <button type="button" class="cl-tab active" data-sp="ALL">All (6)</button>
+                    <button type="button" class="cl-tab" data-sp="Outdoor">Outdoor</button>
+                    <button type="button" class="cl-tab" data-sp="Indoor">Indoor &amp; Wellness</button>
+                </div>
+            </div>
+            <div class="cl-grid-3" id="sportsGrid">
+                <article class="cl-card" data-sp="Outdoor"><span class="cl-badge">Outdoor</span><h3 style="margin-top:0.5rem;">Football Turf</h3><p>Rooftop/campus football turf supporting daily student play, practice sessions, and intercollegiate fixtures.</p></article>
+                <article class="cl-card" data-sp="Outdoor"><span class="cl-badge">Outdoor</span><h3 style="margin-top:0.5rem;">Basketball</h3><p>Inter-class and intercollegiate basketball competition discipline under Physical Education.</p></article>
+                <article class="cl-card" data-sp="Outdoor"><span class="cl-badge">Outdoor</span><h3 style="margin-top:0.5rem;">Beach Volleyball</h3><p>Featured outdoor team sport in the CUBYC-SPO 2026–27 tournament slate.</p></article>
+                <article class="cl-card" data-sp="Indoor"><span class="cl-badge cl-badge-gold">Indoor</span><h3 style="margin-top:0.5rem;">Table Tennis</h3><p>Fast-paced indoor racquet sport open for student practice and collegiate championships.</p></article>
+                <article class="cl-card" data-sp="Indoor"><span class="cl-badge cl-badge-gold">Wellness</span><h3 style="margin-top:0.5rem;">Yoga &amp; Holistic Fitness</h3><p>Guided yoga practice emphasizing flexibility, breathwork, and student well-being.</p></article>
+                <article class="cl-card" data-sp="Indoor"><span class="cl-badge cl-badge-gold">Indoor</span><h3 style="margin-top:0.5rem;">Chess</h3><p>Strategic indoor board competition represented at intercollegiate tournaments and student spaces.</p></article>
+            </div>
+            <aside class="cl-note" role="note">
+                <strong>Source Attribution:</strong> Tournament disciplines and inauguration date are taken from official <a href="https://byc.christuniversity.in/events/34464" target="_blank" rel="noopener noreferrer">BYC event record #34464 &#8599;</a>. Check with the Department of Physical Education for current court booking schedules.
+            </aside>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const tabs = document.querySelectorAll('.cl-tab[data-sp]');
+    const cards = document.querySelectorAll('#sportsGrid .cl-card');
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const sp = t.getAttribute('data-sp');
+        cards.forEach(c => { c.style.display = (sp === 'ALL' || c.getAttribute('data-sp') === sp) ? '' : 'none'; });
+    }));
+})();
+</script>
+}

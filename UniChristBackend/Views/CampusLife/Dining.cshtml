@@ -1,3 +1,59 @@
-@{ Layout="_PublicLayout"; ViewData["Title"]="Make time for a campus break."; }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus life</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus</span><h1>Make time for a campus break.</h1><p>Discover the concept of a campus dining experience without inventing menus, vendors or availability.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-utensils"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Section navigation"><a href="/campus-life">Overview</a><a href="/campus-life/infrastructure">Infrastructure</a><a href="/campus-life/library">Library</a><a href="/campus-life/sports">Sports</a><a href="/campus-life/cultural-activities">Culture</a><a href="/campus-life/clubs">Clubs</a><a href="/campus-life/dining" aria-current="page">Dining</a><a href="/campus-life/wellness">Wellness</a><a href="/campus-life/student-support">Support</a><a href="/campus-life/gallery">Gallery</a></nav><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Dining experience</span><h2>Plan your break.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Explore</h3><p>Confirm current dining locations and opening hours on campus.</p></div></article><article><span class="fx-number">02</span><div><h3>Choose</h3><p>Check ingredients, dietary preferences and actual prices with the vendor.</p></div></article><article><span class="fx-number">03</span><div><h3>Collect</h3><p>Follow actual campus service instructions.</p></div></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Student experience</span><h2>Explore the service workflow.</h2><p>The academic prototype includes an illustrative cafeteria ordering experience. It is not connected to real vendors or payments.</p><a class="fx-button" href="/Account/Login">Student workspace entry →</a></div></section><aside class="fx-source fx-frame" role="note">Independent academic prototype. Confirm current facilities, schedules, policies and institutional information with the university. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus website ↗</a></aside></div>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Dining & Smart Cafeteria — BYC";
+}
+@section Styles { <link rel="stylesheet" href="~/css/campus-life-flagship.css" /> }
+
+<div class="cl-shell">
+    <section class="cl-hero cl-hero-compact">
+        <div class="cl-frame">
+            <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus Life</a> / <span>Dining &amp; Smart Cafeteria</span></nav>
+            <span class="cl-kicker"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Food Courts, Kiosks &amp; Token Pre-Ordering</span>
+            <h1>Dining &amp; Smart Cafeteria</h1>
+            <p>Multi-cuisine cafeterias, beverage counters, and food kiosks across the Yeshwanthpur Campus offer hygienic, student-friendly dining options integrated with UniChrist’s Smart Cafeteria module.</p>
+            <div class="cl-actions">
+                <a class="cl-btn-gold" href="/student/campus/cafeteria">Open Smart Cafeteria (Student ERP)</a>
+            </div>
+        </div>
+    </section>
+
+    <nav class="cl-subnav" aria-label="Campus Life Navigation">
+        <div class="cl-frame cl-subnav-inner">
+            <a class="cl-pill" href="/campus-life">Overview</a>
+            <a class="cl-pill" href="/campus-life/infrastructure">Infrastructure &amp; Blocks</a>
+            <a class="cl-pill" href="/campus-life/library">Library</a>
+            <a class="cl-pill" href="/campus-life/sports">Sports</a>
+            <a class="cl-pill" href="/campus-life/gallery">Photo Gallery</a>
+            <a class="cl-pill" href="/campus-life/clubs">Clubs (24)</a>
+            <a class="cl-pill" href="/campus-life/cultural-activities">Cultural</a>
+            <a class="cl-pill" href="/campus-life/wellness">Medical &amp; CCHS</a>
+            <a class="cl-pill active" href="/campus-life/dining">Dining</a>
+            <a class="cl-pill" href="/campus-life/student-support">Student Support</a>
+        </div>
+    </nav>
+
+    <section class="cl-section">
+        <div class="cl-frame cl-grid-3">
+            <article class="cl-card">
+                <span class="cl-badge">Campus Dining</span>
+                <h3 style="margin-top:0.5rem;">Multi-Cuisine Food Courts</h3>
+                <p>Hygienic vegetarian and multi-cuisine counters serving breakfast, lunch, snacks, and hot/cold beverages between lecture hours.</p>
+            </article>
+            <article class="cl-card">
+                <span class="cl-badge cl-badge-gold">UniChrist ERP</span>
+                <h3 style="margin-top:0.5rem;">Smart Token Pre-Ordering</h3>
+                <p>Students and faculty can browse available items, add to cart, and generate digital pickup tokens to reduce lunch-break queues.</p>
+            </article>
+            <article class="cl-card">
+                <span class="cl-badge cl-badge-navy">Block D Residents</span>
+                <h3 style="margin-top:0.5rem;">Hostel Dining Coordination</h3>
+                <p>On-campus residential students coordinate daily meals through designated campus dining spaces and food courts.</p>
+            </article>
+        </div>
+        <div class="cl-frame">
+            <aside class="cl-note" role="note">
+                <strong>Live Menu Disclosure:</strong> Daily vendor menus and current item prices are not hardcoded on this public page to avoid displaying outdated or fabricated rates. Sign in to the <a href="/student/campus/cafeteria">Student Smart Cafeteria module</a> for the active ERP demonstration interface.
+            </aside>
+        </div>
+    </section>
+</div>

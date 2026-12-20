@@ -1,3 +1,65 @@
-@{ Layout="_PublicLayout"; ViewData["Title"]="Support for your wellbeing."; }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus life</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus</span><h1>Support for your wellbeing.</h1><p>Find the appropriate official support channel. UniChrist is not a medical provider.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-heart-pulse"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Section navigation"><a href="/campus-life">Overview</a><a href="/campus-life/infrastructure">Infrastructure</a><a href="/campus-life/library">Library</a><a href="/campus-life/sports">Sports</a><a href="/campus-life/cultural-activities">Culture</a><a href="/campus-life/clubs">Clubs</a><a href="/campus-life/dining">Dining</a><a href="/campus-life/wellness" aria-current="page">Wellness</a><a href="/campus-life/student-support">Support</a><a href="/campus-life/gallery">Gallery</a></nav><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Support pathways</span><h2>Start with the right contact.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Health support</h3><p>Ask campus staff for current medical room arrangements.</p></div></article><article><span class="fx-number">02</span><div><h3>Counselling and wellbeing</h3><p>Find the university's appropriate support office.</p></div></article><article><span class="fx-number">03</span><div><h3>Urgent situations</h3><p>Seek immediate local emergency assistance when necessary.</p></div></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Privacy</span><h2>Use official support channels.</h2><p>Do not share medical information through an unauthenticated demonstration.</p><a class="fx-button" href="/contact/directory">Campus contacts →</a></div></section><aside class="fx-source fx-frame" role="note">Independent academic prototype. Confirm current facilities, schedules, policies and institutional information with the university. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus website ↗</a></aside></div>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Medical Room & CCHS Wellness — BYC";
+}
+@section Styles { <link rel="stylesheet" href="~/css/campus-life-flagship.css" /> }
+
+<div class="cl-shell">
+    <section class="cl-hero cl-hero-compact">
+        <div class="cl-frame">
+            <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus Life</a> / <span>Medical Room &amp; CCHS Wellness</span></nav>
+            <span class="cl-kicker"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Centre for Counselling &amp; Health Services</span>
+            <h1>Health, Wellness &amp; Counselling Support</h1>
+            <p>Student well-being at CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus is supported by the Centre for Counselling and Health Services (CCHS) and on-campus medical assistance.</p>
+            <div class="cl-actions">
+                <a class="cl-btn-gold" href="/student/campus/medical">Student Medical Portal</a>
+                <a class="cl-btn-ghost" href="tel:+918069896666">Call BYC: +91 80 6989 6666</a>
+            </div>
+        </div>
+    </section>
+
+    <nav class="cl-subnav" aria-label="Campus Life Navigation">
+        <div class="cl-frame cl-subnav-inner">
+            <a class="cl-pill" href="/campus-life">Overview</a>
+            <a class="cl-pill" href="/campus-life/infrastructure">Infrastructure &amp; Blocks</a>
+            <a class="cl-pill" href="/campus-life/library">Library</a>
+            <a class="cl-pill" href="/campus-life/sports">Sports</a>
+            <a class="cl-pill" href="/campus-life/gallery">Photo Gallery</a>
+            <a class="cl-pill" href="/campus-life/clubs">Clubs (24)</a>
+            <a class="cl-pill" href="/campus-life/cultural-activities">Cultural</a>
+            <a class="cl-pill active" href="/campus-life/wellness">Medical &amp; CCHS</a>
+            <a class="cl-pill" href="/campus-life/dining">Dining</a>
+            <a class="cl-pill" href="/campus-life/student-support">Student Support</a>
+        </div>
+    </nav>
+
+    <section class="cl-section">
+        <div class="cl-frame cl-grid-2">
+            <article class="cl-card">
+                <span class="cl-eyebrow">Psychological Well-Being</span>
+                <h3>CCHS Counselling Services</h3>
+                <p style="margin-top:0.4rem;">Trained resident counsellors provide confidential support for academic stress, adjustment challenges, emotional well-being, and personal guidance throughout the semester.</p>
+                <ul class="cl-list">
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Individual confidential counselling appointments</span></li>
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Stress management &amp; examination readiness workshops</span></li>
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Peer awareness drives with Psychology Student Forum</span></li>
+                </ul>
+            </article>
+            <article class="cl-card-ivory">
+                <span class="cl-eyebrow">First Aid &amp; Primary Care</span>
+                <h3>On-Campus Medical Room</h3>
+                <p style="font-size:0.9rem;color:#475569;line-height:1.58;margin:0.4rem 0 0.9rem;">
+                    Routine first-aid and primary medical assistance are available during campus hours. For emergencies, contact the main BYC desk immediately.
+                </p>
+                <p style="font-size:0.92rem;color:#0B2343;margin:0 0 0.35rem;"><strong>Main Campus Line:</strong> +91 80 6989 6666 / 6667</p>
+                <p style="font-size:0.92rem;color:#0B2343;margin:0 0 1rem;"><strong>Admissions / Info Desk:</strong> 080 6989 6647</p>
+                <a class="cl-btn-outline" href="/student/campus/medical">Request Appointment in ERP &rarr;</a>
+            </article>
+        </div>
+        <div class="cl-frame">
+            <aside class="cl-note" role="note">
+                <strong>Privacy &amp; Accuracy Note:</strong> Individual counsellor names and personal phone numbers are intentionally omitted. Always contact the official <a href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">BYC reception &#8599;</a> or sign in to the UniChrist Student Portal for appointment booking.
+            </aside>
+        </div>
+    </section>
+</div>

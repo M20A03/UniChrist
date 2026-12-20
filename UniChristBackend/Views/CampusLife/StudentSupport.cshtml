@@ -1,3 +1,74 @@
-@{ Layout="_PublicLayout"; ViewData["Title"]="You do not have to navigate alone."; }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus life</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus</span><h1>You do not have to navigate alone.</h1><p>Find guidance for academic questions, campus services and student concerns.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-hands-holding-circle"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Section navigation"><a href="/campus-life">Overview</a><a href="/campus-life/infrastructure">Infrastructure</a><a href="/campus-life/library">Library</a><a href="/campus-life/sports">Sports</a><a href="/campus-life/cultural-activities">Culture</a><a href="/campus-life/clubs">Clubs</a><a href="/campus-life/dining">Dining</a><a href="/campus-life/wellness">Wellness</a><a href="/campus-life/student-support" aria-current="page">Support</a><a href="/campus-life/gallery">Gallery</a></nav><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Student guidance</span><h2>Choose the relevant support pathway.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Academic guidance</h3><p>Contact your department for course or academic questions.</p></div><a class="fx-button" href="/academics/departments">Explore →</a></article><article><span class="fx-number">02</span><div><h3>Campus service enquiries</h3><p>Find the appropriate campus contact.</p></div><a class="fx-button" href="/contact/directory">Explore →</a></article><article><span class="fx-number">03</span><div><h3>Student representation</h3><p>Read official information about the student council.</p></div></article><article><span class="fx-number">04</span><div><h3>Wellbeing support</h3><p>Find appropriate campus support channels.</p></div><a class="fx-button" href="/campus-life/wellness">Explore →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Official assistance</span><h2>Connect with the university.</h2><a class="fx-link" href="https://byc.christuniversity.in/support-and-assistance/yeshwanthpur-campus/students-council" target="_blank" rel="noopener noreferrer">Official student council ↗</a></div></section><aside class="fx-source fx-frame" role="note">Independent academic prototype. Confirm current facilities, schedules, policies and institutional information with the university. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus website ↗</a></aside></div>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Student Support — BYC";
+}
+@section Styles { <link rel="stylesheet" href="~/css/campus-life-flagship.css" /> }
+
+<div class="cl-shell">
+    <section class="cl-hero cl-hero-compact">
+        <div class="cl-frame">
+            <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus Life</a> / <span>Student Support</span></nav>
+            <span class="cl-kicker"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> Welfare, Representation &amp; Grievance Redressal</span>
+            <h1>Student Support Directory</h1>
+            <p>Access official support channels across Student Welfare Office (SWO), Student Council, Anti-Ragging, Grievance Redressal, CCHS Counselling, and Block D Hostel assistance.</p>
+        </div>
+    </section>
+
+    <nav class="cl-subnav" aria-label="Campus Life Navigation">
+        <div class="cl-frame cl-subnav-inner">
+            <a class="cl-pill" href="/campus-life">Overview</a>
+            <a class="cl-pill" href="/campus-life/infrastructure">Infrastructure &amp; Blocks</a>
+            <a class="cl-pill" href="/campus-life/library">Library</a>
+            <a class="cl-pill" href="/campus-life/sports">Sports</a>
+            <a class="cl-pill" href="/campus-life/gallery">Photo Gallery</a>
+            <a class="cl-pill" href="/campus-life/clubs">Clubs (24)</a>
+            <a class="cl-pill" href="/campus-life/cultural-activities">Cultural</a>
+            <a class="cl-pill" href="/campus-life/wellness">Medical &amp; CCHS</a>
+            <a class="cl-pill" href="/campus-life/dining">Dining</a>
+            <a class="cl-pill active" href="/campus-life/student-support">Student Support</a>
+        </div>
+    </nav>
+
+    <section class="cl-section">
+        <div class="cl-frame cl-split">
+            <div class="cl-accordion">
+                <details open>
+                    <summary>Student Welfare Office (SWO)</summary>
+                    <p>Coordinates cultural life, campus festivals (Darpan, Blossoms, Magnificat), student clubs, choir auditions, and leadership mentoring. Check <a href="/campus-life/clubs" style="color:#164B82;font-weight:600;">Clubs &amp; Associations</a> for verified listings.</p>
+                </details>
+                <details>
+                    <summary>University Student Council – BYC</summary>
+                    <p>Official student representation body collaborating with faculty and administration on student initiatives. Official page: <a href="https://byc.christuniversity.in/support-and-assistance/yeshwanthpur-campus/students-council" target="_blank" rel="noopener noreferrer" style="color:#164B82;font-weight:600;">Students Council &#8599;</a>.</p>
+                </details>
+                <details>
+                    <summary>Anti-Ragging &amp; Grievance Redressal</summary>
+                    <p>Zero-tolerance policy aligned with UGC regulations. Enrolled students can submit confidential grievances via the <a href="/student/campus/grievances" style="color:#164B82;font-weight:600;">Student Grievance module</a> or consult official university committees on <code>byc.christuniversity.in</code>.</p>
+                </details>
+                <details>
+                    <summary>Centre for Counselling &amp; Health Services (CCHS)</summary>
+                    <p>Confidential psychological counselling and routine medical assistance. See <a href="/campus-life/wellness" style="color:#164B82;font-weight:600;">Medical &amp; CCHS Wellness</a>.</p>
+                </details>
+                <details>
+                    <summary>Block D Hostel Support (Boys’ &amp; Girls’ Halls)</summary>
+                    <p>On-campus residential halls at GPS <code>13.0357578, 77.506826</code> (Right: Boys’ Hostel Hall · Left: Girls’ Hostel Hall). Contact reception for warden office hours and visitor rules.</p>
+                </details>
+                <details>
+                    <summary>Lost &amp; Found and Campus Transit Helpdesk</summary>
+                    <p>Report or claim lost belongings through the <a href="/student/campus/lost-found" style="color:#164B82;font-weight:600;">Lost &amp; Found portal</a>. Transit hubs: Nagasandra Metro (2 km), Yeshwanthpur Rail (8.5 km), Majestic (13 km), Airport (38 km).</p>
+                </details>
+            </div>
+
+            <aside class="cl-card-ivory">
+                <span class="cl-eyebrow">Official Contacts</span>
+                <h3>BYC Campus Reception</h3>
+                <p style="font-size:0.92rem;color:#0B2343;margin:0.45rem 0 0.35rem;"><strong>Phone:</strong> +91 80 6989 6666 / 6667</p>
+                <p style="font-size:0.92rem;color:#0B2343;margin:0 0 0.35rem;"><strong>Info Desk:</strong> 080 6989 6647</p>
+                <p style="font-size:0.92rem;color:#0B2343;margin:0 0 1rem;"><strong>Library:</strong> library.byc@@christuniversity.in</p>
+                <div style="display:grid;gap:0.55rem;">
+                    <a class="cl-btn-outline" style="justify-content:space-between;" href="/contact/directory">Full Campus Directory <span>&rarr;</span></a>
+                    <a class="cl-btn-outline" style="justify-content:space-between;" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official BYC Portal <span>&#8599;</span></a>
+                </div>
+            </aside>
+        </div>
+    </section>
+</div>

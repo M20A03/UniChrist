@@ -1,7 +1,114 @@
 @{
- Layout="_PublicLayout";
- ViewData["Title"]="Campus Life";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Campus Life — Bangalore Yeshwanthpur Campus";
 }
-@section Styles { <link rel="stylesheet" href="~/css/byc-flagship.css" /><link rel="stylesheet" href="~/css/campus-media.css" /> }
-<div class="byc-contact"><section class="byc-contact-hero"><div class="byc-frame byc-split"><div><nav class="uc-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/campus-life">Campus life</a></nav><span class="byc-kicker">Beyond the classroom</span><h1>Life at Yeshwanthpur.</h1><p class="byc-copy">A campus experience shaped by learning, cultural expression and student communities.</p><div class="byc-actions"><a class="byc-primary" href="/campus-life/gallery">Campus gallery →</a><a class="byc-secondary" href="/campus-life/clubs">Explore clubs →</a></div></div><figure class="media-figure"><img src="/images/prompt_life_at_christ.jpg" alt="Bhasha Utsav cultural performance" loading="lazy" decoding="async" width="750" height="500"><figcaption><a href="https://collegedunia.com/university/64887-christ-university-bangalore-yeshwanthpur-campus-bangalore/gallery" target="_blank" rel="noopener noreferrer">Photo: Collegedunia BYC gallery ↗</a></figcaption></figure></div></section><section class="byc-band"><div class="byc-frame"><span class="byc-kicker">Explore campus</span><h2 class="byc-heading">Find your next experience.</h2><div class="media-life-list"><article><figure class="media-figure"><img src="/images/prompt_academic_excellence.jpg" alt="Yeshwanthpur Library and Information Centre interior" loading="lazy" decoding="async" width="1024" height="683"><figcaption><a href="https://christuniversity.in/photos/72177720328905291" target="_blank" rel="noopener noreferrer">Photo: CHRIST official gallery · 8 September 2025 ↗</a></figcaption></figure><div><h3>Learning and discovery</h3><p>Reading spaces, library services and digital resources</p><a class="byc-text-link" href="/campus-life/library">Explore →</a></div></article><article><figure class="media-figure"><img src="/images/prompt_campus_aerial.jpg" alt="CHRIST Yeshwanthpur academic building and campus lawn" loading="lazy" decoding="async" width="750" height="500"><figcaption><a href="https://www.collegebatch.com/19386-christ-university-yeshwanthpur-campus-tour-bangalore" target="_blank" rel="noopener noreferrer">Photo: CollegeBatch campus gallery ↗</a></figcaption></figure><div><h3>Campus spaces</h3><p>Explore the campus architecture and visitor information</p><a class="byc-text-link" href="/campus-life/infrastructure">Explore →</a></div></article><article><figure class="media-figure"><img src="/images/prompt_life_at_christ.jpg" alt="Bhasha Utsav cultural performance" loading="lazy" decoding="async" width="750" height="500"><figcaption><a href="https://collegedunia.com/university/64887-christ-university-bangalore-yeshwanthpur-campus-bangalore/gallery" target="_blank" rel="noopener noreferrer">Photo: Collegedunia BYC gallery ↗</a></figcaption></figure><div><h3>Creative expression</h3><p>Cultural activity and student communities</p><a class="byc-text-link" href="/campus-life/cultural-activities">Explore →</a></div></article></div></div></section><section class="byc-band byc-paper"><div class="byc-frame"><h2 class="byc-heading">Campus services and student support.</h2><div class="byc-contact-list"><a href="/campus-life/sports"><strong>Sports and recreation</strong><span>→</span></a><a href="/campus-life/clubs"><strong>Clubs and communities</strong><span>→</span></a><a href="/campus-life/wellness"><strong>Wellness</strong><span>→</span></a><a href="/campus-life/student-support"><strong>Student support</strong><span>→</span></a><a href="/campus-life/dining"><strong>Dining</strong><span>→</span></a></div></div></section></div>
+@section Styles { <link rel="stylesheet" href="~/css/campus-life-flagship.css" /> }
 
+<div class="cl-shell">
+    <section class="cl-hero">
+        <div class="cl-frame cl-hero-split">
+            <div>
+                <nav class="cl-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Campus Life</span></nav>
+                <span class="cl-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> Bangalore Yeshwanthpur Campus (BYC)</span>
+                <h1>Spaces, Community &amp; Student Well-Being</h1>
+                <p>Explore life along the Nagasandra–Tumkur Road corridor—from academic blocks, dual-library Knowledge Commons, and rooftop football turf to 24 documented student clubs, CCHS wellness, and campus support.</p>
+                <div class="cl-actions">
+                    <a class="cl-btn-gold" href="/campus-life/infrastructure">Explore Blocks &amp; Map</a>
+                    <a class="cl-btn-ghost" href="/campus-life/clubs">24 Student Clubs</a>
+                    <a class="cl-btn-ghost" href="https://byc.christuniversity.in/student-life/yeshwanthpur-campus/" target="_blank" rel="noopener noreferrer">Official BYC Gallery &#8599;</a>
+                </div>
+            </div>
+            <aside class="cl-hero-card">
+                <span class="cl-kicker">Campus Photo Archive</span>
+                <h2>Yeshwanthpur, in Focus</h2>
+                <p>Browse authorized campus photographs of BYC architecture, the Library and Information Centre, rooftop turf, and Bhasha Utsav.</p>
+                <a class="cl-btn-gold" href="/campus-life/gallery">Open Gallery &rarr;</a>
+            </aside>
+        </div>
+    </section>
+
+    <nav class="cl-subnav" aria-label="Campus Life Navigation">
+        <div class="cl-frame cl-subnav-inner">
+            <a class="cl-pill active" href="/campus-life">Overview</a>
+            <a class="cl-pill" href="/campus-life/infrastructure">Infrastructure &amp; Blocks</a>
+            <a class="cl-pill" href="/campus-life/library">Library</a>
+            <a class="cl-pill" href="/campus-life/sports">Sports</a>
+            <a class="cl-pill" href="/campus-life/gallery">Photo Gallery</a>
+            <a class="cl-pill" href="/campus-life/clubs">Clubs (24)</a>
+            <a class="cl-pill" href="/campus-life/cultural-activities">Cultural</a>
+            <a class="cl-pill" href="/campus-life/wellness">Medical &amp; CCHS</a>
+            <a class="cl-pill" href="/campus-life/dining">Dining</a>
+            <a class="cl-pill" href="/campus-life/student-support">Student Support</a>
+        </div>
+    </nav>
+
+    <div class="cl-frame">
+        <div class="cl-metrics">
+            <div class="cl-metric"><strong>4 Blocks</strong><span>Blocks A, B, C &amp; D Hostels</span></div>
+            <div class="cl-metric"><strong>1,000+ Seats</strong><span>Two Knowledge Centre Libraries</span></div>
+            <div class="cl-metric"><strong>24 Clubs</strong><span>Source-linked student communities</span></div>
+            <div class="cl-metric"><strong>2 km Metro</strong><span>Nagasandra Metro connectivity</span></div>
+        </div>
+    </div>
+
+    <section class="cl-section">
+        <div class="cl-frame">
+            <div class="cl-head">
+                <span class="cl-eyebrow">Spaces &amp; Facilities</span>
+                <h2>Built for Study, Athletics &amp; Discovery</h2>
+            </div>
+            <div class="cl-grid-3">
+                <article class="cl-card">
+                    <span class="cl-badge">Blocks A–D &bull; 2 Gates</span>
+                    <h3 style="margin-top:0.5rem;">Infrastructure &amp; Blocks</h3>
+                    <p>Verified Google Maps pins for Front Gate, Back Gate, Blocks A, B, C, Block D Hostels, and transit distances.</p>
+                    <div style="margin-top:0.9rem;"><a class="cl-btn-outline" href="/campus-life/infrastructure">View Blocks &rarr;</a></div>
+                </article>
+                <article class="cl-card">
+                    <span class="cl-badge">8 AM – 9 PM Mon–Sat</span>
+                    <h3 style="margin-top:0.5rem;">Knowledge Commons Library</h3>
+                    <p>Two campus libraries with reading halls, discussion rooms, DigiWorld digital hub, and OPAC integration.</p>
+                    <div style="margin-top:0.9rem;"><a class="cl-btn-outline" href="/campus-life/library">Library Details &rarr;</a></div>
+                </article>
+                <article class="cl-card">
+                    <span class="cl-badge cl-badge-gold">CUBYC-SPO</span>
+                    <h3 style="margin-top:0.5rem;">Sports &amp; Recreation</h3>
+                    <p>Football turf, basketball, beach volleyball, table tennis, yoga, chess, and intercollegiate tournaments.</p>
+                    <div style="margin-top:0.9rem;"><a class="cl-btn-outline" href="/campus-life/sports">Explore Sports &rarr;</a></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="cl-section cl-section-white">
+        <div class="cl-frame">
+            <div class="cl-head">
+                <span class="cl-eyebrow">Community &amp; Care</span>
+                <h2>Belonging, Culture &amp; Support</h2>
+            </div>
+            <div class="cl-grid-2">
+                <article class="cl-card-ivory">
+                    <h3>Clubs, Associations &amp; Culture</h3>
+                    <p style="font-size:0.91rem;color:#475569;line-height:1.58;margin:0.35rem 0 0.9rem;">
+                        From SAMAGRA, Abhisaran, and Finovate to SWO cultural showcases (AARAMBH, LUMINA, Bhasha Utsav, and CUBYC FEST).
+                    </p>
+                    <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+                        <a class="cl-btn-outline" href="/campus-life/clubs">Clubs Directory (24) &rarr;</a>
+                        <a class="cl-btn-outline" href="/campus-life/cultural-activities">Cultural Activities &rarr;</a>
+                    </div>
+                </article>
+                <article class="cl-card-ivory">
+                    <h3>Wellness, Dining &amp; Student Support</h3>
+                    <p style="font-size:0.91rem;color:#475569;line-height:1.58;margin:0.35rem 0 0.9rem;">
+                        Medical room, CCHS counselling services, multi-cuisine cafeterias, Smart Cafeteria ordering, and official support desks.
+                    </p>
+                    <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+                        <a class="cl-btn-outline" href="/campus-life/wellness">Medical &amp; CCHS &rarr;</a>
+                        <a class="cl-btn-outline" href="/campus-life/dining">Dining &rarr;</a>
+                        <a class="cl-btn-outline" href="/campus-life/student-support">Support Desks &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</div>
