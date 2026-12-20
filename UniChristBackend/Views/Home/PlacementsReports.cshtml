@@ -1,7 +1,163 @@
 @{
- Layout="_PublicLayout";
- 
- ViewData["Title"]="Outcomes with context.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Placement Reports & Verified Disclosures — CHRIST BYC";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/placements">Careers</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Career development</span><h1>Outcomes with context.</h1><p>Use published university reports rather than invented statistics.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-chart-column"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/placements">Overview</a><a href="/placements/career-services">Career services</a><a href="/placements/recruitment">Recruitment</a><a href="/placements/internships">Internships</a><a href="/placements/training">Training</a><a href="/placements/reports" aria-current="page">Reports</a><a href="/placements/student-opportunities">Student opportunities</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Official disclosures</span><h2>Find the evidence.</h2><div class="fx-split"><div><p>Compare published outcome definitions, reporting periods and programme coverage before interpreting placement statistics.</p><a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">University placement information ↗</a></div><aside class="fx-side"><h3>What to check</h3><div class="fx-checklist"><label><input type="checkbox"><span>Reporting year</span></label><label><input type="checkbox"><span>Campus and programme coverage</span></label><label><input type="checkbox"><span>Definition of placement</span></label><label><input type="checkbox"><span>Source and methodology</span></label></div></aside></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Further guidance</span><h2>Prepare your own career pathway.</h2><a class="fx-button" href="/placements/career-services">Career services →</a></div></section></div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/flagship-public.css" />
+    <style>
+        .pl-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+        .pl-kpi { background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 3px solid #0B2343; border-radius: 8px; padding: 16px; }
+        .pl-kpi.gold { border-top-color: #C5A059; }
+        .pl-kpi strong { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 26px; color: #0B2343; }
+        .pl-kpi span { font-size: 12.5px; color: #475569; }
+        .pl-table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; font-size: 14px; }
+        .pl-table th, .pl-table td { padding: 11px 14px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+        .pl-table th { background: #F8FAFC; color: #0B2343; font-weight: 700; }
+        .pl-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+        .pl-search { flex: 1 1 240px; min-height: 44px; padding: 8px 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 14px; }
+        .pl-rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .pl-rec { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px; }
+        .pl-rec strong { display: block; color: #0B2343; font-size: 15px; margin-bottom: 4px; }
+        .pl-rec small { color: #164B82; font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+        .pl-rec p { margin: 6px 0 0; font-size: 12.5px; color: #475569; }
+    </style>
+}
+
+<div class="fx-page">
+    <section class="fx-hero">
+        <div class="fx-frame fx-hero-grid">
+            <div>
+                <nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/placements">Placements</a> / Reports &amp; Disclosures</nav>
+                <span class="fx-kicker">Centre for Placement &amp; Career Guidance · CHRIST (Deemed to be University)</span>
+                <h1>Placement Reports &amp; Verified Disclosures.</h1>
+                <p>Published NIRF salary benchmarks, verified recruiter cohorts, and direct BYC Placement Officer contact details — clearly separated from campus-specific guarantees.</p>
+            </div>
+            <div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-chart-column"></i></span></div>
+        </div>
+    </section>
+
+    <nav class="fx-subnav fx-frame" aria-label="Placements navigation">
+        <a href="/placements">Overview</a>
+        <a href="/placements/career-services">Career services</a>
+        <a href="/placements/recruitment">Recruitment</a>
+        <a href="/placements/internships">Internships</a>
+        <a href="/placements/training">Training</a>
+        <a href="/placements/reports" aria-current="page">Reports</a>
+        <a href="/placements/student-opportunities">Student opportunities</a>
+    </nav>
+
+    <aside class="fx-source fx-frame" role="note">
+        <strong>Verified Disclosure Notice:</strong> Package figures below reflect published CHRIST (Deemed to be University) NIRF filings and multi-campus placement reports (primarily Central Campus / university-wide cohorts). Verify current year BYC cohort statistics directly with the official placement portal.
+        <a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">Official Placement Portal ↗</a>
+    </aside>
+
+    <section class="fx-section">
+        <div class="fx-frame">
+            <span class="fx-kicker">Published NIRF &amp; Placement Benchmarks</span>
+            <h2>University-Wide Salary Benchmarks.</h2>
+
+            <div class="pl-kpi-grid">
+                <div class="pl-kpi gold"><strong>₹60 LPA</strong><span>Highest International Package (MBA / PG Management)</span></div>
+                <div class="pl-kpi"><strong>₹33 LPA</strong><span>Highest Domestic Package (MBA / PG Management)</span></div>
+                <div class="pl-kpi gold"><strong>₹9.75 LPA</strong><span>NIRF 2-Year PG Management Median Package</span></div>
+                <div class="pl-kpi"><strong>₹5.61 LPA</strong><span>NIRF 3-Year UG Median Package (BCom / BBA / BA)</span></div>
+            </div>
+
+            <div style="overflow-x:auto;">
+                <table class="pl-table">
+                    <thead>
+                        <tr><th>Programme Category</th><th>Reported Metric</th><th>Reported Range / Figure</th><th>Scope &amp; Source</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>MBA / PG Management</td><td>Average Package</td><td>₹10.0 – ₹10.50 LPA</td><td>Central Campus / University Reports</td></tr>
+                        <tr><td>MBA / PG Management</td><td>NIRF Median (2-Year PG)</td><td>₹9.75 LPA</td><td>Official NIRF Management Filing</td></tr>
+                        <tr><td>UG 3-Year (BCom / BBA / BA)</td><td>NIRF Median (3-Year UG)</td><td>₹5.61 LPA</td><td>Official NIRF Overall Filing</td></tr>
+                        <tr><td>UG Select Cohorts (e.g., BBA)</td><td>Highest Reported Package</td><td>Up to ₹19 LPA</td><td>Published Multi-Campus Report</td></tr>
+                        <tr><td>UG 4-Year / Engineering</td><td>NIRF Median (4-Year UG)</td><td>₹5.00 – ₹5.96 LPA</td><td>Official NIRF Engineering Filing</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="fx-section fx-paper">
+        <div class="fx-frame">
+            <span class="fx-kicker">Verified Corporate Partners</span>
+            <h2>Searchable Top Recruiters Directory.</h2>
+            <p>Filter verified recruiters hiring across CHRIST University cohorts in audit, consulting, investment banking, analytics, and advisory.</p>
+
+            <div class="pl-toolbar">
+                <label for="plRecSearch" class="skip-link">Search recruiters</label>
+                <input id="plRecSearch" class="pl-search" type="search" placeholder="Search EY, Deloitte, KPMG, Goldman Sachs, Audit, Finance..." />
+                <select id="plRecSector" class="pl-search" style="flex:0 1 220px;" aria-label="Filter by sector">
+                    <option value="ALL">All Sectors</option>
+                    <option value="BIG4">Big Four &amp; Consulting</option>
+                    <option value="FINANCE">Investment Banking &amp; Finance</option>
+                    <option value="ADVISORY">Analytics &amp; Advisory</option>
+                </select>
+                <span id="plRecCount" role="status" style="font-size:13px;color:#475569;font-weight:600;"></span>
+            </div>
+
+            <div id="plRecGrid" class="pl-rec-grid"></div>
+        </div>
+    </section>
+
+    <section class="fx-section">
+        <div class="fx-frame fx-split">
+            <div>
+                <span class="fx-kicker">Official BYC Placement Office</span>
+                <h2>Verify cohort details directly.</h2>
+                <p><strong>Placement Officer:</strong> Bino James<br />
+                <strong>Office:</strong> Room #06, Block IV, Bangalore Yeshwanthpur Campus (Nagasandra, Bengaluru 560073)<br />
+                <strong>Phone:</strong> <a href="tel:+918069896637">080 6989 6637</a><br />
+                <strong>Email:</strong> <a href="mailto:bino.james@christuniversity.in">bino.james@@christuniversity.in</a> (Central: <a href="mailto:placements@christuniversity.in">placements@@christuniversity.in</a>)</p>
+            </div>
+            <aside class="fx-side">
+                <h3>Direct Actions</h3>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <a class="fx-button" href="/placements/recruitment">View Recruitment Process →</a>
+                    <a class="fx-button" href="/placements/career-services" style="background:#164B82;">Career Readiness Toolkit →</a>
+                    <a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">Official christuniversity.in/placement ↗</a>
+                </div>
+            </aside>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    var RECRUITERS = [
+        { name: 'EY / EY GDS', sector: 'BIG4', tag: 'Big Four & Consulting', desc: 'Consistently among the highest-volume recruiters (140+ selection letters reported in recent cohorts).' },
+        { name: 'Deloitte (USI Audit, India & Consulting)', sector: 'BIG4', tag: 'Big Four & Consulting', desc: 'Primary recruiter across UG/PG commerce, business, and analytics streams.' },
+        { name: 'KPMG (KPMG KGS)', sector: 'BIG4', tag: 'Big Four & Consulting', desc: 'Regular recruiter for audit, tax, advisory, and risk consulting roles.' },
+        { name: 'PwC', sector: 'BIG4', tag: 'Big Four & Consulting', desc: 'Recruits for assurance, advisory, and business consulting tracks.' },
+        { name: 'Goldman Sachs', sector: 'FINANCE', tag: 'Investment Banking & Finance', desc: 'Recruits for analyst and financial operations roles (reported ₹8 LPA+ for select cohorts).' },
+        { name: 'J.P. Morgan Chase', sector: 'FINANCE', tag: 'Investment Banking & Finance', desc: 'Financial services, markets, and operations campus hiring partner.' },
+        { name: 'Deutsche Bank', sector: 'FINANCE', tag: 'Investment Banking & Finance', desc: 'Recruits across finance, operations, and analytical functions.' },
+        { name: 'D.E. Shaw & Co.', sector: 'FINANCE', tag: 'Investment Banking & Finance', desc: 'Quantitative, financial research, and specialist corporate profiles.' },
+        { name: 'TresVista', sector: 'ADVISORY', tag: 'Analytics & Advisory', desc: 'High-value financial analysis and research roles (select packages reported ₹11–15.75 LPA).' },
+        { name: 'Axxela Advisory', sector: 'ADVISORY', tag: 'Analytics & Advisory', desc: 'Financial markets, trading analytics, and advisory profiles.' }
+    ];
+    var qEl = document.getElementById('plRecSearch');
+    var sEl = document.getElementById('plRecSector');
+    var gEl = document.getElementById('plRecGrid');
+    var cEl = document.getElementById('plRecCount');
+    function esc(v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function render() {
+        var q = qEl.value.trim().toLowerCase();
+        var s = sEl.value;
+        var out = RECRUITERS.filter(function (r) {
+            return (s === 'ALL' || r.sector === s) && (!q || (r.name + ' ' + r.tag + ' ' + r.desc).toLowerCase().indexOf(q) !== -1);
+        });
+        cEl.textContent = out.length + ' of ' + RECRUITERS.length + ' verified recruiters';
+        gEl.innerHTML = out.map(function (r) {
+            return '<article class="pl-rec"><small>' + esc(r.tag) + '</small><strong>' + esc(r.name) + '</strong><p>' + esc(r.desc) + '</p></article>';
+        }).join('');
+    }
+    qEl.addEventListener('input', render);
+    sEl.addEventListener('change', render);
+    render();
+})();
+</script>
+}
