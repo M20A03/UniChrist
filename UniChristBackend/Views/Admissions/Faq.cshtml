@@ -1,7 +1,112 @@
 @{
- Layout="_PublicLayout";
- ViewData["Title"]="Answers before you apply.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Admissions FAQs — BYC";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/admissions">Admissions</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Applicant guide</span><h1>Answers before you apply.</h1><p>Find guidance on programmes, applications and visiting the campus.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-comments"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Admissions sections"><a href="/admissions">Overview</a><a href="/admissions/process">Process</a><a href="/admissions/eligibility">Eligibility</a><a href="/admissions/selection-process">Selection</a><a href="/admissions/fees">Fees &amp; aid</a><a href="/admissions/faq" aria-current="page">FAQs</a><a href="/admissions/apply">Application</a><a href="/admissions/enquiry">Enquiry</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic prototype.</strong> Check the applicable admission cycle, deadlines, fees and selection rules directly with the university. <a class="fx-link" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official programme index ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Applicant questions</span><h2>Frequently asked questions.</h2><div class="fx-faq"><details><summary>Where do I apply?</summary><p>Use the university's official application portal. UniChrist is only a prototype.</p></details><details><summary>Which programmes are available?</summary><p>Check the current official programme index for exact offerings.</p></details><details><summary>Does UniChrist accept payments or documents?</summary><p>No. Never submit real credentials, personal documents or fees through this demonstration.</p></details><details><summary>How do I confirm eligibility?</summary><p>Read the programme-specific official criteria and contact the university if needed.</p></details><details><summary>How far is the campus from Nagasandra Metro?</summary><p>The official campus profile gives an approximate distance of 2 km.</p></details><details><summary>Where can I ask about admissions?</summary><p>Use official university contact details or the application portal.</p></details></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">More help</span><h2>Continue your journey.</h2><div class="fx-actions"><a class="fx-button" href="/admissions/eligibility">Eligibility →</a><a class="fx-button" href="/contact/directions">Campus directions →</a><a class="fx-button" href="/admissions/enquiry">Enquiry →</a></div></div></section></div>
+@section Styles { <link rel="stylesheet" href="~/css/admissions-flagship.css" /> }
 
+<div class="ad-shell">
+    <section class="ad-hero ad-hero-compact">
+        <div class="ad-frame">
+            <nav class="ad-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/admissions">Admissions</a> / <span>FAQs</span></nav>
+            <span class="ad-kicker"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Applicant Help Centre</span>
+            <h1>Admissions Frequently Asked Questions</h1>
+            <p>Search verified answers covering applications, eligibility, selection rounds, fees, refunds, and Bangalore Yeshwanthpur Campus facilities.</p>
+        </div>
+    </section>
+
+    <nav class="ad-subnav" aria-label="Admissions Navigation">
+        <div class="ad-frame ad-subnav-inner">
+            <a class="ad-pill" href="/admissions">Overview</a>
+            <a class="ad-pill" href="/admissions/process">Process</a>
+            <a class="ad-pill" href="/admissions/eligibility">Eligibility</a>
+            <a class="ad-pill" href="/admissions/selection-process">Selection (ET/SA/MP/PI)</a>
+            <a class="ad-pill" href="/admissions/fees">Fees &amp; Aid</a>
+            <a class="ad-pill active" href="/admissions/faq">FAQs</a>
+            <a class="ad-pill" href="/admissions/enquiry">Enquiry (Preview)</a>
+            <a class="ad-pill" href="/admissions/apply">Apply Online</a>
+        </div>
+    </nav>
+
+    <section class="ad-section">
+        <div class="ad-frame">
+            <div class="ad-toolbar">
+                <input type="search" id="faqSearch" class="ad-search" placeholder="Search FAQs (e.g., refund, hostel, MBA, metro)..." aria-label="Search admissions FAQs" />
+                <div class="ad-tabs" role="tablist">
+                    <button type="button" class="ad-tab active" data-cat="ALL">All (8)</button>
+                    <button type="button" class="ad-tab" data-cat="APP">Applications</button>
+                    <button type="button" class="ad-tab" data-cat="SEL">Selection</button>
+                    <button type="button" class="ad-tab" data-cat="FEE">Fees &amp; Aid</button>
+                    <button type="button" class="ad-tab" data-cat="CAM">Campus &amp; Hostels</button>
+                </div>
+            </div>
+
+            <div class="ad-accordion" id="faqList">
+                <details data-cat="APP" open>
+                    <summary>Where do I submit my official application?</summary>
+                    <p>All official UG, PG, and PhD applications are submitted exclusively online via <a href="https://espro.christuniversity.in/Application/" target="_blank" rel="noopener noreferrer" style="color:#164B82;font-weight:600;">espro.christuniversity.in/Application/ &#8599;</a>. UniChrist does not collect real admissions applications or payments.</p>
+                </details>
+                <details data-cat="APP">
+                    <summary>Is the application fee refundable if I withdraw?</summary>
+                    <p>No. Both the Application Fee and the one-time Admission Registration Fee are strictly non-refundable once paid.</p>
+                </details>
+                <details data-cat="SEL">
+                    <summary>What are ET, SA, MP, and PI?</summary>
+                    <p>They stand for Entrance Test (ET), Skill Assessment (SA), Micro-Presentation (MP), and Personal Interview (PI). Exact combinations depend on your chosen programme—see <a href="/admissions/selection-process" style="color:#164B82;font-weight:600;">Selection Rounds</a>.</p>
+                </details>
+                <details data-cat="SEL">
+                    <summary>Which entrance exams are accepted for MBA?</summary>
+                    <p>Candidates applying for MBA should hold a Bachelor’s degree with 50%+ aggregate plus a valid score from MAT / CAT / XAT / CMAT / ATMA / GMAT / GRE as specified in the active admission notification.</p>
+                </details>
+                <details data-cat="FEE">
+                    <summary>How do Merit Scholarships and Tuition Waivers work?</summary>
+                    <p>The Office of Financial Aid and Scholarships administers Merit Scholarships, Co-curricular/Sports awards (CSA, NCC, Student Council), economic support waivers, and instalment options upon formal approval.</p>
+                </details>
+                <details data-cat="FEE">
+                    <summary>How are academic fee refunds calculated on withdrawal?</summary>
+                    <p>Academic Course Fee refunds follow UGC-aligned university rules based on the notified “Last Date for Admission” for the specific academic year and programme.</p>
+                </details>
+                <details data-cat="CAM">
+                    <summary>Does Yeshwanthpur Campus have on-campus hostels?</summary>
+                    <p>Yes. Block D (GPS <code>13.0357578, 77.506826</code>) houses on-campus residential halls—right side: Boys’ Hostel Hall, left side: Girls’ Hostel Hall. Hostel fees are billed separately from academic tuition.</p>
+                </details>
+                <details data-cat="CAM">
+                    <summary>How close is BYC to the Metro and Railway station?</summary>
+                    <p>Official transit distances: Nagasandra Metro Station (~2 km), Yeshwanthpur Railway Station (~8.5 km), Majestic Bus/Rail Hub (~13 km), and Kempegowda International Airport (~38 km).</p>
+                </details>
+            </div>
+            <div id="faqEmpty" class="ad-empty">No FAQs match your search or category.</div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const qInput = document.getElementById('faqSearch');
+    const list = document.getElementById('faqList');
+    const empty = document.getElementById('faqEmpty');
+    const tabs = document.querySelectorAll('.ad-tab[data-cat]');
+    let cat = 'ALL';
+    function apply() {
+        if (!list) return;
+        const q = (qInput?.value || '').trim().toLowerCase();
+        let vis = 0;
+        list.querySelectorAll('details').forEach(el => {
+            const matchC = cat === 'ALL' || el.getAttribute('data-cat') === cat;
+            const matchQ = !q || el.textContent.toLowerCase().includes(q);
+            const show = matchC && matchQ;
+            el.style.display = show ? '' : 'none';
+            if (show) vis++;
+        });
+        if (empty) empty.style.display = vis === 0 ? 'block' : 'none';
+    }
+    if (qInput) qInput.addEventListener('input', apply);
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        cat = t.getAttribute('data-cat') || 'ALL';
+        apply();
+    }));
+})();
+</script>
+}

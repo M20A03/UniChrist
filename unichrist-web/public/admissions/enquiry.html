@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admissions Enquiry (Preview) - UniChrist | Independent Campus Prototype</title>
+    <title>Admissions Enquiry (Preview) — BYC | UniChrist</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/css/unichrist-ui.css" />
     <link rel="stylesheet" href="/css/responsive-portal.css" />
      <link rel="stylesheet" href="/css/flagship-public.css" /> 
+    <link rel="stylesheet" href="/css/admissions-flagship.css" />
 </head>
 <body data-workspace="public" data-static-preview="true">
 
@@ -294,53 +295,85 @@
     </nav>
 
     <main id="main-content" class="public-editorial-main">
-                
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav class="fx-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / UniChrist</nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic prototype</span><h1>Get the right answer.</h1><p>Use sample data only. The demonstration enquiry never sends information to the university.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-envelope-open-text"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Applicant guide"><a href="/admissions">Admissions overview</a><a href="/admissions/process">Process</a><a href="/admissions/eligibility">Eligibility</a><a href="/admissions/fees">Fees</a><a href="/admissions/faq">FAQs</a><a href="/admissions/apply">Application</a><a href="/admissions/enquiry">Enquiry</a></nav><div class="fx-paper">
-
-<section class="uc-container uc-grid-asymmetric" style="padding:48px 24px; gap:32px;">
-    <div class="uc-card">
-        <div role="note" style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; padding:12px 14px; border-radius:4px; font-size:13px; margin-bottom:18px;">
-            <strong>Prototype Notice:</strong> This form demonstrates client-side validation only and does <strong>not</strong> transmit data to CHRIST University.
+<div class="ad-shell">
+    <section class="ad-hero ad-hero-compact">
+        <div class="ad-frame">
+            <nav class="ad-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/admissions">Admissions</a> / <span>Enquiry (Preview)</span></nav>
+            <span class="ad-kicker"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> Student Project Preview Interface</span>
+            <h1>Admissions Enquiry</h1>
+            <p>Use this preview form to test client-side validation. For genuine admission enquiries, please call the verified BYC Admissions / Info Desk directly.</p>
         </div>
-        <form id="admEnquiryForm" style="display:grid; gap:14px;">
-            <div>
-                <label for="enqName" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Sample applicant name</label>
-                <input id="enqName" maxlength="100" type="text" class="uc-input" required placeholder="e.g., Prospective Scholar" />
-            </div>
-            <div>
-                <label for="enqProg" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Programme of Interest</label>
-                <select id="enqProg" class="uc-select" required>
-                    <option value="">Select programme...</option>
-                        <option value="BCA">BCA — Bachelor of Computer Applications (BCA Honours)</option>
-                        <option value="BSCDS">BSCDS — BSc Data Science &amp; Statistics (Honours)</option>
-                        <option value="BBA">BBA — Bachelor of Business Administration (BBA Honours)</option>
-                        <option value="BCOM">BCOM — Bachelor of Commerce (BCom Finance &amp; Accountancy)</option>
-                        <option value="BA-ECON">BA-ECON — BA Economics (Honours)</option>
-                        <option value="BA-ENG">BA-ENG — BA English &amp; Communication Studies</option>
-                        <option value="BSC-PSY">BSC-PSY — BSc Psychology (Honours)</option>
-                        <option value="MCA">MCA — Master of Computer Applications (MCA)</option>
-                        <option value="MSC-DS">MSC-DS — MSc Data Science</option>
-                        <option value="MBA">MBA — Master of Business Administration (MBA)</option>
-                        <option value="MCOM">MCOM — Master of Commerce (MCom)</option>
-                </select>
-            </div>
-            <div>
-                <label for="enqQuestion" style="display:block; font-size:13px; font-weight:600; margin-bottom:4px;">Enquiry Details</label>
-                <textarea id="enqQuestion" maxlength="1200" class="uc-textarea" rows="3" required placeholder="Ask about eligibility, campus visit, or selection rounds..."></textarea>
-            </div>
-            <button type="submit" class="uc-btn uc-btn-primary">Preview Enquiry Submission</button>
-        </form>
-        <div id="enqResult" role="status" style="display:none; margin-top:14px; padding:12px 14px; background:#F0FDF4; border:1px solid #BBF7D0; color:#166534; border-radius:4px; font-size:13px;"></div>
-    </div>
-    <aside class="uc-card" style="height:fit-content;">
-        <h2 style="font-size:19px; margin-bottom:10px;">Official Admissions Desk</h2>
-        <p style="font-size:13.5px; color:#475569; line-height:1.7;">Bangalore Yeshwanthpur Campus<br />Nagasandra, Tumkur Road, Bengaluru 560073</p>
-        <a href="https://christuniversity.in/admissions" target="_blank" rel="noopener noreferrer" class="uc-btn uc-btn-gold uc-btn-sm" style="width:100%;">Official Admissions Portal &nearr;</a>
-    </aside>
-</section>
+    </section>
 
-</div></div>
+    <nav class="ad-subnav" aria-label="Admissions Navigation">
+        <div class="ad-frame ad-subnav-inner">
+            <a class="ad-pill" href="/admissions">Overview</a>
+            <a class="ad-pill" href="/admissions/process">Process</a>
+            <a class="ad-pill" href="/admissions/eligibility">Eligibility</a>
+            <a class="ad-pill" href="/admissions/selection-process">Selection (ET/SA/MP/PI)</a>
+            <a class="ad-pill" href="/admissions/fees">Fees &amp; Aid</a>
+            <a class="ad-pill" href="/admissions/faq">FAQs</a>
+            <a class="ad-pill active" href="/admissions/enquiry">Enquiry (Preview)</a>
+            <a class="ad-pill" href="/admissions/apply">Apply Online</a>
+        </div>
+    </nav>
 
+    <section class="ad-section">
+        <div class="ad-frame ad-split">
+            <div class="ad-card">
+                <div class="ad-alert ad-alert-warn" role="alert" style="margin-bottom:1.1rem;">
+                    <strong>DEMO / PREVIEW ONLY:</strong> Do NOT enter real passwords, Aadhaar numbers, or personal documents. Submissions here validate locally in your browser and are <strong>not</strong> sent to CHRIST (Deemed to be University).
+                </div>
+
+                <div id="enqSuccess" class="ad-alert ad-alert-ok" role="status" style="margin-bottom:1.1rem;">
+                    <strong>Preview Validated!</strong> Your demonstration enquiry passed client-side checks. No data was transmitted to any external server.
+                </div>
+
+                <form id="enqForm" class="ad-form" novalidate>
+                    <div class="ad-field">
+                        <label for="enqName">Full Name (use a sample name)</label>
+                        <input type="text" id="enqName" required minlength="2" placeholder="e.g., Sample Applicant" />
+                    </div>
+                    <div class="ad-field">
+                        <label for="enqEmail">Email Address</label>
+                        <input type="email" id="enqEmail" required placeholder="e.g., applicant@example.edu" />
+                    </div>
+                    <div class="ad-field">
+                        <label for="enqSchool">School of Interest</label>
+                        <select id="enqSchool" required>
+                            <option value="">Select a BYC academic school...</option>
+                            <option value="SCI">School of Sciences (BCA, BSc DS, MCA, MSc DS)</option>
+                            <option value="SBM">School of Business &amp; Management (BBA, MBA)</option>
+                            <option value="SCFA">School of Commerce, Finance &amp; Accountancy (BCom, MCom)</option>
+                            <option value="SSS">School of Social Sciences (BA Economics, Liberal Arts)</option>
+                            <option value="SHPA">School of Humanities &amp; Performing Arts (BA English)</option>
+                            <option value="SPSES">School of Psychological Sciences, Education &amp; Social Work</option>
+                        </select>
+                    </div>
+                    <div class="ad-field">
+                        <label for="enqMsg">Your Question</label>
+                        <textarea id="enqMsg" rows="4" required minlength="10" placeholder="Ask a question about eligibility, selection rounds, or campus life..."></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="ad-btn-gold">Validate Preview Enquiry</button>
+                    </div>
+                </form>
+            </div>
+
+            <aside class="ad-card-ivory">
+                <span class="ad-eyebrow">Official Contact Channels</span>
+                <h3>BYC Admissions &amp; Info Desk</h3>
+                <p style="font-size:0.93rem;color:#0B2343;margin:0.45rem 0 0.35rem;"><strong>Admissions Desk:</strong> 080 6989 6647</p>
+                <p style="font-size:0.93rem;color:#0B2343;margin:0 0 0.35rem;"><strong>Main Campus Line:</strong> +91 80 6989 6666 / 6667</p>
+                <p style="font-size:0.9rem;color:#475569;margin:0 0 1rem;">Nagasandra–Tumkur Road corridor, Bengaluru – 560073</p>
+                <div style="display:grid;gap:0.55rem;">
+                    <a class="ad-btn-outline" style="justify-content:space-between;" href="https://espro.christuniversity.in/Application/" target="_blank" rel="noopener noreferrer">Official Application Portal <span>&#8599;</span></a>
+                    <a class="ad-btn-outline" style="justify-content:space-between;" href="/contact/directory">Campus Directory <span>&rarr;</span></a>
+                </div>
+            </aside>
+        </div>
+    </section>
+</div>
     </main>
 
     <!-- Institutional Footer -->
@@ -396,5 +429,21 @@ document.getElementById('admEnquiryForm').addEventListener('submit', function (e
 });
 </script>
 
+<!-- AD_SCRIPT_START --><script>
+(function () {
+    const form = document.getElementById('enqForm');
+    const ok = document.getElementById('enqSuccess');
+    if (!form) return;
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        if (ok) { ok.style.display = 'block'; ok.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        form.reset();
+    });
+})();
+</script><!-- AD_SCRIPT_END -->
 </body>
 </html>

@@ -1,7 +1,69 @@
 @{
- Layout="_PublicLayout";
- ViewData["Title"]="Plan the cost of your education.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Fee Information & Financial Aid — BYC Admissions";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/admissions">Admissions</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Applicant guide</span><h1>Plan the cost of your education.</h1><p>Use current official schedules instead of estimated university charges.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-wallet"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Admissions sections"><a href="/admissions">Overview</a><a href="/admissions/process">Process</a><a href="/admissions/eligibility">Eligibility</a><a href="/admissions/selection-process">Selection</a><a href="/admissions/fees" aria-current="page">Fees &amp; aid</a><a href="/admissions/faq">FAQs</a><a href="/admissions/apply">Application</a><a href="/admissions/enquiry">Enquiry</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic prototype.</strong> Check the applicable admission cycle, deadlines, fees and selection rules directly with the university. <a class="fx-link" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official programme index ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Financial planning</span><h2>Build your own planning estimate.</h2><div class="fx-split"><div><form id="fx-budget"><label class="fx-field">Tuition from official schedule (₹)<input id="fx-cost-0" type="number" min="0" max="10000000" value="0" required></label><label class="fx-field">Estimated living and travel (₹)<input id="fx-cost-1" type="number" min="0" max="10000000" value="0" required></label><label class="fx-field">Other planned costs (₹)<input id="fx-cost-2" type="number" min="0" max="10000000" value="0" required></label><button class="fx-button" type="submit">Calculate personal estimate</button></form><output class="fx-output" id="fx-budget-result" aria-live="polite">Enter your own figures. No university charges are assumed.</output></div><div><div class="fx-side"><h3>Official fees &amp; financial assistance</h3><p>Review the applicable fee schedule, refund policy and scholarship requirements with the university.</p><a class="fx-link" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">View current programme fees ↗</a></div></div></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Before payment</span><h2>Check these details</h2><div class="fx-checklist"><label><input type="checkbox"><span>Confirm admission-cycle fee schedule</span></label><label><input type="checkbox"><span>Check deadlines and refund terms</span></label><label><input type="checkbox"><span>Review scholarship eligibility</span></label><label><input type="checkbox"><span>Use only official payment channels</span></label></div></div></section></div>
-@section Scripts { <script src="~/js/flagship-public.js"></script> }
+@section Styles { <link rel="stylesheet" href="~/css/admissions-flagship.css" /> }
+
+<div class="ad-shell">
+    <section class="ad-hero ad-hero-compact">
+        <div class="ad-frame">
+            <nav class="ad-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/admissions">Admissions</a> / <span>Fee Information &amp; Aid</span></nav>
+            <span class="ad-kicker"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Office of Financial Aid &amp; Scholarships</span>
+            <h1>Fee Categories, Scholarships &amp; Refund Policy</h1>
+            <p>To prevent displaying outdated or inaccurate tuition numbers, exact programme-wise rupee amounts are linked directly to official CHRIST (Deemed to be University) schedules. Below are the verified fee categories, scholarship schemes, and cancellation rules.</p>
+        </div>
+    </section>
+
+    <nav class="ad-subnav" aria-label="Admissions Navigation">
+        <div class="ad-frame ad-subnav-inner">
+            <a class="ad-pill" href="/admissions">Overview</a>
+            <a class="ad-pill" href="/admissions/process">Process</a>
+            <a class="ad-pill" href="/admissions/eligibility">Eligibility</a>
+            <a class="ad-pill" href="/admissions/selection-process">Selection (ET/SA/MP/PI)</a>
+            <a class="ad-pill active" href="/admissions/fees">Fees &amp; Aid</a>
+            <a class="ad-pill" href="/admissions/faq">FAQs</a>
+            <a class="ad-pill" href="/admissions/enquiry">Enquiry (Preview)</a>
+            <a class="ad-pill" href="/admissions/apply">Apply Online</a>
+        </div>
+    </nav>
+
+    <section class="ad-section">
+        <div class="ad-frame ad-grid-2">
+            <article class="ad-card">
+                <span class="ad-eyebrow">Fee Structure Components</span>
+                <h3>Standard Fee Categories</h3>
+                <ul class="ad-list">
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Application Fee</strong> — Paid once online during submission; strictly <em>non-refundable</em>.</span></li>
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Admission Registration Fee</strong> — One-time registration charge for new admits; <em>non-refundable</em>.</span></li>
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Academic Course Fee</strong> — Annual tuition fee varying by programme and student category (Karnataka / Other Indian States / NRI / International).</span></li>
+                    <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><strong>Hostel &amp; Dining</strong> — Billed separately from academic tuition for Block D residential hall occupants.</span></li>
+                </ul>
+                <div style="margin-top:1.1rem;">
+                    <a class="ad-btn-outline" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Verify Official 2026–27 Schedule &#8599;</a>
+                </div>
+            </article>
+
+            <article class="ad-card-ivory">
+                <span class="ad-eyebrow">Office of Financial Aid &amp; Scholarships</span>
+                <h3>Scholarships &amp; Support Schemes</h3>
+                <ul class="ad-list">
+                    <li><i class="fa-solid fa-award" aria-hidden="true"></i><span><strong>Merit Scholarships</strong> — Percentage tuition waivers/refunds for top-ranked students maintaining strong academic performance and attendance.</span></li>
+                    <li><i class="fa-solid fa-trophy" aria-hidden="true"></i><span><strong>Co-Curricular &amp; Sports Awards</strong> — Recognizing students representing the university in sports, cultural events, CSA, NCC, or Student Council.</span></li>
+                    <li><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i><span><strong>Economic Support / Fee Waivers</strong> — Tuition concessions for deserving students from economically weaker backgrounds.</span></li>
+                    <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span><strong>Payment in Instalments</strong> — Available on approved request routed through the Office of Admissions / Finance for genuine hardship.</span></li>
+                </ul>
+            </article>
+        </div>
+
+        <div class="ad-frame" style="margin-top:1.25rem;">
+            <article class="ad-card">
+                <span class="ad-eyebrow">UGC-Aligned Policy</span>
+                <h3>Cancellation &amp; Fee Refund Rules</h3>
+                <p style="margin-top:0.4rem;">Requests for admission cancellation must be submitted using the prescribed Cancellation Form via the admission portal or in person. Refunds apply <strong>strictly to the Academic Course Fee</strong> and are calculated relative to the official notified “Last Date for Admission” for the specific academic year and programme. Application and admission registration fees are non-refundable.</p>
+                <div style="margin-top:0.9rem;">
+                    <a class="ad-btn-outline" href="https://christuniversity.in/" target="_blank" rel="noopener noreferrer">Read Full Official Policy &#8599;</a>
+                </div>
+            </article>
+        </div>
+    </section>
+</div>
