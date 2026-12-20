@@ -12,10 +12,14 @@
   <link rel="stylesheet" href="/css/student-preview.css">
   <script src="/js/student-preview.js" defer></script>
   <style>
-    .byc-sat-map { width: 100%; height: 420px; border-radius: 8px; border: 1px solid #cbd5e1; background: #0b2343; z-index: 1; }
+    .byc-sat-map { width: 100%; height: 430px; border-radius: 8px; border: 1px solid #cbd5e1; background: #0b2343; z-index: 1; }
     .byc-sat-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
     .byc-blk-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .byc-room-card { padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; margin-bottom: 8px; }
+    .byc-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .byc-info-card { background: #fff; border: 1px solid #e2e8f0; border-top: 3px solid #0b2343; border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #334155; }
+    .byc-info-card.gold { border-top-color: #c5a059; }
+    .byc-info-card h3 { margin: 0 0 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: #0b2343; }
     @media (max-width: 900px) { .byc-sat-grid { grid-template-columns: 1fr; } .byc-sat-map { height: 320px; } }
   </style>
 </head>
@@ -67,18 +71,27 @@
       </header>
       <main class="sp-main" id="main">
         <section style="background:linear-gradient(135deg,#0B2343 0%,#164B82 100%);color:#fff;padding:22px 26px;border-radius:10px;margin-bottom:16px;">
-          <small style="color:#E8C987;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">CHRIST (BYC) · 13.0358° N, 77.5055° E</small>
-          <h1 style="font-family:'Source Serif 4',Georgia,serif;margin:6px 0;color:#fff;">Live Satellite Campus Map (4 Blocks)</h1>
-          <p style="margin:0 0 12px;color:#DBEAFE;">Explore Blocks A, B, C &amp; D at Bangalore Yeshwanthpur Campus (Nagasandra, Tumkur Road) with live Esri World Imagery satellite tiles and street map toggle.</p>
-          <a class="sp-btn" style="background:#C5A059;color:#0B2343;" href="https://www.google.com/maps/@13.0358,77.5055,19z/data=!3m1!1e3" target="_blank" rel="noopener noreferrer">Open in Google Maps Satellite ↗</a>
+          <small style="color:#E8C987;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">CHRIST (BYC) · Plus Code 2GP3+9V7 · 13.0358° N, 77.5055° E</small>
+          <h1 style="font-family:'Source Serif 4',Georgia,serif;margin:6px 0;color:#fff;">Live Satellite Campus Map (2 Gates &amp; 4 Blocks)</h1>
+          <p style="margin:0 0 12px;color:#DBEAFE;">Nagasandra, Near Tumkur Road (off Nelagadaranahalli Main Road), Bengaluru 560073. Live Esri World Imagery satellite tiles with OpenStreetMap street toggle.</p>
+          <a class="sp-btn" style="background:#C5A059;color:#0B2343;" href="https://www.google.com/maps/@13.0358,77.5055,19z/data=!3m1!1e3" target="_blank" rel="noopener noreferrer">Open Google Maps Satellite ↗</a>
         </section>
 
-        <aside class="sp-notice" role="note" style="margin-bottom:16px;">Base satellite imagery is live (Esri World Imagery / OpenStreetMap) centered on CHRIST BYC (13.0358° N, 77.5055° E). Internal Block A–D pin offsets and sample room capacities are illustrative.</aside>
+        <aside class="sp-notice" role="note" style="margin-bottom:16px;">Address, office hours, transit distances, Plus Code (2GP3+9V7), Front/Back gates, and C Block 6th/7th Floor Seminar Halls are validated from published <code>christuniversity.in</code> and Google Maps listings. Internal Block A–D and gate pin offsets are illustrative—official blueprints are not publicly hosted.</aside>
+
+        <section class="byc-info-grid" aria-label="Validated campus details">
+          <div class="byc-info-card"><h3>Campus Gates (2 Entries)</h3><p style="margin:0;"><strong>Front Gate:</strong> Nelagadaranahalli / Nagasandra Main Rd.<br><strong>Back Gate:</strong> HMT Layout / Amaravathi Layout / Vidya Nagar side.</p></div>
+          <div class="byc-info-card gold"><h3>Office Hours</h3><p style="margin:0;"><strong>Mon – Fri:</strong> 09:00 AM – 04:00 PM<br><strong>Saturday:</strong> 09:00 AM – 12:00 PM<br><strong>Sun &amp; Holidays:</strong> Closed</p></div>
+          <div class="byc-info-card"><h3>Transit Distances</h3><p style="margin:0;"><strong>Nagasandra Metro:</strong> ~2 km<br><strong>Yeshwanthpur Railway:</strong> 8.5 km<br><strong>Majestic:</strong> 13 km · <strong>Airport:</strong> 38 km</p></div>
+          <div class="byc-info-card gold"><h3>Official Contact</h3><p style="margin:0;"><strong>Desk:</strong> <a href="tel:+918069896666">+91 80 6989 6666</a> / <a href="tel:+918069896667">6667</a><br><strong>Email:</strong> <a href="mailto:mail.yeshwanthpur@christuniversity.in">mail.yeshwanthpur@christuniversity.in</a></p></div>
+        </section>
 
         <div class="byc-sat-grid">
           <section class="sp-panel" style="padding:18px;">
             <div class="byc-blk-btns">
-              <button type="button" class="sp-btn map-blk-btn" data-blk="ALL">All Blocks</button>
+              <button type="button" class="sp-btn map-blk-btn" data-blk="ALL">All</button>
+              <button type="button" class="sp-btn sp-secondary map-blk-btn" data-blk="GATE-FRONT">Front Gate</button>
+              <button type="button" class="sp-btn sp-secondary map-blk-btn" data-blk="GATE-BACK">Back Gate</button>
               <button type="button" class="sp-btn sp-secondary map-blk-btn" data-blk="BLK-A">Block A</button>
               <button type="button" class="sp-btn sp-secondary map-blk-btn" data-blk="BLK-B">Block B</button>
               <button type="button" class="sp-btn sp-secondary map-blk-btn" data-blk="BLK-C">Block C</button>
@@ -86,16 +99,16 @@
             </div>
             <div id="bycSatelliteMap" class="byc-sat-map" role="region" aria-label="Interactive live satellite map of CHRIST Yeshwanthpur Campus"></div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;">
-              <small style="color:#475569;">Use the top-right layer switcher on the map to switch between <strong>Satellite</strong> and <strong>Street Map</strong>.</small>
+              <small style="color:#475569;">Use the top-right layer switcher on the map to switch between <strong>Satellite View</strong> and <strong>Street Map</strong>.</small>
               <button type="button" id="bycResetView" class="sp-btn sp-secondary">Recenter Campus</button>
             </div>
           </section>
 
           <section class="sp-panel" style="padding:18px;">
-            <h2 style="margin-top:0;font-family:'Source Serif 4',Georgia,serif;color:#0B2343;">Search Rooms &amp; Facilities</h2>
-            <label class="sp-field" for="mapSearch">Search room, lab, auditorium<input id="mapSearch" type="search" placeholder="e.g. Library, Lab 201, Cafeteria"></label>
+            <h2 style="margin-top:0;font-family:'Source Serif 4',Georgia,serif;color:#0B2343;">Search Gates, Blocks &amp; Rooms</h2>
+            <label class="sp-field" for="mapSearch">Search gate, block, seminar hall<input id="mapSearch" type="search" placeholder="e.g. Front Gate, Back Gate, C Block"></label>
             <p id="mapCount" role="status" style="font-size:12.5px;color:#475569;"></p>
-            <div id="mapRoomList" style="max-height:340px;overflow-y:auto;"></div>
+            <div id="mapRoomList" style="max-height:360px;overflow-y:auto;"></div>
           </section>
         </div>
       </main>
@@ -105,21 +118,23 @@
   <script>
     (function () {
       var BYC_CENTER = [13.0358, 77.5055];
-      var BLOCK_MARKERS = {
-        'BLK-A': { coords: [13.03605, 77.50515], title: 'Block A — Admin & Auditorium', desc: 'Reception, Main Auditorium, Medical Room, SBM' },
-        'BLK-B': { coords: [13.03595, 77.50560], title: 'Block B — Sciences & Computing', desc: 'School of Sciences, DBMS Labs, Faculty Cabins' },
-        'BLK-C': { coords: [13.03560, 77.50545], title: 'Block C — Knowledge Commons', desc: 'Central Library, Humanities & Psychology Labs' },
-        'BLK-D': { coords: [13.03555, 77.50585], title: 'Block D — Student Amenities & Sports', desc: 'Cafeteria, Activity Halls & Campus Facilities' }
+      var MARKERS = {
+        'GATE-FRONT': { coords: [13.03635, 77.50545], title: 'Front Gate (Main Entry)', desc: 'Nelagadaranahalli / Nagasandra Main Rd · Approach from Tumkur Rd &amp; Nagasandra Metro (~2 km)', color: '#C5A059' },
+        'GATE-BACK': { coords: [13.03520, 77.50555], title: 'Back Gate (Rear Entry)', desc: 'HMT Layout / Amaravathi Layout / Vidya Nagar side · Student PGs &amp; residential approach', color: '#C5A059' },
+        'BLK-A': { coords: [13.03605, 77.50515], title: 'Block A — Admin &amp; Auditorium', desc: 'Interconnected multi-story block (illustrative pin offset)', color: '#0B2343' },
+        'BLK-B': { coords: [13.03595, 77.50565], title: 'Block B — Sciences &amp; Computing', desc: 'Interconnected multi-story block (illustrative pin offset)', color: '#164B82' },
+        'BLK-C': { coords: [13.03560, 77.50530], title: 'Block C — Knowledge Commons &amp; Seminar Halls', desc: 'Verified C Block 6th &amp; 7th Floor Seminar Halls (illustrative pin offset)', color: '#164B82' },
+        'BLK-D': { coords: [13.03555, 77.50585], title: 'Block D — Academic &amp; Student Facilities', desc: 'Interconnected multi-story block (illustrative pin offset)', color: '#0B2343' }
       };
       var rooms = [
-        { block: 'BLK-A', blockName: 'Block A (Admin & SBM)', room: 'Main Auditorium (A-001)', floor: '0', type: 'AUDITORIUM' },
-        { block: 'BLK-A', blockName: 'Block A (Admin & SBM)', room: 'Medical Room & Counselling (A-004)', floor: '0', type: 'MEDICAL' },
-        { block: 'BLK-B', blockName: 'Block B (Sciences & Computing)', room: 'DBMS & Systems Lab 201', floor: '2', type: 'LAB' },
-        { block: 'BLK-B', blockName: 'Block B (Sciences & Computing)', room: 'CS Faculty Staff Room 304', floor: '3', type: 'FACULTY' },
-        { block: 'BLK-C', blockName: 'Block C (Knowledge Commons)', room: 'Knowledge Commons Central Library', floor: '1', type: 'LIBRARY' },
-        { block: 'BLK-C', blockName: 'Block C (Knowledge Commons)', room: 'Experimental Psychology Lab C-302', floor: '3', type: 'LAB' },
-        { block: 'BLK-D', blockName: 'Block D (Student Amenities)', room: 'Main Cafeteria & Dining Court', floor: '0', type: 'DINING' },
-        { block: 'BLK-D', blockName: 'Block D (Student Amenities)', room: 'Seminar & Club Activity Hall D-201', floor: '2', type: 'HALL' }
+        { block: 'GATE-FRONT', blockName: 'Front Gate (Main Gate)', room: 'Nelagadaranahalli / Nagasandra Main Rd Entry', floor: '0', type: 'GATE', note: 'Validated: Tumkur Rd / Nagasandra Metro (~2 km)' },
+        { block: 'GATE-BACK', blockName: 'Back Gate (Rear Gate)', room: 'HMT Layout / Amaravathi Layout / Vidya Nagar Entry', floor: '0', type: 'GATE', note: 'Validated: Residential & PG approach' },
+        { block: 'BLK-C', blockName: 'Block C (Verified Notice Ref)', room: 'C Block Seminar Hall — 6th Floor', floor: '6', type: 'AUDITORIUM', note: 'Validated from christuniversity.in event notices' },
+        { block: 'BLK-C', blockName: 'Block C (Verified Notice Ref)', room: 'C Block Seminar Hall — 7th Floor', floor: '7', type: 'AUDITORIUM', note: 'Validated from christuniversity.in event notices' },
+        { block: 'BLK-C', blockName: 'Block C (Knowledge Commons)', room: 'Library & Information Centre (080 6989 6647)', floor: '1', type: 'LIBRARY', note: 'library.byc@christuniversity.in' },
+        { block: 'BLK-A', blockName: 'Block A (Illustrative Allocation)', room: 'Medical Room & Standby Ambulance', floor: '0', type: 'MEDICAL', note: 'Verified BYC facility' },
+        { block: 'BLK-B', blockName: 'Block B (Illustrative Allocation)', room: 'Smart Computing & IT Laboratories', floor: '2', type: 'LAB', note: 'Verified BYC IT infrastructure' },
+        { block: 'BLK-D', blockName: 'Block D (Illustrative Allocation)', room: 'Student Amenities & Activity Block', floor: '0', type: 'FACILITY', note: 'Confirm exact hall with campus helpdesk' }
       ];
       var map = null, markers = {}, activeBlock = 'ALL';
       if (window.L) {
@@ -127,33 +142,36 @@
         var osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' });
         map = L.map('bycSatelliteMap', { center: BYC_CENTER, zoom: 18, layers: [sat] });
         L.control.layers({ 'Satellite View': sat, 'Street Map': osm }).addTo(map);
-        Object.keys(BLOCK_MARKERS).forEach(function (c) {
-          var i = BLOCK_MARKERS[c];
-          markers[c] = L.marker(i.coords).addTo(map).bindPopup('<strong>' + i.title + '</strong><br>' + i.desc);
-          markers[c].on('click', function () { selectBlock(c); });
+        Object.keys(MARKERS).forEach(function (c) {
+          var i = MARKERS[c];
+          markers[c] = L.circleMarker(i.coords, {
+            radius: c.indexOf('GATE-') === 0 ? 10 : 9,
+            fillColor: i.color, color: '#FFFFFF', weight: 2, opacity: 1, fillOpacity: 0.92
+          }).addTo(map).bindPopup('<strong>' + i.title + '</strong><br>' + i.desc);
+          markers[c].on('click', function () { selectLocation(c); });
         });
       }
-      function selectBlock(blk) {
-        activeBlock = blk;
+      function selectLocation(code) {
+        activeBlock = code;
         document.querySelectorAll('.map-blk-btn').forEach(function (b) {
-          b.className = 'sp-btn map-blk-btn ' + (b.getAttribute('data-blk') === blk ? '' : 'sp-secondary');
+          b.className = 'sp-btn map-blk-btn ' + (b.getAttribute('data-blk') === code ? '' : 'sp-secondary');
         });
         if (map) {
-          if (blk === 'ALL') { map.setView(BYC_CENTER, 18); map.closePopup(); }
-          else if (BLOCK_MARKERS[blk]) { map.setView(BLOCK_MARKERS[blk].coords, 19); markers[blk].openPopup(); }
+          if (code === 'ALL') { map.setView(BYC_CENTER, 18); map.closePopup(); }
+          else if (MARKERS[code]) { map.setView(MARKERS[code].coords, 19); markers[code].openPopup(); }
         }
         render();
       }
       function render() {
         var q = document.getElementById('mapSearch').value.trim().toLowerCase();
-        var m = rooms.filter(function (r) { return (activeBlock === 'ALL' || r.block === activeBlock) && (!q || (r.room + ' ' + r.blockName + ' ' + r.type).toLowerCase().indexOf(q) !== -1); });
-        document.getElementById('mapCount').textContent = 'Showing ' + m.length + ' of ' + rooms.length + ' campus spaces';
+        var m = rooms.filter(function (r) { return (activeBlock === 'ALL' || r.block === activeBlock) && (!q || (r.room + ' ' + r.blockName + ' ' + r.note).toLowerCase().indexOf(q) !== -1); });
+        document.getElementById('mapCount').textContent = 'Showing ' + m.length + ' of ' + rooms.length + ' campus entries';
         document.getElementById('mapRoomList').innerHTML = m.map(function (r) {
-          return '<div class="byc-room-card"><strong style="color:#0B2343;">' + r.room + '</strong><br><small style="color:#475569;">' + r.blockName + ' · Floor ' + r.floor + ' · ' + r.type + '</small></div>';
+          return '<div class="byc-room-card"><strong style="color:#0B2343;">' + r.room + '</strong><br><small style="color:#475569;">' + r.blockName + ' · Floor ' + r.floor + ' · ' + r.type + '</small><br><small style="color:#166534;">' + r.note + '</small></div>';
         }).join('');
       }
-      document.querySelectorAll('.map-blk-btn').forEach(function (b) { b.addEventListener('click', function () { selectBlock(b.getAttribute('data-blk')); }); });
-      document.getElementById('bycResetView').addEventListener('click', function () { selectBlock('ALL'); });
+      document.querySelectorAll('.map-blk-btn').forEach(function (b) { b.addEventListener('click', function () { selectLocation(b.getAttribute('data-blk')); }); });
+      document.getElementById('bycResetView').addEventListener('click', function () { selectLocation('ALL'); });
       document.getElementById('mapSearch').addEventListener('input', render);
       render();
     })();
