@@ -1,7 +1,67 @@
+@model List<UniChristBackend.Models.ResearchCentreInfo>
 @{
- Layout="_PublicLayout";
- 
- ViewData["Title"]="Explore research themes.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "BYC Research Centres & Labs";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Inquiry &amp; discovery</span><h1>Explore research themes.</h1><p>Three example research profiles, not verified campus laboratory names.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-flask"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/research">Overview</a><a href="/research/centres" aria-current="page">Research themes</a><a href="/research/areas">Areas of inquiry</a><a href="/research/publications">Publication discovery</a><a href="/research/innovation">Innovation</a><a href="/research/doctoral">Doctoral</a><a href="/research/student-opportunities">Student research</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Research discovery</span><h2>Choose an area of inquiry.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Computing &amp; data systems</h3><p>Explore databases, algorithms and the design of reliable software.</p></div><a class="fx-button" href="/research/centres/computing-data-systems">Explore theme →</a></article><article><span class="fx-number">02</span><div><h3>Quantitative finance &amp; analytics</h3><p>Explore financial analysis, data modelling and business decision-making.</p></div><a class="fx-button" href="/research/centres/quantitative-finance-analytics">Explore theme →</a></article><article><span class="fx-number">03</span><div><h3>Behavioural &amp; social inquiry</h3><p>Explore human behaviour, social questions and ethical research methods.</p></div><a class="fx-button" href="/research/centres/behavioural-social-inquiry">Explore theme →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Official research information</span><h2>Find actual centres and contacts.</h2><p>Confirm current centre names, infrastructure and supervisors with the university.</p><a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">University research information ↗</a></div></section></div>
+@section Styles { <link rel="stylesheet" href="~/css/research-flagship.css" /> }
+
+<div class="rs-shell">
+    <section class="rs-hero rs-hero-compact">
+        <div class="rs-frame">
+            <nav class="rs-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a> / <span>BYC Research Centres</span></nav>
+            <span class="rs-kicker"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Campus Infrastructure &bull; Blocks A, B &amp; C</span>
+            <h1>BYC Research Centres &amp; Inquiry Labs</h1>
+            <p>Explore the specialized laboratories and inquiry cells across Blocks A, B, and C at CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus.</p>
+        </div>
+    </section>
+
+    <nav class="rs-subnav" aria-label="Research Navigation">
+        <div class="rs-frame rs-subnav-inner">
+            <a class="rs-pill" href="/research">Overview</a>
+            <a class="rs-pill" href="/research/areas">Research Areas</a>
+            <a class="rs-pill active" href="/research/centres">BYC Centres (@Model.Count)</a>
+            <a class="rs-pill" href="/research/publications">Publications &amp; Repositories</a>
+            <a class="rs-pill" href="/research/innovation">Innovation &amp; Incubation</a>
+            <a class="rs-pill" href="/research/student-opportunities">Student Opportunities</a>
+            <a class="rs-pill" href="/research/doctoral">Doctoral (PhD)</a>
+        </div>
+    </nav>
+
+    <section class="rs-section">
+        <div class="rs-frame">
+            <div class="rs-grid-3">
+                @foreach (var c in Model)
+                {
+                    <article class="rs-card" style="display:flex;flex-direction:column;gap:0.75rem;border-top:4px solid #0B2343;">
+                        <div>
+                            <span class="rs-badge">@c.Block</span>
+                            <h3 style="margin-top:0.55rem;">@c.Name</h3>
+                            <p style="font-size:0.82rem;font-weight:600;color:#164B82;margin-bottom:0.45rem;">@c.Focus</p>
+                            <p>@c.Summary</p>
+                        </div>
+                        <div class="rs-tags" style="margin-top:auto;">
+                            <span class="rs-tag">@c.Facilities.Length Facilities</span>
+                            <span class="rs-tag">@c.StudentTracks.Length Student Tracks</span>
+                        </div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <a class="rs-btn-outline" href="/research/centres/@c.Slug">Explore Centre &rarr;</a>
+                            <a class="rs-btn-outline" href="/student/campus/map" title="Open satellite map">Campus Map</a>
+                        </div>
+                    </article>
+                }
+            </div>
+
+            <div class="rs-card-ivory" style="margin-top:1.75rem;">
+                <span class="rs-eyebrow">University-Level Research Bodies</span>
+                <h3>Christ Labs, RDC &amp; Centre for Research (CfR)</h3>
+                <p style="font-size:0.92rem;color:#475569;line-height:1.6;margin:0.35rem 0 0.9rem;">
+                    In addition to campus laboratories in Blocks A, B, and C, BYC faculty and scholars collaborate under CHRIST University’s centralized <strong>Research and Development Cell (RDC)</strong>, <strong>Centre for Research (CfR)</strong>, and <strong>Christ Labs</strong> interdisciplinary initiatives.
+                </p>
+                <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+                    <a class="rs-btn-outline" href="https://christuniversity.in/center-for-research" target="_blank" rel="noopener noreferrer">Official Centre for Research &#8599;</a>
+                    <a class="rs-btn-outline" href="/student/campus/map">Live Satellite Campus Map &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

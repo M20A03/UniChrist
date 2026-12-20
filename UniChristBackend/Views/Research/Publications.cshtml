@@ -1,8 +1,181 @@
 @{
- Layout="_PublicLayout";
- 
- ViewData["Title"]="Discover scholarly work.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Publications & Repositories — BYC Research";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Inquiry &amp; discovery</span><h1>Discover scholarly work.</h1><p>Search illustrative topic records and follow official sources for genuine publications.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-book-open"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/research">Overview</a><a href="/research/centres">Research themes</a><a href="/research/areas">Areas of inquiry</a><a href="/research/publications" aria-current="page">Publication discovery</a><a href="/research/innovation">Innovation</a><a href="/research/doctoral">Doctoral</a><a href="/research/student-opportunities">Student research</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Publication discovery</span><h2>Explore sample research topics.</h2><div class="fx-filters"><label class="fx-field">Search topics<input type="search" id="pubFilterQ" placeholder="Search topic"></label><label class="fx-field">Field<select id="pubSchool" class="uc-select"><option value="">All fields</option><option value="Sciences">Sciences</option><option value="Business">Business</option><option value="Social">Social sciences</option></select></label><p id="pubCount" role="status"></p></div><div class="fx-rows" id="pubList"><article class="pub-row" data-school="Sciences"><span class="fx-number">01</span><div><h3>Relational schema design and transaction testing</h3><p>Sciences · example topic, not a published paper</p></div><a class="fx-button" href="/research/centres/computing-data-systems">Research theme →</a></article><article class="pub-row" data-school="Business"><span class="fx-number">02</span><div><h3>Financial modelling and corporate reporting</h3><p>Business · example topic, not a published paper</p></div><a class="fx-button" href="/research/centres/quantitative-finance-analytics">Research theme →</a></article><article class="pub-row" data-school="Social"><span class="fx-number">03</span><div><h3>Community behaviour and ethical inquiry</h3><p>Social · example topic, not a published paper</p></div><a class="fx-button" href="/research/centres/behavioural-social-inquiry">Research theme →</a></article></div><p><a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">Official research publications and information ↗</a></p></div></section></div>
-@section Scripts { <script src="~/js/flagship-public.js"></script> }
+@section Styles { <link rel="stylesheet" href="~/css/research-flagship.css" /> }
+
+<div class="rs-shell">
+    <section class="rs-hero rs-hero-compact">
+        <div class="rs-frame">
+            <nav class="rs-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a> / <span>Publications &amp; Repositories</span></nav>
+            <span class="rs-kicker"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Centre for Publications &amp; Open Access</span>
+            <h1>Publications, Journals &amp; Repositories</h1>
+            <p>Direct access to verified CHRIST (Deemed to be University) peer-reviewed journals, the institutional digital archive, national electronic theses on Shodhganga, and global research indexing portals.</p>
+        </div>
+    </section>
+
+    <nav class="rs-subnav" aria-label="Research Navigation">
+        <div class="rs-frame rs-subnav-inner">
+            <a class="rs-pill" href="/research">Overview</a>
+            <a class="rs-pill" href="/research/areas">Research Areas</a>
+            <a class="rs-pill" href="/research/centres">BYC Centres (3)</a>
+            <a class="rs-pill active" href="/research/publications">Publications &amp; Repositories</a>
+            <a class="rs-pill" href="/research/innovation">Innovation &amp; Incubation</a>
+            <a class="rs-pill" href="/research/student-opportunities">Student Opportunities</a>
+            <a class="rs-pill" href="/research/doctoral">Doctoral (PhD)</a>
+        </div>
+    </nav>
+
+    <section class="rs-section">
+        <div class="rs-frame">
+            <div class="rs-toolbar">
+                <input type="search" id="pubSearch" class="rs-search" placeholder="Search journals, repositories, or guidelines..." aria-label="Search publications and repositories" />
+                <div class="rs-tabs" role="tablist" aria-label="Filter by resource category">
+                    <button type="button" class="rs-tab active" data-cat="ALL">All (11)</button>
+                    <button type="button" class="rs-tab" data-cat="Journals">University Journals</button>
+                    <button type="button" class="rs-tab" data-cat="Theses">Theses / Shodhganga</button>
+                    <button type="button" class="rs-tab" data-cat="OpenAccess">Open Access &amp; Indexes</button>
+                    <button type="button" class="rs-tab" data-cat="Guidelines">Research Guidelines</button>
+                </div>
+            </div>
+
+            <div class="rs-rows" id="pubList">
+                <article class="rs-row" data-cat="Journals" data-search="mapana journal of sciences ugc-care peer reviewed computer science mathematics physics chemistry">
+                    <div>
+                        <span class="rs-badge">University Journal &bull; UGC-CARE Listed</span>
+                        <h3>Mapana – Journal of Sciences</h3>
+                        <p>Peer-reviewed open-access journal published by the CHRIST Centre for Publications covering physical, computational, mathematical, and life sciences.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://journals.christuniversity.in/index.php/mapana" target="_blank" rel="noopener noreferrer">Open Journal &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="Journals" data-search="tattva journal of philosophy ugc-care humanities ethics">
+                    <div>
+                        <span class="rs-badge">University Journal &bull; UGC-CARE Listed</span>
+                        <h3>Tattva – Journal of Philosophy</h3>
+                        <p>International peer-reviewed journal exploring Indian and Western philosophical inquiry, ethics, and interdisciplinary thought.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://journals.christuniversity.in/index.php/tattva" target="_blank" rel="noopener noreferrer">Open Journal &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="Journals" data-search="artha journal of social sciences economics policy sociology">
+                    <div>
+                        <span class="rs-badge">University Journal</span>
+                        <h3>Artha – Journal of Social Sciences</h3>
+                        <p>Peer-reviewed publication featuring empirical research in economics, political science, sociology, and development studies.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://journals.christuniversity.in/index.php/artha" target="_blank" rel="noopener noreferrer">Open Journal &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="Journals" data-search="ushus journal of business management finance marketing strategy">
+                    <div>
+                        <span class="rs-badge">University Journal</span>
+                        <h3>Ushus – Journal of Business Management</h3>
+                        <p>Scholarly management journal covering finance, marketing analytics, organizational behaviour, and corporate strategy.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://journals.christuniversity.in/index.php/ushus" target="_blank" rel="noopener noreferrer">Open Journal &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="Journals" data-search="atna journal of tourism studies ugc-care hospitality management">
+                    <div>
+                        <span class="rs-badge">University Journal &bull; UGC-CARE Listed</span>
+                        <h3>Atna – Journal of Tourism Studies</h3>
+                        <p>Peer-reviewed research journal examining sustainable tourism, hospitality management, and service ecosystems.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://journals.christuniversity.in/index.php/atna" target="_blank" rel="noopener noreferrer">Open Journal &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="Journals" data-search="christ university law journal ugc-care legal policy governance">
+                    <div>
+                        <span class="rs-badge">University Journal &bull; UGC-CARE Listed</span>
+                        <h3>Christ University Law Journal</h3>
+                        <p>Peer-reviewed legal scholarship addressing constitutional, corporate, international, and public policy law.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://journals.christuniversity.in/index.php/culj" target="_blank" rel="noopener noreferrer">Open Journal &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="Theses" data-search="shodhganga inflibnet electronic theses dissertations phd repository national">
+                    <div>
+                        <span class="rs-badge rs-badge-gold">National ETD Repository</span>
+                        <h3>Shodhganga (INFLIBNET)</h3>
+                        <p>India’s national open-access repository for electronic theses and dissertations (ETDs) submitted by PhD scholars across recognized universities.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://shodhganga.inflibnet.ac.in/" target="_blank" rel="noopener noreferrer">Visit Shodhganga &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="OpenAccess" data-search="christ university institutional repository archives digital library monographs">
+                    <div>
+                        <span class="rs-badge rs-badge-navy">Institutional Archive</span>
+                        <h3>CHRIST University Institutional Repository</h3>
+                        <p>Central university digital archive preserving faculty publications, working papers, monographs, and institutional research documentation.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://archives.christuniversity.in/" target="_blank" rel="noopener noreferrer">Open Archive &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="OpenAccess" data-search="library opac yeswanthpur campus catalogue books journals ebooks">
+                    <div>
+                        <span class="rs-badge rs-badge-navy">Campus Library Service</span>
+                        <h3>UniChrist Library OPAC (BYC)</h3>
+                        <p>Search print holdings, textbooks, reference volumes, and renewal options inside the UniChrist Library module.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="/student/campus/library">Open Library OPAC &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-cat="OpenAccess" data-search="google scholar scopus indexing citations search">
+                    <div>
+                        <span class="rs-badge rs-badge-navy">External Discovery Index</span>
+                        <h3>Google Scholar &amp; Scopus Search</h3>
+                        <p>Search peer-reviewed articles, conference proceedings, and author profiles externally without relying on unverified static citation lists.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar &#8599;</a>
+                </article>
+
+                <article class="rs-row" data-cat="Guidelines" data-search="ugc-care ethics plagiarism research policy centre for research guidelines">
+                    <div>
+                        <span class="rs-badge rs-badge-gold">Ethics &amp; Compliance</span>
+                        <h3>Centre for Research Policies &amp; UGC-CARE Guidelines</h3>
+                        <p>Official publication ethics, plagiarism verification standards, journal indexing norms, and doctoral submission policies governed by CfR.</p>
+                    </div>
+                    <a class="rs-btn-outline" href="https://christuniversity.in/center-for-research" target="_blank" rel="noopener noreferrer">Read Guidelines &#8599;</a>
+                </article>
+            </div>
+            <div id="pubEmpty" class="rs-empty">No journals or repositories match your search filter.</div>
+
+            <aside class="rs-note" role="note">
+                <strong>No Fabricated Citations:</strong> This page links strictly to verified university journals and official external repositories. It intentionally excludes mock paper titles, fake DOIs, or invented citation counts.
+            </aside>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const qInput = document.getElementById('pubSearch');
+    const list = document.getElementById('pubList');
+    const empty = document.getElementById('pubEmpty');
+    const tabs = document.querySelectorAll('.rs-tab[data-cat]');
+    let cat = 'ALL';
+    function apply() {
+        if (!list) return;
+        const q = (qInput?.value || '').trim().toLowerCase();
+        let vis = 0;
+        list.querySelectorAll('.rs-row').forEach(el => {
+            const matchC = cat === 'ALL' || el.getAttribute('data-cat') === cat;
+            const matchQ = !q || (el.getAttribute('data-search') || '').includes(q) || el.textContent.toLowerCase().includes(q);
+            const show = matchC && matchQ;
+            el.style.display = show ? '' : 'none';
+            if (show) vis++;
+        });
+        if (empty) empty.style.display = vis === 0 ? 'block' : 'none';
+    }
+    if (qInput) qInput.addEventListener('input', apply);
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        cat = t.getAttribute('data-cat') || 'ALL';
+        apply();
+    }));
+})();
+</script>
+}

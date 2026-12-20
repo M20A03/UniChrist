@@ -1,7 +1,133 @@
 @{
- Layout="_PublicLayout";
- 
- ViewData["Title"]="Explore doctoral inquiry.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Doctoral (PhD) Programme — BYC Research";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Inquiry &amp; discovery</span><h1>Explore doctoral inquiry.</h1><p>Prepare for research study using current official admission notices.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-graduation-cap"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/research">Overview</a><a href="/research/centres">Research themes</a><a href="/research/areas">Areas of inquiry</a><a href="/research/publications">Publication discovery</a><a href="/research/innovation">Innovation</a><a href="/research/doctoral" aria-current="page">Doctoral</a><a href="/research/student-opportunities">Student research</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Research proposal</span><h2>Build a foundation.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Choose a field</h3><p>Identify research interests and potential supervisors.</p></div></article><article><span class="fx-number">02</span><div><h3>Review requirements</h3><p>Confirm current qualifications, application rules and selection.</p></div></article><article><span class="fx-number">03</span><div><h3>Develop your proposal</h3><p>Define a question, literature context and methods.</p></div></article><article><span class="fx-number">04</span><div><h3>Apply officially</h3><p>Use the university's current doctoral admission instructions.</p></div></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Academic pathways</span><h2>Explore related information.</h2><a class="fx-button" href="/academics/doctoral">Doctoral study guide →</a></div></section></div>
+@section Styles { <link rel="stylesheet" href="~/css/research-flagship.css" /> }
+
+<div class="rs-shell">
+    <section class="rs-hero">
+        <div class="rs-frame rs-hero-split">
+            <div>
+                <nav class="rs-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a> / <span>Doctoral (PhD) Programme</span></nav>
+                <span class="rs-kicker"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Centre for Research (CfR) &bull; Full-Time &amp; Part-Time</span>
+                <h1>Doctoral (PhD) Studies</h1>
+                <p>CHRIST (Deemed to be University) offers structured full-time and part-time PhD programmes governed by the Centre for Research (CfR), with doctoral supervision spanning all six schools at Bangalore Yeshwanthpur Campus.</p>
+                <div class="rs-actions">
+                    <a class="rs-btn-gold" href="https://christuniversity.in/center-for-research" target="_blank" rel="noopener noreferrer">Official CfR Admissions &#8599;</a>
+                    <a class="rs-btn-ghost" href="/research/publications">Journals &amp; Shodhganga</a>
+                </div>
+            </div>
+            <aside class="rs-hero-card">
+                <span class="rs-kicker">Institutional Fellowship</span>
+                <h2>St. Kuriakose Elias Chavara Research Fellowship</h2>
+                <p>Scholarly fellowship support administered centrally by CHRIST University for eligible full-time doctoral scholars. Verify current notification cycles and terms directly on the CfR portal.</p>
+            </aside>
+        </div>
+    </section>
+
+    <nav class="rs-subnav" aria-label="Research Navigation">
+        <div class="rs-frame rs-subnav-inner">
+            <a class="rs-pill" href="/research">Overview</a>
+            <a class="rs-pill" href="/research/areas">Research Areas</a>
+            <a class="rs-pill" href="/research/centres">BYC Centres (3)</a>
+            <a class="rs-pill" href="/research/publications">Publications &amp; Repositories</a>
+            <a class="rs-pill" href="/research/innovation">Innovation &amp; Incubation</a>
+            <a class="rs-pill" href="/research/student-opportunities">Student Opportunities</a>
+            <a class="rs-pill active" href="/research/doctoral">Doctoral (PhD)</a>
+        </div>
+    </nav>
+
+    <section class="rs-section">
+        <div class="rs-frame rs-split">
+            <div>
+                <div class="rs-head">
+                    <span class="rs-eyebrow">Doctoral Journey</span>
+                    <h2>Five-Stage PhD Progression</h2>
+                    <p>Click any stage to view standard milestones under university doctoral regulations.</p>
+                </div>
+                <div class="rs-timeline" id="phdTimeline">
+                    <div class="rs-step active" tabindex="0" role="button" aria-expanded="true">
+                        <div class="rs-step-num">01</div>
+                        <div>
+                            <h3>Eligibility &amp; Application</h3>
+                            <p>Master’s degree in the relevant discipline meeting UGC &amp; CHRIST University qualifying criteria.</p>
+                            <div class="rs-step-detail">Submit online application during the official CfR intake cycle along with academic transcripts and preliminary research interest statement.</div>
+                        </div>
+                    </div>
+                    <div class="rs-step" tabindex="0" role="button" aria-expanded="false">
+                        <div class="rs-step-num">02</div>
+                        <div>
+                            <h3>Entrance Test &amp; Personal Interview</h3>
+                            <p>Written aptitude evaluation followed by presentation of research proposal to the Doctoral Committee.</p>
+                            <div class="rs-step-detail">Eligible NET/JRF/SET/GATE holders may qualify for entrance exemptions per the active admission notification—always verify on <code>christuniversity.in</code>.</div>
+                        </div>
+                    </div>
+                    <div class="rs-step" tabindex="0" role="button" aria-expanded="false">
+                        <div class="rs-step-num">03</div>
+                        <div>
+                            <h3>Mandatory PhD Coursework</h3>
+                            <p>Research methodology, quantitative/qualitative tools, publication ethics, and domain electives.</p>
+                            <div class="rs-step-detail">Completion of coursework credits with required grade thresholds is mandatory prior to formal synopsis confirmation.</div>
+                        </div>
+                    </div>
+                    <div class="rs-step" tabindex="0" role="button" aria-expanded="false">
+                        <div class="rs-step-num">04</div>
+                        <div>
+                            <h3>Synopsis, Research &amp; Progress Reviews</h3>
+                            <p>Six-monthly Doctoral Advisory Committee (RAC) progress reviews and peer-reviewed publications.</p>
+                            <div class="rs-step-detail">Scholars execute empirical/theoretical work and fulfill university publication benchmarks in indexed journals.</div>
+                        </div>
+                    </div>
+                    <div class="rs-step" tabindex="0" role="button" aria-expanded="false">
+                        <div class="rs-step-num">05</div>
+                        <div>
+                            <h3>Pre-Submission, Thesis &amp; Open Viva</h3>
+                            <p>Plagiarism check, external examiner evaluation, open viva-voce defence, and Shodhganga submission.</p>
+                            <div class="rs-step-detail">Awarded theses are archived digitally in compliance with UGC and INFLIBNET Shodhganga mandates.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside style="display:grid;gap:1.1rem;">
+                <div class="rs-card">
+                    <span class="rs-eyebrow">Six BYC Schools</span>
+                    <h3>Aligned Doctoral Domains</h3>
+                    <ul class="rs-list">
+                        <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><a href="/academics/schools/sciences" style="color:#164B82;font-weight:600;text-decoration:none;">School of Sciences (CS, Maths, Sciences)</a></li>
+                        <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><a href="/academics/schools/business-management" style="color:#164B82;font-weight:600;text-decoration:none;">School of Business &amp; Management</a></li>
+                        <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><a href="/academics/schools/commerce-finance" style="color:#164B82;font-weight:600;text-decoration:none;">School of Commerce, Finance &amp; Accountancy</a></li>
+                        <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><a href="/academics/schools/social-sciences" style="color:#164B82;font-weight:600;text-decoration:none;">School of Social Sciences (Economics)</a></li>
+                        <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><a href="/academics/schools/humanities-performing-arts" style="color:#164B82;font-weight:600;text-decoration:none;">School of Humanities &amp; Performing Arts</a></li>
+                        <li><i class="fa-solid fa-angle-right" aria-hidden="true"></i><a href="/academics/schools/psychological-sciences-education" style="color:#164B82;font-weight:600;text-decoration:none;">School of Psychological Sciences &amp; Education</a></li>
+                    </ul>
+                </div>
+                <div class="rs-card-ivory">
+                    <span class="rs-eyebrow">Admissions Notice</span>
+                    <h3>Verify Official Deadlines &amp; Fees</h3>
+                    <p style="font-size:0.88rem;color:#475569;line-height:1.55;margin:0.35rem 0 0.9rem;">
+                        Exact PhD vacancy matrices, supervisor availability, fee schedules, and entrance dates are published exclusively by CHRIST University.
+                    </p>
+                    <a class="rs-btn-outline" href="https://christuniversity.in/center-for-research" target="_blank" rel="noopener noreferrer">Official CfR Portal &#8599;</a>
+                </div>
+            </aside>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const steps = document.querySelectorAll('#phdTimeline .rs-step');
+    steps.forEach(step => {
+        function toggle() {
+            const wasActive = step.classList.contains('active');
+            steps.forEach(s => { s.classList.remove('active'); s.setAttribute('aria-expanded', 'false'); });
+            if (!wasActive) { step.classList.add('active'); step.setAttribute('aria-expanded', 'true'); }
+        }
+        step.addEventListener('click', toggle);
+        step.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+})();
+</script>
+}

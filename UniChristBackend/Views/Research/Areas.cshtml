@@ -1,7 +1,174 @@
 @{
- Layout="_PublicLayout";
- 
- ViewData["Title"]="Ideas across disciplines.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Research Areas — BYC";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Inquiry &amp; discovery</span><h1>Ideas across disciplines.</h1><p>Explore illustrative themes and find an academic area that fits your interests.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-lightbulb"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/research">Overview</a><a href="/research/centres">Research themes</a><a href="/research/areas" aria-current="page">Areas of inquiry</a><a href="/research/publications">Publication discovery</a><a href="/research/innovation">Innovation</a><a href="/research/doctoral">Doctoral</a><a href="/research/student-opportunities">Student research</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/research" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Interdisciplinary inquiry</span><h2>Research starts with a question.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Computing</h3><p>How can software and data systems be made more reliable?</p></div><a class="fx-button" href="/research/centres/computing-data-systems">Explore →</a></article><article><span class="fx-number">02</span><div><h3>Finance and analytics</h3><p>How can data improve decision-making?</p></div><a class="fx-button" href="/research/centres/quantitative-finance-analytics">Explore →</a></article><article><span class="fx-number">03</span><div><h3>Society and behaviour</h3><p>How do people and communities respond to change?</p></div><a class="fx-button" href="/research/centres/behavioural-social-inquiry">Explore →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Research practice</span><h2>Consider the method.</h2><div class="fx-checklist"><label><input type="checkbox"><span>Identify a question</span></label><label><input type="checkbox"><span>Read relevant literature</span></label><label><input type="checkbox"><span>Select a suitable method</span></label><label><input type="checkbox"><span>Consider ethical requirements</span></label></div></div></section></div>
+@section Styles { <link rel="stylesheet" href="~/css/research-flagship.css" /> }
+
+<div class="rs-shell">
+    <section class="rs-hero rs-hero-compact">
+        <div class="rs-frame">
+            <nav class="rs-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/research">Research</a> / <span>Research Areas</span></nav>
+            <span class="rs-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> Interdisciplinary Themes</span>
+            <h1>Research Areas Across BYC</h1>
+            <p>Filter scholarly domains across all six academic schools at Bangalore Yeshwanthpur Campus. Each profile maps directly to its host department, campus lab/studio, and official school page.</p>
+        </div>
+    </section>
+
+    <nav class="rs-subnav" aria-label="Research Navigation">
+        <div class="rs-frame rs-subnav-inner">
+            <a class="rs-pill" href="/research">Overview</a>
+            <a class="rs-pill active" href="/research/areas">Research Areas</a>
+            <a class="rs-pill" href="/research/centres">BYC Centres (3)</a>
+            <a class="rs-pill" href="/research/publications">Publications &amp; Repositories</a>
+            <a class="rs-pill" href="/research/innovation">Innovation &amp; Incubation</a>
+            <a class="rs-pill" href="/research/student-opportunities">Student Opportunities</a>
+            <a class="rs-pill" href="/research/doctoral">Doctoral (PhD)</a>
+        </div>
+    </nav>
+
+    <section class="rs-section">
+        <div class="rs-frame">
+            <div class="rs-toolbar">
+                <input type="search" id="rsAreaSearch" class="rs-search" placeholder="Search domains (e.g., DBMS, AI, IFRS, Econometrics)..." aria-label="Search research areas" />
+                <div class="rs-tabs" role="tablist" aria-label="Filter by academic school">
+                    <button type="button" class="rs-tab active" data-school="ALL">All (9)</button>
+                    <button type="button" class="rs-tab" data-school="SCI">Sciences</button>
+                    <button type="button" class="rs-tab" data-school="SBM">Management</button>
+                    <button type="button" class="rs-tab" data-school="SCFA">Commerce</button>
+                    <button type="button" class="rs-tab" data-school="SSS">Social Sciences</button>
+                    <button type="button" class="rs-tab" data-school="SHPA">Humanities</button>
+                    <button type="button" class="rs-tab" data-school="SPSES">Psychology</button>
+                </div>
+            </div>
+
+            <div class="rs-rows" id="rsAreaList">
+                <article class="rs-row" data-school="SCI" data-search="database systems software engineering bcnf mysql asp.net core web cloud computer science block b">
+                    <div>
+                        <span class="rs-badge">SCI &bull; Block B, Lab 201</span>
+                        <h3>Relational Database Engineering &amp; Enterprise Web Systems</h3>
+                        <p>BCNF schema design, transaction integrity, stored procedures, triggers, query indexing, and secure full-stack ASP.NET Core / cloud applications.</p>
+                        <div class="rs-tags"><span class="rs-tag">Dept. of Computer Science</span><span class="rs-tag">BCA381-4 &amp; MCA</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/research/centres/computing-data-systems">Lab Profile &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-school="SCI" data-search="data science statistics machine learning ai nlp predictive modelling python r block b">
+                    <div>
+                        <span class="rs-badge">SCI &bull; Block B, Floor 4</span>
+                        <h3>Applied Machine Learning, AI &amp; Statistical Inference</h3>
+                        <p>Supervised learning, natural language processing, statistical inference pipelines, time-series forecasting, and reproducible data workflows.</p>
+                        <div class="rs-tags"><span class="rs-tag">Dept. of CS &amp; Statistics</span><span class="rs-tag">BSc DS &amp; MSc DS</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/academics/schools/sciences">School of Sciences &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-school="SCI" data-search="mathematics physics electronics chemistry life sciences analytical computational modelling block b">
+                    <div>
+                        <span class="rs-badge">SCI &bull; Block B</span>
+                        <h3>Foundational Mathematics, Electronics &amp; Life Sciences</h3>
+                        <p>Discrete structures, operations research, embedded systems, experimental physics, analytical chemistry, and biological inquiry.</p>
+                        <div class="rs-tags"><span class="rs-tag">Maths / Physics / Life Sciences</span><span class="rs-tag">UG &amp; PhD</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/academics/schools/sciences">School of Sciences &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-school="SBM" data-search="corporate finance marketing analytics strategy business intelligence leadership international business block a">
+                    <div>
+                        <span class="rs-badge rs-badge-gold">SBM &bull; Block A, Floor 3</span>
+                        <h3>Strategic Management, Marketing Analytics &amp; Capital Markets</h3>
+                        <p>Empirical corporate strategy, consumer analytics, digital marketing attribution, international trade finance, and organizational leadership.</p>
+                        <div class="rs-tags"><span class="rs-tag">Dept. of Management Studies</span><span class="rs-tag">BBA &amp; MBA</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/research/centres/quantitative-finance-analytics">Cell Profile &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-school="SCFA" data-search="ifrs accounting taxation auditing corporate governance derivatives finance commerce block a">
+                    <div>
+                        <span class="rs-badge rs-badge-gold">SCFA &bull; Block A, Floor 2</span>
+                        <h3>International Accountancy, Taxation &amp; Corporate Governance</h3>
+                        <p>IFRS compliance, audit quality, ESG disclosure frameworks, derivatives pricing, and direct/indirect taxation research.</p>
+                        <div class="rs-tags"><span class="rs-tag">Commerce &amp; Professional Studies</span><span class="rs-tag">BCom / MCom / PhD</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/academics/schools/commerce-finance">School of Commerce &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-school="SSS" data-search="economics econometrics public policy development trade sociology political science block c">
+                    <div>
+                        <span class="rs-badge rs-badge-navy">SSS &bull; Block C, Floors 1–2</span>
+                        <h3>Applied Economics, Econometrics &amp; Public Policy</h3>
+                        <p>Quantitative policy evaluation, fiscal and monetary impacts, development economics, governance, and interdisciplinary liberal arts research.</p>
+                        <div class="rs-tags"><span class="rs-tag">Dept. of Economics</span><span class="rs-tag">BA Honours &amp; PhD</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/academics/schools/social-sciences">School of Social Sciences &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-school="SHPA" data-search="english literature cultural studies philosophy ethics languages media communication performing arts block c">
+                    <div>
+                        <span class="rs-badge rs-badge-navy">SHPA &bull; Block C, Floors 1–2</span>
+                        <h3>Literature, Cultural Studies, Ethics &amp; Performing Arts</h3>
+                        <p>Postcolonial literary criticism, media narratives, Indian and Western philosophy, multilingual pedagogy, theatre, and musicology.</p>
+                        <div class="rs-tags"><span class="rs-tag">English, Languages &amp; Performing Arts</span><span class="rs-tag">UG / PG / PhD</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/academics/schools/humanities-performing-arts">School of Humanities &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-school="SPSES" data-search="psychology cognitive psychometrics clinical counselling behavioural science hrm block c">
+                    <div>
+                        <span class="rs-badge">SPSES &bull; Block C, Floor 3</span>
+                        <h3>Experimental Psychology, Psychometrics &amp; Counselling</h3>
+                        <p>Cognitive processes, psychometric tool validation, clinical and counselling interventions, developmental psychology, and workplace well-being.</p>
+                        <div class="rs-tags"><span class="rs-tag">Dept. of Psychology</span><span class="rs-tag">BSc / MSc / PhD</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/research/centres/behavioural-social-inquiry">Centre Profile &rarr;</a>
+                </article>
+
+                <article class="rs-row" data-school="SPSES" data-search="social work education community outreach csa pedagogy block c">
+                    <div>
+                        <span class="rs-badge">SPSES &bull; Block C, Floor 3</span>
+                        <h3>Community Social Work &amp; Educational Pedagogy</h3>
+                        <p>Participatory community outreach, youth and mental health advocacy, curriculum innovation, and inclusive education frameworks.</p>
+                        <div class="rs-tags"><span class="rs-tag">Social Work &amp; Education</span><span class="rs-tag">CSA Fieldwork</span></div>
+                    </div>
+                    <a class="rs-btn-outline" href="/academics/schools/psychological-sciences-education">School Profile &rarr;</a>
+                </article>
+            </div>
+            <div id="rsAreaEmpty" class="rs-empty">No research domains match your search or school filter.</div>
+
+            <aside class="rs-note" role="note">
+                <strong>Source Note:</strong> Domains map directly to the six active schools at Bangalore Yeshwanthpur Campus. For current faculty research supervisors and funded project calls, consult <a href="https://christuniversity.in/center-for-research" target="_blank" rel="noopener noreferrer">Centre for Research &#8599;</a>.
+            </aside>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const qInput = document.getElementById('rsAreaSearch');
+    const list = document.getElementById('rsAreaList');
+    const empty = document.getElementById('rsAreaEmpty');
+    const tabs = document.querySelectorAll('.rs-tab[data-school]');
+    let school = 'ALL';
+    function apply() {
+        if (!list) return;
+        const q = (qInput?.value || '').trim().toLowerCase();
+        let vis = 0;
+        list.querySelectorAll('.rs-row').forEach(el => {
+            const matchS = school === 'ALL' || el.getAttribute('data-school') === school;
+            const matchQ = !q || (el.getAttribute('data-search') || '').includes(q);
+            const show = matchS && matchQ;
+            el.style.display = show ? '' : 'none';
+            if (show) vis++;
+        });
+        if (empty) empty.style.display = vis === 0 ? 'block' : 'none';
+    }
+    if (qInput) qInput.addEventListener('input', apply);
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        school = t.getAttribute('data-school') || 'ALL';
+        apply();
+    }));
+})();
+</script>
+}
