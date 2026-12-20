@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>School of Commerce, Finance and Accountancy - UniChrist | Independent Campus Prototype</title>
+    <title>School of Commerce, Finance and Accountancy — BYC | UniChrist</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,77 @@
     <link rel="stylesheet" href="/css/unichrist-ui.css" />
     <link rel="stylesheet" href="/css/responsive-portal.css" />
      <link rel="stylesheet" href="/css/flagship-public.css" /> 
+<!-- SC_STYLE_START --><style>
+.sc-shell { background: #F6F5F1; color: #182230; }
+        .sc-hero { background: linear-gradient(135deg, #0B2343 0%, #10325C 65%, #164B82 100%); color: #FFFFFF; padding: 3.25rem 0 2.75rem; border-bottom: 3px solid #C5A059; }
+        .sc-hero h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; margin: 0.45rem 0 0.75rem; line-height: 1.15; color: #FFFFFF; }
+        .sc-hero p { max-width: 72ch; color: rgba(255,255,255,0.88); font-size: 1.02rem; line-height: 1.65; margin: 0; }
+        .sc-kicker { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #DFBF7A; }
+        .sc-crumb { font-size: 0.85rem; color: rgba(255,255,255,0.75); margin-bottom: 0.9rem; }
+        .sc-crumb a { color: #DFBF7A; text-decoration: none; }
+        .sc-crumb a:hover { text-decoration: underline; }
+        .sc-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+        .sc-btn-gold { display: inline-flex; align-items: center; gap: 0.45rem; background: #C5A059; color: #0B2343; font-weight: 700; padding: 0.65rem 1.2rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem; }
+        .sc-btn-gold:hover { background: #d4b26f; }
+        .sc-btn-ghost { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid rgba(255,255,255,0.4); color: #FFFFFF; font-weight: 600; padding: 0.65rem 1.15rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem; }
+        .sc-btn-ghost:hover { background: rgba(255,255,255,0.1); }
+        .sc-frame { width: min(1240px, calc(100% - 2rem)); margin: 0 auto; }
+        .sc-switcher { background: #FFFFFF; border-bottom: 1px solid #E2E8F0; padding: 0.75rem 0; overflow-x: auto; }
+        .sc-switcher-inner { display: flex; gap: 0.5rem; flex-wrap: nowrap; min-width: max-content; }
+        .sc-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: #334155; background: #F1F5F9; border: 1px solid #E2E8F0; text-decoration: none; white-space: nowrap; transition: all 0.15s ease; }
+        .sc-pill:hover { border-color: #164B82; color: #0B2343; }
+        .sc-pill.active { background: #0B2343; color: #FFFFFF; border-color: #0B2343; }
+        .sc-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.75rem auto; }
+        .sc-metric { background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 3px solid #164B82; border-radius: 8px; padding: 1.1rem 1.2rem; }
+        .sc-metric strong { display: block; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.45rem; color: #0B2343; margin-bottom: 0.2rem; }
+        .sc-metric span { font-size: 0.82rem; color: #475569; }
+        .sc-section { padding: 2.25rem 0; }
+        .sc-section-alt { background: #FFFFFF; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; }
+        .sc-section-head { margin-bottom: 1.4rem; }
+        .sc-section-head .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #164B82; display: block; margin-bottom: 0.3rem; }
+        .sc-section-head h2 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.85rem; color: #0B2343; margin: 0 0 0.35rem; }
+        .sc-section-head p { color: #475569; margin: 0; max-width: 68ch; font-size: 0.95rem; }
+        .sc-two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: start; }
+        .sc-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1.25rem 1.35rem; }
+        .sc-card-ivory { background: #F6F5F1; border: 1px solid #E2E8F0; border-left: 4px solid #C5A059; border-radius: 8px; padding: 1.25rem 1.35rem; }
+        .sc-check-list { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0.65rem; }
+        .sc-check-list li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.93rem; color: #334155; }
+        .sc-check-list i { color: #C5A059; margin-top: 0.22rem; }
+        .sc-dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+        .sc-dept-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+        .sc-dept-card h3 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.1rem; color: #0B2343; margin: 0; }
+        .sc-dept-card p { font-size: 0.89rem; color: #475569; margin: 0; line-height: 1.55; }
+        .sc-filter-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+        .sc-search { flex: 1 1 260px; max-width: 380px; padding: 0.58rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 0.9rem; background: #FFFFFF; color: #182230; }
+        .sc-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .sc-tab { padding: 0.42rem 0.85rem; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+        .sc-tab.active { background: #0B2343; color: #FFFFFF; border-color: #0B2343; }
+        .sc-prog-list { display: grid; gap: 0.85rem; }
+        .sc-prog-row { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 1.1rem 1.25rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+        .sc-prog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+        .sc-badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.2rem 0.55rem; border-radius: 4px; background: #EBF2FA; color: #164B82; }
+        .sc-badge-pg { background: #FEF3C7; color: #92400E; }
+        .sc-badge-phd { background: #E2E8F0; color: #0B2343; }
+        .sc-prog-row h3 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.12rem; color: #0B2343; margin: 0 0 0.25rem; }
+        .sc-prog-row p { margin: 0; font-size: 0.89rem; color: #475569; line-height: 1.5; }
+        .sc-link-btn { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: #164B82; text-decoration: none; border: 1px solid #164B82; padding: 0.45rem 0.85rem; border-radius: 6px; white-space: nowrap; }
+        .sc-link-btn:hover { background: #0B2343; color: #FFFFFF; border-color: #0B2343; }
+        .sc-school-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; }
+        .sc-school-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid #0B2343; border-radius: 10px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .sc-school-card-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+        .sc-code { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: #0B2343; background: #F1F5F9; border: 1px solid #CBD5E1; padding: 0.25rem 0.55rem; border-radius: 4px; }
+        .sc-school-card h3 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.28rem; color: #0B2343; margin: 0; line-height: 1.25; }
+        .sc-school-card p { font-size: 0.9rem; color: #475569; margin: 0; line-height: 1.55; }
+        .sc-tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .sc-tag { font-size: 0.76rem; color: #334155; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 4px; padding: 0.2rem 0.5rem; }
+        .sc-note { font-size: 0.85rem; color: #334155; background: #F1F5F9; border: 1px solid #CBD5E1; border-left: 4px solid #164B82; border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1.25rem auto 0; }
+        .sc-empty { display: none; text-align: center; padding: 2rem 1rem; color: #475569; background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 8px; }
+        @media (max-width: 820px) {
+            .sc-two-col { grid-template-columns: 1fr; }
+            .sc-prog-row { grid-template-columns: 1fr; }
+            .sc-school-grid { grid-template-columns: 1fr; }
+        }
+</style><!-- SC_STYLE_END -->
 </head>
 <body data-workspace="public" data-static-preview="true">
 
@@ -294,8 +365,86 @@
     </nav>
 
     <main id="main-content" class="public-editorial-main">
-                
- <div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/academics">Academics</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Academic discovery</span><h1>School of Commerce, Finance and Accountancy</h1><p>Explore academic themes and example study pathways.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-graduation-cap"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Academic sections"><a href="/academics">Overview</a><a href="/academics/schools">Schools</a><a href="/academics/departments">Departments</a><a href="/academics/undergraduate">Undergraduate</a><a href="/academics/postgraduate">Postgraduate</a><a href="/academics/doctoral">Doctoral</a><a href="/academics/programme-finder">Programme finder</a><a href="/academics/calendar">Calendar</a></nav><aside class="fx-source fx-frame" role="note"><strong>Academic catalogue notice.</strong> Programme titles, availability and departmental groupings below may be prototype examples. Check official programme descriptions, eligibility, duration and fees before applying. <a class="fx-link" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official programme index ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Academic themes</span><h2>Discover this discipline.</h2><div class="fx-side"><p>Integrates honours commerce curricula with corporate finance, international accountancy, and analytics.</p><a class="fx-link" href="https://byc.christuniversity.in/bangalore-yeshwanthpur-campus" target="_blank" rel="noopener noreferrer">Official campus profile ↗</a></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Example catalogue</span><h2>Study pathways.</h2><div class="fx-rows"> <article><span class="fx-number">BCOM</span><div><h3>Example programme BCOM</h3><p>Verify current programme availability.</p></div><a class="fx-button" href="/academics/programme/BCOM">Programme guide →</a></article>  <article><span class="fx-number">MCOM</span><div><h3>Example programme MCOM</h3><p>Verify current programme availability.</p></div><a class="fx-button" href="/academics/programme/MCOM">Programme guide →</a></article> </div></div></section><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Explore further</span><h2>Continue discovery.</h2><a class="fx-button" href="/academics/schools">All schools →</a></div></section></div> 
+<div class="sc-shell">
+      <section class="sc-hero"><div class="sc-frame">
+        <nav class="sc-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/academics">Academics</a> / <a href="/academics/schools">Schools</a> / <span>School of Commerce, Finance and Accountancy</span></nav>
+        <span class="sc-kicker"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> BYC School Code: SCFA &bull; Block A · Floor 2</span>
+        <h1>School of Commerce, Finance and Accountancy</h1><p>Integrates honours commerce curricula with corporate finance, international accountancy, and analytics.</p>
+        <div class="sc-hero-actions">
+          <a class="sc-btn-gold" href="#programmes"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Browse 6 Programmes</a>
+          <a class="sc-btn-ghost" href="/academics/programme-finder"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Programme Finder</a>
+          <a class="sc-btn-ghost" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official BYC Catalogue &#8599;</a>
+        </div></div></section>
+      <div class="sc-switcher" aria-label="Switch between BYC Academic Schools"><div class="sc-frame sc-switcher-inner"><a class="sc-pill" href="/academics/schools"><i class="fa-solid fa-grid-2" aria-hidden="true"></i> All 6 Schools</a><a class="sc-pill" href="/academics/schools/sciences">Sciences</a><a class="sc-pill" href="/academics/schools/business-management">Business &amp; Management</a><a class="sc-pill active" href="/academics/schools/commerce-finance">Commerce &amp; Finance</a><a class="sc-pill" href="/academics/schools/social-sciences">Social Sciences</a><a class="sc-pill" href="/academics/schools/humanities-performing-arts">Humanities &amp; Performing Arts</a><a class="sc-pill" href="/academics/schools/psychological-sciences-education">Psychological Sciences &amp; Education</a></div></div>
+      <div class="sc-frame"><div class="sc-metrics">
+        <div class="sc-metric"><strong>2</strong><span>Departments &amp; Academic Streams</span></div>
+        <div class="sc-metric"><strong>6</strong><span>UG, PG &amp; Doctoral Pathways</span></div>
+        <div class="sc-metric"><strong>Block A</strong><span>Yeshwanthpur Campus Location</span></div>
+        <div class="sc-metric"><strong>NEP 2020</strong><span>Honours &amp; Research Framework</span></div>
+      </div></div>
+      <section class="sc-section"><div class="sc-frame sc-two-col">
+        <div><div class="sc-section-head"><span class="eyebrow">Institutional Overview</span><h2>Accounting, International Finance &amp; Professional Pathways</h2></div>
+          <p style="color:#334155;line-height:1.7;font-size:0.98rem;margin:0;">The School of Commerce, Finance and Accountancy bridges rigorous academic commerce with global professional bodies. Students build fluency in IFRS reporting, taxation, auditing, corporate finance, and financial analytics.</p>
+          <ul class="sc-check-list"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Two dedicated departments: Department of Commerce &amp; Department of Professional Studies</span></li>
+<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Pathways aligned with global accounting bodies (ACCA, CIMA, CPA, CA facilitation)</span></li>
+<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Strong recruiter alignment with Big Four accounting &amp; global financial institutions</span></li></ul></div>
+        <aside class="sc-card-ivory">
+          <span style="font-size:0.74rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#164B82;">Quick Facts &amp; Links</span>
+          <h3 style="font-family:'Source Serif 4',Georgia,serif;color:#0B2343;margin:0.35rem 0 0.75rem;font-size:1.25rem;">Verify Official Details</h3>
+          <p style="font-size:0.88rem;color:#475569;line-height:1.55;margin:0 0 1rem;">Exact seat matrices, annual fee schedules, eligibility rules, and intake specializations are governed directly by CHRIST (Deemed to be University).</p>
+          <div style="display:grid;gap:0.55rem;">
+            <a class="sc-link-btn" style="justify-content:space-between;" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official BYC Programme Index <span>&#8599;</span></a>
+            <a class="sc-link-btn" style="justify-content:space-between;" href="/admissions/process">Admissions Process <span>&rarr;</span></a>
+            <a class="sc-link-btn" style="justify-content:space-between;" href="/placements/reports">Placement Reports &amp; Outcomes <span>&rarr;</span></a>
+            <a class="sc-link-btn" style="justify-content:space-between;" href="/about/yeshwanthpur-campus">BYC Info, Social &amp; Clubs Hub <span>&rarr;</span></a>
+          </div></aside></div></section>
+      <section class="sc-section sc-section-alt"><div class="sc-frame">
+        <div class="sc-section-head"><span class="eyebrow">Academic Structure</span><h2>Departments &amp; Disciplines</h2><p>Core departments and academic streams anchored within the School of Commerce, Finance and Accountancy at Bangalore Yeshwanthpur Campus.</p></div>
+        <div class="sc-dept-grid"><article class="sc-dept-card"><h3>Department of Commerce</h3><p>Financial &amp; corporate accounting, taxation, auditing, business law, and international trade.</p></article>
+<article class="sc-dept-card"><h3>Department of Professional Studies</h3><p>Integrated professional commerce tracks mapped with global finance and accountancy qualifications.</p></article></div></div></section>
+      <section class="sc-section" id="programmes"><div class="sc-frame">
+        <div class="sc-section-head"><span class="eyebrow">Degree Pathways</span><h2>Programmes Offered</h2><p>Filter undergraduate, postgraduate, and doctoral programmes by keyword or degree level.</p></div>
+        <div class="sc-filter-bar">
+          <input type="search" id="schoolProgSearch" class="sc-search" placeholder="Search programmes (e.g., Data Science, Finance, PhD)..." aria-label="Search programmes in School of Commerce, Finance and Accountancy" />
+          <div class="sc-tabs" role="tablist" aria-label="Filter by degree level">
+            <button type="button" class="sc-tab active" data-level="ALL">All (6)</button>
+            <button type="button" class="sc-tab" data-level="UG">UG</button>
+            <button type="button" class="sc-tab" data-level="PG">PG</button>
+            <button type="button" class="sc-tab" data-level="Doctoral">Doctoral</button>
+          </div></div>
+        <div class="sc-prog-list" id="schoolProgList"><article class="sc-prog-row" data-level="UG" data-search="bcom (honours / honours with research) ug 3 / 4 years (honours) comprehensive financial accounting, auditing, corporate law, taxation, and research thesis.">
+            <div><div class="sc-prog-meta"><span class="sc-badge">UG</span><span style="font-size:0.8rem;color:#64748B;font-weight:500;">3 / 4 Years (Honours)</span></div>
+            <h3>BCom (Honours / Honours with Research)</h3><p>Comprehensive financial accounting, auditing, corporate law, taxation, and research thesis.</p></div>
+            <a class="sc-link-btn" href="/academics/programme/BCOM">Programme Guide →</a></article><article class="sc-prog-row" data-level="UG" data-search="bcom (finance and accountancy) ug 3 / 4 years (honours) corporate accounting, financial reporting standards, and integrated professional readiness.">
+            <div><div class="sc-prog-meta"><span class="sc-badge">UG</span><span style="font-size:0.8rem;color:#64748B;font-weight:500;">3 / 4 Years (Honours)</span></div>
+            <h3>BCom (Finance and Accountancy)</h3><p>Corporate accounting, financial reporting standards, and integrated professional readiness.</p></div>
+            <a class="sc-link-btn" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official Page ↗</a></article><article class="sc-prog-row" data-level="UG" data-search="bcom (international accountancy and finance) ug 3 / 4 years (honours) aligned with international accounting frameworks including acca facilitation pathways.">
+            <div><div class="sc-prog-meta"><span class="sc-badge">UG</span><span style="font-size:0.8rem;color:#64748B;font-weight:500;">3 / 4 Years (Honours)</span></div>
+            <h3>BCom (International Accountancy and Finance)</h3><p>Aligned with international accounting frameworks including ACCA facilitation pathways.</p></div>
+            <a class="sc-link-btn" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official Page ↗</a></article><article class="sc-prog-row" data-level="UG" data-search="bcom (strategic finance / applied finance &amp; analytics) ug 3 / 4 years (honours) quantitative finance, investment management, and financial data analytics.">
+            <div><div class="sc-prog-meta"><span class="sc-badge">UG</span><span style="font-size:0.8rem;color:#64748B;font-weight:500;">3 / 4 Years (Honours)</span></div>
+            <h3>BCom (Strategic Finance / Applied Finance &amp; Analytics)</h3><p>Quantitative finance, investment management, and financial data analytics.</p></div>
+            <a class="sc-link-btn" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">Official Page ↗</a></article><article class="sc-prog-row" data-level="PG" data-search="master of commerce (mcom) pg 2 years (4 semesters) advanced financial management, corporate governance, derivatives, ifrs, and empirical research.">
+            <div><div class="sc-prog-meta"><span class="sc-badge sc-badge-pg">PG</span><span style="font-size:0.8rem;color:#64748B;font-weight:500;">2 Years (4 Semesters)</span></div>
+            <h3>Master of Commerce (MCom)</h3><p>Advanced financial management, corporate governance, derivatives, IFRS, and empirical research.</p></div>
+            <a class="sc-link-btn" href="/academics/programme/MCOM">Programme Guide →</a></article><article class="sc-prog-row" data-level="Doctoral" data-search="phd in commerce and finance doctoral research track doctoral research in accounting standards, corporate finance, taxation, and banking.">
+            <div><div class="sc-prog-meta"><span class="sc-badge sc-badge-phd">Doctoral</span><span style="font-size:0.8rem;color:#64748B;font-weight:500;">Research Track</span></div>
+            <h3>PhD in Commerce and Finance</h3><p>Doctoral research in accounting standards, corporate finance, taxation, and banking.</p></div>
+            <a class="sc-link-btn" href="/academics/doctoral">Programme Guide →</a></article></div>
+        <div id="schoolProgEmpty" class="sc-empty">No programmes match your current search or level filter.</div>
+      </div></section>
+      <section class="sc-section sc-section-alt"><div class="sc-frame sc-two-col">
+        <div><div class="sc-section-head"><span class="eyebrow">Student Ecosystem</span><h2>Associations &amp; Clubs</h2></div><div style="display:grid;gap:0.85rem;"><article class="sc-card"><h3 style="font-family:'Source Serif 4',Georgia,serif;font-size:1.05rem;color:#0B2343;margin:0 0 0.25rem;">PEOPLE Club</h3><p style="font-size:0.88rem;color:#475569;margin:0;line-height:1.5;">Department of Commerce HR and professional learning student forum.</p></article>
+<article class="sc-card"><h3 style="font-family:'Source Serif 4',Georgia,serif;font-size:1.05rem;color:#0B2343;margin:0 0 0.25rem;">Commerce &amp; Finance Research Cell</h3><p style="font-size:0.88rem;color:#475569;margin:0;line-height:1.5;">Encourages undergraduate paper presentations and market literacy workshops.</p></article></div></div>
+        <div><div class="sc-section-head"><span class="eyebrow">Infrastructure</span><h2>Labs &amp; Campus Facilities</h2></div>
+          <div class="sc-card"><ul class="sc-check-list" style="margin-top:0;"><li><i class="fa-solid fa-building-columns" style="color:#164B82;" aria-hidden="true"></i><span>Financial Markets &amp; Accounting Lab (Block A, Floor 2)</span></li>
+<li><i class="fa-solid fa-building-columns" style="color:#164B82;" aria-hidden="true"></i><span>Commerce Seminar Hall</span></li>
+<li><i class="fa-solid fa-building-columns" style="color:#164B82;" aria-hidden="true"></i><span>Central Library Finance &amp; Journals Collection</span></li>
+<li><i class="fa-solid fa-building-columns" style="color:#164B82;" aria-hidden="true"></i><span>Career Services &amp; Big Four Campus Placement Desk</span></li></ul>
+          <div style="margin-top:1.15rem;padding-top:1rem;border-top:1px solid #E2E8F0;"><a class="sc-link-btn" href="/student/campus/map">Open Live Satellite Campus Map &rarr;</a></div></div></div>
+      </div>
+      <div class="sc-frame"><aside class="sc-note" role="note"><strong>Source Verification Note:</strong> School names, department groupings, and flagship programmes are compiled from official <code>byc.christuniversity.in</code> records. Please verify exact current-year eligibility, fee structures, and seat availability on the official university admissions portal before applying.</aside></div>
+      </section></div>
     </main>
 
     <!-- Institutional Footer -->
@@ -340,5 +489,58 @@
     <script src="/js/unichrist-store.js"></script>
     <script src="/js/public-navigation.js" defer></script>
     
+<!-- SC_SCRIPT_START --><script>
+(function () {
+    const searchInput = document.getElementById('schoolProgSearch');
+    const progList = document.getElementById('schoolProgList');
+    const emptyMsg = document.getElementById('schoolProgEmpty');
+    const tabs = document.querySelectorAll('.sc-tab[data-level]');
+    let activeLevel = 'ALL';
+
+    function filterProgrammes() {
+        if (!progList) return;
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        const rows = progList.querySelectorAll('.sc-prog-row');
+        let visible = 0;
+        rows.forEach(row => {
+            const lvl = row.getAttribute('data-level') || '';
+            const blob = row.getAttribute('data-search') || '';
+            const matchLevel = activeLevel === 'ALL' || lvl === activeLevel;
+            const matchQuery = !q || blob.includes(q);
+            const show = matchLevel && matchQuery;
+            row.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+        if (emptyMsg) emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    if (searchInput) searchInput.addEventListener('input', filterProgrammes);
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeLevel = btn.getAttribute('data-level') || 'ALL';
+            filterProgrammes();
+        });
+    });
+
+    const allSearch = document.getElementById('allSchoolsSearch');
+    const allGrid = document.getElementById('allSchoolsGrid');
+    const allEmpty = document.getElementById('allSchoolsEmpty');
+    if (allSearch && allGrid) {
+        allSearch.addEventListener('input', () => {
+            const q = allSearch.value.trim().toLowerCase();
+            let visible = 0;
+            allGrid.querySelectorAll('.sc-school-card').forEach(card => {
+                const blob = card.getAttribute('data-school-search') || '';
+                const show = !q || blob.includes(q);
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            if (allEmpty) allEmpty.style.display = visible === 0 ? 'block' : 'none';
+        });
+    }
+})();
+</script><!-- SC_SCRIPT_END -->
 </body>
 </html>
