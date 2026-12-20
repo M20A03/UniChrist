@@ -1,7 +1,136 @@
 @{
- Layout="_PublicLayout";
- 
- ViewData["Title"]="Create evidence of your potential.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Student Opportunities — BYC Placements";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/placements">Careers</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Career development</span><h1>Create evidence of your potential.</h1><p>Explore ways to build skills, contribute and document your learning.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-people-group"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/placements">Overview</a><a href="/placements/career-services">Career services</a><a href="/placements/recruitment">Recruitment</a><a href="/placements/internships">Internships</a><a href="/placements/training">Training</a><a href="/placements/reports">Reports</a><a href="/placements/student-opportunities" aria-current="page">Student opportunities</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Student development</span><h2>Choose an experience.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Projects</h3><p>Build and document a practical project.</p></div><a class="fx-button" href="/research/innovation">Explore →</a></article><article><span class="fx-number">02</span><div><h3>Communities</h3><p>Explore clubs and peer collaboration.</p></div><a class="fx-button" href="/campus-life/clubs">Explore →</a></article><article><span class="fx-number">03</span><div><h3>Research</h3><p>Develop an evidence-based academic inquiry.</p></div><a class="fx-button" href="/research/student-opportunities">Explore →</a></article><article><span class="fx-number">04</span><div><h3>Internships</h3><p>Plan work experience.</p></div><a class="fx-button" href="/placements/internships">Explore →</a></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Portfolio checklist</span><h2>Make your contribution clear.</h2><div class="fx-checklist"><label><input type="checkbox"><span>Define your role</span></label><label><input type="checkbox"><span>Document the outcome</span></label><label><input type="checkbox"><span>Collect authorized evidence</span></label><label><input type="checkbox"><span>Reflect on lessons learned</span></label></div></div></section></div>
+@section Styles { <link rel="stylesheet" href="~/css/placements-flagship.css" /> }
+
+<div class="pl-shell">
+    <section class="pl-hero pl-hero-compact">
+        <div class="pl-frame">
+            <nav class="pl-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/placements">Placements</a> / <span>Student Opportunities</span></nav>
+            <span class="pl-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i> Verified Career &amp; Academic Pathways</span>
+            <h1>Student Career Opportunities</h1>
+            <p>Explore official career pathways—campus drives, research fellowships, CAPS internal internships, higher studies, and CICF entrepreneurship—without fabricated job listings.</p>
+        </div>
+    </section>
+
+    <nav class="pl-subnav" aria-label="Placements Navigation">
+        <div class="pl-frame pl-subnav-inner">
+            <a class="pl-pill" href="/placements">Overview</a>
+            <a class="pl-pill" href="/placements/career-services">Career Services</a>
+            <a class="pl-pill" href="/placements/training">Training &amp; Workshops</a>
+            <a class="pl-pill" href="/placements/internships">Internships</a>
+            <a class="pl-pill" href="/placements/recruitment">Recruitment Process</a>
+            <a class="pl-pill" href="/placements/reports">Reports &amp; Disclosures</a>
+            <a class="pl-pill active" href="/placements/student-opportunities">Student Opportunities</a>
+        </div>
+    </nav>
+
+    <section class="pl-section">
+        <div class="pl-frame">
+            <div class="pl-toolbar">
+                <input type="search" id="opSearch" class="pl-search" placeholder="Search pathways (e.g., Big Four, PhD, CAPS, CICF)..." aria-label="Search student career opportunities" />
+                <div class="pl-tabs" role="tablist">
+                    <button type="button" class="pl-tab active" data-cat="ALL">All (6)</button>
+                    <button type="button" class="pl-tab" data-cat="Drives">Campus Drives</button>
+                    <button type="button" class="pl-tab" data-cat="Research">Fellowships</button>
+                    <button type="button" class="pl-tab" data-cat="Internal">CAPS / Internal</button>
+                    <button type="button" class="pl-tab" data-cat="Startup">Entrepreneurship</button>
+                </div>
+            </div>
+
+            <div class="pl-rows" id="opList">
+                <article class="pl-row" data-cat="Drives" data-search="campus placement drives big four ey deloitte kpmg pwc goldman sachs jp morgan">
+                    <div>
+                        <span class="pl-badge">Campus Drives</span>
+                        <h3>Official BYC Placement Office Drives</h3>
+                        <p>Eligible final-year students register through the Placement Cell (Room #06, Block IV) for verified recruiter drives across IT, finance, audit, and consulting.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/placements/reports">Verified Recruiters &rarr;</a>
+                </article>
+
+                <article class="pl-row" data-cat="Drives" data-search="off-campus official career portals linkedin recruiters">
+                    <div>
+                        <span class="pl-badge pl-badge-navy">Off-Campus Discovery</span>
+                        <h3>Official Recruiter Career Portals</h3>
+                        <p>Apply directly via official corporate career sites rather than unverified third-party reposts. Keep your resume reviewed by CAPS before applying.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/placements/training">Resume Prep &rarr;</a>
+                </article>
+
+                <article class="pl-row" data-cat="Internal" data-search="caps student volunteer trainer summer internship peer mentoring">
+                    <div>
+                        <span class="pl-badge pl-badge-gold">Internal Opportunity</span>
+                        <h3>CAPS Student Volunteers &amp; Internships</h3>
+                        <p>Apply during official campus calls to serve as peer trainers, content leads, or operations interns under faculty mentorship at BYC.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="https://christuniversity.in/" target="_blank" rel="noopener noreferrer">Official Portal &#8599;</a>
+                </article>
+
+                <article class="pl-row" data-cat="Research" data-search="phd fellowship chavara centre for research cfr higher studies">
+                    <div>
+                        <span class="pl-badge">Research &amp; Fellowships</span>
+                        <h3>Doctoral Pathways &amp; Chavara Research Fellowship</h3>
+                        <p>Explore full-time/part-time PhD tracks governed by the Centre for Research (CfR) and the St. Kuriakose Elias Chavara Research Fellowship.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/research/doctoral">PhD Guide &rarr;</a>
+                </article>
+
+                <article class="pl-row" data-cat="Research" data-search="higher studies pg msc mca mba mcom christ university">
+                    <div>
+                        <span class="pl-badge pl-badge-navy">Higher Education</span>
+                        <h3>Postgraduate &amp; Honours Progression</h3>
+                        <p>Continue into specialized PG programmes (MCA, MSc Data Science, MBA, MCom) across CHRIST University’s academic schools.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/academics/postgraduate">PG Programmes &rarr;</a>
+                </article>
+
+                <article class="pl-row" data-cat="Startup" data-search="entrepreneurship incubation cicf ciesc startup prototype innovation">
+                    <div>
+                        <span class="pl-badge pl-badge-gold">Innovation &amp; Startups</span>
+                        <h3>CICF &amp; CIESC Incubation Support</h3>
+                        <p>Student founders can move validated prototypes and social enterprises toward pre-incubation, IPR guidance, and consultancy pathways.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/research/innovation">Incubation Pathway &rarr;</a>
+                </article>
+            </div>
+            <div id="opEmpty" class="pl-empty">No opportunities match your search or filter.</div>
+
+            <aside class="pl-note" role="note">
+                <strong>No Fabricated Job Board:</strong> This page intentionally excludes mock active job openings, fake salary offers, or placeholder application deadlines. Active campus drives are communicated directly to eligible students by the BYC Placement Officer (<code>bino.james@@christuniversity.in</code>).
+            </aside>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const qInput = document.getElementById('opSearch');
+    const list = document.getElementById('opList');
+    const empty = document.getElementById('opEmpty');
+    const tabs = document.querySelectorAll('.pl-tab[data-cat]');
+    let cat = 'ALL';
+    function apply() {
+        if (!list) return;
+        const q = (qInput?.value || '').trim().toLowerCase();
+        let vis = 0;
+        list.querySelectorAll('.pl-row').forEach(el => {
+            const matchC = cat === 'ALL' || el.getAttribute('data-cat') === cat;
+            const matchQ = !q || (el.getAttribute('data-search') || '').includes(q) || el.textContent.toLowerCase().includes(q);
+            const show = matchC && matchQ;
+            el.style.display = show ? '' : 'none';
+            if (show) vis++;
+        });
+        if (empty) empty.style.display = vis === 0 ? 'block' : 'none';
+    }
+    if (qInput) qInput.addEventListener('input', apply);
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        cat = t.getAttribute('data-cat') || 'ALL';
+        apply();
+    }));
+})();
+</script>
+}

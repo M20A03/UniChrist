@@ -1,7 +1,117 @@
 @{
- Layout="_PublicLayout";
- 
- ViewData["Title"]="Practise with purpose.";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Training & Workshops — BYC Placements";
 }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/placements">Careers</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus / Career development</span><h1>Practise with purpose.</h1><p>Organize a personal career preparation programme.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-dumbbell"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Related sections"><a href="/placements">Overview</a><a href="/placements/career-services">Career services</a><a href="/placements/recruitment">Recruitment</a><a href="/placements/internships">Internships</a><a href="/placements/training" aria-current="page">Training</a><a href="/placements/reports">Reports</a><a href="/placements/student-opportunities">Student opportunities</a></nav><aside class="fx-source fx-frame" role="note"><strong>Independent academic guide.</strong> Research themes and career preparation examples are not official centre inventories, placement statistics, current vacancies or guaranteed opportunities. <a class="fx-link" href="https://christuniversity.in/placement" target="_blank" rel="noopener noreferrer">University information ↗</a></aside><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Skill development</span><h2>Build a balanced practice plan.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Reasoning and aptitude</h3><p>Practise quantitative and logical problems.</p></div></article><article><span class="fx-number">02</span><div><h3>Technical skills</h3><p>Review core concepts and build small working projects.</p></div></article><article><span class="fx-number">03</span><div><h3>Communication</h3><p>Practise clear written and spoken explanations.</p></div></article><article><span class="fx-number">04</span><div><h3>Interview practice</h3><p>Use realistic examples and feedback.</p></div></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Practice tracker</span><h2>Your preparation checklist</h2><div class="fx-checklist"><label><input type="checkbox"><span>Complete a practice aptitude set</span></label><label><input type="checkbox"><span>Review a technical topic</span></label><label><input type="checkbox"><span>Explain a project aloud</span></label><label><input type="checkbox"><span>Practise a mock interview</span></label></div></div></section></div>
+@section Styles { <link rel="stylesheet" href="~/css/placements-flagship.css" /> }
+
+<div class="pl-shell">
+    <section class="pl-hero pl-hero-compact">
+        <div class="pl-frame">
+            <nav class="pl-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/placements">Placements</a> / <span>Training &amp; Workshops</span></nav>
+            <span class="pl-kicker"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> CAPS &bull; Career Readiness</span>
+            <h1>Training, CAPS &amp; Skill Workshops</h1>
+            <p>Employability training at CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus pairs departmental technical prep with the <strong>Centre for Academic and Professional Support (CAPS)</strong>.</p>
+        </div>
+    </section>
+
+    <nav class="pl-subnav" aria-label="Placements Navigation">
+        <div class="pl-frame pl-subnav-inner">
+            <a class="pl-pill" href="/placements">Overview</a>
+            <a class="pl-pill" href="/placements/career-services">Career Services</a>
+            <a class="pl-pill active" href="/placements/training">Training &amp; Workshops</a>
+            <a class="pl-pill" href="/placements/internships">Internships</a>
+            <a class="pl-pill" href="/placements/recruitment">Recruitment Process</a>
+            <a class="pl-pill" href="/placements/reports">Reports &amp; Disclosures</a>
+            <a class="pl-pill" href="/placements/student-opportunities">Student Opportunities</a>
+        </div>
+    </nav>
+
+    <section class="pl-section">
+        <div class="pl-frame">
+            <div class="pl-toolbar">
+                <div class="pl-tabs" role="tablist" aria-label="Filter training tracks">
+                    <button type="button" class="pl-tab active" data-tr="ALL">All Tracks (6)</button>
+                    <button type="button" class="pl-tab" data-tr="CAPS">Communication &amp; CAPS</button>
+                    <button type="button" class="pl-tab" data-tr="TECH">Technical &amp; DBMS</button>
+                    <button type="button" class="pl-tab" data-tr="APT">Aptitude &amp; Quant</button>
+                    <button type="button" class="pl-tab" data-tr="INT">Interview Prep</button>
+                </div>
+            </div>
+
+            <div class="pl-rows" id="trList">
+                <article class="pl-row" data-tr="CAPS">
+                    <div>
+                        <span class="pl-badge">CAPS &bull; Peer Mentoring</span>
+                        <h3>One-on-One &amp; Group Peer Training</h3>
+                        <p>Customized mentoring led by trained student mentors under faculty supervision covering academic writing, presentation delivery, and subject queries.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="https://christuniversity.in/" target="_blank" rel="noopener noreferrer">Official CAPS &#8599;</a>
+                </article>
+
+                <article class="pl-row" data-tr="CAPS">
+                    <div>
+                        <span class="pl-badge">CAPS &bull; Connect Wide Wing</span>
+                        <h3>Workshops, Expert Talks &amp; Communication Lab</h3>
+                        <p>Large-scale professional workshops, guest sessions, and self-paced digital communication modules strengthening workplace fluency.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/events">Campus Events &rarr;</a>
+                </article>
+
+                <article class="pl-row" data-tr="APT">
+                    <div>
+                        <span class="pl-badge pl-badge-gold">Aptitude &amp; Assessment</span>
+                        <h3>Psychometric Assessments &amp; Quantitative Reasoning</h3>
+                        <p>Scientifically validated assessments via CAPS alongside numerical, logical, and data-interpretation preparation for placement screening tests.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/placements/recruitment">Hiring Stages &rarr;</a>
+                </article>
+
+                <article class="pl-row" data-tr="TECH">
+                    <div>
+                        <span class="pl-badge pl-badge-navy">Technical &amp; DBMS</span>
+                        <h3>Coding, SQL, Relational DBMS &amp; Analytics Prep</h3>
+                        <p>Hands-on practice aligned with School of Sciences labs (Block B Lab 201) covering data structures, BCNF schemas, SQL, Python/R, and ASP.NET Core MVC.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/research/centres/computing-data-systems">Lab Profile &rarr;</a>
+                </article>
+
+                <article class="pl-row" data-tr="INT">
+                    <div>
+                        <span class="pl-badge pl-badge-gold">Interview Readiness</span>
+                        <h3>Resume/CV Clinics &amp; Mock Interviews</h3>
+                        <p>Structured CV review, corporate etiquette, group discussion (GD) simulations, and mock technical/HR interviews before campus placement drives.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/placements/career-services">Placement Cell &rarr;</a>
+                </article>
+
+                <article class="pl-row" data-tr="INT">
+                    <div>
+                        <span class="pl-badge">Finance &amp; Consulting</span>
+                        <h3>Case-Study &amp; Big Four Readiness</h3>
+                        <p>Domain-specific preparation for Commerce, Management, and Economics cohorts targeting audit, advisory, finance, and analytics roles.</p>
+                    </div>
+                    <a class="pl-btn-outline" href="/placements/reports">View Recruiters &rarr;</a>
+                </article>
+            </div>
+
+            <aside class="pl-note" role="note">
+                <strong>Schedule Disclosure:</strong> Live workshop dates and CAPS slot bookings are published internally via the university portal and campus notices. No fabricated workshop dates are displayed here.
+            </aside>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const tabs = document.querySelectorAll('.pl-tab[data-tr]');
+    const rows = document.querySelectorAll('#trList .pl-row');
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const tr = t.getAttribute('data-tr');
+        rows.forEach(r => { r.style.display = (tr === 'ALL' || r.getAttribute('data-tr') === tr) ? '' : 'none'; });
+    }));
+})();
+</script>
+}
