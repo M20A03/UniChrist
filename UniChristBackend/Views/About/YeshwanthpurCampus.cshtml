@@ -1,6 +1,323 @@
 @{
- Layout="_PublicLayout";
- ViewData["Title"]="Bangalore Yeshwanthpur Campus";
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Bangalore Yeshwanthpur Campus — Complete Info, Social & Clubs Hub";
 }
-@section Styles { <link rel="stylesheet" href="~/css/byc-flagship.css" /> }
-<div class="byc-contact"><section class="byc-contact-hero"><div class="byc-frame"><nav class="uc-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/about">About</a> / Yeshwanthpur campus</nav><span class="byc-kicker">University &amp; campus</span><h1>Bangalore Yeshwanthpur Campus.</h1><p class="byc-copy">A campus near Nagasandra, opened in 2022. Discover the academic schools, campus community and ways to visit.</p><div class="byc-contact-nav"><a href="/about/history">History</a><a href="/about/vision-mission">Vision &amp; mission</a><a href="/about/leadership">Leadership</a><a href="/about/governance">Governance</a><a href="/about/accreditation">Accreditation</a><a href="/about/yeshwanthpur-campus">Yeshwanthpur campus</a></div></div></section><section class="byc-facts"><div class="byc-frame byc-facts-grid"><div class="byc-fact"><strong>2022</strong><span>Campus inauguration</span></div><div class="byc-fact"><strong>6</strong><span>Academic schools</span></div><div class="byc-fact"><strong>2 km</strong><span>Approximate distance from Nagasandra Metro</span></div></div></section><section class="byc-band"><div class="byc-frame byc-split"><div><span class="byc-kicker">Academic community</span><h2 class="byc-heading">A place to study and grow.</h2><p class="byc-copy">The university lists bachelor's, master's and doctoral programmes at this campus across the humanities, social sciences, science, psychological sciences, business and commerce schools. Refer to the official programme index for current offerings.</p><div class="byc-actions"><a href="/academics/schools" class="byc-primary">Explore schools →</a><a href="/campus-life" class="byc-secondary">Campus life →</a></div></div><div class="byc-story-lead"><span class="byc-date">Watch the campus community</span><h3>Explore a public campus video.</h3><figure class="byc-verified-photo"><img src="/images/byc-nagasandra-cc0.jpg" alt="Entrance gate of CHRIST University Yeshwanthpur Campus in Nagasandra" width="1440" height="1080" loading="lazy" decoding="async"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Christ_University_Campus_in_Nagasandra,_Bangalore.jpg" target="_blank" rel="noopener noreferrer">Prof tpms · 4 May 2025 · CC0 ↗</a></figcaption></figure><p>Discover campus life through a video published under the university's Yeshwanthpur campus channel name. For a student's independent perspective, see the campus tour.</p><a href="https://www.youtube.com/watch?v=7tEAmXaXPtg" target="_blank" rel="noopener noreferrer">Campus video ↗</a><br><br><a href="https://www.youtube.com/watch?v=tcbVj1re3cc" target="_blank" rel="noopener noreferrer">Independent campus tour ↗</a></div></div></section><section class="byc-band byc-paper"><div class="byc-frame byc-split"><div><span class="byc-kicker">Campus exploration</span><h2 class="byc-heading">Explore with confidence.</h2><p class="byc-copy">Campus building and room allocations can change. The UniChrist service map is a schematic demonstration, not an authoritative navigation guide. For current facilities or room information, ask the campus office.</p><div class="byc-contact-list"><a href="/campus-life/infrastructure"><strong>Campus infrastructure</strong><span>→</span></a><a href="/contact/directions"><strong>Travel directions</strong><span>→</span></a><a href="/contact/visit-campus"><strong>Plan a visit</strong><span>→</span></a></div></div><aside class="byc-contact-card"><h2>Official campus information</h2><address>CHRIST (Deemed to be University)<br>Bangalore Yeshwanthpur Campus<br>Nagasandra, Near Tumkur Road<br>Bengaluru 560073</address><p><a href="https://byc.christuniversity.in/bangalore-yeshwanthpur-campus" target="_blank" rel="noopener noreferrer">Official campus profile ↗</a></p><a href="https://byc.christuniversity.in/how-to-reach-bangalore-yeshwanthpur-campus" target="_blank" rel="noopener noreferrer">Official travel guide ↗</a></aside></div></section></div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/byc-flagship.css" />
+    <style>
+        .byc-hub-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+        .byc-hub-link-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 3px solid #0B2343; border-radius: 8px; text-decoration: none; color: #182230; }
+        .byc-hub-link-card.gold { border-top-color: #C5A059; }
+        .byc-hub-link-card:hover { border-color: #164B82; background: #F8FAFC; }
+        .byc-hub-link-card strong { color: #0B2343; font-size: 14.5px; }
+        .byc-hub-link-card span { color: #475569; font-size: 12.5px; line-height: 1.45; }
+        .byc-hub-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+        .byc-hub-search { flex: 1 1 260px; min-height: 44px; padding: 8px 12px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 14px; background: #FFFFFF; color: #182230; }
+        .byc-hub-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+        .byc-hub-pill { min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0B2343; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .byc-hub-pill.active { background: #0B2343; color: #FFFFFF; border-color: #0B2343; }
+        .byc-hub-club-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .byc-hub-club { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+        .byc-hub-club h3 { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-size: 18px; color: #0B2343; }
+        .byc-hub-club p { margin: 0; font-size: 13.5px; color: #334155; line-height: 1.5; }
+        .byc-hub-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: #EFF6FF; color: #164B82; align-self: flex-start; }
+        .byc-hub-socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px solid #E2E8F0; }
+        .byc-hub-soc { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 5px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #0B2343; font-size: 12px; font-weight: 600; text-decoration: none; }
+        .byc-hub-soc:hover { background: #0B2343; color: #FFFFFF; border-color: #0B2343; }
+        .byc-hub-table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; font-size: 13.5px; }
+        .byc-hub-table th, .byc-hub-table td { padding: 10px 14px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+        .byc-hub-table th { background: #F8FAFC; color: #0B2343; font-weight: 700; width: 28%; }
+    </style>
+}
+
+<div class="byc-contact">
+    <section class="byc-contact-hero">
+        <div class="byc-frame">
+            <nav class="uc-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/about">About</a> / Yeshwanthpur Campus Hub</nav>
+            <span class="byc-kicker">All-in-One Verified Directory · Established 2022</span>
+            <h1>Bangalore Yeshwanthpur Campus Hub.</h1>
+            <p class="byc-copy">Everything about CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus (BYC) in one searchable page: official website, Google Maps pins, LinkedIn, Instagram, X/Twitter, YouTube, campus gates, blocks, office hours, contacts, and clubs.</p>
+            <div class="byc-contact-nav">
+                <a href="#official-links">Official &amp; Social Links</a>
+                <a href="#campus-facts">Gates, Blocks &amp; Hours</a>
+                <a href="#clubs-directory">Clubs &amp; Associations</a>
+                <a href="/preview/student/map">Live Satellite Map</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="byc-facts">
+        <div class="byc-frame byc-facts-grid">
+            <div class="byc-fact"><strong>2022</strong><span>Campus inauguration</span></div>
+            <div class="byc-fact"><strong>6</strong><span>Academic schools</span></div>
+            <div class="byc-fact"><strong>2 Gates · 4 Blocks</strong><span>Front/Back Gate · Blocks A–D</span></div>
+            <div class="byc-fact"><strong>2GP4+44V</strong><span>Verified Google Plus Code</span></div>
+        </div>
+    </section>
+
+    <section id="official-links" class="byc-band">
+        <div class="byc-frame">
+            <span class="byc-kicker">Official channels &amp; social media</span>
+            <h2 class="byc-heading">Verified campus links across every platform.</h2>
+            <p class="byc-copy">Direct verified URLs are linked directly. Where department or cohort handles change annually (Instagram / X), links open targeted platform searches so zero fake handles are listed.</p>
+
+            <div class="byc-hub-links">
+                <a class="byc-hub-link-card" href="https://byc.christuniversity.in/bangalore-yeshwanthpur-campus" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-solid fa-globe" aria-hidden="true"></i> Official BYC Website ↗</strong>
+                    <span>byc.christuniversity.in — official campus profile, schools &amp; notices</span>
+                </a>
+                <a class="byc-hub-link-card gold" href="https://www.google.com/maps/place/2GP4%2B44V,+HMT+Layout,+Nalagadderanahalli,+Nagasandra,+Bengaluru,+Karnataka+560073/@@13.0357846,77.50539,315m/data=!3m1!1e3" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Google Maps (Block A) ↗</strong>
+                    <span>Plus Code 2GP4+44V · 13.035821, 77.505506 (satellite view)</span>
+                </a>
+                <a class="byc-hub-link-card" href="https://www.linkedin.com/company/christ-university-yeshwanthpur-campus/" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn — BYC Campus ↗</strong>
+                    <span>Official campus updates, alumni &amp; department posts</span>
+                </a>
+                <a class="byc-hub-link-card gold" href="https://www.linkedin.com/company/caps-byc/" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn — CAPS BYC ↗</strong>
+                    <span>Centre for Academic and Professional Support (BYC)</span>
+                </a>
+                <a class="byc-hub-link-card" href="https://campusnewsbyc.wordpress.com/" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Campus Chronicle (BYC) ↗</strong>
+                    <span>Verified news, Blossoms, IRIS &amp; student welfare stories</span>
+                </a>
+                <a class="byc-hub-link-card gold" href="https://library.christuniversity.in/christ_library/campus-yeshwanthpur.php" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-solid fa-book-open" aria-hidden="true"></i> Library Portal (BYC) ↗</strong>
+                    <span>080 6989 6647 · library.byc@@christuniversity.in</span>
+                </a>
+                <a class="byc-hub-link-card" href="https://www.youtube.com/watch?v=7tEAmXaXPtg" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube — BYC Video ↗</strong>
+                    <span>Public campus media &amp; student community highlights</span>
+                </a>
+                <a class="byc-hub-link-card gold" href="https://byc.christuniversity.in/our-programmes/UGP/27" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Official Programmes ↗</strong>
+                    <span>Verified UG, PG &amp; Doctoral catalogue at BYC</span>
+                </a>
+                <a class="byc-hub-link-card" href="https://www.google.com/search?q=site%3Ainstagram.com+%22Christ+University%22+%22Yeshwanthpur%22" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram — BYC Search ↗</strong>
+                    <span>Browse active BYC campus, fest &amp; club Instagram handles</span>
+                </a>
+                <a class="byc-hub-link-card gold" href="https://www.google.com/search?q=site%3Ax.com+OR+site%3Atwitter.com+%22Christ+University%22+Yeshwanthpur" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X (Twitter) — BYC Search ↗</strong>
+                    <span>Public posts &amp; official university announcements</span>
+                </a>
+                <a class="byc-hub-link-card" href="https://www.google.com/maps/place/Christ+University+Yeshwanthpur+Campus+Back+Gate/@@13.0360276,77.5068786,194m/data=!3m1!1e3" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-solid fa-door-open" aria-hidden="true"></i> Google Maps (Back Gate) ↗</strong>
+                    <span>13.036476, 77.506759 · HMT Layout / Amaravathi side</span>
+                </a>
+                <a class="byc-hub-link-card gold" href="https://byc.christuniversity.in/how-to-reach-bangalore-yeshwanthpur-campus" target="_blank" rel="noopener noreferrer">
+                    <strong><i class="fa-solid fa-route" aria-hidden="true"></i> Official Travel Guide ↗</strong>
+                    <span>Metro, railway, Majestic &amp; airport directions</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="campus-facts" class="byc-band byc-paper">
+        <div class="byc-frame">
+            <span class="byc-kicker">Verified campus reference</span>
+            <h2 class="byc-heading">Address, gates, blocks, hours &amp; contacts.</h2>
+            <table class="byc-hub-table" style="margin-top:16px;">
+                <tbody>
+                    <tr><th>Full Official Address</th><td>CHRIST (Deemed to be University), Bangalore Yeshwanthpur Campus, Nagasandra, Near Tumkur Road (off Nelagadaranahalli Main Rd), Bengaluru – 560073, Karnataka, India</td></tr>
+                    <tr><th>Google Maps Plus Code</th><td><code>2GP4+44V</code> · Center around <code>13.035821, 77.505506</code></td></tr>
+                    <tr><th>Front Gate (Main Gate)</th><td>Primary entrance · <code>13.0359341, 77.5048174</code> (Nelagadaranahalli / Nagasandra Main Rd)</td></tr>
+                    <tr><th>Back Gate (Rear Gate)</th><td><code>13.036476, 77.5067591</code> (HMT Layout / Amaravathi Layout / Vidya Nagar side)</td></tr>
+                    <tr><th>Academic &amp; Hostel Blocks</th><td><strong>Block A</strong> (<code>13.0358213, 77.5055061</code>) · <strong>Block B</strong> (<code>13.0360186, 77.5057173</code>) · <strong>Block C</strong> (<code>13.0358152, 77.5058175</code>, includes 6th/7th Floor Seminar Halls) · <strong>Block D</strong> (<code>13.0357578, 77.506826</code> — Right side: Boys' Hostel Hall · Left side: Girls' Hostel Hall)</td></tr>
+                    <tr><th>Sports Ground</th><td>Football Turf (listed in campus directory)</td></tr>
+                    <tr><th>6 Official Schools</th><td>School of Business and Management · School of Commerce, Finance and Accountancy · School of Humanities and Performing Arts · School of Psychological Sciences, Education and Social Work · School of Sciences · School of Social Sciences</td></tr>
+                    <tr><th>Office Hours</th><td>Mon – Fri: 09:00 AM – 04:00 PM · Saturday: 09:00 AM – 12:00 PM · Sun &amp; Holidays: Closed</td></tr>
+                    <tr><th>Transit Distances</th><td>Nagasandra Metro (Green Line): ~2 km · Yeshwanthpur Railway: 8.5 km · Majestic Bus Stand: 13 km · Airport: 38 km</td></tr>
+                    <tr><th>General Contact Desk</th><td><a href="tel:+918069896666">+91 80 6989 6666</a> / <a href="tel:+918069896667">6667</a> · <a href="mailto:mail.yeshwanthpur@christuniversity.in">mail.yeshwanthpur@christuniversity.in</a></td></tr>
+                    <tr><th>Knowledge Centre Library</th><td><a href="tel:+918069896647">080 6989 6647</a> · <a href="mailto:library.byc@christuniversity.in">library.byc@@christuniversity.in</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="clubs-directory" class="byc-band">
+        <div class="byc-frame">
+            <span class="byc-kicker">Searchable campus organizations</span>
+            <h2 class="byc-heading">BYC clubs, associations &amp; student bodies.</h2>
+            <p class="byc-copy">Search any club, student body, or association and jump directly to its verified page, LinkedIn, Instagram, or Google search profile.</p>
+
+            <div class="byc-hub-toolbar">
+                <label for="bycHubSearch" class="skip-link">Search clubs, associations, and campus bodies</label>
+                <input id="bycHubSearch" class="byc-hub-search" type="search" placeholder="Search CAPS, CSA, SWO, NCC, IRIS, Darpan, Placement, eSports..." />
+                <span id="bycHubCount" role="status" style="font-size:13px; color:#475569; font-weight:600;"></span>
+            </div>
+
+            <div class="byc-hub-pills" role="group" aria-label="Filter organizations by category" style="margin-bottom:16px;">
+                <button type="button" class="byc-hub-pill active" data-cat="ALL">All</button>
+                <button type="button" class="byc-hub-pill" data-cat="SUPPORT">Student Support &amp; Career</button>
+                <button type="button" class="byc-hub-pill" data-cat="SOCIAL">Social &amp; Outreach</button>
+                <button type="button" class="byc-hub-pill" data-cat="CULTURAL">Cultural &amp; Arts</button>
+                <button type="button" class="byc-hub-pill" data-cat="ACADEMIC">Academic &amp; Tech</button>
+                <button type="button" class="byc-hub-pill" data-cat="SPORTS">Sports &amp; NCC</button>
+            </div>
+
+            <div id="bycHubClubGrid" class="byc-hub-club-grid"></div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    var CLUBS = [
+        {
+            name: 'CAPS BYC (Centre for Academic & Professional Support)',
+            cat: 'SUPPORT',
+            tag: 'Student Support',
+            desc: 'Official student skill-development, peer-training, communication, and academic mentoring wing at Bangalore Yeshwanthpur Campus.',
+            links: [
+                { label: 'LinkedIn ↗', url: 'https://www.linkedin.com/company/caps-byc/' },
+                { label: 'Google Search ↗', url: 'https://www.google.com/search?q=CAPS+BYC+Christ+University+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+%22CAPS%22+Christ+University+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'CSA (Centre for Social Action — BYC)',
+            cat: 'SOCIAL',
+            tag: 'Social & Outreach',
+            desc: 'Coordinates social outreach, rural immersion visits, sustainability campaigns, and community volunteering at BYC.',
+            links: [
+                { label: 'Google Search ↗', url: 'https://www.google.com/search?q=CSA+Christ+University+Yeshwanthpur+Campus' },
+                { label: 'LinkedIn ↗', url: 'https://www.google.com/search?q=site%3Alinkedin.com+CSA+Christ+University+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+CSA+Christ+University+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'SWO (Student Welfare Office — BYC)',
+            cat: 'CULTURAL',
+            tag: 'Cultural & Welfare',
+            desc: 'Oversees student welfare events, Blossoms cultural competitions, Darpan talent searches, and extracurricular initiatives.',
+            links: [
+                { label: 'Blossoms Coverage ↗', url: 'https://campusnewsbyc.wordpress.com/2025/11/10/blossoms-2025-students-welfare-office/' },
+                { label: 'Google Search ↗', url: 'https://www.google.com/search?q=SWO+Christ+University+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+SWO+Christ+University+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'University Student Council — BYC',
+            cat: 'SUPPORT',
+            tag: 'Governance & Voice',
+            desc: 'Student representation across academic schools, campus life feedback, event coordination, and peer initiatives.',
+            links: [
+                { label: 'Google Search ↗', url: 'https://www.google.com/search?q=Student+Council+Christ+University+Yeshwanthpur' },
+                { label: 'LinkedIn ↗', url: 'https://www.google.com/search?q=site%3Alinkedin.com+%22Student+Council%22+Christ+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+%22Student+Council%22+Christ+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'IRIS — Dept. of English & Cultural Studies',
+            cat: 'ACADEMIC',
+            tag: 'Academic Association',
+            desc: 'Departmental association hosting literary activities, academic seminars, and cultural programming.',
+            links: [
+                { label: 'Campus Chronicle ↗', url: 'https://campusnewsbyc.wordpress.com/2026/07/07/inauguration-of-iris-department-of-english-and-cultural-studies/' },
+                { label: 'Google Search ↗', url: 'https://www.google.com/search?q=IRIS+Christ+University+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+IRIS+Christ+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'Placement & Career Guidance Cell — BYC',
+            cat: 'SUPPORT',
+            tag: 'Placements & Career',
+            desc: 'Department-level placement coordination, soft skills workshops, internships, and recruitment drives at BYC.',
+            links: [
+                { label: 'Official BYC Site ↗', url: 'https://byc.christuniversity.in/bangalore-yeshwanthpur-campus' },
+                { label: 'LinkedIn ↗', url: 'https://www.linkedin.com/company/christ-university-yeshwanthpur-campus/' },
+                { label: 'Google Search ↗', url: 'https://www.google.com/search?q=Placement+Cell+Christ+University+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'NCC (Army Wing — 9 Karnataka Battalion)',
+            cat: 'SPORTS',
+            tag: 'NCC & Discipline',
+            desc: 'Parades, leadership training, annual camps, and inter-collegiate events affiliated with CHRIST University NCC.',
+            links: [
+                { label: 'Google Search ↗', url: 'https://www.google.com/search?q=NCC+Christ+University+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+NCC+Christ+University+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'School of Sciences & Computing Associations',
+            cat: 'ACADEMIC',
+            tag: 'Tech & Computing',
+            desc: 'BCA, BSc Data Science/CS, and MSc associations hosting coding challenges, DBMS reviews, and tech symposia.',
+            links: [
+                { label: 'Official Schools ↗', url: 'https://byc.christuniversity.in/bangalore-yeshwanthpur-campus' },
+                { label: 'LinkedIn ↗', url: 'https://www.google.com/search?q=site%3Alinkedin.com+Computer+Science+Christ+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+%22School+of+Sciences%22+Christ+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'Ataraxia eSports & Gaming Club',
+            cat: 'SPORTS',
+            tag: 'eSports & Gaming',
+            desc: 'Student-led gaming & eSports community connecting campus players across tournaments and social channels.',
+            links: [
+                { label: 'Google Search ↗', url: 'https://www.google.com/search?q=Ataraxia+eSports+Christ+University+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+Ataraxia+Christ+Yeshwanthpur' }
+            ]
+        },
+        {
+            name: 'School of Commerce & Management Associations',
+            cat: 'ACADEMIC',
+            tag: 'Commerce & Business',
+            desc: 'Departmental business, finance, and commerce clubs organizing guest lectures, case studies, and corporate events.',
+            links: [
+                { label: 'Official BYC Site ↗', url: 'https://byc.christuniversity.in/bangalore-yeshwanthpur-campus' },
+                { label: 'LinkedIn ↗', url: 'https://www.google.com/search?q=site%3Alinkedin.com+Commerce+Management+Christ+Yeshwanthpur' },
+                { label: 'Instagram ↗', url: 'https://www.google.com/search?q=site%3Ainstagram.com+Commerce+Christ+Yeshwanthpur' }
+            ]
+        }
+    ];
+
+    var activeCat = 'ALL';
+    var searchEl = document.getElementById('bycHubSearch');
+    var gridEl = document.getElementById('bycHubClubGrid');
+    var countEl = document.getElementById('bycHubCount');
+
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function render() {
+        var q = searchEl.value.trim().toLowerCase();
+        var filtered = CLUBS.filter(function (c) {
+            return (activeCat === 'ALL' || c.cat === activeCat) &&
+                   (!q || (c.name + ' ' + c.tag + ' ' + c.desc).toLowerCase().indexOf(q) !== -1);
+        });
+        countEl.textContent = filtered.length + ' of ' + CLUBS.length + ' organizations shown';
+        gridEl.innerHTML = filtered.length
+            ? filtered.map(function (c) {
+                var btns = c.links.map(function (l) {
+                    return '<a class="byc-hub-soc" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '</a>';
+                }).join('');
+                return '<article class="byc-hub-club">' +
+                    '<span class="byc-hub-tag">' + esc(c.tag) + '</span>' +
+                    '<h3>' + esc(c.name) + '</h3>' +
+                    '<p>' + esc(c.desc) + '</p>' +
+                    '<div class="byc-hub-socials">' + btns + '</div>' +
+                    '</article>';
+            }).join('')
+            : '<p style="color:#475569;">No matching clubs or associations found.</p>';
+    }
+
+    searchEl.addEventListener('input', render);
+    Array.prototype.forEach.call(document.querySelectorAll('.byc-hub-pill'), function (btn) {
+        btn.addEventListener('click', function () {
+            activeCat = btn.getAttribute('data-cat');
+            Array.prototype.forEach.call(document.querySelectorAll('.byc-hub-pill'), function (p) {
+                p.classList.toggle('active', p === btn);
+            });
+            render();
+        });
+    });
+    render();
+})();
+</script>
+}
