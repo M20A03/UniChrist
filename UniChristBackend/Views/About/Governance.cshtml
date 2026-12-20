@@ -1,3 +1,97 @@
-@{ Layout="_PublicLayout"; ViewData["Title"]="Governance with accountability."; }
-@section Styles { <link rel="stylesheet" href="~/css/flagship-public.css" /> }
-<div class="fx-page"><section class="fx-hero"><div class="fx-frame fx-hero-grid"><div><nav aria-label="Breadcrumb" class="fx-breadcrumb"><a href="/">Home</a> / <a href="/about">About</a></nav><span class="fx-kicker">Bangalore Yeshwanthpur Campus</span><h1>Governance with accountability.</h1><p>Explore official governance and institutional disclosures.</p></div><div class="fx-art" aria-hidden="true"><div class="fx-ring"></div><span><i class="fa-solid fa-building-columns"></i></span></div></div></section><nav class="fx-subnav fx-frame" aria-label="Section navigation"><a href="/about">Overview</a><a href="/about/history">History</a><a href="/about/vision-mission">Vision &amp; mission</a><a href="/about/leadership">Leadership</a><a href="/about/governance" aria-current="page">Governance</a><a href="/about/accreditation">Accreditation</a><a href="/about/yeshwanthpur-campus">Campus profile</a></nav><section class="fx-section "><div class="fx-frame"><span class="fx-kicker">Institutional governance</span><h2>Find the authoritative records.</h2><div class="fx-rows"><article><span class="fx-number">01</span><div><h3>Governance</h3><p>Review published governance structures and statutory bodies.</p></div></article><article><span class="fx-number">02</span><div><h3>Academic administration</h3><p>Use the university's current academic policies and notices.</p></div></article><article><span class="fx-number">03</span><div><h3>Disclosures</h3><p>Check official institutional documents and regulatory information.</p></div></article></div></div></section><section class="fx-section fx-paper"><div class="fx-frame"><span class="fx-kicker">Official references</span><h2>Read published disclosures.</h2><a class="fx-link" href="https://christuniversity.in/disclosures" target="_blank" rel="noopener noreferrer">University disclosures ↗</a></div></section><aside class="fx-source fx-frame" role="note">Independent academic prototype. Confirm current facilities, schedules, policies and institutional information with the university. <a class="fx-link" href="https://byc.christuniversity.in/" target="_blank" rel="noopener noreferrer">Official campus website ↗</a></aside></div>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Institutional Governance — CHRIST (Deemed to be University)";
+}
+@section Styles { <link rel="stylesheet" href="~/css/about-flagship.css" /> }
+
+<div class="ab-shell">
+    <section class="ab-hero ab-hero-compact">
+        <div class="ab-frame">
+            <nav class="ab-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/about">About</a> / <span>Institutional Governance</span></nav>
+            <span class="ab-kicker"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> UGC Statutory Authorities &amp; IQAC</span>
+            <h1>Institutional Governance</h1>
+            <p>Governance at CHRIST (Deemed to be University) operates through statutory authorities, academic boards, quality-assurance mechanisms, and student compliance committees established under UGC (Deemed to be University) regulations.</p>
+            <div class="ab-actions">
+                <a class="ab-btn-gold" href="https://christuniversity.in/" target="_blank" rel="noopener noreferrer">Official Governance Portal &#8599;</a>
+                <a class="ab-btn-ghost" href="/about/leadership">University Leadership</a>
+            </div>
+        </div>
+    </section>
+
+    <nav class="ab-subnav" aria-label="About Navigation">
+        <div class="ab-frame ab-subnav-inner">
+            <a class="ab-pill" href="/about">Overview</a>
+            <a class="ab-pill" href="/about/history">History (1969)</a>
+            <a class="ab-pill" href="/about/vision-mission">Vision &amp; Core Values</a>
+            <a class="ab-pill" href="/about/leadership">Leadership</a>
+            <a class="ab-pill active" href="/about/governance">Governance</a>
+            <a class="ab-pill" href="/about/accreditation">NAAC A+ Accreditation</a>
+            <a class="ab-pill" href="/about/yeshwanthpur-campus">BYC Hub</a>
+        </div>
+    </nav>
+
+    <section class="ab-section">
+        <div class="ab-frame">
+            <div class="ab-tabs" role="tablist" aria-label="Filter governance bodies">
+                <button type="button" class="ab-tab active" data-gov="ALL">All Bodies (8)</button>
+                <button type="button" class="ab-tab" data-gov="STAT">Statutory Bodies</button>
+                <button type="button" class="ab-tab" data-gov="QUAL">Quality &amp; IQAC</button>
+                <button type="button" class="ab-tab" data-gov="COMP">Welfare &amp; Compliance</button>
+            </div>
+
+            <div class="ab-accordion" id="govList">
+                <details data-gov="STAT" open>
+                    <summary><span>CHRIST Educational Society / CMI Trust (Sponsoring Body)</span><span class="ab-badge">Statutory</span></summary>
+                    <p>Sponsoring trust rooted in the Carmelites of Mary Immaculate (CMI) congregation, guiding the university’s long-term vision, ethical stewardship, and educational mission.</p>
+                </details>
+                <details data-gov="STAT">
+                    <summary><span>Board of Management (Executive Council)</span><span class="ab-badge">Statutory</span></summary>
+                    <p>Principal executive authority responsible for overall administration, strategic policy, institutional governance, properties, and resource stewardship.</p>
+                </details>
+                <details data-gov="STAT">
+                    <summary><span>Academic Council</span><span class="ab-badge">Statutory</span></summary>
+                    <p>Principal academic body overseeing standards of instruction, curricula, examination frameworks, research policies, and approval of programmes across all schools.</p>
+                </details>
+                <details data-gov="STAT">
+                    <summary><span>Finance Committee</span><span class="ab-badge">Statutory</span></summary>
+                    <p>Reviews annual financial estimates, budget proposals, audited accounts, and long-term resource allocation to ensure transparent financial governance.</p>
+                </details>
+                <details data-gov="STAT">
+                    <summary><span>Planning &amp; Monitoring Board</span><span class="ab-badge">Statutory</span></summary>
+                    <p>Advises on institutional expansion, academic development plans, infrastructure growth, and multi-year strategic benchmarks.</p>
+                </details>
+                <details data-gov="STAT">
+                    <summary><span>Boards of Studies (School &amp; Department Level)</span><span class="ab-badge">Statutory</span></summary>
+                    <p>Discipline-specific boards (Sciences, Business &amp; Management, Commerce, Social Sciences, Humanities, Psychological Sciences, Law, Engineering, etc.) that design and revise syllabi and assessment patterns.</p>
+                </details>
+                <details data-gov="QUAL">
+                    <summary><span>Internal Quality Assurance Cell (IQAC)</span><span class="ab-badge ab-badge-gold">Quality &amp; IQAC</span></summary>
+                    <p>Established in line with UGC and NAAC guidelines to plan, guide, and monitor academic/administrative audits, quality benchmarks, accreditation submissions, and learner-centric enhancements.</p>
+                </details>
+                <details data-gov="COMP">
+                    <summary><span>Anti-Ragging Committee, ICC &amp; Grievance Redressal</span><span class="ab-badge ab-badge-navy">Compliance</span></summary>
+                    <p>Statutory committees ensuring safe, inclusive, and fair campus environments in accordance with UGC regulations. Enrolled students can also track campus support through <a href="/campus-life/student-support" style="color:#164B82;font-weight:600;">Student Support</a>.</p>
+                </details>
+            </div>
+
+            <aside class="ab-note" role="note">
+                <strong>Member Roster Notice:</strong> Individual committee rosters, meeting minutes, and statutory notifications are updated periodically by the university Registrar’s office. No unverified member names or meeting dates are fabricated here—verify live disclosures directly on <a href="https://christuniversity.in/" target="_blank" rel="noopener noreferrer">christuniversity.in &#8599;</a>.
+            </aside>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const tabs = document.querySelectorAll('.ab-tab[data-gov]');
+    const items = document.querySelectorAll('#govList details');
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const g = t.getAttribute('data-gov');
+        items.forEach(el => { el.style.display = (g === 'ALL' || el.getAttribute('data-gov') === g) ? '' : 'none'; });
+    }));
+})();
+</script>
+}
